@@ -1,0 +1,489 @@
+project:
+  id: sandera-pajak
+  title: Pemerintah Bisa Menyandera Penunggak Pajak?
+  format: vertical
+  genre: politics
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  notes: Diverifikasi 17-12-2026 lewat pencarian web (ringkasan DDTCNews, Hukumonline, Katadata, pajak.go.id, PP 137/2000,
+    PP 5/1998). Teks penuh JDIH Kemenkeu tidak dapat diakses dari lingkungan ini (host diblokir); bunyi Pasal 33 dikutip lewat
+    sumber sekunder. Kalimat 11–14 adalah framing perdebatan (opini berimbang), bukan klaim fakta.
+  claims:
+  - claim: Penanggung pajak dapat disandera (dikekang sementara kebebasannya) karena utang pajak — penyanderaan/gijzeling.
+    type: fakta
+    sources:
+    - Republik Indonesia (2000). Undang-Undang Nomor 19 Tahun 2000 tentang Perubahan atas UU Nomor 19 Tahun 1997 tentang Penagihan
+      Pajak dengan Surat Paksa, Pasal 33. JDIH Kemenkeu. https://jdih.kemenkeu.go.id/fullText/2000/19TAHUN2000UU.htm
+    - Hukumonline (Klinik). Aturan Penyanderaan bagi yang Tak Bayar Pajak. https://www.hukumonline.com/klinik/a/aturan-penyanderaan-bagi-yang-tak-bayar-pajak-cl4361
+    - Direktorat Jenderal Pajak. Mengenal Gijzeling, Upaya Terakhir Penagihan Pajak. https://www.pajak.go.id/en/node/100384
+  - claim: Dasar hukumnya UU 19/1997 tentang PPSP sebagaimana diubah UU 19/2000; aturan teknis terkini PMK 61/2023.
+    type: fakta
+    sources:
+    - Republik Indonesia (2000). Undang-Undang Nomor 19 Tahun 2000 tentang Perubahan atas UU Nomor 19 Tahun 1997 tentang Penagihan
+      Pajak dengan Surat Paksa, Pasal 33. JDIH Kemenkeu. https://jdih.kemenkeu.go.id/fullText/2000/19TAHUN2000UU.htm
+    - Kementerian Keuangan (2023). PMK Nomor 61 Tahun 2023 tentang Tata Cara Pelaksanaan Penagihan Pajak. JDIH BPK. https://peraturan.bpk.go.id/Details/254091/pmk-no-61-tahun-2023
+    - Hukumonline (Klinik). Aturan Penyanderaan bagi yang Tak Bayar Pajak. https://www.hukumonline.com/klinik/a/aturan-penyanderaan-bagi-yang-tak-bayar-pajak-cl4361
+  - claim: 'Syarat kumulatif: utang pajak sekurang-kurangnya Rp100.000.000 dan diragukan iktikad baiknya dalam melunasi.'
+    type: fakta
+    sources:
+    - Republik Indonesia (2000). Undang-Undang Nomor 19 Tahun 2000 tentang Perubahan atas UU Nomor 19 Tahun 1997 tentang Penagihan
+      Pajak dengan Surat Paksa, Pasal 33. JDIH Kemenkeu. https://jdih.kemenkeu.go.id/fullText/2000/19TAHUN2000UU.htm
+    - Katadata. DJP Bisa Sandera WP yang Punya Utang Pajak Minimal Rp 100 Juta. https://katadata.co.id/finansial/makro/6b1fc185064f0/djp-bisa-sandera-wp-yang-punya-utang-pajak-minimal-rp-100-juta
+    - DDTCNews (2026). DJP Bisa Sandera Penunggak Pajak, Ini Syarat dan Ketentuannya. https://news.ddtc.co.id/berita/nasional/1824887/djp-bisa-sandera-penunggak-pajak-ini-syarat-dan-ketentuannya
+    - Republik Indonesia (2000). PP Nomor 137 Tahun 2000 tentang Tempat dan Tata Cara Penyanderaan, Rehabilitasi Nama Baik
+      Penanggung Pajak, dan Pemberian Ganti Rugi. pajak.go.id. https://www.pajak.go.id/en/node/57579
+  - claim: Penyanderaan baru dapat dilakukan bila utang tidak dilunasi setelah lewat 14 hari sejak Surat Paksa diberitahukan,
+      dan berdasarkan Surat Perintah Penyanderaan setelah izin tertulis Menteri Keuangan (pajak pusat) atau Gubernur (pajak
+      daerah).
+    type: fakta
+    sources:
+    - Republik Indonesia (2000). PP Nomor 137 Tahun 2000 tentang Tempat dan Tata Cara Penyanderaan, Rehabilitasi Nama Baik
+      Penanggung Pajak, dan Pemberian Ganti Rugi. pajak.go.id. https://www.pajak.go.id/en/node/57579
+    - 'Direktorat Jenderal Pajak (2015). Siaran Pers: penyanderaan berdasarkan Surat Izin Penyanderaan dari Menteri Keuangan.
+      https://www.pajak.go.id/sites/default/files/d7//Siaran%20Pers%20Penunggak%20Pajak%20di%20Kelapa%20Gading%20Disandera%20di%20Lapas%20Salemba.pdf'
+    - Hukumonline (Klinik). Aturan Penyanderaan bagi yang Tak Bayar Pajak. https://www.hukumonline.com/klinik/a/aturan-penyanderaan-bagi-yang-tak-bayar-pajak-cl4361
+  - claim: Masa penyanderaan paling lama 6 bulan sejak ditempatkan dan dapat diperpanjang paling lama 6 bulan.
+    type: fakta
+    sources:
+    - Republik Indonesia (2000). Undang-Undang Nomor 19 Tahun 2000 tentang Perubahan atas UU Nomor 19 Tahun 1997 tentang Penagihan
+      Pajak dengan Surat Paksa, Pasal 33. JDIH Kemenkeu. https://jdih.kemenkeu.go.id/fullText/2000/19TAHUN2000UU.htm
+    - Republik Indonesia (2000). PP Nomor 137 Tahun 2000 tentang Tempat dan Tata Cara Penyanderaan, Rehabilitasi Nama Baik
+      Penanggung Pajak, dan Pemberian Ganti Rugi. pajak.go.id. https://www.pajak.go.id/en/node/57579
+    - DDTCNews (2026). DJP Bisa Sandera Penunggak Pajak, Ini Syarat dan Ketentuannya. https://news.ddtc.co.id/berita/nasional/1824887/djp-bisa-sandera-penunggak-pajak-ini-syarat-dan-ketentuannya
+  - claim: Penyanderaan bukan hukuman pidana, melainkan upaya terakhir penagihan pajak.
+    type: fakta
+    sources:
+    - DDTCNews (2026). Bukan Hukuman Pidana, Ini Kata DJP soal Penyanderaan untuk Tagih Pajak. https://news.ddtc.co.id/berita/nasional/1823091/bukan-hukuman-pidana-ini-kata-djp-soal-penyanderaan-untuk-tagih-pajak
+    - Direktorat Jenderal Pajak. Mengenal Gijzeling, Upaya Terakhir Penagihan Pajak. https://www.pajak.go.id/en/node/100384
+  - claim: Penanggung pajak dilepas bila utang pajak dan biaya penagihan telah dibayar lunas (Pasal 35 UU PPSP; Pasal 73 PMK
+      61/2023).
+    type: fakta
+    sources:
+    - Hukumonline (Klinik). Aturan Penyanderaan bagi yang Tak Bayar Pajak. https://www.hukumonline.com/klinik/a/aturan-penyanderaan-bagi-yang-tak-bayar-pajak-cl4361
+    - DDTCNews (2026). Sempat Disandera, WP Ini Bebas setelah Bayar Utang Pajak Rp25,4 M. https://news.ddtc.co.id/berita/daerah/1816622/sempat-disandera-wp-ini-bebas-setelah-bayar-utang-pajak-rp254-m
+  - claim: Perdebatan kewenangan negara vs perlindungan hak warga.
+    type: opini
+    sources:
+    - Framing editorial berimbang RUANG GENESIS; tidak menyatakan posisi.
+segments:
+- id: s1
+  beat: hook
+  text: Kamu bisa kehilangan kebebasan, bukan karena mencuri, tapi karena utang pajak.
+  meaning: 'HOOK: warga di balik jeruji — kebebasan hilang bukan karena kejahatan, tapi utang pajak.'
+  shot:
+    env: prison_cell
+    shot: medium
+    env_variant:
+      waktu: malam
+    cast:
+    - char: pengusaha
+      stage: center
+      action: menunduk
+      speaking: false
+      expression: cemas
+      expression_to: putus_asa
+      change_word: pajak
+      gestures: none
+      dx: 0.28
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    overlay: []
+    light:
+      type: flicker
+      strength: 0.3
+    particles:
+      type: dust
+      density: 0.6
+    sfx:
+    - type: impact
+      at_word: pajak
+- id: s2
+  beat: pembalikan
+  text: Kedengarannya mustahil, tapi di Indonesia aturannya memang ada, dan namanya penyanderaan.
+  meaning: 'Sang Don membenarkan: aturannya nyata — memperkenalkan istilah penyanderaan.'
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: menjelaskan
+      speaking: true
+      expression: misterius
+      dx: -0.12
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: whip
+    overlay:
+    - type: kinetic
+      text: PENYANDERAAN
+      position: top
+      at_word: namanya
+      emphasis:
+      - PENYANDERAAN
+    sfx:
+    - type: sting
+      at_word: penyanderaan
+- id: s3
+  beat: konteks
+  text: Dasarnya Undang-Undang Nomor 19 Tahun 1997, yang diubah dengan Undang-Undang Nomor 19 Tahun 2000.
+  meaning: 'Dasar hukum: UU PPSP 1997 diubah 2000 — garis waktu regulasi.'
+  shot:
+    env: parliament
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: presentasi
+      speaking: true
+      expression: serius
+      dx: -0.2
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: dip
+    overlay:
+    - type: timeline
+      points: &id001
+      - label: UU 19/1997
+      - label: UU 19/2000
+      - label: PMK 61/2023
+      active: 1
+      position: upper
+      at_word: Dasarnya
+- id: s4
+  beat: konteks
+  text: Aturan teknisnya kini ada di Peraturan Menteri Keuangan Nomor 61 Tahun 2023.
+  meaning: 'Aturan teknis terkini: PMK 61/2023 — garis waktu sampai titik ketiga.'
+  shot:
+    env: ceo_office
+    shot: medium
+    cast:
+    - char: menteri
+      stage: center
+      action: membaca
+      speaking: false
+      expression: serius
+      dx: 0.2
+    camera:
+      move: pan_right
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: timeline
+      points: *id001
+      active: 2
+      position: upper
+      at_word: Peraturan
+- id: s5
+  beat: pembalikan
+  text: Tapi tidak semua penunggak pajak bisa disandera.
+  meaning: 'Pembalikan: tidak semua penunggak bisa disandera.'
+  shot:
+    env: courtroom
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: menggeleng
+      speaking: true
+      expression: tajam
+      at_word: tidak
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: zoom
+    overlay:
+    - type: kinetic
+      text: TIDAK SEMUA
+      position: top
+      at_word: tidak
+      emphasis:
+      - TIDAK
+- id: s6
+  beat: konteks
+  text: 'Syaratnya dua sekaligus: utang pajaknya minimal seratus juta rupiah, dan iktikad baiknya untuk melunasi diragukan.'
+  meaning: 'Dua syarat kumulatif: utang ≥ Rp100 juta DAN iktikad baik diragukan (UU 19/2000 Ps. 33).'
+  shot:
+    env: bank_vault
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: count_fingers
+      speaking: true
+      expression: strategis
+      at_word: dua
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    overlay:
+    - type: list
+      position: top
+      at_word: seratus
+      items:
+      - text: Utang pajak minimal Rp100 juta
+        at_word: seratus
+      - text: Iktikad baik melunasi diragukan
+        at_word: iktikad
+- id: s7
+  beat: klimaks
+  text: Itu pun baru bisa dilakukan setelah surat paksa lewat empat belas hari, dan ada izin tertulis dari Menteri Keuangan.
+  meaning: 'Prosedur: lewat 14 hari sejak surat paksa + izin tertulis Menteri Keuangan (berkas diserahkan).'
+  shot:
+    env: meeting_room
+    shot: wide
+    cast:
+    - char: pejabat
+      stage: center
+      action: memberi
+      speaking: false
+      expression: serius
+      dx: -0.3
+      partner: 1
+      at_word: izin
+    - char: menteri
+      stage: center
+      action: menerima
+      speaking: false
+      expression: menilai
+      dx: 0.3
+      partner: 0
+      at_word: izin
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: icons
+      position: top
+      items:
+      - icon: hourglass
+        label: 14 hari setelah surat paksa
+        at_word: empat
+      - icon: check
+        label: Izin tertulis Menkeu
+        at_word: izin
+- id: s8
+  beat: klimaks
+  text: Masa penyanderaan paling lama enam bulan, dan bisa diperpanjang enam bulan lagi.
+  meaning: 'Batas waktu: paling lama 6 bulan, dapat diperpanjang 6 bulan.'
+  shot:
+    env: prison_cell
+    shot: medium
+    env_variant:
+      waktu: dini_hari
+    cast:
+    - char: pengusaha
+      stage: center
+      action: duduk
+      speaking: false
+      expression: lelah
+      gestures: none
+      dx: 0.3
+    camera:
+      move: lower
+      amount: 0.06
+    transition: dip
+    overlay:
+    - type: stat
+      value: '6'
+      label: bulan maksimal, bisa diperpanjang 6 bulan lagi
+      source: UU 19/2000 Ps. 33; PP 137/2000
+      position: top
+      at_word: enam
+    sfx:
+    - type: clock
+      at_word: Masa
+- id: s9
+  beat: konteks
+  text: Yang jarang disadari, ini bukan hukuman pidana, melainkan upaya terakhir agar utang pajak dilunasi.
+  meaning: 'Pembalikan utama: ini alat paksa penagihan, bukan pidana.'
+  shot:
+    env: courtroom
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: wag_finger
+      speaking: true
+      expression: tajam
+      at_word: bukan
+      dx: 0.12
+    camera:
+      move: orbit_left
+      amount: 0.07
+    transition: zoom
+    overlay:
+    - type: kinetic
+      text: BUKAN HUKUMAN PIDANA
+      position: top
+      at_word: bukan
+      until_word: melainkan
+      emphasis:
+      - BUKAN
+    - type: kinetic
+      text: UPAYA TERAKHIR PENAGIHAN
+      position: top
+      at_word: melainkan
+      emphasis:
+      - TERAKHIR
+- id: s10
+  beat: klimaks
+  text: Begitu utang dan biaya penagihannya lunas, ia bisa dilepaskan.
+  meaning: Begitu utang + biaya penagihan lunas, penanggung pajak dilepas.
+  shot:
+    env: prison_cell
+    shot: medium
+    env_variant:
+      waktu: pagi
+    cast:
+    - char: pengusaha
+      stage: center
+      action: walk_out
+      speaking: false
+      expression: terharu
+      at_word: dilepaskan
+      dx: -0.28
+    camera:
+      move: rise
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: icon
+      icon: lock_open
+      label: Lunas = dilepas
+      position: top
+      at_word: lunas
+    light:
+      type: sweep
+      strength: 0.5
+    sfx:
+    - type: shimmer
+      at_word: lunas
+- id: s11
+  beat: konteks
+  text: Di satu sisi, negara butuh taring agar kewajiban pajak tidak diabaikan.
+  meaning: 'Sisi negara: perlu alat tegas agar kewajiban pajak dipatuhi.'
+  shot:
+    env: parliament
+    shot: medium
+    cast:
+    - char: politisi
+      stage: center
+      action: kepal_atas
+      speaking: false
+      expression: determinasi
+      at_word: taring
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: whip
+    overlay:
+    - type: icon
+      icon: shield
+      label: Kepatuhan pajak
+      position: top
+      at_word: kewajiban
+- id: s12
+  beat: konteks
+  text: Di sisi lain, mengekang kebebasan warga adalah kewenangan besar, dan masyarakat berhak mempertanyakan batasnya.
+  meaning: 'Sisi warga: mengekang kebebasan = kewenangan besar; publik berhak mempertanyakan batasnya.'
+  shot:
+    env: kampung_gang
+    shot: wide
+    env_variant:
+      waktu: sore
+    cast:
+    - char: pria_modern
+      stage: center
+      action: rub_chin
+      speaking: false
+      expression: skeptis
+      dx: -0.3
+    - char: wanita_modern
+      stage: center
+      action: berpikir
+      speaking: false
+      expression: curiga
+      dx: 0.3
+    camera:
+      move: pan_left
+      amount: 0.06
+    transition: whip
+    overlay:
+    - type: icon
+      icon: eye
+      label: Hak warga & batas kewenangan
+      position: top
+      at_word: masyarakat
+- id: s13
+  beat: pelajaran
+  text: Jadi menurutmu, ini penegakan hukum yang perlu, atau kewenangan yang harus diawasi sangat ketat?
+  meaning: 'Pertanyaan terbuka berimbang: dua pilihan tampil setara (tanpa memihak).'
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: tilt_curious
+      speaking: true
+      expression: bijaksana
+    camera:
+      move: orbit_right
+      amount: 0.07
+    transition: dip
+    overlay:
+    - type: icons
+      position: top
+      items:
+      - icon: shield
+        label: Penegakan hukum
+        at_word: penegakan
+      - icon: eye
+        label: Diawasi ketat
+        at_word: diawasi
+- id: s14
+  beat: penutup
+  text: Tulis pendapatmu di kolom komentar.
+  meaning: Ajakan komentar — Sang Don menunjuk ke penonton.
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: menunjuk
+      speaking: true
+      expression: percaya_diri
+      dx: 0.0
+    camera:
+      move: rise
+      amount: 0.06
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: TULIS PENDAPATMU DI KOMENTAR
+      position: top
+      at_word: Tulis
+      emphasis:
+      - KOMENTAR
+    sfx:
+    - type: pop
+      at_word: komentar
