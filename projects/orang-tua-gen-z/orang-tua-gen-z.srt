@@ -1,0 +1,355 @@
+1
+00:00:00,500 --> 00:00:00,990
+Ayah,
+
+2
+00:00:01,300 --> 00:00:01,710
+Ibu,
+
+3
+00:00:02,320 --> 00:00:03,769
+masihkah kalian mengukur anak
+
+4
+00:00:03,770 --> 00:00:05,093
+kalian dengan penggaris zaman
+
+5
+00:00:05,094 --> 00:00:05,620
+dahulu?
+
+6
+00:00:07,240 --> 00:00:07,870
+Dulu,
+
+7
+00:00:07,990 --> 00:00:09,140
+di sejumlah sektor,
+
+8
+00:00:09,340 --> 00:00:10,848
+lapangan kerja masih terbuka
+
+9
+00:00:10,849 --> 00:00:11,260
+lebar,
+
+10
+00:00:11,560 --> 00:00:12,989
+dan pesaingnya belum sebanyak
+
+11
+00:00:12,990 --> 00:00:13,550
+sekarang.
+
+12
+00:00:14,530 --> 00:00:15,970
+Dengan ijazah SMP,
+
+13
+00:00:16,160 --> 00:00:17,980
+seseorang bisa diterima bekerja,
+
+14
+00:00:18,140 --> 00:00:19,100
+membangun karier,
+
+15
+00:00:19,320 --> 00:00:21,090
+bahkan menduduki jabatan tinggi,
+
+16
+00:00:21,420 --> 00:00:23,390
+bermodal pengalaman dan kemauan.
+
+17
+00:00:24,520 --> 00:00:25,310
+Hari ini,
+
+18
+00:00:25,540 --> 00:00:27,380
+ceritanya sudah jauh berbeda.
+
+19
+00:00:28,440 --> 00:00:29,938
+Anak kalian bisa belajar
+
+20
+00:00:29,939 --> 00:00:30,810
+bertahun-tahun,
+
+21
+00:00:31,070 --> 00:00:32,430
+meraih gelar sarjana,
+
+22
+00:00:32,480 --> 00:00:33,500
+bahkan magister,
+
+23
+00:00:33,920 --> 00:00:35,418
+tetapi tetap sulit mendapat
+
+24
+00:00:35,419 --> 00:00:35,960
+pekerjaan.
+
+25
+00:00:36,960 --> 00:00:38,911
+Satu lowongan bisa diperebutkan
+
+26
+00:00:38,912 --> 00:00:39,500
+ratusan,
+
+27
+00:00:39,590 --> 00:00:41,000
+bahkan ribuan pelamar.
+
+28
+00:00:41,760 --> 00:00:43,050
+Syaratnya makin tinggi,
+
+29
+00:00:43,370 --> 00:00:44,690
+pengalaman makin dituntut,
+
+30
+00:00:45,100 --> 00:00:46,561
+dan kini mereka juga
+
+31
+00:00:46,562 --> 00:00:47,712
+bersaing dengan AI dan
+
+32
+00:00:47,713 --> 00:00:48,800
+otomatisasi.
+
+33
+00:00:49,820 --> 00:00:50,460
+Dulu,
+
+34
+00:00:50,560 --> 00:00:51,867
+banyak orang bisa membeli
+
+35
+00:00:51,868 --> 00:00:53,150
+tanah dan mencicil rumah,
+
+36
+00:00:53,400 --> 00:00:55,070
+dari penghasilan pekerjaan biasa.
+
+37
+00:00:55,990 --> 00:00:56,720
+Sekarang,
+
+38
+00:00:56,850 --> 00:00:57,790
+harga tanah,
+
+39
+00:00:57,890 --> 00:00:58,520
+rumah,
+
+40
+00:00:58,610 --> 00:01:00,380
+pendidikan,
+
+41
+00:01:00,420 --> 00:01:01,070
+dan transportasi terus naik,
+
+42
+00:01:01,490 --> 00:01:03,051
+sementara gaji tidak selalu
+
+43
+00:01:03,052 --> 00:01:03,870
+ikut mengejar.
+
+44
+00:01:04,820 --> 00:01:06,067
+Untuk membeli satu rumah
+
+45
+00:01:06,068 --> 00:01:06,450
+saja,
+
+46
+00:01:06,630 --> 00:01:08,630
+mereka bisa menabung bertahun-tahun,
+
+47
+00:01:08,810 --> 00:01:10,290
+bahkan puluhan tahun.
+
+48
+00:01:11,230 --> 00:01:12,160
+Ironisnya,
+
+49
+00:01:12,260 --> 00:01:13,550
+tuntutannya tetap sama:
+
+50
+00:01:13,950 --> 00:01:14,780
+punya rumah,
+
+51
+00:01:14,850 --> 00:01:15,720
+kendaraan,
+
+52
+00:01:15,770 --> 00:01:16,540
+tabungan,
+
+53
+00:01:16,590 --> 00:01:17,280
+menikah,
+
+54
+00:01:17,490 --> 00:01:18,615
+dan harus sukses sebelum
+
+55
+00:01:18,616 --> 00:01:19,560
+usia tiga puluh.
+
+56
+00:01:20,570 --> 00:01:21,720
+Pertanyaannya,
+
+57
+00:01:22,110 --> 00:01:23,518
+apakah standar itu masih
+
+58
+00:01:23,519 --> 00:01:24,710
+realistis hari ini?
+
+59
+00:01:25,770 --> 00:01:26,390
+Jadi,
+
+60
+00:01:26,460 --> 00:01:28,026
+jangan terlalu mudah menyebut
+
+61
+00:01:28,027 --> 00:01:28,910
+mereka malas,
+
+62
+00:01:29,020 --> 00:01:29,740
+manja,
+
+63
+00:01:29,840 --> 00:01:31,246
+atau terlalu banyak memilih
+
+64
+00:01:31,247 --> 00:01:31,760
+pekerjaan.
+
+65
+00:01:32,800 --> 00:01:33,819
+Di balik pintu kamar
+
+66
+00:01:33,820 --> 00:01:34,490
+yang tertutup,
+
+67
+00:01:34,940 --> 00:01:36,228
+mungkin ada anak yang
+
+68
+00:01:36,229 --> 00:01:37,050
+lelah berjuang,
+
+69
+00:01:37,520 --> 00:01:39,470
+tetapi takut mengecewakan kalian.
+
+70
+00:01:40,490 --> 00:01:42,096
+Bukan berarti perjuangan kalian
+
+71
+00:01:42,097 --> 00:01:42,860
+dulu ringan,
+
+72
+00:01:43,270 --> 00:01:44,862
+tetapi setiap zaman punya
+
+73
+00:01:44,863 --> 00:01:46,350
+medan perangnya sendiri.
+
+74
+00:01:47,350 --> 00:01:48,787
+Kalian punya cerita perjuangan
+
+75
+00:01:48,788 --> 00:01:49,310
+sendiri,
+
+76
+00:01:49,740 --> 00:01:50,812
+dan anak kalian pun
+
+77
+00:01:50,813 --> 00:01:52,370
+sedang menulis ceritanya.
+
+78
+00:01:53,280 --> 00:01:53,910
+Maka,
+
+79
+00:01:54,100 --> 00:01:55,564
+jangan hanya menuntut mereka
+
+80
+00:01:55,565 --> 00:01:56,700
+sukses seperti kalian.
+
+81
+00:01:57,610 --> 00:01:58,730
+Berikan pemahaman,
+
+82
+00:01:58,930 --> 00:01:59,730
+dukungan,
+
+83
+00:01:59,860 --> 00:02:00,730
+kesempatan,
+
+84
+00:02:00,860 --> 00:02:02,230
+dan ruang untuk berkembang.
+
+85
+00:02:03,210 --> 00:02:03,900
+Sebab,
+
+86
+00:02:04,110 --> 00:02:05,601
+mereka tidak sedang hidup
+
+87
+00:02:05,602 --> 00:02:07,050
+di zaman kalian dahulu.
+
+88
+00:02:07,870 --> 00:02:09,170
+Mereka sedang berjuang,
+
+89
+00:02:09,490 --> 00:02:11,130
+menghadapi zaman mereka sendiri.

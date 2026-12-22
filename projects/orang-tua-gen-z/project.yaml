@@ -1,0 +1,632 @@
+project:
+  id: orang-tua-gen-z
+  title: Untuk Orang Tua Generasi Z
+  format: vertical
+  genre: storytelling
+  audience: Orang tua yang memiliki anak Generasi Z, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: Opini/refleksi dari pengguna; tanpa angka statistik.
+segments:
+- id: s1
+  beat: hook
+  text: Ayah, Ibu, masihkah kalian mengukur anak kalian dengan penggaris zaman dahulu?
+  meaning: Sang Don menegur orang tua secara langsung
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: rg-main-nohat
+      stage: center
+      action: menunjuk
+      expression: tajam
+      dx: 0
+      speaking: true
+      at_word: kalian
+      scale: 0.84
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    env_variant:
+      waktu: malam
+    overlay: []
+    sfx:
+    - type: impact
+      at_word: penggaris
+      gain: 0.8
+- id: s2
+  beat: konteks
+  text: Dulu, di sejumlah sektor, lapangan kerja masih terbuka lebar, dan pesaingnya belum sebanyak sekarang.
+  meaning: 'Masa lalu: pabrik menerima pekerja dengan mudah'
+  shot:
+    env: factory_floor
+    shot: medium
+    cast:
+    - char: mandor
+      stage: center
+      action: jabat_tangan
+      expression: tersenyum
+      dx: -0.24
+    - char: buruh
+      stage: center
+      action: jabat_tangan
+      expression: senang
+      dx: 0.24
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: caption
+      text: DULU
+      at: 0.2
+    particles:
+      type: dust
+      density: 0.7
+    subtitle: 'on'
+- id: s3
+  beat: konteks
+  text: Dengan ijazah SMP, seseorang bisa diterima bekerja, membangun karier, bahkan menduduki jabatan tinggi, bermodal pengalaman
+    dan kemauan.
+  meaning: Buruh naik menjadi pemimpin
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: direktur
+      stage: center
+      action: bangga
+      expression: bangga
+      dx: 0
+      scale: 0.92
+    camera:
+      move: rise
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: timeline
+      points:
+      - label: SMP
+      - label: KERJA
+      - label: KARIER
+      - label: BOS
+      active: 3
+      at_word: SMP,
+    subtitle: 'on'
+- id: s4
+  beat: pembalikan
+  text: Hari ini, ceritanya sudah jauh berbeda.
+  meaning: Titik balik ke masa kini
+  shot:
+    env: street_night_rain
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      expression: serius
+      dx: 0
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: glitch
+    overlay:
+    - type: kinetic
+      text: JAUH BERBEDA
+      emphasis:
+      - BERBEDA
+      at_word: jauh
+      position: top
+    sfx:
+    - type: boom
+      at_word: jauh
+      gain: 0.9
+    subtitle: 'on'
+- id: s5
+  beat: konflik
+  text: Anak kalian bisa belajar bertahun-tahun, meraih gelar sarjana, bahkan magister, tetapi tetap sulit mendapat pekerjaan.
+  meaning: Sarjana menganggur kecewa di kamar
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: mahasiswa
+      stage: center
+      action: laptop
+      expression: fokus
+      dx: 0
+      expression_to: kecewa
+      change_word: tetapi
+      scale: 0.72
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: whip
+    env_variant:
+      waktu: malam
+    overlay:
+    - type: chat
+      contact: Lamaran Kerja
+      messages:
+      - text: Lamaran terkirim
+        from: kanan
+        at_word: sarjana,
+      - text: Maaf, belum lolos
+        from: kiri
+        at_word: tetapi
+    sfx:
+    - type: notif
+      at_word: tetapi
+      gain: 0.8
+    subtitle: 'on'
+- id: s6
+  beat: eskalasi
+  text: Satu lowongan bisa diperebutkan ratusan, bahkan ribuan pelamar.
+  meaning: Kerumunan pelamar berebut satu lowongan
+  shot:
+    env: city_rooftop
+    shot: wide
+    cast: []
+    camera:
+      move: pull_out
+      amount: 0.1
+    transition: whip
+    formation:
+    - chars:
+      - mahasiswa
+      - mahasiswi
+      - anak_muda
+      - pegawai_kantoran
+      - karyawati
+      rows: 3
+      cols: 5
+      action: diam
+      sync: false
+      jitter: 0.06
+      spacing: 0.42
+      expression: cemas
+      scale: 1.45
+      row_gap: 0.16
+    overlay:
+    - type: versus
+      left: 1 LOWONGAN
+      right: RIBUAN PELAMAR
+      heavier: right
+      at_word: lowongan
+    subtitle: 'on'
+- id: s7
+  beat: eskalasi
+  text: Syaratnya makin tinggi, pengalaman makin dituntut, dan kini mereka juga bersaing dengan AI dan otomatisasi.
+  meaning: Persyaratan menumpuk dan mesin ikut bersaing
+  shot:
+    env: server_room
+    shot: medium
+    cast:
+    - char: anak_muda
+      stage: center
+      action: menengadah
+      expression: khawatir
+      dx: 0
+      expression_to: stres
+      change_word: bersaing
+      scale: 0.9
+    camera:
+      move: lower
+      amount: 0.06
+    transition: glitch
+    overlay:
+    - type: list
+      items:
+      - text: SYARAT MAKIN TINGGI
+        at_word: Syaratnya
+      - text: PENGALAMAN DITUNTUT
+        at_word: pengalaman
+      - text: AI & OTOMATISASI
+        at_word: AI
+    subtitle: 'on'
+- id: s8
+  beat: konteks
+  text: Dulu, banyak orang bisa membeli tanah dan mencicil rumah, dari penghasilan pekerjaan biasa.
+  meaning: Ayah dan ibu muda berdiri bangga di depan rumahnya
+  shot:
+    env: teras_rumah
+    shot: medium
+    cast:
+    - char: ayah
+      stage: center
+      action: bangga
+      expression: tersenyum
+      dx: -0.3
+      scale: 0.66
+    - char: ibu
+      stage: center
+      action: diam
+      expression: bahagia
+      dx: 0.3
+      scale: 0.66
+    camera:
+      move: pan_left
+      amount: 0.05
+    transition: dip
+    env_variant:
+      waktu: pagi
+    overlay:
+    - type: caption
+      text: 'DULU: GAJI BIASA, BISA PUNYA RUMAH'
+      at_word: membeli
+    subtitle: 'on'
+- id: s9
+  beat: konflik
+  text: Sekarang, harga tanah, rumah, pendidikan, dan transportasi terus naik, sementara gaji tidak selalu ikut mengejar.
+  meaning: Anak muda menghitung uang yang tidak cukup
+  shot:
+    env: dapur_makan
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: menghitung_uang
+      expression: cemas
+      dx: 0
+      expression_to: stres
+      change_word: sementara
+      scale: 0.8
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: whip
+    env_variant:
+      waktu: malam
+    overlay:
+    - type: versus
+      left: GAJI
+      right: BIAYA HIDUP
+      heavier: right
+      at_word: harga
+    subtitle: 'on'
+- id: s10
+  beat: eskalasi
+  text: Untuk membeli satu rumah saja, mereka bisa menabung bertahun-tahun, bahkan puluhan tahun.
+  meaning: Memandang rumah yang tak terjangkau
+  shot:
+    env: teras_rumah
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: menengadah
+      expression: sedih
+      dx: 0
+      scale: 0.72
+    camera:
+      move: pull_out
+      amount: 0.08
+    transition: fade
+    env_variant:
+      waktu: malam
+      cuaca: hujan
+    overlay:
+    - type: icon
+      icon: hourglass
+      label: PULUHAN TAHUN
+      at_word: menabung
+    sfx:
+    - type: clock
+      at_word: menabung
+      gain: 0.6
+    subtitle: 'on'
+- id: s11
+  beat: konflik
+  text: 'Ironisnya, tuntutannya tetap sama: punya rumah, kendaraan, tabungan, menikah, dan harus sukses sebelum usia tiga
+    puluh.'
+  meaning: Ayah menuntut, anak menunduk
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: ayah
+      stage: center
+      action: menunjuk_lawan
+      expression: kesal
+      dx: -0.3
+      scale: 0.62
+    - char: anak_muda
+      stage: center
+      action: menunduk
+      expression: sedih
+      dx: 0.3
+      scale: 0.62
+    camera:
+      move: orbit_right
+      amount: 0.06
+    transition: whip
+    env_variant:
+      waktu: malam
+    overlay:
+    - type: list
+      items:
+      - text: RUMAH
+        at_word: rumah,
+      - text: KENDARAAN
+        at_word: kendaraan,
+      - text: TABUNGAN
+        at_word: tabungan,
+      - text: MENIKAH
+        at_word: menikah,
+      - text: SUKSES SEBELUM 30
+        at_word: sukses
+    subtitle: 'on'
+- id: s12
+  beat: klimaks
+  text: Pertanyaannya, apakah standar itu masih realistis hari ini?
+  meaning: Pertanyaan inti
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-nohat
+      stage: center
+      action: berpikir
+      expression: skeptis
+      dx: 0
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: zoom
+    overlay:
+    - type: kinetic
+      text: MASIH REALISTIS?
+      emphasis:
+      - REALISTIS?
+      at_word: masih
+      position: top
+    sfx:
+    - type: riser
+      at: 0
+      gain: 0.6
+    subtitle: 'on'
+- id: s13
+  beat: pembalikan
+  text: Jadi, jangan terlalu mudah menyebut mereka malas, manja, atau terlalu banyak memilih pekerjaan.
+  meaning: Label yang harus dihentikan
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-nohat
+      stage: center
+      action: menggeleng
+      expression: serius
+      dx: 0.3
+      speaking: true
+      scale: 0.82
+    camera:
+      move: orbit_left
+      amount: 0.06
+    transition: cut
+    overlay:
+    - type: icons
+      items:
+      - icon: x
+        label: MALAS
+        at_word: malas,
+      - icon: x
+        label: MANJA
+        at_word: manja,
+      - icon: x
+        label: PILIH-PILIH
+        at_word: memilih
+    subtitle: 'on'
+- id: s14
+  beat: klimaks
+  text: Di balik pintu kamar yang tertutup, mungkin ada anak yang lelah berjuang, tetapi takut mengecewakan kalian.
+  meaning: Anak menangis sendirian di kamar
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: anak_muda
+      stage: center
+      action: menunduk
+      expression: lelah
+      dx: 0
+      expression_to: menangis
+      change_word: takut
+      energy: 0.25
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: dip
+    env_variant:
+      waktu: malam
+    sfx:
+    - type: heartbeat
+      at_word: lelah
+      gain: 0.7
+    ambience: rain
+- id: s15
+  beat: solusi
+  text: Bukan berarti perjuangan kalian dulu ringan, tetapi setiap zaman punya medan perangnya sendiri.
+  meaning: Menghormati perjuangan orang tua
+  shot:
+    env: village_ricefield
+    shot: medium
+    cast:
+    - char: petani
+      stage: center
+      action: seka_keringat
+      expression: lelah
+      dx: 0
+      expression_to: tersenyum
+      change_word: tetapi
+    camera:
+      move: rise
+      amount: 0.06
+    transition: fade
+    env_variant:
+      waktu: sore
+    overlay:
+    - type: kinetic
+      text: BEDA ZAMAN, BEDA PERANG
+      emphasis:
+      - ZAMAN,
+      - PERANG
+      at_word: setiap
+      position: top
+    subtitle: 'on'
+- id: s16
+  beat: solusi
+  text: Kalian punya cerita perjuangan sendiri, dan anak kalian pun sedang menulis ceritanya.
+  meaning: Ayah mendengar, anak bercerita
+  shot:
+    env: teras_rumah
+    shot: medium
+    cast:
+    - char: ayah
+      stage: center
+      action: mendengarkan
+      expression: bijak
+      dx: -0.3
+      scale: 0.68
+    - char: anak_muda
+      stage: center
+      action: bicara_ke
+      expression: penuh_harap
+      dx: 0.3
+      scale: 0.68
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    env_variant:
+      waktu: sore
+- id: s17
+  beat: pelajaran
+  text: Maka, jangan hanya menuntut mereka sukses seperti kalian.
+  meaning: Ajakan langsung
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: rg-main-nohat
+      stage: center
+      action: explain
+      expression: bijaksana
+      dx: 0
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    env_variant:
+      waktu: pagi
+- id: s18
+  beat: solusi
+  text: Berikan pemahaman, dukungan, kesempatan, dan ruang untuk berkembang.
+  meaning: Ayah memeluk anaknya
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: ayah
+      stage: center
+      action: menepuk_bahu
+      expression: terharu
+      dx: -0.24
+      scale: 0.64
+    - char: anak_muda
+      stage: center
+      action: diam
+      expression: terharu
+      dx: 0.24
+      scale: 0.64
+    camera:
+      move: orbit_right
+      amount: 0.06
+    transition: cut
+    env_variant:
+      waktu: pagi
+    overlay:
+    - type: icons
+      items:
+      - icon: eye
+        label: PEMAHAMAN
+        at_word: pemahaman,
+      - icon: shield
+        label: DUKUNGAN
+        at_word: dukungan,
+      - icon: lock_open
+        label: KESEMPATAN
+        at_word: kesempatan,
+      - icon: heart
+        label: RUANG
+        at_word: ruang
+    sfx:
+    - type: shimmer
+      at: 0.2
+      gain: 0.7
+    subtitle: 'on'
+- id: s19
+  beat: penutup
+  text: Sebab, mereka tidak sedang hidup di zaman kalian dahulu.
+  meaning: Sang Don menyimpulkan di atas kota modern
+  shot:
+    env: city_rooftop
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      expression: tajam
+      dx: 0
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: dip
+- id: s20
+  beat: penutup
+  text: Mereka sedang berjuang, menghadapi zaman mereka sendiri.
+  meaning: Anak muda melangkah ke puncak
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: anak_muda
+      stage: center
+      action: bangga
+      expression: determinasi
+      dx: 0
+      at_word: menghadapi
+    camera:
+      move: rise
+      amount: 0.09
+    transition: fade
+    env_variant:
+      waktu: pagi
+    overlay:
+    - type: kinetic
+      text: ZAMAN MEREKA SENDIRI
+      emphasis:
+      - MEREKA
+      at_word: zaman
+      position: top
+    sfx:
+    - type: impact
+      at_word: zaman
+      gain: 0.7
+    subtitle: 'on'
