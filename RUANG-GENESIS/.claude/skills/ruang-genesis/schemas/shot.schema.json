@@ -1,0 +1,703 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruang-genesis.local/schemas/shot.schema.json",
+  "title": "RUANG GENESIS — Shot",
+  "description": "Satu shot visual untuk satu segmen suara. Nilai env/char/action/expression divalidasi juga terhadap registri (scripts/render.py validate).",
+  "type": "object",
+  "required": [
+    "env",
+    "cast"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "env": {
+      "type": "string",
+      "description": "Nama lingkungan 3D (render_env.py --env list)."
+    },
+    "shot": {
+      "enum": [
+        "wide",
+        "medium"
+      ],
+      "default": "wide"
+    },
+    "cast": {
+      "type": "array",
+      "maxItems": 10,
+      "items": {
+        "type": "object",
+        "required": [
+          "char"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "char": {
+            "type": "string",
+            "description": "ID karakter di references/characters.yaml"
+          },
+          "stage": {
+            "type": "string",
+            "default": "center",
+            "description": "center | left | right | panggung khusus lingkungan"
+          },
+          "action": {
+            "type": "string",
+            "default": "idle"
+          },
+          "speaking": {
+            "type": "boolean",
+            "default": false,
+            "description": "Mulut digerakkan dari amplitudo suara nyata"
+          },
+          "expression": {
+            "type": "string"
+          },
+          "expression_to": {
+            "type": "string"
+          },
+          "change_at": {
+            "type": "number",
+            "minimum": 0
+          },
+          "dx": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 2,
+            "description": "Geser horizontal, satuan tinggi tubuh"
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 3
+          },
+          "t_offset": {
+            "type": "number"
+          },
+          "params": {
+            "type": "object"
+          },
+          "partner": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 3,
+            "description": "Indeks pemeran pasangan untuk aksi interaksi (jabat_tangan, berpelukan, tos, memberi_barang …). Otomatis bila hanya 2 pemeran."
+          },
+          "energy": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Takaran gerak pemeran ini: 0 = sangat tenang, 0,6 = wajar (default), 1 = sangat ekspresif"
+          },
+          "gestures": {
+            "description": "Gestur tangan saat bicara: 'key' (default: maks 1 per kalimat, hanya kata bermakna), 'none', 'natural', atau daftar [{word, type}]",
+            "oneOf": [
+              {
+                "enum": [
+                  "none",
+                  "key",
+                  "natural"
+                ]
+              },
+              {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "word",
+                    "type"
+                  ],
+                  "properties": {
+                    "word": {
+                      "type": "string"
+                    },
+                    "type": {
+                      "enum": [
+                        "self",
+                        "you",
+                        "no",
+                        "wide",
+                        "small",
+                        "count",
+                        "contrast",
+                        "warn",
+                        "think",
+                        "up",
+                        "down",
+                        "grip",
+                        "beat"
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "dy": {
+            "type": "number",
+            "minimum": -2,
+            "maximum": 2,
+            "description": "Geser vertikal (satuan tinggi badan); negatif = lebih jauh/ke atas"
+          },
+          "travel": {
+            "type": "number",
+            "minimum": -3,
+            "maximum": 3,
+            "description": "Perpindahan horizontal (tinggi badan per detik) sepanjang shot; pakai dengan aksi in_place"
+          },
+          "at": {
+            "type": "object",
+            "description": "Posisi mutlak di layar (fraksi): x = tengah badan, foot = garis telapak (boleh > 1 untuk close-up), h = tinggi badan dewasa",
+            "required": ["x", "foot", "h"],
+            "properties": {"x": {"type": "number"}, "foot": {"type": "number"}, "h": {"type": "number"}}
+          },
+          "front": {
+            "type": "boolean",
+            "description": "Tokoh digambar di DEPAN grafis/foto arsip (narator memandu penonton); posisi dari at {x, foot, h} terhadap layar"
+          },
+          "from_word": {
+            "type": "string",
+            "description": "Pemeran baru muncul saat kata ini diucapkan (perubahan tokoh/aksi di tengah kalimat)"
+          },
+          "to_word": {
+            "type": "string",
+            "description": "Pemeran menghilang saat kata ini diucapkan"
+          },
+          "change_word": {
+            "type": "string",
+            "description": "expression_to dimulai saat kata ini diucapkan"
+          },
+          "at_word": {
+            "type": "string",
+            "description": "Aksi dimulai saat kata ini diucapkan (sinkron narasi); tanpa ini aksi mulai di awal shot"
+          }
+        }
+      }
+    },
+    "camera": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "move": {
+          "enum": [
+            "drift",
+            "push_in",
+            "pull_out",
+            "pan_left",
+            "pan_right",
+            "rise",
+            "lower",
+            "orbit_left",
+            "orbit_right"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.4
+        },
+        "handheld": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2
+        },
+        "offset_x": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        },
+        "offset_y": {
+          "type": "number",
+          "minimum": -0.5,
+          "maximum": 0.5
+        }
+      }
+    },
+    "transition": {
+      "enum": [
+        "cut",
+        "fade",
+        "dip",
+        "whip",
+        "zoom",
+        "glitch"
+      ],
+      "description": "cut | fade | dip (lewat hitam) | whip (sapuan cepat) | zoom (pukulan zoom) | glitch (distorsi RGB, cocok untuk 'terbongkar/rahasia')"
+    },
+    "sfx": {
+      "description": "Efek suara shot: satu nama, atau daftar {type, at|at_word, gain}",
+      "oneOf": [
+        {
+          "enum": [
+            "whoosh",
+            "impact",
+            "riser",
+            "shimmer",
+            "boom",
+            "heartbeat",
+            "phone_buzz",
+            "notif",
+            "pop",
+            "tick",
+            "glass_crack",
+            "thunder",
+            "swoosh",
+            "sting",
+            "clock",
+            "beep",
+            "flatline",
+            "step",
+            "baby_cry",
+            "shutter",
+            "slide",
+            "marker",
+            "gavel",
+            "type"
+          ]
+        },
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "enum": [
+                  "whoosh",
+                  "impact",
+                  "riser",
+                  "shimmer",
+                  "boom",
+                  "heartbeat",
+                  "phone_buzz",
+                  "notif",
+                  "pop",
+                  "tick",
+                  "glass_crack",
+                  "thunder",
+                  "swoosh",
+                  "sting",
+                  "clock",
+                  "beep",
+                  "flatline",
+                  "step",
+                  "baby_cry",
+                  "shutter",
+                  "slide",
+                  "marker",
+                  "gavel",
+                  "type"
+                ]
+              },
+              "at": {
+                "type": "number",
+                "minimum": 0
+              },
+              "at_word": {
+                "type": "string"
+              },
+              "gain": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2
+              }
+            }
+          }
+        }
+      ]
+    },
+    "overlay": {
+      "type": "array",
+      "description": "Lapisan grafis bergerak, tersinkron dengan narasi (at_word). caption/stat/list/timeline/image + chapter (nomor bab), kinetic (tipografi kinetik), icon/icons (ikon animasi), chat (ponsel berisi pesan), versus (timbangan dua sisi), swap (dua label bertukar posisi). Teks yang tampil di sini otomatis disembunyikan dari subtitle.",
+      "items": {
+        "type": "object",
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "caption",
+              "stat",
+              "list",
+              "timeline",
+              "image",
+              "chapter",
+              "kinetic",
+              "icon",
+              "icons",
+              "chat",
+              "versus",
+              "race",
+              "photo",
+              "ekg",
+              "lifeline",
+              "arsip",
+              "flash",
+              "tag",
+              "swap"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "value": {
+            "type": [
+              "string",
+              "number"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "text": {
+                      "type": "string"
+                    },
+                    "at_word": {
+                      "type": "string"
+                    },
+                    "at": {
+                      "type": "number",
+                      "minimum": 0
+                    },
+                    "icon": {
+                      "type": "string"
+                    },
+                    "label": {
+                      "type": "string"
+                    },
+                    "from": {
+                      "enum": [
+                        "kiri",
+                        "kanan"
+                      ]
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "points": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "label"
+              ],
+              "properties": {
+                "label": {
+                  "type": "string"
+                },
+                "note": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "active": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "path": {
+            "type": "string",
+            "description": "Gambar milik pengguna (produk/buku), relatif ke folder proyek"
+          },
+          "position": {
+            "enum": [
+              "top",
+              "center",
+              "upper",
+              "lower"
+            ]
+          },
+          "scale": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "maximum": 1
+          },
+          "at": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Detik sejak shot mulai sebelum muncul"
+          },
+          "source": {
+            "type": "string",
+            "description": "Sumber angka/klaim (wajib untuk stat faktual)"
+          },
+          "at_word": {
+            "type": "string",
+            "description": "Muncul saat kata ini diucapkan di narasi shot (sinkron suara); menang atas 'at'"
+          },
+          "until": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Detik sejak shot mulai saat grafis menghilang"
+          },
+          "covers": {
+            "type": "string",
+            "description": "Kata narasi yang sudah diwakili grafis ini; tidak diulang di subtitle"
+          },
+          "until_word": {
+            "type": "string",
+            "description": "Hilang saat kata ini diucapkan"
+          },
+          "number": {
+            "type": [
+              "string",
+              "number"
+            ],
+            "description": "chapter: nomor bab"
+          },
+          "emphasis": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "kinetic: kata yang diberi warna emas"
+          },
+          "icon": {
+            "type": "string",
+            "description": "icon: heart, heart_broken, shield, lock, lock_open, mask, eye, question, cycle, warning, phone, brain, chain_broken, tear, x, check, hourglass"
+          },
+          "messages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "text"
+              ],
+              "properties": {
+                "text": {
+                  "type": "string"
+                },
+                "from": {
+                  "enum": [
+                    "kiri",
+                    "kanan"
+                  ]
+                },
+                "at_word": {
+                  "type": "string"
+                },
+                "at": {
+                  "type": "number"
+                }
+              }
+            }
+          },
+          "contact": {
+            "type": "string",
+            "description": "chat: nama kontak di kepala layar ponsel"
+          },
+          "left": {
+            "type": "string"
+          },
+          "right": {
+            "type": "string"
+          },
+          "heavier": {
+            "enum": [
+              "left",
+              "right"
+            ],
+            "description": "versus: sisi yang lebih berat (timbangan miring)"
+          },
+          "swap_word": {
+            "type": "string",
+            "description": "swap: kata saat kedua label bertukar posisi"
+          },
+          "subtitle": {
+            "type": "boolean",
+            "description": "false = teks grafis ini TIDAK dipakai untuk menyembunyikan subtitle"
+          }
+        }
+      }
+    },
+    "particles": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Partikel lingkungan beranimasi (fx.py)",
+      "properties": {
+        "type": {
+          "enum": [
+            "dust",
+            "rain",
+            "embers",
+            "snow",
+            "stars",
+            "sparks",
+            "smoke"
+          ]
+        },
+        "density": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 3
+        }
+      }
+    },
+    "light": {
+      "type": "object",
+      "required": [
+        "type"
+      ],
+      "additionalProperties": false,
+      "description": "Animasi cahaya (fx.py): flicker api/lilin, pulse napas, sweep pita cahaya, blast kilatan ledakan di kejauhan",
+      "properties": {
+        "type": {
+          "enum": [
+            "flicker",
+            "pulse",
+            "sweep",
+            "blast",
+            "lightning"
+          ]
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "every": {
+          "type": "number",
+          "minimum": 0.5,
+          "maximum": 10,
+          "description": "blast: jarak rata-rata antar-ledakan (detik)"
+        }
+      }
+    },
+    "energy": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Takaran gerak semua pemeran di shot ini"
+    },
+    "formation": {
+      "type": "array",
+      "maxItems": 6,
+      "description": "Pasukan/kerumunan tersusun (expand_formations): baris x kolom",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "char": {
+            "type": "string"
+          },
+          "chars": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "rows": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 4
+          },
+          "cols": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 8
+          },
+          "action": {
+            "type": "string"
+          },
+          "params": {
+            "type": "object"
+          },
+          "spacing": {
+            "type": "number"
+          },
+          "row_gap": {
+            "type": "number"
+          },
+          "dx": {
+            "type": "number"
+          },
+          "dy": {
+            "type": "number"
+          },
+          "stage": {
+            "type": "string"
+          },
+          "scale": {
+            "type": "number"
+          },
+          "travel": {
+            "type": "number"
+          },
+          "jitter": {
+            "type": "number"
+          },
+          "sync": {
+            "type": "boolean"
+          },
+          "energy": {
+            "type": "number"
+          },
+          "expression": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "env_variant": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Variasi suasana plate: waktu & cuaca (plate dirender sekali per kombinasi, lalu dipakai ulang)",
+      "properties": {
+        "waktu": {
+          "enum": [
+            "pagi",
+            "siang",
+            "sore",
+            "malam",
+            "dini_hari"
+          ]
+        },
+        "cuaca": {
+          "enum": [
+            "cerah",
+            "mendung",
+            "hujan",
+            "badai"
+          ]
+        }
+      }
+    },
+    "subtitle": {
+      "enum": [
+        "auto",
+        "off",
+        "on"
+      ],
+      "default": "auto",
+      "description": "auto = sembunyikan kata yang sudah tampil sebagai teks grafis; off = tanpa subtitle di shot ini; on = selalu penuh"
+    },
+    "ambience": {
+      "enum": [
+        "auto",
+        "none",
+        "room",
+        "rain",
+        "storm"
+      ],
+      "default": "auto",
+      "description": "Suara latar shot (auto: dari cuaca env_variant, selain itu room tone halus)"
+    }
+  }
+}

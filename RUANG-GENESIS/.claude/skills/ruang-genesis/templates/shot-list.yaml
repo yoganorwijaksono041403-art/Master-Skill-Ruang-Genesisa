@@ -1,0 +1,14 @@
+# RUANG GENESIS — lembar desain shot (PART 6). Isi SEBELUM menulis blok `shot:` di project.yaml.
+# Setiap shot wajib menjawab 8 pertanyaan Visual Director; jawaban lalu diterjemahkan ke field project.yaml.
+shots:
+  - segment: s1
+    what_is_said: "Kalimat narasi"
+    what_it_means: "Makna naratif"                       # -> segments[].meaning
+    what_audience_sees: "Gambaran visual utama"
+    character_action: "rg-main menunjuk pelan ke hologram" # -> cast[].action / expression / speaking
+    environment: psych_lab                               # -> shot.env (render.py --list-envs)
+    framing: medium                                      # -> shot.shot (wide | medium)
+    camera: {move: push_in, amount: 0.07, why: "mendekat = membuka rahasia"}   # -> shot.camera
+    effect: "overlay caption / stat / timeline / image bila menambah makna"     # -> shot.overlay
+    transition: {type: cut, why: "hook harus langsung"}  # -> shot.transition (cut | fade | dip)
+    narrative_function: "hook"                           # visual tidak boleh sekadar dekorasi

@@ -1,0 +1,135 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-e2e/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-e2e/project.yaml
+project:
+  id: uji-e2e
+  title: Ketenangan Sang Don
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Malam itu, Sang Don duduk sendirian di ruang kerjanya.
+  meaning: 'hook: Malam itu, Sang Don duduk sendirian di ruang kerjanya.'
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    env_variant:
+      waktu: malam
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: Ia tahu, orang yang paling tenang di ruangan biasanya yang paling berkuasa.
+  meaning: 'konteks: Ia tahu, orang yang paling tenang di ruangan biasanya yang paling berk'
+  shot:
+    env: don_study
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: konteks
+  text: Pertama, ia tidak pernah terburu-buru menjawab.
+  meaning: 'konteks: Pertama, ia tidak pernah terburu-buru menjawab.'
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: drift
+      amount: 0.04
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 1
+      text: Ia tidak pernah terburu-buru menjawab
+      at_word: pertama
+- id: s4
+  beat: konteks
+  text: Kedua, ia selalu mendengar lebih banyak daripada berbicara.
+  meaning: 'konteks: Kedua, ia selalu mendengar lebih banyak daripada berbicara.'
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: nod
+      speaking: true
+      expression: bijaksana
+    camera:
+      move: orbit_left
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 2
+      text: Ia selalu mendengar lebih banyak daripada berbicara
+      at_word: kedua
+    particles:
+      type: dust
+      density: 0.8
+- id: s5
+  beat: penutup
+  text: Baca lebih dalam, lihat lebih jauh.
+  meaning: 'penutup: Baca lebih dalam, lihat lebih jauh.'
+  shot:
+    env: don_study
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

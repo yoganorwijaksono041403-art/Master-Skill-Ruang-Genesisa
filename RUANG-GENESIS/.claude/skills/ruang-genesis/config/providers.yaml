@@ -1,0 +1,22 @@
+# Provider modular — mesin bisa diganti tanpa merombak pipeline (PART 15)
+voice:
+  default: mbrola           # gratis, offline
+  providers:
+    mbrola:   {type: espeak, voice: mb-id1, speed: 140, pitch: 38, cost: free}
+    espeak:   {type: espeak, voice: id, speed: 150, pitch: 40, cost: free}
+    file:     {type: file, note: "Voice-over rekaman pengguna / hasil ElevenLabs. Disinkronkan via deteksi jeda.", cost: free}
+    elevenlabs:
+      type: external
+      cost: paid-credits
+      requires_approval: true
+      note: "Dipanggil oleh Claude lewat MCP ElevenLabs (creative_generate_speech) HANYA dengan persetujuan pengguna, lalu file-nya dipakai lewat provider 'file'."
+visual:
+  default: procedural       # renderer vektor 2.5D bawaan (Pillow + NumPy)
+  providers:
+    procedural: {cost: free}
+music:
+  default: procedural       # ambient drone sintetis (NumPy), bebas lisensi
+sfx:
+  default: procedural       # whoosh, impact, riser sintetis
+research:
+  default: claude_web_search  # Claude Code WebSearch/WebFetch; hasil dicatat di project.yaml -> research

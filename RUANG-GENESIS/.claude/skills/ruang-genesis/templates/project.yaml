@@ -1,0 +1,57 @@
+# RUANG GENESIS — proyek: {{title}}
+# Dibuat dari templates/project.yaml. Isi teks, makna, dan riset; lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/{{id}}/project.yaml --draft   (cek cepat)
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/{{id}}/project.yaml           (final 1080x1920)
+# Skema: schemas/project.schema.json | daftar lingkungan: render.py --list-envs | karakter: render.py --list-chars
+project:
+  id: {{id}}
+  title: "{{title}}"
+  format: {{format}}                 # vertical (9:16, default) | horizontal (16:9) | square (1:1)
+  genre: {{genre}}                   # config/genres.yaml
+  audience: "Penonton umum 18–35, Indonesia"
+  voice: {provider: mbrola}          # mbrola | espeak | file (+ file: voice.wav)
+  music: {enabled: false}   # default RUANG GENESIS: tanpa musik latar (narasi + SFX). Aktifkan hanya bila diminta: {mood: dark, bpm: 68, volume: 0.2}
+
+research:                            # WAJIB untuk genre faktual (SKILL.md §7)
+  verified: false                    # set true HANYA setelah setiap klaim punya sumber nyata yang dicek
+  claims:
+    - claim: "Tulis klaim faktual persis seperti di naskah."
+      type: fakta                    # fakta | interpretasi | opini
+      sources: ["Penulis (Tahun). Judul. Penerbit/Jurnal. URL/DOI bila ada."]
+  notes: "Pisahkan fakta, interpretasi, dan opini. Jangan mengarang kutipan."
+
+segments:                            # 1 segmen = 1 kalimat/klausa narasi = 1 shot (SKILL.md §6)
+  - id: s1
+    beat: hook                       # hook harus dibuktikan isi video — tanpa clickbait palsu
+    text: "Kalimat pembuka yang membuka pertanyaan nyata."
+    meaning: "Apa yang harus dirasakan/dipahami penonton di detik ini."
+    shot:
+      env: {{env1}}
+      shot: medium
+      cast: [{char: rg-main, stage: center, action: talk, speaking: true, expression: misterius}]
+      camera: {move: push_in, amount: 0.07}
+      transition: cut
+
+  - id: s2
+    beat: konteks
+    text: "Kalimat konteks."
+    meaning: "Latar masalah."
+    shot:
+      env: {{env2}}
+      shot: wide
+      cast: [{char: rg-main, stage: center, action: explain, speaking: true, expression: bijaksana}]
+      camera: {move: pan_right, amount: 0.05}
+      transition: fade
+      overlay:
+        - {type: caption, text: "Kata kunci layar", position: top}
+
+  - id: s3
+    beat: penutup
+    text: "Baca lebih dalam. Lihat lebih jauh."
+    meaning: "Tagline brand & kesimpulan."
+    shot:
+      env: {{env3}}
+      shot: wide
+      cast: [{char: rg-main, stage: center, action: idle, speaking: true, expression: tenang}]
+      camera: {move: rise, amount: 0.05}
+      transition: fade

@@ -1,0 +1,4 @@
+espeak-ng
+mbrola
+mbrola-id1
+ffmpeg

@@ -1,0 +1,1234 @@
+project:
+  id: tiga-warga-batam
+  title: Tiga Warga Miskin Meminta Disuntik Mati
+  format: vertical
+  genre: documentary
+  grade: sinematik
+  audience: Penonton umum Indonesia
+  end_note:
+  - Ikuti Ruang Genesis
+  - Butuh teman bicara? Kamu tidak sendirian.
+  - Healing119 · telepon 119 ekstensi 8
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  claims:
+  - claim: Tiga warga Batam mengajukan permohonan euthanasia ke PN Batam, perkara 662/Pdt.P/2026/PN Btm; belum diputus; sidang lanjutan 29-12-2026
+    type: fakta
+    sources:
+    - Batam Pos (2026). Terhimpit Kemiskinan dan Ancaman Kehilangan Rumah, Tiga Warga Batam Ajukan Euthanasia. https://metropolis.batampos.co.id/terhimpit-kemiskinan-dan-ancaman-kehilangan-rumah-tiga-warga-batam-ajukan-euthanasia/
+    - Aspek.id (2026). https://aspek.id/tiga-warga-dari-kampung-aceh-di-batam-ajukan-suntik-mati-ke-pengadilan/
+  - claim: Kondisi Amri, Suhartini, Sugiono (penghasilan, hak, perasaan tidak diinginkan, ancaman penggusuran)
+    type: interpretasi
+    sources:
+    - 'Pernyataan pemohon/kuasa hukum menurut: Batam Pos (2026). Terhimpit Kemiskinan dan Ancaman Kehilangan Rumah, Tiga Warga Batam Ajukan Euthanasia. https://metropolis.batampos.co.id/terhimpit-kemiskinan-dan-ancaman-kehilangan-rumah-tiga-warga-batam-ajukan-euthanasia/'
+    - Aspek.id (2026). https://aspek.id/tiga-warga-dari-kampung-aceh-di-batam-ajukan-suntik-mati-ke-pengadilan/
+  - claim: Ekonomi tumbuh 5,47 persen, triwulan III 2026
+    type: fakta
+    sources:
+    - Antara (2026). https://jatim.antaranews.com/berita/1115587/bps-catat-ekonomi-ri-tumbuh-547-persen-pada-triwulan-iii-2026
+  - claim: Kemiskinan 8,07 persen = 22,93 juta orang, Maret 2026; garis kemiskinan Rp669.235 per kapita per bulan (±Rp22.300 per hari)
+    type: fakta
+    sources:
+    - BPS (5-8-2026). https://www.bps.go.id/id/pressrelease/2026/08/05/2594/persentase-penduduk-miskin-maret-2026-turun-menjadi-8-07-persen-.html
+  - claim: 'Anggaran penanganan kemiskinan Batam 2026: Rp864,95 miliar'
+    type: fakta
+    sources:
+    - Pemko Batam (30-9-2026). https://dinkes.batam.go.id/2026/09/30/penanganan-kemiskinan-berkinerja-positif-pemko-batam-terus-perkuat-perlindungan-sosial-dan-pemberdayaan-ekonomi/
+  - claim: 'Pasal 461 UU 1/2023 (KUHP): maksimal 9 tahun'
+    type: fakta
+    sources:
+    - UU 1/2023. https://id.wikisource.org/wiki/Halaman:UU_1_2023.pdf/160
+  - claim: Pasal 34 ayat (1) UUD 1945
+    type: fakta
+    sources:
+    - https://id.wikisource.org/wiki/Halaman:Undang-Undang_Dasar_Negara_Republik_Indonesia_Tahun_1945.djvu/26
+  - claim: Mungkin mereka ingin didengar / merasakan negara hadir
+    type: opini
+    sources:
+    - Naskah; ditandai kata mungkin
+  notes: Diperiksa 23-12-2026 lewat kutipan hasil pencarian (halaman sumber tidak dapat dibuka dari lingkungan ini). Tidak ditemukan tanggapan resmi Pemko/BP Batam atas permohonan.
+segments:
+- id: s1
+  beat: hook
+  text: Tiga warga miskin, meminta disuntik mati.
+  meaning: Tiga warga berdiri di ruang sidang, kamera mendekat ke wajah mereka
+  shot:
+    env: pengadilan_negeri
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.2
+        foot: 0.97
+        h: 0.5376000000000001
+      speaking: false
+    - char: id_pria
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.8
+        foot: 0.97
+        h: 0.5712
+      speaking: false
+      t_offset: 0.7
+    - char: id_lansia
+      stage: center
+      action: diam
+      expression: lelah
+      at:
+        x: 0.5
+        foot: 1.0
+        h: 0.56
+      speaking: false
+      t_offset: 1.3
+    camera:
+      move: push_in
+      amount: 0.15
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: Tiga warga miskin
+      position: upper
+      at_word: tiga
+      emphasis:
+      - tiga
+      size: 0.1
+    - &id001
+      type: tag
+      at: 0
+      text: ILUSTRASI
+    sfx:
+    - type: boom
+      gain: 1.0
+      at: 0.0
+    - type: impact
+      gain: 0.8
+      at_word: meminta
+- id: s2
+  beat: hook
+  text: Bukan di rumah sakit.
+  meaning: Bangsal rumah sakit yang kosong
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast: []
+    camera:
+      move: pull_out
+      amount: 0.12
+    transition: cut
+    overlay:
+    - *id001
+    sfx:
+    - type: beep
+      gain: 0.6
+      at: 0.1
+- id: s3
+  beat: hook
+  text: Tapi di ruang sidang.
+  meaning: Hakim di balik mejanya, palu diketuk
+  shot:
+    env: pengadilan_negeri
+    shot: medium
+    cast:
+    - char: id_hakim
+      stage: center
+      action: diam
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.0
+        h: 0.66
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: cut
+    overlay:
+    - type: photo
+      still: true
+      x: 0.5
+      y: 0.9
+      scale: 1.0
+      items:
+      - path: gambar/meja.png
+        at: 0
+    - *id001
+    sfx:
+    - type: gavel
+      gain: 1.0
+      at_word: sidang
+- id: s4
+  beat: konteks
+  text: Batam, Desember 2026.
+  meaning: Kota Batam dari tepi laut dengan jembatannya
+  shot:
+    env: kota_batam
+    shot: medium
+    cast:
+    - char: id_buruh
+      stage: center
+      action: carry_box
+      expression: netral
+      at:
+        x: 0.68
+        foot: 0.97
+        h: 0.5
+      speaking: false
+    - char: id_ibu
+      stage: center
+      action: look_around
+      expression: netral
+      at:
+        x: 0.27
+        foot: 0.9
+        h: 0.42
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: dip
+    overlay:
+    - *id001
+    - type: kinetic
+      text: Batam, Desember 2026
+      position: upper
+      at_word: batam
+      emphasis:
+      - batam
+    sfx:
+    - type: type
+      gain: 0.8
+      at_word: desember
+- id: s5
+  beat: misteri
+  text: Mereka meminta agar hidup mereka diakhiri.
+  meaning: Tiga sosok kecil di ruang sidang yang luas, kamera menjauh
+  shot:
+    env: pengadilan_negeri
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.2
+        foot: 0.8
+        h: 0.3072
+      speaking: false
+    - char: id_pria
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.8
+        foot: 0.8
+        h: 0.3264
+      speaking: false
+      t_offset: 0.7
+    - char: id_lansia
+      stage: center
+      action: diam
+      expression: lelah
+      at:
+        x: 0.5
+        foot: 0.8300000000000001
+        h: 0.32
+      speaking: false
+      t_offset: 1.3
+    camera:
+      move: pull_out
+      amount: 0.14
+    transition: dip
+    overlay:
+    - *id001
+    sfx:
+    - type: heartbeat
+      gain: 1.0
+      at_word: hidup
+    - type: boom
+      gain: 0.7
+      at_word: diakhiri
+- id: s6
+  beat: konteks
+  text: Amri, tujuh puluh dua tahun.
+  meaning: Pak lansia berpeci di kampungnya
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast:
+    - char: id_lansia
+      stage: center
+      action: sigh
+      expression: lelah
+      at:
+        x: 0.5
+        foot: 1.12
+        h: 0.82
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: fade
+    overlay:
+    - *id001
+    - type: kinetic
+      text: Amri, 72 tahun
+      position: upper
+      at_word: amri
+      emphasis:
+      - amri
+      size: 0.09
+      covers: Amri tujuh puluh dua tahun
+- id: s7
+  beat: konteks
+  text: Menurut kuasa hukumnya, ia tak punya penghasilan tetap.
+  meaning: Kuasa hukum berbicara di sidang, lansia menunduk di sampingnya
+  shot:
+    env: pengadilan_negeri
+    shot: medium
+    cast:
+    - char: id_advokat
+      stage: center
+      action: talk_to
+      expression: serius
+      at:
+        x: 0.32
+        foot: 0.98
+        h: 0.6
+      speaking: false
+      partner: 1
+    - char: id_lansia
+      stage: center
+      action: menunduk
+      expression: sedih
+      at:
+        x: 0.74
+        foot: 0.98
+        h: 0.55
+      speaking: false
+    camera:
+      move: drift
+      amount: 0.07
+    transition: cut
+    overlay:
+    - *id001
+- id: s8
+  beat: konflik
+  text: Rumahnya pun terancam digusur.
+  meaning: Lansia di depan rumah roboh dan ekskavator
+  shot:
+    env: kampung_digusur
+    shot: medium
+    cast:
+    - char: id_lansia
+      stage: center
+      action: look_around
+      expression: sedih
+      at:
+        x: 0.27
+        foot: 1.02
+        h: 0.55
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.13
+    transition: whip
+    overlay:
+    - *id001
+    - type: kinetic
+      text: Terancam digusur
+      position: upper
+      at_word: terancam
+      emphasis:
+      - digusur
+      size: 0.095
+    sfx:
+    - type: riser
+      gain: 0.5
+      at: 0.0
+    - type: boom
+      gain: 0.9
+      at_word: digusur
+- id: s9
+  beat: konflik
+  text: Suhartini mengaku, hak-haknya sebagai warga miskin belum ia terima.
+  meaning: Ibu di depan rumah, daftar hak yang belum terpenuhi
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: hand_on_heart
+      expression: sedih
+      at:
+        x: 0.5
+        foot: 1.02
+        h: 0.56
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    overlay:
+    - *id001
+    - type: photo
+      x: 0.5
+      y: 0.29
+      scale: 0.68
+      items:
+      - path: gambar/hak0.png
+        at_word: hak
+      - path: gambar/hak.png
+        at_word: belum
+    sfx:
+    - type: slide
+      gain: 0.7
+      at_word: hak
+    - type: impact
+      gain: 0.8
+      at_word: belum
+- id: s10
+  beat: konflik
+  text: Sugiono merasa, kotanya sendiri tidak menginginkannya.
+  meaning: Pria sendirian menatap kota yang jauh
+  shot:
+    env: kota_batam
+    shot: medium
+    cast:
+    - char: id_pria
+      stage: center
+      action: menunduk
+      expression: sedih
+      at:
+        x: 0.4
+        foot: 0.86
+        h: 0.42
+      speaking: false
+    camera:
+      move: pull_out
+      amount: 0.12
+    transition: cut
+    overlay:
+    - *id001
+    env_variant:
+      waktu: malam
+- id: s11
+  beat: pembalikan
+  text: Padahal, pemerintah mengatakan Indonesia semakin sejahtera.
+  meaning: Sang Don mempertanyakan klaim di depan kota gemerlap
+  shot:
+    env: kota_batam
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: menyilang
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.14
+        h: 0.78
+      speaking: true
+    camera:
+      move: orbit_left
+      amount: 0.09
+    transition: whip
+    overlay:
+    - type: tag
+      at: 0
+      text: NARATOR · SANG DON
+    - type: kinetic
+      text: Semakin sejahtera?
+      position: upper
+      at_word: semakin
+      emphasis:
+      - sejahtera
+      size: 0.095
+    sfx:
+    - type: whoosh
+      gain: 0.8
+      at: 0.0
+- id: s12
+  beat: eskalasi
+  text: Ekonomi tumbuh lima koma empat tujuh persen.
+  meaning: Layar bursa menanjak, angka menghitung naik
+  shot:
+    env: trading_room
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: point_up
+      expression: tenang
+      at:
+        x: 0.5
+        foot: 1.205
+        h: 0.68
+      speaking: true
+      at_word: tumbuh
+      front: true
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: stat
+      value: 5,47%
+      label: Pertumbuhan ekonomi, triwulan III 2026
+      source: BPS, November 2026
+      at_word: ekonomi
+      position: upper
+      covers: Ekonomi tumbuh lima koma empat tujuh persen
+    sfx:
+    - type: riser
+      gain: 0.5
+      at_word: tumbuh
+- id: s13
+  beat: eskalasi
+  text: Kemiskinan turun ke delapan koma nol tujuh persen.
+  meaning: Ibu berbelanja di pasar, angka kemiskinan
+  shot:
+    env: pasar_tradisional
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: look_around
+      expression: netral
+      at:
+        x: 0.3
+        foot: 0.98
+        h: 0.5
+      speaking: false
+    - char: id_buruh
+      stage: center
+      action: carry_box
+      expression: netral
+      at:
+        x: 0.76
+        foot: 0.94
+        h: 0.46
+      speaking: false
+    camera:
+      move: pan_left
+      amount: 0.09
+    transition: whip
+    overlay:
+    - *id001
+    - type: stat
+      value: 8,07%
+      label: Penduduk miskin, Maret 2026
+      source: BPS, 5 Agustus 2026
+      at_word: kemiskinan
+      position: upper
+      covers: Kemiskinan turun ke delapan koma nol tujuh persen
+- id: s14
+  beat: pembalikan
+  text: Indah sekali, di atas kertas.
+  meaning: Grafik indah di selembar kertas
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: smirk
+      expression: sinis
+      at:
+        x: 0.5
+        foot: 1.205
+        h: 0.68
+      speaking: true
+      front: true
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: photo
+      items:
+      - path: gambar/kertas.png
+        at_word: indah
+      scale: 0.8
+      y: 0.29
+    sfx:
+    - type: slide
+      gain: 0.8
+      at_word: indah
+- id: s15
+  beat: eskalasi
+  text: Batam menganggarkan lebih dari delapan ratus miliar rupiah untuk kemiskinan.
+  meaning: Petugas memaparkan anggaran di ruang sidang dewan
+  shot:
+    env: parliament
+    shot: medium
+    cast:
+    - char: id_petugas
+      stage: center
+      action: talk
+      expression: tenang
+      at:
+        x: 0.5
+        foot: 0.98
+        h: 0.52
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: dip
+    overlay:
+    - *id001
+    - type: stat
+      value: Rp864,95 miliar
+      label: Anggaran kemiskinan Batam 2026
+      source: Pemko Batam, September 2026
+      at_word: menganggarkan
+      position: upper
+      covers: lebih dari delapan ratus miliar rupiah untuk kemiskinan
+- id: s16
+  beat: misteri
+  text: Lalu, mengapa masih ada yang merasa sendirian?
+  meaning: Lansia sendirian di kampung pada malam hari
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast:
+    - char: id_lansia
+      stage: center
+      action: menunduk
+      expression: sedih
+      at:
+        x: 0.52
+        foot: 0.8
+        h: 0.36
+      speaking: false
+    camera:
+      move: pull_out
+      amount: 0.13
+    transition: dip
+    overlay:
+    - *id001
+    env_variant:
+      waktu: malam
+- id: s17
+  beat: misteri
+  text: Lihat lebih dalam.
+  meaning: Sorot mata Sang Don
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: diam
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.5
+        h: 1.12
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.12
+    transition: cut
+    overlay: []
+    sfx:
+    - type: riser
+      gain: 0.6
+      at: 0.0
+- id: s18
+  beat: klimaks
+  text: Angka kecil itu masih hampir dua puluh tiga juta manusia.
+  meaning: Kerumunan warga memenuhi kampung di balik angka
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast: []
+    camera:
+      move: pull_out
+      amount: 0.12
+    transition: zoom
+    overlay:
+    - type: stat
+      value: 22,93 juta
+      label: orang hidup di bawah garis kemiskinan
+      source: BPS, Maret 2026
+      at_word: dua
+      position: upper
+      covers: hampir dua puluh tiga juta manusia
+    - *id001
+    sfx:
+    - type: boom
+      gain: 0.8
+      at_word: manusia
+    formation:
+    - chars:
+      - id_lansia
+      - id_ibu
+      - id_pria
+      - id_cucu
+      - id_buruh
+      rows: 3
+      cols: 5
+      action: diam
+      spacing: 0.36
+      scale: 0.74
+      sync: false
+- id: s19
+  beat: misteri
+  text: Dan batasnya?
+  meaning: Sang Don bertanya
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: tilt_curious
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.36
+        h: 0.96
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: cut
+    overlay: []
+- id: s20
+  beat: klimaks
+  text: Sekitar dua puluh dua ribu rupiah per orang, sehari.
+  meaning: Ibu menghitung uang di pasar
+  shot:
+    env: pasar_tradisional
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: count_money
+      expression: sedih
+      at:
+        x: 0.5
+        foot: 1.02
+        h: 0.6
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.12
+    transition: zoom
+    overlay:
+    - *id001
+    - type: stat
+      value: Rp22.300
+      label: per orang, per hari
+      source: 'BPS: Rp669.235 per bulan, dibagi 30'
+      at_word: sekitar
+      position: upper
+      covers: Sekitar dua puluh dua ribu rupiah per orang sehari
+    sfx:
+    - type: impact
+      gain: 0.8
+      at_word: dua
+- id: s21
+  beat: eskalasi
+  text: Sedikit di atasnya, seseorang tak lagi dihitung miskin.
+  meaning: Grafik garis kemiskinan
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: menjelaskan
+      expression: serius
+      at:
+        x: 0.5
+        foot: 1.205
+        h: 0.68
+      speaking: true
+      front: true
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    overlay:
+    - type: photo
+      items:
+      - path: gambar/garis.png
+        at_word: sedikit
+      scale: 0.86
+      y: 0.31
+    sfx:
+    - type: slide
+      gain: 0.7
+      at_word: sedikit
+- id: s22
+  beat: konflik
+  text: Tapi bagaimana jika besok ia sakit?
+  meaning: Pria terbatuk di kursi bangsal
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast:
+    - char: id_pria
+      stage: center
+      action: batuk
+      expression: sedih
+      at:
+        x: 0.5
+        foot: 0.98
+        h: 0.6
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: fade
+    overlay:
+    - *id001
+    sfx:
+    - type: beep
+      gain: 0.5
+      at: 0.2
+- id: s23
+  beat: konflik
+  text: Atau kehilangan pekerjaan?
+  meaning: Pekerja membawa kotak barangnya keluar pabrik
+  shot:
+    env: factory_floor
+    shot: medium
+    cast:
+    - char: id_buruh
+      stage: center
+      action: carry_box
+      expression: sedih
+      at:
+        x: 0.5
+        foot: 0.97
+        h: 0.62
+      speaking: false
+    camera:
+      move: pull_out
+      amount: 0.1
+    transition: cut
+    overlay:
+    - *id001
+- id: s24
+  beat: pelajaran
+  text: Angka tidak selalu menceritakan manusia di baliknya.
+  meaning: Wajah ketiga warga, dari dekat
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.2
+        foot: 1.18
+        h: 0.72
+      speaking: false
+    - char: id_pria
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.82
+        foot: 1.18
+        h: 0.74
+      speaking: false
+      t_offset: 0.8
+    - char: id_lansia
+      stage: center
+      action: diam
+      expression: lelah
+      at:
+        x: 0.5
+        foot: 1.26
+        h: 0.78
+      speaking: false
+      t_offset: 1.5
+    camera:
+      move: pan_right
+      amount: 0.1
+    transition: fade
+    overlay:
+    - *id001
+- id: s25
+  beat: klimaks
+  text: 'Konstitusi kita menulis: fakir miskin dipelihara oleh negara.'
+  meaning: Bunyi Pasal 34 ayat 1 ditandai merah
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: diam
+      expression: serius
+      at:
+        x: 0.5
+        foot: 1.36
+        h: 0.68
+      speaking: true
+      front: true
+    camera:
+      move: drift
+      amount: 0.02
+    transition: dip
+    overlay:
+    - type: arsip
+      path: gambar/pasal.png
+      mode: panel
+      warna: true
+      scale: 0.7
+      y: 0.33
+      hl:
+      - 0.02
+      - 0.39
+      - 0.98
+      - 0.73
+      hl_word: dipelihara
+      covers: fakir miskin dipelihara oleh negara
+      from:
+      - 0.5
+      - 0.5
+      - 1.0
+      to:
+      - 0.5
+      - 0.5
+      - 0.96
+- id: s26
+  beat: klimaks
+  text: Itu bukan hiasan. Itu amanat.
+  meaning: Sang Don menegaskan
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: menggeleng
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.34
+        h: 1.06
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.12
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: Itu amanat.
+      position: upper
+      at_word: itu
+      emphasis:
+      - amanat
+      size: 0.12
+    sfx:
+    - type: boom
+      gain: 0.9
+      at_word: amanat
+- id: s27
+  beat: konteks
+  text: Hukum melarang permintaan mereka, dan hakim belum memutuskan.
+  meaning: Hakim membaca berkas, status perkara tampil
+  shot:
+    env: pengadilan_negeri
+    shot: medium
+    cast:
+    - char: id_hakim
+      stage: center
+      action: look_down
+      expression: serius
+      at:
+        x: 0.5
+        foot: 1.06
+        h: 0.66
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    overlay:
+    - type: photo
+      still: true
+      x: 0.5
+      y: 0.95
+      scale: 1.0
+      items:
+      - path: gambar/meja.png
+        at: 0
+    - *id001
+    - type: list
+      items:
+      - text: 'Pasal 461: maks. 9 tahun'
+        at_word: melarang
+      - text: No. 662/Pdt.P/2026/PN Btm
+        at_word: hakim
+      - text: 'Sidang lagi: 29 Des 2026'
+        at_word: belum
+      position: upper
+- id: s28
+  beat: pembalikan
+  text: Mungkin, mereka ingin didengar.
+  meaning: Lansia berbicara di sidang, dua lainnya mendengarkan
+  shot:
+    env: pengadilan_negeri
+    shot: medium
+    cast:
+    - char: id_ibu
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.17
+        foot: 0.97
+        h: 0.5
+      speaking: false
+    - char: id_pria
+      stage: center
+      action: diam
+      expression: sedih
+      at:
+        x: 0.83
+        foot: 0.97
+        h: 0.53
+      speaking: false
+      t_offset: 0.8
+    - char: id_lansia
+      stage: center
+      action: talk
+      expression: sedih
+      at:
+        x: 0.5
+        foot: 1.02
+        h: 0.6
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.11
+    transition: dip
+    overlay:
+    - *id001
+    sfx:
+    - type: shimmer
+      gain: 0.6
+      at_word: didengar
+- id: s29
+  beat: solusi
+  text: Mungkin, mereka hanya ingin merasakan negara hadir.
+  meaning: Petugas datang ke rumah dan menyerahkan bantuan
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast:
+    - char: id_petugas
+      stage: center
+      action: give_item
+      expression: tersenyum
+      at:
+        x: 0.27
+        foot: 0.97
+        h: 0.58
+      speaking: false
+      partner: 1
+    - char: id_lansia
+      stage: center
+      action: receive_item
+      expression: lelah
+      at:
+        x: 0.7
+        foot: 0.97
+        h: 0.55
+      speaking: false
+      partner: 0
+      expression_to: terharu
+      change_word: hadir
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    overlay:
+    - *id001
+    sfx:
+    - type: shimmer
+      gain: 0.6
+      at_word: hadir
+    env_variant:
+      waktu: pagi
+- id: s30
+  beat: pelajaran
+  text: Negara tidak hanya diuji ketika ekonominya tumbuh.
+  meaning: Sang Don di depan jembatan dan kota yang tumbuh
+  shot:
+    env: kota_batam
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: berkacak
+      expression: tenang
+      at:
+        x: 0.5
+        foot: 0.99
+        h: 0.62
+      speaking: true
+    camera:
+      move: pan_right
+      amount: 0.09
+    transition: whip
+    overlay: []
+- id: s31
+  beat: klimaks
+  text: Negara diuji ketika rakyatnya jatuh.
+  meaning: Pria berlutut di depan rumahnya yang roboh
+  shot:
+    env: kampung_digusur
+    shot: medium
+    cast:
+    - char: id_pria
+      stage: center
+      action: berlutut
+      expression: sedih
+      at:
+        x: 0.42
+        foot: 0.92
+        h: 0.56
+      speaking: false
+    camera:
+      move: push_in
+      amount: 0.12
+    transition: cut
+    overlay:
+    - *id001
+    sfx:
+    - type: impact
+      gain: 0.9
+      at_word: jatuh
+- id: s32
+  beat: penutup
+  text: Jadi, bagaimana sebuah negara mengukur keberhasilannya?
+  meaning: Sang Don bertanya ke penonton
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: talk
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.2
+        h: 0.86
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: dip
+    overlay: []
+- id: s33
+  beat: penutup
+  text: Dari megahnya pembangunan?
+  meaning: Jembatan dan gedung Batam gemerlap di malam hari
+  shot:
+    env: kota_batam
+    shot: medium
+    cast:
+    - char: rg-main-sinematik
+      stage: center
+      action: look_up
+      expression: tajam
+      at:
+        x: 0.5
+        foot: 1.16
+        h: 0.78
+      speaking: true
+    camera:
+      move: push_in
+      amount: 0.13
+    transition: whip
+    overlay:
+    - type: kinetic
+      text: Megahnya pembangunan?
+      position: upper
+      at_word: megahnya
+      emphasis:
+      - megahnya
+      size: 0.09
+    sfx:
+    - type: riser
+      gain: 0.6
+      at: 0.0
+    env_variant:
+      waktu: malam
+- id: s34
+  beat: penutup
+  text: Atau dari kemampuannya memastikan rakyatnya tidak kehilangan harapan untuk hidup?
+  meaning: Lansia dan cucunya di depan rumah pada pagi hari
+  shot:
+    env: kampung_batam
+    shot: medium
+    cast:
+    - char: id_lansia
+      stage: center
+      action: diam
+      expression: lelah
+      at:
+        x: 0.36
+        foot: 1.0
+        h: 0.62
+      speaking: false
+      expression_to: tersenyum
+      change_word: harapan
+    - char: id_cucu
+      stage: center
+      action: jump
+      expression: tersenyum
+      at:
+        x: 0.7
+        foot: 0.98
+        h: 0.6
+      speaking: false
+      from_word: rakyatnya
+    camera:
+      move: rise
+      amount: 0.08
+    transition: fade
+    overlay:
+    - *id001
+    - type: kinetic
+      text: Harapan untuk hidup?
+      position: upper
+      at_word: harapan
+      emphasis:
+      - harapan
+      - hidup
+      size: 0.095
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: harapan
+    env_variant:
+      waktu: pagi

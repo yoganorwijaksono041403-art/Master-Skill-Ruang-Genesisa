@@ -1,0 +1,28 @@
+import sys,math;sys.path.insert(0,'.claude/skills/ruang-genesis/scripts')
+exec(open('../prop3.py').read().split('# bangku penonton')[0].replace('projects/al-capone','projects/tiga-warga-batam'))
+b=lambda s:font('subtitle',s); t=lambda s:font('title',s)
+# pasal
+p=kertas(1000,1180,(240,232,212)); d=ImageDraw.Draw(p); I=(38,30,26)
+d.rectangle([34,34,966,1146],outline=(170,130,60),width=5)
+for y,s,z in ((130,'UNDANG-UNDANG DASAR',58),(200,'NEGARA REPUBLIK INDONESIA',46),(262,'TAHUN 1945',46)): d.text((500,y),s,font=t(z),fill=I,anchor='mm')
+d.line([(140,315),(860,315)],fill=(170,130,60),width=4); d.text((500,400),'Pasal 34 ayat (1)',font=t(62),fill=(140,26,32),anchor='mm')
+for i,s in enumerate(('Fakir miskin dan','anak-anak terlantar','dipelihara oleh negara.')): d.text((500,540+i*105),s,font=b(66),fill=I,anchor='mm')
+d.text((500,960),'Tata letak ilustrasi · bunyi pasal: UUD 1945',font=b(28),fill=(110,96,80),anchor='mm'); p.save(D/'pasal.png')
+# grafik indah di atas kertas
+p=kertas(1000,760,(244,240,230)); d=ImageDraw.Draw(p); d.text((500,80),'INDONESIA 2026',font=t(60),fill=I,anchor='mm')
+d.line([(110,650),(900,650)],fill=I,width=5); d.line([(110,650),(110,160)],fill=I,width=5)
+P=[(110+i*98,600-(i**1.55)*13) for i in range(8)]; d.line(P,fill=(28,120,70),width=12,joint='curve'); d.polygon([(P[-1][0]+36,P[-1][1]-26),(P[-1][0]-26,P[-1][1]-22),(P[-1][0]+16,P[-1][1]+32)],fill=(28,120,70))
+Q=[(110+i*98,230+i*34) for i in range(8)]; d.line(Q,fill=(150,40,40),width=9); d.text((840,175),'Ekonomi',font=b(36),fill=(28,120,70),anchor='mm'); d.text((250,215),'Kemiskinan',font=b(36),fill=(150,40,40),anchor='mm')
+d.text((500,710),'Ilustrasi arah, bukan skala data',font=b(26),fill=(110,96,80),anchor='mm'); p.save(D/'kertas.png')
+# garis kemiskinan
+p=Image.new('RGBA',(1000,720),(0,0,0,0)); d=ImageDraw.Draw(p); d.rounded_rectangle([0,0,999,719],30,fill=(16,16,20,236),outline=(212,170,70),width=5)
+d.line([(70,430),(930,430)],fill=(226,60,60),width=12); d.text((70,385),'GARIS KEMISKINAN',font=b(34),fill=(236,120,110),anchor='lm'); d.text((930,480),'Rp669.235 per orang / bulan',font=b(32),fill=(236,120,110),anchor='rm')
+def o(x,y,c): d.ellipse([x-34,y-150,x+34,y-82],fill=c); d.rounded_rectangle([x-40,y-74,x+40,y],24,fill=c)
+for x in (150,290,430): o(x,650,(120,118,112))
+o(640,418,(236,200,110)); d.text((700,215),'"Tidak miskin"',font=b(44),fill=(236,200,110),anchor='mm')
+d.text((290,682),'Miskin',font=b(34),fill=(170,166,158),anchor='mm'); d.text((500,70),'SEDIKIT DI ATASNYA…',font=t(50),fill=(245,240,230),anchor='mm'); p.save(D/'garis.png')
+# meja hakim
+q=kayu(1200,520,(60,44,36)); d=ImageDraw.Draw(q); d.rectangle([0,0,1200,46],fill=(104,78,56)); d.line([(0,50),(1200,50)],fill=(16,10,8),width=8); q.save(D/'meja.png')
+s=Image.new('RGB',(1500,760),(70,68,72))
+for n,x,w in (('pasal',10,430),('kertas',460,500),('garis',980,500)): i=Image.open(D/(n+'.png')); i.thumbnail((w,720)); s.paste(i,(x,10),i)
+s.save('../prop5.jpg')

@@ -1,0 +1,105 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-abstrak/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-abstrak/project.yaml
+project:
+  id: uji-abstrak
+  title: Uji Pemeran abstrak
+  format: vertical
+  genre: motivation
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Waktu adalah satu-satunya aset yang tidak bisa dibeli kembali.
+  meaning: 'hook: Waktu adalah satu-satunya aset yang tidak bisa dibeli kembali.'
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: kepal_atas
+      speaking: true
+      expression: percaya_diri
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    light:
+      type: sweep
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: Setiap pilihan kecil hari ini membentuk arah hidup sepuluh tahun lagi.
+  meaning: 'konteks: Setiap pilihan kecil hari ini membentuk arah hidup sepuluh tahun lagi.'
+  shot:
+    env: city_rooftop
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+- id: s3
+  beat: contoh
+  text: Kebiasaan bekerja seperti bunga majemuk bagi pikiran.
+  meaning: 'contoh: Kebiasaan bekerja seperti bunga majemuk bagi pikiran.'
+  shot:
+    env: city_rooftop
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: explain
+      speaking: true
+      expression: berpikir
+      dx: 0.35
+    camera:
+      move: pan_left
+      amount: 0.05
+    transition: cut
+- id: s4
+  beat: penutup
+  text: Itulah sebabnya disiplin lebih kuat daripada motivasi.
+  meaning: 'penutup: Itulah sebabnya disiplin lebih kuat daripada motivasi.'
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: versus
+      left: disiplin
+      right: motivasi
+      position: top
+      heavier: left
+      at_word: disiplin
+    light:
+      type: sweep
+      strength: 0.25

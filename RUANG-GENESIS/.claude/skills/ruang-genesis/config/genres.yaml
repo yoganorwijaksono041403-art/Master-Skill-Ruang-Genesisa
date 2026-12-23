@@ -1,0 +1,269 @@
+# RUANG GENESIS — peta genre (PART 2). Sumber tunggal untuk:
+#   - deteksi genre otomatis dari perintah pengguna (keywords, huruf kecil, Bahasa Indonesia + Inggris)
+#   - apakah wajib riset bersumber (factual) & aturan religi (religious: tanpa visual nabi)
+#   - lingkungan 3D yang cocok (envs, urut prioritas), mood musik, gaya animasi (lihat SKILL.md §8.2)
+#   - panduan genre (guide -> bagian di SKILL.md / RUANG-GENESIS-MASTER-SKILL.md)
+#   - motion: takaran gerak dasar genre (dikali faktor beat cerita & watak karakter di render_video.scene_energy)
+# quality_check.py dan scripts/render.py membaca file ini.
+
+genres:
+  psychology:
+    motion: 0.55            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Psikologi
+    keywords: [psikologi, psikologis, bias, mental, otak, pikiran, emosi, kognitif, psychology]
+    factual: true
+    envs: [psych_lab, interrogation_room, elite_library, media_room]
+    mood: mystery
+    styles: [cinematic_2_5d, psychological_surreal, explainer]
+    guide: "§5.1 Psikologi/strategi/kekuasaan/pengaruh/manipulasi"
+  human_behavior:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Perilaku Manusia
+    keywords: [perilaku, kebiasaan, sifat manusia, behavior, sosial, interaksi]
+    factual: true
+    envs: [kampung_gang, office_open, warung_kopi, psych_lab]
+    mood: mystery
+    styles: [realistic_social_story, cinematic_2_5d, explainer]
+    guide: "§5.1 Psikologi/strategi/kekuasaan/pengaruh/manipulasi"
+  strategy:
+    motion: 0.5            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Strategi
+    keywords: [strategi, taktik, catur, rencana, strategy, sun tzu]
+    factual: false
+    envs: [strategy_room, don_study, war_room]
+    mood: dark
+    styles: [cinematic_2_5d, map_timeline, explainer]
+    guide: "§5.1 Psikologi/strategi/kekuasaan/pengaruh/manipulasi"
+  power:
+    motion: 0.45            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Kekuasaan
+    keywords: [kekuasaan, kuasa, power, dominasi, elite, penguasa]
+    factual: false
+    envs: [don_study, throne_hall, strategy_room, elite_lounge]
+    mood: dark
+    styles: [cinematic_2_5d, psychological_surreal]
+    guide: "§5.1 Psikologi/strategi/kekuasaan/pengaruh/manipulasi"
+  influence:
+    motion: 0.55            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Pengaruh
+    keywords: [pengaruh, persuasi, influence, karisma, meyakinkan, negosiasi]
+    factual: true
+    envs: [elite_lounge, media_room, podcast_studio]
+    mood: mystery
+    styles: [cinematic_2_5d, explainer]
+    guide: "§5.1 Psikologi/strategi/kekuasaan/pengaruh/manipulasi"
+  manipulation:
+    motion: 0.5            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Manipulasi
+    keywords: [manipulasi, manipulatif, gaslighting, tipu daya, propaganda, manipulation]
+    factual: true
+    envs: [interrogation_room, don_study, media_room, psych_lab]
+    mood: dark
+    styles: [psychological_surreal, cinematic_2_5d]
+    guide: "§5.1 Psikologi/strategi/kekuasaan/pengaruh/manipulasi"
+  finance:
+    motion: 0.55            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Keuangan
+    keywords: [keuangan, uang, investasi, saham, kripto, tabungan, utang, finance, trading]
+    factual: true
+    envs: [trading_room, bank_vault, ceo_office]
+    mood: dark
+    styles: [infographic, explainer, cinematic_2_5d]
+    guide: "§5.1 Finansial/bisnis/ekonomi"
+  business:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Bisnis
+    keywords: [bisnis, usaha, startup, perusahaan, wirausaha, business, umkm]
+    factual: true
+    envs: [ceo_office, meeting_room, startup_garage, office_open]
+    mood: hopeful
+    styles: [explainer, infographic, cinematic_2_5d]
+    guide: "§5.1 Finansial/bisnis/ekonomi"
+  economics:
+    motion: 0.55            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Ekonomi
+    keywords: [ekonomi, inflasi, resesi, harga, pasar, economics, krisis moneter]
+    factual: true
+    envs: [pasar_tradisional, trading_room, factory_floor, shipyard, construction_site, harbour_old]
+    mood: dark
+    styles: [infographic, map_timeline, explainer]
+    guide: "§5.1 Finansial/bisnis/ekonomi"
+  world_history:
+    motion: 0.55            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    weapons_allowed: true   # senjata/aksi tempur hanya untuk rekonstruksi sejarah (kebijakan konten)
+    label: Sejarah Dunia
+    keywords: [sejarah, kerajaan, kekaisaran, abad, kuno, romawi, mesir, history, peradaban kuno]
+    factual: true
+    envs: [ancient_ruins, colosseum, desert_pyramids, castle_hall, throne_hall, harbour_old]
+    mood: epic
+    styles: [cinematic_historical, map_timeline, documentary_reconstruction]
+    guide: "§5.1 Sejarah dunia/peradaban/filsafat"
+  warfare_history:
+    motion: 0.65            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    weapons_allowed: true   # senjata/aksi tempur hanya untuk rekonstruksi sejarah (kebijakan konten)
+    label: Sejarah Perang
+    keywords: [perang, sejarah perang, pertempuran, militer, tentara, warfare, battle, invasi, perang dunia]
+    factual: true
+    envs: [war_room, battlefield_ruins, castle_siege, greek_pass, mongol_steppe, viking_fjord, persian_palace, qin_wall, india_stupa, castle_hall]
+    mood: epic
+    styles: [cinematic_historical, map_timeline, documentary_reconstruction]
+    guide: "§5.1 Sejarah perang"
+  politics:
+    motion: 0.55            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Politik
+    keywords: [politik, pemilu, parlemen, demokrasi, partai, pemerintah, politics, korupsi]
+    factual: true
+    envs: [parliament, courtroom, courtroom_us, media_room]
+    mood: dark
+    styles: [explainer, infographic, cinematic_2_5d]
+    guide: "§5.1 Politik"
+  motivation:
+    motion: 0.75            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Motivasi
+    keywords: [motivasi, semangat, sukses, mimpi, disiplin, motivation, bangkit]
+    factual: false
+    envs: [mountain_peak, city_rooftop, beach_sunset]
+    mood: hopeful
+    styles: [cinematic_2_5d, parallax]
+    guide: "§5.1 Motivasi/storytelling/realitas masyarakat"
+  education:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Edukasi
+    keywords: [belajar, edukasi, pelajaran, sekolah, cara kerja, education, tutorial, penjelasan]
+    factual: true
+    envs: [classroom, lecture_hall, elite_library]
+    mood: hopeful
+    styles: [explainer, infographic, motion_graphics]
+    guide: "§5.1 Edukasi/sains/teknologi/dokumenter/misteri/biografi"
+  documentary:
+    motion: 0.5            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Dokumenter
+    keywords: [dokumenter, documentary, investigasi, kisah nyata, fakta]
+    factual: true
+    envs: [village_ricefield, misty_forest, kampung_gang, harbour_old]
+    mood: mystery
+    styles: [documentary_reconstruction, map_timeline, cinematic_2_5d]
+    guide: "§5.1 Edukasi/sains/teknologi/dokumenter/misteri/biografi"
+  storytelling:
+    motion: 0.65            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Storytelling
+    keywords: [cerita, kisah, dongeng, storytelling, cerpen, fiksi, drama, cinta, pacaran, rumah tangga, suami, istri, pasangan, romantis, selingkuh, cemburu]
+    factual: false
+    envs: [ruang_keluarga, kafe_kencan, kamar_tidur, teras_rumah, taman_kota, street_night_rain, kampung_gang, warung_kopi]
+    mood: emotional
+    styles: [cinematic_2_5d, character_2d, parallax]
+    guide: "§5.1 Motivasi/storytelling/realitas masyarakat"
+  real_life_society:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Kisah Masyarakat Nyata
+    keywords: [masyarakat, warga, kampung, buruh, ojol, pedagang, keluarga, kisah warga]
+    factual: true
+    envs: [kampung_gang, ruang_keluarga, dapur_makan, teras_rumah, warung_kopi, pasar_tradisional, hospital_ward]
+    mood: hopeful
+    styles: [realistic_social_story, documentary_reconstruction]
+    guide: "§5.1 Motivasi/storytelling/realitas masyarakat"
+  product_marketing:
+    motion: 0.75            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Pemasaran Produk
+    keywords: [produk, jualan, promosi, launching, product, fitur produk, penjualan, sales, closing, konversi]
+    factual: false
+    envs: [product_studio, podcast_studio]
+    mood: hopeful
+    styles: [product_commercial, motion_graphics]
+    guide: "§5.1 Penjualan/iklan/promosi buku"
+  book_marketing:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Pemasaran Buku
+    keywords: [buku, novel, ebook, penulis, book, resensi, promosi buku, buku baru, peluncuran buku]
+    factual: false
+    envs: [product_studio, elite_library, don_study]
+    mood: mystery
+    styles: [product_commercial, cinematic_2_5d]
+    guide: "§5.1 Penjualan/iklan/promosi buku"
+  commercial_advertising:
+    motion: 0.8            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Iklan Komersial
+    keywords: [iklan, advertising, commercial, brand, kampanye]
+    factual: false
+    envs: [product_studio, city_rooftop, podcast_studio]
+    mood: hopeful
+    styles: [product_commercial, motion_graphics, mixed_media]
+    guide: "§5.1 Penjualan/iklan/promosi buku"
+  islamic_history:
+    motion: 0.4            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    weapons_allowed: true   # senjata/aksi tempur hanya untuk rekonstruksi sejarah (kebijakan konten)
+    label: Sejarah Islam
+    keywords: [sejarah islam, khalifah, dinasti, andalusia, kekhalifahan, ulama, islam]
+    factual: true
+    religious: true
+    envs: [islamic_library, sacred_courtyard, desert_night_camp]
+    mood: epic
+    styles: [cinematic_historical, map_timeline, documentary_reconstruction]
+    guide: "§5.1 Sejarah Islam & kisah para nabi"
+  prophets_stories:
+    motion: 0.35            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Kisah Para Nabi
+    keywords: [nabi, rasul, kisah nabi, prophet]
+    factual: true
+    religious: true
+    envs: [desert_night_camp, sacred_courtyard, islamic_library]
+    mood: hopeful
+    styles: [cinematic_historical, map_timeline]      # simbolis, TANPA figur nabi
+    guide: "§5.1 Sejarah Islam & kisah para nabi"
+  civilization:
+    motion: 0.5            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    weapons_allowed: true   # senjata/aksi tempur hanya untuk rekonstruksi sejarah (kebijakan konten)
+    label: Peradaban
+    keywords: [peradaban, civilization, budaya, candi, nusantara, majapahit, sriwijaya]
+    factual: true
+    envs: [candi_nusantara, pendopo_jawa, ancient_ruins, japan_dojo]
+    mood: epic
+    styles: [cinematic_historical, map_timeline]
+    guide: "§5.1 Sejarah dunia/peradaban/filsafat"
+  philosophy:
+    motion: 0.4            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Filsafat
+    keywords: [filsafat, filsuf, stoik, stoikisme, makna hidup, philosophy, etika]
+    factual: true
+    envs: [greek_stoa, elite_library, observatory]
+    mood: mystery
+    styles: [cinematic_2_5d, psychological_surreal]
+    guide: "§5.1 Sejarah dunia/peradaban/filsafat"
+  science:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Sains
+    keywords: [sains, ilmu, fisika, kimia, biologi, astronomi, science, alam semesta]
+    factual: true
+    envs: [science_lab, observatory, space_planet]
+    mood: mystery
+    styles: [explainer, infographic, motion_graphics]
+    guide: "§5.1 Edukasi/sains/teknologi/dokumenter/misteri/biografi"
+  technology:
+    motion: 0.6            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Teknologi
+    keywords: [teknologi, ai, kecerdasan buatan, internet, digital, technology, siber, hacker]
+    factual: true
+    envs: [server_room, startup_garage, science_lab]
+    mood: dark
+    styles: [explainer, motion_graphics, infographic]
+    guide: "§5.1 Edukasi/sains/teknologi/dokumenter/misteri/biografi"
+  mystery:
+    motion: 0.5            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Misteri
+    keywords: [misteri, misterius, hilang, teka-teki, mystery, kasus, detektif]
+    factual: false
+    envs: [detective_office, misty_forest, street_night_rain]
+    mood: mystery
+    styles: [cinematic_2_5d, documentary_reconstruction]
+    guide: "§5.1 Edukasi/sains/teknologi/dokumenter/misteri/biografi"
+  biography:
+    motion: 0.5            # takaran gerak dasar genre (0 tenang .. 1 ekspresif)
+    label: Biografi
+    keywords: [biografi, tokoh, riwayat hidup, kisah hidup, biography, pendiri]
+    factual: true
+    envs: [don_study, startup_garage, home_living, ceo_office]
+    mood: hopeful
+    styles: [documentary_reconstruction, map_timeline, cinematic_2_5d]
+    guide: "§5.1 Edukasi/sains/teknologi/dokumenter/misteri/biografi"
+
+default_genre: storytelling

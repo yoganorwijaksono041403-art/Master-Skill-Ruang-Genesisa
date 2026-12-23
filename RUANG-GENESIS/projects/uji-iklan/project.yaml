@@ -1,0 +1,145 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-iklan/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-iklan/project.yaml
+project:
+  id: uji-iklan
+  title: Uji Pemeran iklan
+  format: vertical
+  genre: product_marketing
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Dewi selalu kehabisan waktu setiap pagi.
+  meaning: 'hook: [campuran: name:Dewi] Dewi selalu kehabisan waktu setiap pagi.'
+  shot:
+    env: product_studio
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+      dx: -0.35
+    - char: wanita_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+      dx: 0.35
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    env_variant:
+      waktu: pagi
+    light:
+      type: sweep
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: Ia harus menyiapkan sarapan untuk anak-anaknya sebelum berangkat kerja.
+  meaning: 'konteks: [ilustrasi: name:Dewi, anak] Ia harus menyiapkan sarapan untuk anak-anaknya sebelum berangkat
+    kerja'
+  shot:
+    env: dapur_makan
+    shot: wide
+    cast:
+    - char: wanita_modern
+      stage: center
+      action: walk
+      speaking: false
+      expression: penuh_harap
+      dx: -0.35
+      params:
+        direction: -1
+    - char: anak_laki
+      stage: center
+      action: diam
+      speaking: false
+      expression: penuh_harap
+      dx: 0.35
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+- id: s3
+  beat: konteks
+  text: Dengan blender praktis ini, Dewi membuat jus segar hanya dalam satu menit.
+  meaning: 'konteks: [ilustrasi: name:Dewi] Dengan blender praktis ini, Dewi membuat jus segar hanya dalam satu
+    me'
+  shot:
+    env: dapur_makan
+    shot: medium
+    cast:
+    - char: wanita_modern
+      stage: center
+      action: cook
+      speaking: false
+      expression: penuh_harap
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+- id: s4
+  beat: pelajaran
+  text: Anak-anaknya tersenyum dan bertepuk tangan.
+  meaning: 'pelajaran: [ilustrasi: anak] Anak-anaknya tersenyum dan bertepuk tangan.'
+  shot:
+    env: dapur_makan
+    shot: medium
+    cast:
+    - char: anak_laki
+      stage: center
+      action: clap
+      speaking: false
+      expression: tersenyum
+      at_word: bertepuk
+      dx: 0.35
+    camera:
+      move: orbit_right
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: kinetic
+      text: Anak-Anaknya Tersenyum Dan Bertepuk Tangan
+      position: top
+      at_word: anak-anaknya
+      emphasis:
+      - tangan
+- id: s5
+  beat: penutup
+  text: Coba sekarang dan rasakan pagi yang lebih tenang.
+  meaning: 'penutup: Coba sekarang dan rasakan pagi yang lebih tenang.'
+  shot:
+    env: product_studio
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    env_variant:
+      waktu: pagi
+    light:
+      type: sweep
+      strength: 0.25

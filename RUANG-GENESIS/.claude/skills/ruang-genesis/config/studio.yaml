@@ -1,0 +1,28 @@
+# RUANG GENESIS — identitas studio
+studio:
+  name: RUANG GENESIS
+  tagline: "Baca lebih dalam. Lihat lebih jauh."
+  language: id
+  default_style: cinematic_2_5d_stickman
+
+palette:
+  black: "#0A0A0C"
+  dark_gray: "#1C1C22"
+  charcoal: "#2A2A32"
+  gold: "#D4A73C"
+  gold_light: "#F2D27A"
+  gold_dark: "#8A6A1E"
+  white: "#F5F2EA"
+  night_blue: "#141A33"
+  accent_red: "#A3202A"
+
+fonts:
+  title: assets/fonts/Cinzel-Bold.ttf
+  subtitle: assets/fonts/Poppins-SemiBold.ttf
+  body: assets/fonts/Oswald-Medium.ttf
+
+main_character: rg-main   # lihat references/character-bible.md
+
+watermark:
+  enabled: true
+  text: "RUANG GENESIS"

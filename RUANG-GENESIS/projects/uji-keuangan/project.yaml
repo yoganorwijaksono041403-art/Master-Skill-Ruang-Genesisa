@@ -1,0 +1,142 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-keuangan/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-keuangan/project.yaml
+project:
+  id: uji-keuangan
+  title: Uji Pemeran keuangan
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Pagi itu, harga saham teknologi anjlok dua puluh persen.
+  meaning: 'hook: Pagi itu, harga saham teknologi anjlok dua puluh persen.'
+  shot:
+    env: trading_room
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    env_variant:
+      waktu: pagi
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konflik
+  text: Seorang investor muda panik dan menjual seluruh sahamnya.
+  meaning: 'konflik: [ilustrasi: investor] Seorang investor muda panik dan menjual seluruh sahamnya.'
+  shot:
+    env: trading_room
+    shot: medium
+    cast:
+    - char: investor
+      stage: center
+      action: panik
+      speaking: false
+      expression: panik
+      at_word: panik
+      dx: 0.35
+    camera:
+      move: orbit_left
+      amount: 0.06
+    transition: whip
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: konteks
+  text: Di ruang perdagangan, para trader menatap layar dengan wajah tegang.
+  meaning: 'konteks: [ilustrasi: trader×3] Di ruang perdagangan, para trader menatap layar dengan wajah tegang.'
+  shot:
+    env: trading_room
+    shot: wide
+    cast:
+    - char: trader
+      stage: center
+      action: diam
+      speaking: false
+      expression: cemas
+      dx: -0.45
+    - char: trader
+      stage: center
+      action: wipe_sweat
+      speaking: false
+      expression: cemas
+      dx: 0.0
+    - char: trader
+      stage: center
+      action: diam
+      speaking: false
+      expression: cemas
+      dx: 0.45
+      t_offset: 0.35
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+- id: s4
+  beat: konteks
+  text: Sementara itu, investor senior hanya duduk tenang membaca laporan keuangan.
+  meaning: 'konteks: [ilustrasi: investor#2] Sementara itu, investor senior hanya duduk tenang membaca laporan keua'
+  shot:
+    env: elite_library
+    shot: medium
+    cast:
+    - char: pengusaha
+      stage: center
+      action: membaca
+      speaking: false
+      expression: tenang
+      at_word: membaca
+    camera:
+      move: drift
+      amount: 0.04
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s5
+  beat: penutup
+  text: Pasar selalu menghukum keputusan yang diambil karena takut.
+  meaning: 'penutup: Pasar selalu menghukum keputusan yang diambil karena takut.'
+  shot:
+    env: trading_room
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

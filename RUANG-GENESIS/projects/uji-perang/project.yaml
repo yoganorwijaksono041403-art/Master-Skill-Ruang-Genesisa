@@ -1,0 +1,196 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-perang/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-perang/project.yaml
+project:
+  id: uji-perang
+  title: Uji Pemeran perang
+  format: vertical
+  genre: strategy
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Tahun 1241, pasukan Mongol menyeberangi pegunungan menuju Eropa.
+  meaning: 'hook: [ilustrasi: civ:kekaisaran_mongol×3] Tahun 1241, pasukan Mongol menyeberangi pegunungan menuju
+    Eropa.'
+  shot:
+    env: mongol_steppe
+    shot: wide
+    cast: []
+    formation:
+    - chars:
+      - pemanah_berkuda_mongol
+      rows: 2
+      cols: 4
+      action: march
+      sync: false
+      jitter: 0.35
+      dx: 0.0
+      dy: 0.0
+      expression: serius
+      params:
+        direction: 1
+        in_place: true
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: flicker
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: Para ksatria Eropa menunggu di tepi sungai dengan zirah lengkap.
+  meaning: 'konteks: [ilustrasi: civ:eropa_barat_norman×3] Para ksatria Eropa menunggu di tepi sungai dengan zirah
+    lengkap.'
+  shot:
+    env: castle_hall
+    shot: wide
+    cast:
+    - char: ksatria_norman
+      stage: center
+      action: diam
+      speaking: false
+      expression: serius
+      dx: -0.45
+    - char: ksatria_norman
+      stage: center
+      action: look_around
+      speaking: false
+      expression: serius
+      dx: 0.0
+    - char: ksatria_norman
+      stage: center
+      action: diam
+      speaking: false
+      expression: serius
+      dx: 0.45
+      t_offset: 0.35
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: konteks
+  text: Komandan Mongol memerintahkan pasukannya berpura-pura mundur.
+  meaning: 'konteks: [ilustrasi: char:komandan_mongol, head:pasukan×3] Komandan Mongol memerintahkan pasukannya
+    berpura-pura mundur.'
+  shot:
+    env: mongol_steppe
+    shot: medium
+    cast:
+    - char: komandan_mongol
+      stage: center
+      action: talk_to
+      speaking: false
+      expression: yakin
+      dx: -0.24
+      partner: 1
+      at_word: memerintahkan
+    - char: pemanah_berkuda_mongol
+      stage: center
+      action: listen_to
+      speaking: false
+      expression: fokus
+      dx: 0.24
+      partner: 0
+      at_word: memerintahkan
+    camera:
+      move: drift
+      amount: 0.04
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s4
+  beat: konteks
+  text: Ksatria yang terlalu percaya diri mengejar mereka ke lembah.
+  meaning: 'konteks: [ilustrasi: head:ksatria, head:pasukan×3] Ksatria yang terlalu percaya diri mengejar mereka
+    ke lembah.'
+  shot:
+    env: castle_hall
+    shot: wide
+    cast:
+    - char: ksatria_norman
+      stage: center
+      action: run
+      speaking: false
+      expression: percaya_diri
+      dx: -0.35
+      params:
+        direction: -1
+    - char: pemanah_berkuda_mongol
+      stage: center
+      action: diam
+      speaking: false
+      expression: serius
+      dx: 0.35
+    camera:
+      move: orbit_left
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s5
+  beat: konteks
+  text: Di sanalah pemanah berkuda Mongol menutup jalan keluar.
+  meaning: 'konteks: [ilustrasi: char:pemanah_berkuda_mongol] Di sanalah pemanah berkuda Mongol menutup jalan keluar.'
+  shot:
+    env: mongol_steppe
+    shot: medium
+    cast:
+    - char: pemanah_berkuda_mongol
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+    camera:
+      move: pan_left
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s6
+  beat: penutup
+  text: 'Pelajaran dari pertempuran itu sederhana: kesombongan adalah musuh terbesar.'
+  meaning: 'penutup: Pelajaran dari pertempuran itu sederhana: kesombongan adalah musuh ter'
+  shot:
+    env: mongol_steppe
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: flicker
+      strength: 0.25

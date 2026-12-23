@@ -1,0 +1,861 @@
+# RUANG GENESIS — CHARACTER BIBLE (data)
+# =====================================================================
+# Identitas dasar SEMUA karakter (terkunci, diatur oleh rig & renderer):
+#   kepala bulat hitam besar, mata putih bersudut tajam tanpa pupil, rim light emas tipis.
+# Yang berbeda antar karakter hanya: kostum, penutup kepala, kacamata, aksesori, properti.
+#
+# Kunci outfit:
+#   body: long_coat | cloak_coat | suit | vest | robe | monk_robe | lab_coat | uniform | armor
+#         | casual | hoodie | workwear | dress
+#   color / sleeve / inner / pants / shoes / gloves / shirt / shirt_color / vest_color : nama palet, nama warna, atau hex
+#   trim: gold | silver | <warna> | null
+#   neck: {type: tie|bow_tie|scarf|clerical|stole, color}
+#   belt: gold_rg | gold | brown | black | utility
+#   emblem: chest_rg | big_rg ; back_emblem: true
+#   headwear: {type: fedora|top_hat|crown|hard_hat|grad_cap|conical|peci|taqiyah|turban|beret|helmet_mil
+#              |knight_helmet|wizard_hat|cap|military_cap|police_cap|headphones|headset|ninja_band|bandana
+#              |hood|hijab|hair_long|hair_bun, color, trim, crown}
+#   eyewear: {type: glasses|round_glasses|sunglasses|visor|monocle}
+#   face: {beard: long|short, mustache: true, color}
+#   cape: {color, lining, length}
+#   accessories: [gold_watch, badge, medals, epaulettes, name_tag, cross_pendant, beads, sash, armband,
+#                 apron, usekh, stethoscope, reflective, scarf_neck, bow_tie, backpack]
+#   build: dewasa | ramping | kekar | remaja | anak | balita | lansia   (proporsi tubuh; kepala RG tetap)
+#   lower: {type: kilt|skirt|sarung|hakama, color, pattern: plaid, pattern_color}   (busana bawah)
+#   pattern: batik | plaid | stripes ; pattern_color        (motif kain badan)
+#   headwear v3: nemes|roman_helmet|laurel|samurai_kabuto|viking_helmet|chef_hat|nurse_cap|astronaut_helmet
+#                |fire_helmet|blangkon|beanie|ojol_helmet|tricorn|headband|pigtails|hair_white ; turban+jewel
+#   extends: <id karakter> -> mewarisi kostum lalu menimpa
+#
+# Aturan konten religi: TIDAK PERNAH menggambarkan nabi/rasul secara visual. Karakter religi di bawah
+# adalah tokoh umum (guru, ustadz, pendeta, biksu) untuk konten sejarah & dialog antaragama.
+
+version: 1
+
+characters:
+  # ------------------------------------------------------------ 1. KARAKTER UTAMA (TERKUNCI)
+  rg-main:
+    name: Karakter Utama Ruang Genesis — "Sang Don"
+    category: utama
+    role: Ikon brand, narator utama, pemikir elite & strategis (gaya elite ala mafia / old money)
+    locked: true
+    motion_energy: 0.45     # Sang Don: wibawa dari ketenangan — gestur hemat, hanya pada kata penting
+    outfit:
+      body: suit
+      color: "#19191e"
+      sleeve: "#19191e"
+      pattern: pinstripe
+      pattern_color: "#c21a2b"
+      pattern_alpha: 70
+      waistcoat: "#101013"
+      shirt: "#efe9dc"
+      neck: {type: tie, color: "#8a0f1c"}
+      tie_bar: true
+      pocket_square: "#efe9dc"
+      lapel_pin: true
+      pants: "#17171b"
+      shoes: "#070708"
+      gloves: "#0c0c0f"
+      coat_drape: true
+      coat_color: "#0d0d10"
+      coat_trim: "#a8141f"
+      coat_len: 30
+      accent: "#c8192b"
+      head_rim: [120, 26, 34]
+      back_emblem: true
+      headwear: {type: fedora, color: "#0f0f12", band: "#060607", band_trim: "#c8192b"}
+      accessories: [signet_ring, cufflinks, gold_watch]
+      rim: [74, 20, 26]
+    default_expression: netral
+    signature_props: [chess_king, pocket_watch, book]
+    signature_accessory: cincin segel merah delima (tangan kanan)
+    notes: >-
+      Desain "Sang Don": hitam + MERAH (permintaan pengguna: aksen merah, bukan kuning/emas). Jas tiga potong
+      arang bergaris halus merah, rompi hitam, kemeja krem, dasi merah tua, mantel hitam panjang disampirkan di
+      bahu dengan list merah, fedora hitam berpita satin bergaris merah, sarung tangan kulit hitam, cincin segel
+      merah, pin kerah RG merah, sepatu mengilap, cahaya tepi kepala merah. Mahkota+RG merah di punggung mantel.
+      Wibawa dari ketenangan: gerak lambat, jeda sebelum aksi.
+
+  rg-main-nohat:
+    name: Utama — Sang Don tanpa topi (dalam ruangan)
+    category: utama_variasi
+    extends: rg-main
+    outfit: {headwear: {}}
+
+  rg-main-classic:
+    name: Utama — Desain Elite Klasik (versi 1)
+    category: utama_variasi
+    extends: rg-main
+    outfit:
+      body: long_coat
+      color: "#111114"
+      sleeve: "#111114"
+      inner: "#0e0e11"
+      trim: gold
+      shirt: white
+      neck: {type: tie, color: "#0c0c0e"}
+      belt: gold_rg
+      emblem: chest_rg
+      pattern: null
+      waistcoat: null
+      pocket_square: null
+      lapel_pin: null
+      tie_bar: null
+      gloves: null
+      coat_drape: null
+      headwear: {}
+      accessories: [gold_watch]
+      accent: null
+      head_rim: null
+      rim: [70, 58, 34]
+    notes: Desain lama (mantel panjang hitam list emas, sabuk RG) — disimpan sebagai varian.
+
+  rg-main-cloak:
+    name: Karakter Utama — Mode Jubah (Hero)
+    category: utama
+    role: Varian resmi karakter utama untuk sejarah, perang, fantasi, aksi
+    extends: rg-main-classic
+    locked: true
+    outfit:
+      body: cloak_coat
+      neck: {type: none}
+      shirt: null
+      emblem: big_rg
+      boots_trim: true
+      accessories: []
+    notes: Mantel jubah kerah tinggi, list emas tebal, RG besar di dada, sepatu bot list emas.
+
+  # variasi outfit karakter utama (identitas sama)
+  rg-main-white:   {name: Utama — Sang Don Putih, category: utama_variasi, extends: rg-main,
+                    outfit: {color: "#e6e2d8", sleeve: "#e6e2d8", pants: "#dedad0", waistcoat: "#d2cdc0", pattern_color: "#7a6a4a",
+                             pattern_alpha: 55, coat_color: "#ddd7ca", shirt: "#f6f3ec", shoes: "#3a2a1c",
+                             headwear: {type: fedora, color: "#e4e0d6", band: "#111114", band_trim: gold}, rim: [150, 140, 120]}}
+  rg-main-scarf:   {name: Utama — Syal Merah (Pejuang/Idealis), category: utama_variasi, extends: rg-main,
+                    outfit: {neck: {type: scarf, color: red}}}
+  rg-main-hood:    {name: Utama — Bertudung (Misterius), category: utama_variasi, extends: rg-main,
+                    outfit: {headwear: {type: hood, color: "#16161a", trim: true}, neck: {type: none}}}
+  rg-main-agent:   {name: Utama — Agen/Investigator, category: utama_variasi, extends: rg-main-classic,
+                    outfit: {color: "#3a3836", sleeve: "#3a3836", trim: null, headwear: {type: fedora, color: "#2e2c2a"},
+                             rim: [90, 88, 84]}}
+  rg-main-glasses: {name: Utama — Analis/Akademisi, category: utama_variasi, extends: rg-main,
+                    outfit: {eyewear: {type: glasses}}}
+  rg-main-king:    {name: Utama — Sang Raja, category: utama_variasi, extends: rg-main-cloak,
+                    outfit: {headwear: {type: crown}, cape: {color: "#6e1820", lining: gold, length: 33}}}
+  rg-main-commander: {name: Utama — Sang Komandan, category: utama_variasi, extends: rg-main-cloak,
+                    outfit: {cape: {color: "#7a1a22", lining: gold}, accessories: [epaulettes, medals]}}
+  rg-main-hermit:  {name: Utama — Sang Pertapa, category: utama_variasi, extends: rg-main-classic,
+                    outfit: {body: robe, color: "#cdbf9e", sleeve: "#cdbf9e", trim: null, belt: brown, shirt: null,
+                             headwear: {type: hood, color: "#b9aa86"}, rim: [120, 104, 74]}}
+  rg-main-scientist: {name: Utama — Sang Ilmuwan, category: utama_variasi, extends: rg-main-classic,
+                    outfit: {body: lab_coat, color: "#ececf0", sleeve: "#ececf0", trim: null, eyewear: {type: round_glasses},
+                             rim: [140, 140, 150]}}
+
+  # ------------------------------------------------------------ 1b. PASANGAN KARAKTER UTAMA (TERKUNCI — disetujui pengguna)
+  rg-partner:
+    name: Laras — Pasangan Sang Don
+    category: utama
+    role: Pasangan karakter utama untuk drama kehidupan (pacaran, rumah tangga, keluarga, konflik & rekonsiliasi)
+    motion_energy: 0.5
+    identity: >-
+      TETAP di semua adegan & busana: rambut panjang bergelombang cokelat-gelap belah kiri, poni menyamping, jepit
+      rose-gold bermutiara di sisi kiri, bulu mata, bibir merah anggur, siluet wanita (build wanita, pinggang ramping),
+      rim cahaya rose-gold. Yang boleh berganti hanya busana.
+    outfit: {body: casual, figure: feminine, color: "#efe6da", sleeve: "#efe6da", pants: "#2a2228",
+             lower: {type: skirt, color: "#7a1a2a"}, belt: brown, shoes: "#3a2026", build: wanita,
+             headwear: {type: hair_wavy, color: "#5a3426", part: left, clip: "#d69e80", length: 30},
+             face: {lashes: true, lip: "#a8283a"}, accessories: [gold_watch], accent: "#a8283a",
+             head_rim: [184, 120, 96], rim: [120, 70, 58]}
+    signature_props: [phone, shopping_bag]
+  rg-partner-rumah:
+    name: Laras — Busana Rumah
+    category: utama_variasi
+    extends: rg-partner
+    outfit: {body: casual, color: "#d9b8b0", sleeve: "#d9b8b0", pants: "#e8ddd2", lower: null, belt: null, shoes: "#d9b8b0",
+             accessories: []}
+  rg-partner-kerja:
+    name: Laras — Busana Kerja
+    category: utama_variasi
+    extends: rg-partner
+    outfit: {body: suit, color: "#2c2a30", sleeve: "#2c2a30", shirt: "#efe6da", neck: {type: none},
+             lower: {type: skirt, color: "#2c2a30"}, pants: "#2c2a30", shoes: "#141214", accessories: [gold_watch, name_tag]}
+  rg-partner-formal:
+    name: Laras — Busana Formal (Gaun)
+    category: utama_variasi
+    extends: rg-partner
+    outfit: {body: dress, color: "#6a1424", trim: "#d69e80", lower: null, shoes: "#2a0c12", accessories: [gold_watch]}
+
+  # ------------------------------------------------------------ 2. PROFESIONAL & INTELEKTUAL
+  akademisi: {name: Akademisi (Pakar), category: profesional, outfit: {body: robe, color: "#14141c", trim: gold,
+              headwear: {type: grad_cap, color: "#111"}, eyewear: {type: round_glasses}, belt: gold}, signature_props: [book]}
+  analis:    {name: Analis (Strategi), category: profesional, outfit: {body: suit, color: "#161a26", neck: {type: tie, color: navy},
+              eyewear: {type: glasses}}, signature_props: [tablet]}
+  ekonom:    {name: Ekonom (Finansial), category: profesional, outfit: {body: suit, color: "#1a1a1e", neck: {type: tie, color: "#8a6a1e"},
+              eyewear: {type: glasses}, accessories: [gold_watch]}, signature_props: [tablet]}
+  psikolog:  {name: Psikolog, category: profesional, outfit: {body: lab_coat, color: "#ececf0", neck: {type: tie, color: "#6a5320"},
+              eyewear: {type: round_glasses}, rim: [140, 140, 150]}, signature_props: [notepad]}
+  penulis:   {name: Penulis (Storyteller), category: profesional, outfit: {body: long_coat, color: "#3a2a1c", trim: gold,
+              neck: {type: scarf, color: "#8a6a1e"}, rim: [90, 70, 40]}, signature_props: [book]}
+  pembicara: {name: Pembicara (Motivator), category: profesional, outfit: {body: suit, color: "#121216", neck: {type: tie, color: gold},
+              trim: gold}, signature_props: [microphone]}
+  ilmuwan:   {name: Ilmuwan (Peneliti), category: profesional, outfit: {body: lab_coat, color: "#ececf0", neck: {type: tie, color: "#222"},
+              eyewear: {type: round_glasses}, rim: [140, 140, 150]}, signature_props: [hologram]}
+  jurnalis:  {name: Jurnalis, category: profesional, outfit: {body: suit, color: "#2a2a30", neck: {type: tie, color: red},
+              accessories: [name_tag]}, signature_props: [microphone]}
+  hakim:     {name: Hakim, category: profesional, outfit: {body: robe, color: "#0e0e12", trim: null, neck: {type: clerical},
+              accessories: []}, signature_props: [gavel]}
+  dokter:    {name: Dokter, category: profesional, outfit: {body: lab_coat, color: "#f0f0f4", neck: {type: tie, color: navy},
+              accessories: [name_tag], rim: [140, 140, 150]}, signature_props: [notepad]}
+
+  # ------------------------------------------------------------ 3. POLITIK & KEKUASAAN
+  politisi:  {name: Politisi (Pemimpin), category: politik, outfit: {body: suit, color: "#14161e", neck: {type: tie, color: red},
+              accessories: [badge]}, signature_props: [microphone]}
+  menteri:   {name: Menteri, category: politik, outfit: {body: suit, color: "#101014", neck: {type: tie, color: navy},
+              headwear: {type: peci, color: "#0b0b0d"}, accessories: [badge]}}
+  anggota_dpr: {name: Anggota DPR, category: politik, outfit: {body: suit, color: "#1c1c22", neck: {type: tie, color: maroon},
+              headwear: {type: peci, color: "#0b0b0d"}, accessories: [name_tag]}}
+  diplomat:  {name: Diplomat (Negosiasi), category: politik, outfit: {body: suit, color: "#1b1d28", neck: {type: tie, color: "#2a4a8a"},
+              accessories: [badge]}, signature_props: [briefcase]}
+  jenderal:  {name: Jenderal (Militer), category: politik, outfit: {body: uniform, color: "#3c4430", trim: gold,
+              headwear: {type: military_cap, color: "#3c4430"}, accessories: [epaulettes, medals], belt: brown,
+              rim: [80, 84, 60]}}
+  intelijen: {name: Intelijen (Spionase), category: politik, outfit: {body: long_coat, color: "#6b6152", sleeve: "#6b6152",
+              headwear: {type: fedora, color: "#3c372f"}, eyewear: {type: sunglasses}, rim: [110, 100, 84]}}
+  pejabat:   {name: Pejabat (Birokrat), category: politik, outfit: {body: uniform, color: "#1d2a22", trim: gold,
+              headwear: {type: police_cap, color: "#1d2a22"}, accessories: [badge, epaulettes]}}
+  penguasa:  {name: Penguasa (Raja/Ratu), category: politik, outfit: {body: robe, color: "#2a1a5a", trim: gold,
+              headwear: {type: crown}, cape: {color: "#9a1a24", lining: gold, length: 33}, belt: gold}, signature_props: [staff_gold]}
+  presiden:  {name: Presiden, category: politik, outfit: {body: suit, color: "#0f0f13", neck: {type: tie, color: red},
+              headwear: {type: peci, color: "#0b0b0d"}, accessories: [badge]}, signature_props: [microphone]}
+  polisi:    {name: Polisi, category: politik, outfit: {body: uniform, color: "#5a4a32", headwear: {type: police_cap, color: "#3a2e20"},
+              belt: utility, accessories: [badge], rim: [100, 84, 60]}}
+
+  # ------------------------------------------------------------ 4. MASYARAKAT & KEHIDUPAN NYATA
+  buruh:     {name: Pekerja (Buruh), category: masyarakat, outfit: {body: workwear, color: "#2a3a5a", vest_color: orange,
+              headwear: {type: hard_hat, color: yellow}, pants: "#22304a"}, signature_props: [wrench]}
+  petani:    {name: Petani, category: masyarakat, outfit: {body: casual, color: "#4a5a30", pants: "#2a2a24",
+              headwear: {type: conical}, neck: {type: scarf, color: "#8a6a1e"}}, signature_props: [hoe]}
+  pedagang:  {name: Pedagang (UMKM), category: masyarakat, outfit: {body: vest, color: "#5a3e22", shirt_color: "#e8e0cc",
+              headwear: {type: peci, color: "#111"}}, signature_props: [basket]}
+  ibu_rumah_tangga: {name: Ibu Rumah Tangga, category: masyarakat, outfit: {body: dress, color: "#7a3a4a", trim: null,
+              headwear: {type: hijab, color: "#d8c8a8"}}, signature_props: [basket]}
+  pelajar:   {name: Pelajar (Mahasiswa), category: masyarakat, outfit: {body: casual, color: "#2a3e6a", pants: "#1a1a22",
+              print: "RG"}, signature_props: [book]}
+  anak_muda: {name: Anak Muda (Gen Z), category: masyarakat, outfit: {body: hoodie, color: "#1e1e3a", headwear: {type: hood, color: "#2a2a5a"},
+              print: "RG", pants: "#16161c"}, signature_props: [phone]}
+  supir:     {name: Pengemudi Ojek, category: masyarakat, outfit: {body: casual, color: "#1f6a3a", headwear: {type: helmet_mil, color: "#1f6a3a"}}}
+  nelayan:   {name: Nelayan, category: masyarakat, outfit: {body: casual, color: "#2a4a5a", headwear: {type: bandana, color: "#8a2a2a"}}}
+
+  # ------------------------------------------------------------ 5. BISNIS & EKONOMI
+  pengusaha: {name: Pengusaha (Bisnis), category: bisnis, outfit: {body: suit, color: "#111115", neck: {type: tie, color: gold},
+              accessories: [gold_watch]}, signature_props: [briefcase]}
+  investor:  {name: Investor, category: bisnis, outfit: {body: vest, color: "#15151a", shirt_color: white, neck: {type: tie, color: "#2a4a8a"},
+              eyewear: {type: glasses}, accessories: [gold_watch]}, signature_props: [tablet]}
+  salesman:  {name: Salesman (Penjualan), category: bisnis, outfit: {body: suit, color: "#1c2030", neck: {type: tie, color: red},
+              accessories: [name_tag]}, signature_props: [megaphone]}
+  marketer:  {name: Marketing (Branding), category: bisnis, outfit: {body: suit, color: "#151515", neck: {type: tie, color: gold},
+              headwear: {type: headset}}, signature_props: [tablet]}
+  konsumen:  {name: Customer (Konsumen), category: bisnis, outfit: {body: casual, color: "#3a2a4a", pants: "#1a1a22"},
+              signature_props: [shopping_bag]}
+  konsultan: {name: Konsultan (Strategi), category: bisnis, outfit: {body: suit, color: "#121218", neck: {type: bow_tie, color: gold},
+              eyewear: {type: glasses}}, signature_props: [notepad]}
+  trader:    {name: Trader, category: bisnis, outfit: {body: vest, color: "#121216", shirt_color: "#dfe6f0", neck: {type: tie, color: "#2a2a2a"},
+              headwear: {type: headset}}, signature_props: [laptop]}
+
+  # ------------------------------------------------------------ 6. MILITER & AKSI
+  prajurit:  {name: Prajurit (Infanteri), category: militer, outfit: {body: uniform, color: "#4a5236", headwear: {type: helmet_mil, color: "#4a5236"},
+              belt: utility, pants: "#3c4430", rim: [80, 84, 60]}, signature_props: [rifle]}
+  sniper:    {name: Sniper (Penembak Jitu), category: militer, outfit: {body: uniform, color: "#5a5a36", headwear: {type: bandana, color: "#4a4a2a"},
+              belt: utility, pants: "#4a4a2a", rim: [90, 90, 60]}, signature_props: [rifle]}
+  swat:      {name: Pasukan Khusus (SWAT), category: militer, outfit: {body: uniform, color: "#16161a", headwear: {type: helmet_mil, color: "#121214"},
+              eyewear: {type: sunglasses}, belt: utility}, signature_props: [rifle]}
+  komandan:  {name: Komandan (Strategi), category: militer, outfit: {body: long_coat, color: "#2a2e22", trim: gold,
+              headwear: {type: military_cap, color: "#2a2e22"}, accessories: [epaulettes, medals], rim: [80, 84, 60]}}
+  pasukan_rg: {name: Pasukan RG (Perang), category: militer, outfit: {body: cloak_coat, color: "#121214", trim: gold, belt: gold,
+              cape: {color: "#7a1a22"}, emblem: big_rg}, signature_props: [flag]}
+
+  # ------------------------------------------------------------ 7. RELIGI & SPIRITUAL (tokoh umum, bukan nabi)
+  ustadz:    {name: Ustadz (Da'i), category: religi, outfit: {body: robe, color: "#ecebe6", trim: null, headwear: {type: taqiyah, color: "#f4f2ec"},
+              face: {beard: short, color: "#1a1a1a"}, rim: [150, 146, 136]}, signature_props: [prayer_beads]}
+  pendeta:   {name: Pendeta (Rohani), category: religi, outfit: {body: robe, color: "#141416", neck: {type: stole, color: purple},
+              accessories: [cross_pendant]}, signature_props: [book]}
+  biksu:     {name: Biksu (Buddha), category: religi, outfit: {body: monk_robe, color: saffron, rim: [150, 100, 40]},
+              default_pose: bersila}
+  pertapa:   {name: Pertapa (Sufi), category: religi, outfit: {body: robe, color: "#b49a6a", belt: brown, headwear: {type: hood, color: "#9a8256"},
+              face: {beard: long}, accessories: [beads], rim: [120, 100, 70]}, signature_props: [staff]}
+  guru_bijak: {name: Guru (Kebijaksanaan), category: religi, outfit: {body: robe, color: "#3a3226", trim: gold, face: {beard: long},
+              headwear: {type: turban, color: "#e8e2d4"}}, signature_props: [scroll]}
+  santri:    {name: Santri (Pelajar Agama), category: religi, outfit: {body: robe, color: "#ecebe6", trim: null, headwear: {type: peci, color: "#111"},
+              rim: [150, 146, 136]}, signature_props: [book]}
+
+  # ------------------------------------------------------------ 8. KREATIF & DIGITAL
+  content_creator: {name: Content Creator, category: kreatif, outfit: {body: hoodie, color: "#121216", print: "RG", headwear: {type: cap, color: "#111"}},
+              signature_props: [camera]}
+  youtuber:  {name: Youtuber (Editor), category: kreatif, outfit: {body: casual, color: "#1a1a20", headwear: {type: headphones}, print: "RG"},
+              signature_props: [laptop]}
+  animator:  {name: Animator, category: kreatif, outfit: {body: hoodie, color: "#2a2040", headwear: {type: headphones}}, signature_props: [tablet]}
+  desainer:  {name: Desainer, category: kreatif, outfit: {body: vest, color: "#2a2a2a", shirt_color: "#e8e0cc", headwear: {type: beret, color: "#111"}},
+              signature_props: [tablet]}
+  programmer: {name: Programmer, category: kreatif, outfit: {body: hoodie, color: "#16161a", headwear: {type: hood, color: "#16161a"},
+              eyewear: {type: glasses}}, signature_props: [laptop]}
+  ai_specialist: {name: AI Specialist, category: kreatif, outfit: {body: long_coat, color: "#0c0e18", trim: "#3a8aff",
+              eyewear: {type: visor}, eye_color: "#9ad8ff", rim: [40, 80, 140]}, signature_props: [hologram]}
+
+  # ------------------------------------------------------------ 9. KONTEN & PEMASARAN
+  host:      {name: Host (Pembawa Acara), category: konten, outfit: {body: suit, color: "#121214", trim: gold, neck: {type: bow_tie, color: gold}},
+              signature_props: [microphone]}
+  influencer: {name: Influencer, category: konten, outfit: {body: long_coat, color: "#2a1a2a", trim: gold, eyewear: {type: sunglasses}},
+              signature_props: [phone]}
+  reviewer:  {name: Reviewer (Ulasan), category: konten, outfit: {body: suit, color: "#18181c", neck: {type: tie, color: gold},
+              eyewear: {type: glasses}}, signature_props: [phone]}
+  advertiser: {name: Advertiser (Iklan), category: konten, outfit: {body: vest, color: "#111", shirt_color: white, neck: {type: bow_tie, color: red}},
+              signature_props: [megaphone]}
+  customer_service: {name: Customer Service, category: konten, outfit: {body: suit, color: "#1a2030", neck: {type: scarf, color: "#2a4a8a"},
+              headwear: {type: headset}, accessories: [name_tag]}}
+
+  # ------------------------------------------------------------ 10. MANIPULASI & PENGARUH (Psikologi)
+  manipulator: {name: Manipulator, category: manipulasi, outfit: {body: long_coat, color: "#120d12", trim: gold, neck: {type: tie, color: "#5a1a2a"},
+              headwear: {type: top_hat, color: "#0e0e10"}}, signature_props: [mask], default_expression: manipulatif}
+  propagandis: {name: Propagandis, category: manipulasi, outfit: {body: uniform, color: "#2a2a2e", trim: null, accessories: [armband]},
+              signature_props: [megaphone]}
+  influencer_negatif: {name: Influencer Negatif, category: manipulasi, outfit: {body: hoodie, color: "#2a0e12", headwear: {type: hood, color: "#2a0e12"},
+              eye_color: "#ff5a4a"}, signature_props: [phone], default_expression: licik}
+  pakar_opini: {name: Pakar Opini, category: manipulasi, outfit: {body: suit, color: "#18181c", neck: {type: tie, color: "#6a4a1a"},
+              eyewear: {type: monocle}}, signature_props: [pointer]}
+  pengaruh_sosial: {name: Pengaruh Sosial (Agen Massa), category: manipulasi, outfit: {body: suit, color: "#121a3a", headwear: {type: headset},
+              eyewear: {type: visor}, eye_color: "#9ad8ff"}}
+
+  # ------------------------------------------------------------ 11. FANTASI & SEJARAH (pasukan & tokoh)
+  ksatria:   {name: Ksatria, category: fantasi, outfit: {body: armor, color: "#5a5a64", trim: gold, headwear: {type: knight_helmet, color: "#6a6a74"},
+              cape: {color: "#7a1a22"}, rim: [120, 120, 130]}, signature_props: [sword, shield]}
+  penyihir:  {name: Penyihir (Magia), category: fantasi, outfit: {body: robe, color: "#2a1a4a", trim: gold, headwear: {type: wizard_hat, color: "#2a1a4a"}},
+              signature_props: [staff_gold]}
+  ratu:      {name: Ratu (Pemimpin), category: fantasi, outfit: {body: dress, color: "#ecebe6", trim: gold, headwear: {type: hair_bun, color: "#111", crown: true},
+              rim: [150, 140, 120]}}
+  ninja:     {name: Ninja (Assassin), category: fantasi, outfit: {body: uniform, color: "#121214", headwear: {type: ninja_band, color: red},
+              neck: {type: scarf, color: red}}, signature_props: [sword]}
+  pemanah:   {name: Pemanah, category: fantasi, outfit: {body: long_coat, color: "#2a2418", trim: gold, headwear: {type: hood, color: "#2a2418"}},
+              signature_props: [bow]}
+  pengawal:  {name: Pengawal Elite, category: fantasi, outfit: {body: armor, color: "#1a1a1e", trim: gold, headwear: {type: helmet_mil, color: "#1a1a1e"},
+              cape: {color: "#121214"}}, signature_props: [spear, shield]}
+  strategis: {name: Strategis (Penasihat), category: fantasi, outfit: {body: cloak_coat, color: "#141416", trim: gold, headwear: {type: hood, color: "#141416", trim: true}},
+              signature_props: [scroll]}
+  kavaleri:  {name: Kavaleri, category: fantasi, outfit: {body: uniform, color: "#2a2a30", trim: gold, headwear: {type: helmet_mil, color: "#2a2a30"},
+              cape: {color: "#7a1a22"}}, signature_props: [spear]}
+  pemberontak: {name: Pemberontak, category: fantasi, outfit: {body: casual, color: "#3a2a22", neck: {type: scarf, color: red},
+              headwear: {type: bandana, color: "#2a2a2a"}}, signature_props: [torch]}
+
+  # ------------------------------------------------------------ figuran
+  kerumunan: {name: Figuran Kerumunan, category: figuran, outfit: {body: suit, color: "#24242a", shirt: "#bdbdc4", neck: {type: none},
+              rim: [48, 48, 56], dim_eyes: true}}
+
+  # ------------------------------------------------------------ v3. SEJARAH DUNIA & NUSANTARA
+  # Tokoh generik (bukan tokoh nyata tertentu) untuk rekonstruksi sejarah. Tidak ada visual nabi/rasul.
+  firaun:      {name: Firaun (Raja Mesir Kuno), category: sejarah, outfit: {body: casual, color: "#141416", sleeve: "#141416",
+                pants: "#141416", lower: {type: kilt, color: "#efe8d6"}, accessories: [usekh], headwear: {type: nemes},
+                belt: gold, rim: [150, 120, 50]}, signature_props: [crook]}
+  prajurit_mesir: {name: Prajurit Mesir Kuno, category: sejarah, outfit: {body: casual, color: "#141416", sleeve: "#141416",
+                pants: "#141416", lower: {type: kilt, color: "#e6dcc2"}, headwear: {type: headband, color: "#c9a03c"},
+                belt: brown}, signature_props: [spear, shield]}
+  juru_tulis_mesir: {name: Juru Tulis Mesir, category: sejarah, outfit: {body: robe, color: "#e8e0cc", trim: null,
+                accessories: [usekh]}, signature_props: [scroll]}
+  legiun_romawi: {name: Legiun Romawi, category: sejarah, outfit: {body: armor, color: "#8a6a3a", trim: gold,
+                lower: {type: kilt, color: "#8a1a1a"}, headwear: {type: roman_helmet, color: "#a8a8b0", crest: "#9a1a1a"},
+                cape: {color: "#8a1a1a"}, build: kekar}, signature_props: [sword, shield]}
+  senator_romawi: {name: Senator Romawi, category: sejarah, outfit: {body: robe, color: "#f0ece2", trim: null, accessories: [sash],
+                sash_color: "#7a1a3a", headwear: {type: laurel, color: "#8a9a40"}}, signature_props: [scroll]}
+  filsuf_yunani: {name: Filsuf Yunani, category: sejarah, outfit: {body: robe, color: "#e2d8c0", trim: null,
+                face: {beard: long, color: "#e8e4da"}, build: lansia}, signature_props: [scroll, staff]}
+  samurai:     {name: Samurai, category: sejarah, outfit: {body: armor, color: "#5a1a1a", trim: gold,
+                lower: {type: hakama, color: "#1c1c22"}, headwear: {type: samurai_kabuto, color: "#2a1a1a"}}, signature_props: [katana]}
+  ronin:       {name: Ronin (Samurai Pengembara), category: sejarah, outfit: {body: robe, color: "#2a2e3a", trim: null,
+                lower: {type: hakama, color: "#1a1a20"}, headwear: {type: conical, color: "#b89a60"}}, signature_props: [katana]}
+  viking:      {name: Viking, category: sejarah, outfit: {body: casual, color: "#5a3e2a", pants: "#3a2e22", belt: brown,
+                headwear: {type: viking_helmet, color: "#8a8a92"}, face: {beard: short, color: "#c8843a"}, cape: {color: "#4a3a2a"},
+                build: kekar}, signature_props: [axe, shield]}
+  raja_jawa:   {name: Raja Jawa (Nusantara), category: sejarah, outfit: {body: suit, color: "#1a1a20", trim: gold, neck: {type: none},
+                lower: {type: sarung, color: "#6a4a22", pattern: plaid, pattern_color: "#c9a03c"}, headwear: {type: crown},
+                accessories: [sash], sash_color: "#c9a03c"}, signature_props: [keris]}
+  prajurit_majapahit: {name: Prajurit Majapahit, category: sejarah, outfit: {body: casual, color: "#7a2a1a", pants: "#2a1a14",
+                lower: {type: kilt, color: "#c9a03c"}, headwear: {type: headband, color: "#c9a03c"}, belt: gold}, signature_props: [spear, shield]}
+  patih:       {name: Patih / Penasihat Kerajaan, category: sejarah, outfit: {body: suit, color: "#20201e", trim: gold, neck: {type: none},
+                lower: {type: sarung, color: "#5a3e22", pattern: plaid, pattern_color: "#2a1a10"},
+                headwear: {type: blangkon, color: "#4a3018", motif: "#c9a03c"}}, signature_props: [keris, scroll]}
+  sultan:      {name: Sultan (Kesultanan), category: sejarah, outfit: {body: robe, color: "#1e2a4a", trim: gold, accessories: [sash],
+                sash_color: "#c9a03c", headwear: {type: turban, color: "#efe8d6", jewel: true}}, signature_props: [scroll]}
+  pedagang_kafilah: {name: Pedagang Kafilah, category: sejarah, outfit: {body: robe, color: "#b89a6a", trim: null,
+                headwear: {type: turban, color: "#e8e0cc"}, belt: brown}, signature_props: [money_bag, map]}
+  ilmuwan_klasik: {name: Ilmuwan Klasik (Astronom), category: sejarah, outfit: {body: robe, color: "#1e2a44", trim: gold,
+                headwear: {type: turban, color: "#d8d0bc"}, face: {beard: short, color: "#2a2a2a"}}, signature_props: [telescope, scroll]}
+  penjelajah_samudra: {name: Penjelajah Samudra, category: sejarah, outfit: {body: long_coat, color: "#1a2238", trim: gold,
+                headwear: {type: tricorn, color: "#141418"}, boots_trim: true}, signature_props: [telescope, compass]}
+  bangsawan_eropa: {name: Bangsawan Eropa Abad 19, category: sejarah, outfit: {body: long_coat, color: "#2a1a22", trim: null,
+                neck: {type: bow_tie, color: white}, headwear: {type: top_hat, color: "#121214"}, eyewear: {type: monocle}},
+                signature_props: [cane, pocket_watch]}
+  opsir_kolonial: {name: Opsir Era Kolonial, category: sejarah, outfit: {body: uniform, color: "#e8e4d8", trim: gold, pants: "#e8e4d8",
+                headwear: {type: military_cap, color: "#e8e4d8"}, accessories: [epaulettes, medals]}, signature_props: [pistol]}
+  pejuang_kemerdekaan: {name: Pejuang Kemerdekaan, category: sejarah, outfit: {body: casual, color: "#e8e4d8", pants: "#6a5a3a",
+                headwear: {type: peci, color: "#111"}, accessories: [armband], belt: brown}, signature_props: [spear, flag]}
+  revolusioner: {name: Revolusioner, category: sejarah, outfit: {body: uniform, color: "#4a5030", pants: "#3a3e26",
+                headwear: {type: beret, color: "#1a1a1a"}, face: {beard: short, color: "#1a1a1a"}, boots_trim: true}, signature_props: [flag, megaphone]}
+
+  # ------------------------------------------------------------ v3. PROFESI SEHARI-HARI
+  perawat:     {name: Perawat, category: profesi, outfit: {body: casual, color: "#7ab8c8", pants: "#7ab8c8",
+                headwear: {type: hijab, color: "#efefef"}, accessories: [stethoscope, name_tag], build: ramping}, signature_props: [clipboard]}
+  koki:        {name: Koki / Chef, category: profesi, outfit: {body: lab_coat, color: "#f4f2ee", neck: {type: scarf, color: "#a3202a"},
+                headwear: {type: chef_hat}, accessories: [apron], apron_color: "#1c1c22"}, signature_props: [frying_pan, spatula]}
+  pilot:       {name: Pilot, category: profesi, outfit: {body: suit, color: "#1a2240", trim: gold, neck: {type: tie, color: black},
+                headwear: {type: police_cap, color: "#1a2240"}, accessories: [epaulettes], eyewear: {type: sunglasses}}, signature_props: [briefcase]}
+  astronot:    {name: Astronot, category: profesi, outfit: {body: workwear, color: "#ecebe8", pants: "#ecebe8", shoes: "#d8d8dc",
+                headwear: {type: astronaut_helmet}, accessories: [backpack, armband], backpack_color: "#d8d8dc", build: kekar}, signature_props: [flag]}
+  pemadam_kebakaran: {name: Pemadam Kebakaran, category: profesi, outfit: {body: workwear, color: "#2a2a24", pants: "#2a2a24",
+                headwear: {type: fire_helmet, color: "#b8201a"}, accessories: [reflective], reflective_color: "#e0d040", build: kekar},
+                signature_props: [axe]}
+  pengacara:   {name: Pengacara, category: profesi, outfit: {body: suit, color: "#181820", neck: {type: tie, color: "#7a1a2a"},
+                eyewear: {type: glasses}}, signature_props: [briefcase, book]}
+  satpam:      {name: Satpam, category: profesi, outfit: {body: uniform, color: "#2a2e36", pants: "#2a2e36",
+                headwear: {type: police_cap, color: "#2a2e36"}, accessories: [badge], belt: utility}, signature_props: [notepad]}
+  ojol:        {name: Pengemudi Ojek Online, category: profesi, outfit: {body: hoodie, color: "#1e7a3a", pants: "#1a1a20",
+                headwear: {type: ojol_helmet, color: "#1e7a3a"}, accessories: [reflective, backpack], backpack_color: "#1e7a3a"},
+                signature_props: [smartphone_selfie]}
+  guru:        {name: Guru, category: profesi, outfit: {body: suit, color: "#5a4a3a", pattern: batik, pattern_color: "#c9a03c",
+                neck: {type: none}, headwear: {type: peci, color: "#111"}, eyewear: {type: glasses}}, signature_props: [book, pointer]}
+  guru_perempuan: {name: Guru (Perempuan), category: profesi, outfit: {body: dress, color: "#4a3a5a", trim: null, pattern: batik,
+                pattern_color: "#e0c070", headwear: {type: hijab, color: "#e8dcc8"}}, signature_props: [book]}
+  insinyur:    {name: Insinyur, category: profesi, outfit: {body: workwear, color: "#2a4a7a", pants: "#2a2a30",
+                headwear: {type: hard_hat, color: "#e8c020"}, accessories: [reflective]}, signature_props: [clipboard, tablet]}
+  arsitek:     {name: Arsitek, category: profesi, outfit: {body: casual, color: "#2a2a30", pants: "#2a2a30", eyewear: {type: round_glasses},
+                headwear: {type: beret, color: "#111"}}, signature_props: [map, pointer]}
+  mekanik:     {name: Mekanik, category: profesi, outfit: {body: workwear, color: "#2a3a5a", pants: "#2a3a5a",
+                headwear: {type: cap, color: "#a3202a"}, belt: utility}, signature_props: [wrench]}
+  tukang_bangunan: {name: Tukang Bangunan, category: profesi, outfit: {body: casual, color: "#7a6a4a", pants: "#3a3a34",
+                headwear: {type: hard_hat, color: "#e8a020"}, accessories: [reflective], build: kekar}, signature_props: [hammer, shovel]}
+  kasir:       {name: Kasir / Pramuniaga, category: profesi, outfit: {body: casual, color: "#a3202a", pants: "#1a1a20",
+                headwear: {type: hijab, color: "#1c1c22"}, accessories: [name_tag, apron], apron_color: "#1c1c22", build: ramping},
+                signature_props: [cash]}
+  wanita_modern: {name: Wanita Modern (Drama Hubungan), category: masyarakat,
+                role: Tokoh wanita dewasa generik untuk drama hubungan/rumah tangga — BUKAN Laras (pasangan Sang Don),
+                motion_energy: 0.55,
+                outfit: {body: casual, figure: feminine, color: "#1f5a52", sleeve: "#1f5a52", pants: "#1c1f2a",
+                         lower: {type: skirt, color: "#1c1f2a"}, shoes: "#1a1a1e", build: wanita,
+                         headwear: {type: hair_long, color: "#141214"}, face: {lashes: true, lip: "#b0445a"},
+                         accessories: [], accent: "#3aa89a"},
+                signature_props: [phone]}
+  pria_modern: {name: Pria Modern (Drama Hubungan), category: masyarakat,
+                role: Tokoh pria dewasa generik untuk drama hubungan/rumah tangga (pasangan/suami), tanpa topi,
+                motion_energy: 0.5,
+                outfit: {body: casual, color: "#26344f", sleeve: "#26344f", pants: "#8a7a5c", shoes: "#2a2018"},
+                signature_props: [phone]}
+  pegawai_kantoran: {name: Pegawai Kantoran, category: profesi, outfit: {body: suit, color: "#3a3e48", neck: {type: tie, color: "#2a3a6a"},
+                accessories: [name_tag]}, signature_props: [laptop, coffee]}
+  # --- peran korporat & konstruksi (ditambahkan 17-12-2026 untuk Character Recognition; turunan karakter yang ada)
+  ceo:         {name: CEO / Pimpinan Perusahaan, category: bisnis, extends: pengusaha,
+                outfit: {color: "#0c0c10", neck: {type: tie, color: "#a8b0ba"}, trim: silver,
+                accessories: [gold_watch, badge]}, signature_props: [tablet]}
+  direktur:    {name: Direktur / Anggota Direksi, category: bisnis, extends: pengusaha,
+                outfit: {color: "#23272f", neck: {type: tie, color: "#1f3d6b"}, eyewear: {type: glasses},
+                accessories: [gold_watch]}, signature_props: [briefcase]}
+  karyawati:   {name: Pegawai Kantoran (Perempuan), category: profesi, extends: pegawai_kantoran,
+                outfit: {color: "#3e3a48", neck: {type: scarf, color: "#6a5a8a"}, headwear: {type: hair_bun, color: "#141416"},
+                build: ramping}, signature_props: [laptop]}
+  mandor:      {name: Mandor Proyek, category: profesi, extends: tukang_bangunan,
+                outfit: {color: "#4a5a6a", headwear: {type: hard_hat, color: "#f0f0f0"}, accessories: [reflective, name_tag],
+                build: dewasa}, signature_props: [clipboard]}
+  kontraktor:  {name: Kontraktor, category: profesi, extends: insinyur,
+                outfit: {body: vest, color: "#3a3a42", shirt_color: white, headwear: {type: hard_hat, color: "#f0f0f0"},
+                accessories: [reflective, gold_watch]}, signature_props: [tablet]}
+  mahasiswa:   {name: Mahasiswa, category: keluarga, outfit: {body: casual, color: "#2a3a52", pants: "#2a2a30",
+                eyewear: {type: glasses}, accessories: [backpack], build: ramping}, signature_props: [laptop, book]}
+  atlet:       {name: Atlet Sepak Bola, category: profesi, outfit: {body: casual, color: "#a3202a", pattern: stripes, pattern_color: "#f0f0f0",
+                pants: "#f0f0f0", headwear: {type: headband, color: "#f0f0f0"}, build: ramping}, signature_props: [ball, trophy]}
+  musisi:      {name: Musisi, category: profesi, outfit: {body: casual, color: "#1a1a1e", pants: "#1a1a1e", print: "RG",
+                headwear: {type: beanie, color: "#3a3a44"}, eyewear: {type: sunglasses}}, signature_props: [guitar, microphone]}
+  pelukis:     {name: Pelukis / Seniman, category: profesi, outfit: {body: casual, color: "#e8e0cc", pants: "#3a3a40",
+                headwear: {type: beret, color: "#7a1a22"}, accessories: [apron, scarf_neck], apron_color: "#c8b890"},
+                signature_props: [paint_brush, palette]}
+  fotografer:  {name: Fotografer, category: profesi, outfit: {body: vest, color: "#5a5a40", shirt_color: "#2a2a30",
+                headwear: {type: cap, color: "#1a1a1e"}}, signature_props: [camera]}
+  petugas_kebersihan: {name: Petugas Kebersihan, category: profesi, outfit: {body: workwear, color: "#e07a20", pants: "#e07a20",
+                headwear: {type: cap, color: "#e07a20"}, accessories: [reflective], reflective_color: "#d8d8d8"}, signature_props: [shovel]}
+  barista:     {name: Barista, category: profesi, outfit: {body: casual, color: "#2a2a2e", pants: "#2a2a2e", accessories: [apron],
+                apron_color: "#5a3a22", headwear: {type: beanie, color: "#5a3a22"}}, signature_props: [coffee, teacup]}
+  pedagang_kaki_lima: {name: Pedagang Kaki Lima, category: profesi, outfit: {body: casual, color: "#d8c8a0", pants: "#3a3a34",
+                headwear: {type: cap, color: "#2a4a7a"}, accessories: [apron], apron_color: "#7a6a5a"}, signature_props: [rice_bowl]}
+  dokter_bedah: {name: Dokter Bedah, category: profesi, outfit: {body: casual, color: "#2a6a6a", pants: "#2a6a6a",
+                headwear: {type: bandana, color: "#2a6a6a"}, accessories: [stethoscope, name_tag]}, signature_props: [first_aid]}
+
+  # ------------------------------------------------------------ v3. KELUARGA & USIA (proporsi berbeda, identitas RG tetap)
+  anak_laki:   {name: Anak Laki-laki, category: keluarga, outfit: {body: casual, color: "#2a5a9a", pants: "#a3202a", shoes: "#f0f0f0",
+                build: anak, accessories: [backpack], backpack_color: "#e0a020"}, signature_props: [ball]}
+  anak_perempuan: {name: Anak Perempuan, category: keluarga, outfit: {body: dress, color: "#c84a6a", trim: null,
+                headwear: {type: pigtails, color: "#111", ribbon: "#f0d050"}, build: anak}, signature_props: [balloon]}
+  anak_sd:     {name: Murid SD, category: keluarga, outfit: {body: casual, color: "#f4f2ee", pants: "#a3202a", neck: {type: tie, color: "#a3202a"},
+                build: anak, accessories: [backpack], backpack_color: "#2a4a7a"}, signature_props: [book]}
+  balita:      {name: Balita, category: keluarga, outfit: {body: casual, color: "#f0d050", pants: "#4a8ac8", build: balita}, signature_props: [balloon]}
+  remaja_pria: {name: Remaja Laki-laki (SMA), category: keluarga, outfit: {body: casual, color: "#f4f2ee", pants: "#5a6a7a",
+                neck: {type: tie, color: "#4a5a6a"}, build: remaja, accessories: [backpack]}, signature_props: [phone]}
+  remaja_putri: {name: Remaja Putri (SMA), category: keluarga, outfit: {body: casual, color: "#f4f2ee", pants: "#5a6a7a",
+                lower: {type: skirt, color: "#5a6a7a"}, headwear: {type: hijab, color: "#f4f2ee"}, build: remaja}, signature_props: [book]}
+  mahasiswi:   {name: Mahasiswi, category: keluarga, outfit: {body: casual, color: "#5a3a5a", pants: "#2a2a30",
+                headwear: {type: hijab, color: "#c8a8b8"}, accessories: [backpack], build: ramping}, signature_props: [laptop]}
+  ayah:        {name: Ayah, category: keluarga, outfit: {body: casual, color: "#3a5a4a", pattern: batik, pattern_color: "#d8c080",
+                pants: "#2a2a30", headwear: {type: peci, color: "#111"}}, signature_props: [newspaper]}
+  ibu:         {name: Ibu, category: keluarga, outfit: {body: dress, color: "#8a4a3a", trim: null, pattern: batik, pattern_color: "#e8c890",
+                headwear: {type: hijab, color: "#c8a888"}, build: ramping}, signature_props: [shopping_bag]}
+  ibu_pekerja: {name: Ibu Pekerja (Profesional), category: keluarga, outfit: {body: suit, color: "#2a2a34", neck: {type: none},
+                headwear: {type: hijab, color: "#7a6a8a"}, build: ramping}, signature_props: [laptop, phone]}
+  kakek:       {name: Kakek, category: keluarga, outfit: {body: casual, color: "#d8d0bc", pants: "#4a4a44", build: lansia,
+                lower: {type: sarung, color: "#3a4a6a", pattern: plaid, pattern_color: "#1a2a4a"}, headwear: {type: peci, color: "#111"},
+                face: {mustache: true, color: "#e8e4da"}}, signature_props: [cane]}
+  nenek:       {name: Nenek, category: keluarga, outfit: {body: dress, color: "#5a4a3a", trim: null, pattern: batik, pattern_color: "#c8a070",
+                headwear: {type: hijab, color: "#e8e4da"}, build: lansia}, signature_props: [cane]}
+  kakek_kota:  {name: Lansia (Pensiunan), category: keluarga, outfit: {body: vest, color: "#5a5a50", shirt_color: "#e8e4d8",
+                headwear: {type: hair_white, color: "#e8e4da"}, eyewear: {type: round_glasses}, build: lansia}, signature_props: [newspaper, cane]}
+
+  # ------------------------------------------------------------ v5. KELUARGA & GENERASI (busana elegan, 22-12-2026)
+  ayah_elegan: {name: Ayah (Batik Resmi), category: keluarga, outfit: {body: suit, color: "#3a2a24", sleeve: "#3a2a24", pattern: batik, pattern_color: "#d0a448",
+                shirt: "#efe6da", neck: {type: none}, pants: "#1b1a1e", shoes: "#15131a", headwear: {type: hair_short, style: rapi, color: "#6e6a68"},
+                face: {mustache: true, color: "#8a8683"}, accessories: [gold_watch]}, signature_props: [newspaper]}
+  ibu_elegan:  {name: Ibu (Batik Resmi), category: keluarga, outfit: {body: dress, color: "#6a1f2c", trim: gold, pattern: batik, pattern_color: "#e0b860",
+                headwear: {type: hijab, color: "#e2d0b2"}, face: {lashes: true, lip: "#a8283a"}, accessories: [gold_watch], build: ramping}, signature_props: [shopping_bag]}
+  genz_pria:   {name: Anak Gen Z (Pencari Kerja), category: keluarga, outfit: {body: vest, color: "#1a1a20", shirt_color: "#f0ebe0", neck: {type: tie, color: red},
+                pants: "#1f2027", shoes: "#141318", headwear: {type: hair_short, style: quiff, color: "#4a2f22"}, accessories: [gold_watch], build: ramping},
+                signature_props: [laptop, phone]}
+  genz_wanita: {name: Anak Gen Z (Pencari Kerja, Perempuan), category: keluarga, outfit: {body: suit, figure: feminine, color: "#23222a", sleeve: "#23222a", shirt: "#f0ebe0",
+                neck: {type: none}, lower: {type: skirt, color: "#23222a"}, pants: "#1c1b22", build: wanita, headwear: {type: hair_wavy, color: "#1f1614", clip: "#c9a03c", length: 26},
+                face: {lashes: true, lip: "#b0445a"}, accessories: [gold_watch]}, signature_props: [laptop]}
+  wisudawan:   {name: Wisudawan (Sarjana), category: keluarga, outfit: {body: robe, color: "#17161b", trim: gold, headwear: {type: grad_cap, color: "#1c1b20"},
+                neck: {type: scarf, color: red}, build: ramping}, signature_props: [scroll]}
+  wisudawati:  {name: Wisudawati (Magister), category: keluarga, outfit: {body: robe, color: "#3a1420", trim: gold, headwear: {type: grad_cap, color: "#2a1018"},
+                neck: {type: scarf, color: gold}, face: {lashes: true, lip: "#b0445a"}, build: wanita}, signature_props: [scroll]}
+  kepala_pabrik: {name: Kepala Pabrik (Karier dari Bawah), category: profesi, outfit: {body: suit, color: "#26324a", neck: {type: tie, color: gold}, pants: "#1c2436",
+                headwear: {type: hard_hat, color: "#f0ece2"}, face: {mustache: true, color: "#5a4a40"}, accessories: [gold_watch, name_tag]}, signature_props: [clipboard]}
+  pegawai_muda: {name: Pegawai Muda, category: profesi, outfit: {body: suit, color: "#3a4252", neck: {type: tie, color: "#8a1f2a"}, pants: "#262b36",
+                headwear: {type: hair_short, style: rapi, color: "#2c1e18", part: right}, eyewear: {type: glasses}, accessories: [name_tag]}, signature_props: [laptop]}
+
+  # ------------------------------------------------------------ v6. GAYA SINEMATIK (scripts/cinematic.py) — satu tokoh sepanjang hidup, syal merah tetap
+  hidup_kecil:  {name: Tokoh Hidup — Masa Kecil, category: keluarga, motion_energy: 0.5, outfit: {style: sinematik, garment: mantel, build: anak, coat: "#1b1a21", inner: "#25242c",
+                 trim: gold, scarf: "#a81c26", eye_scale: 1.1, body: long_coat}}
+  hidup_remaja: {name: Tokoh Hidup — Remaja, category: keluarga, motion_energy: 0.5, outfit: {style: sinematik, garment: mantel, build: remaja, coat: "#1b1a21", inner: "#2b2a33",
+                 shirt: "#e9e4d8", trim: gold, scarf: "#a81c26", eye_scale: 1.1, body: long_coat}}
+  hidup_dewasa: {name: Tokoh Hidup — Dewasa, category: keluarga, motion_energy: 0.5, outfit: {style: sinematik, garment: mantel, coat: "#19181f", inner: "#24232b", shirt: "#ece7dc",
+                 tie: "#111115", trim: gold, scarf: "#a81c26", eye_scale: 1.1, body: long_coat}}
+  hidup_tua:    {name: Tokoh Hidup — Lansia, category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: mantel, build: lansia, coat: "#26242a", inner: "#33313a", shirt: "#e4dfd4",
+                 trim: gold, scarf: "#8f1a22", beard: "#d9d6d0", hair: {type: putih, color: "#d9d6d0"}, cane: true, eye_scale: 1.1, body: long_coat}}
+  rg-main-sinematik: {name: Utama — Sang Don (Gaya Sinematik), category: utama_variasi, motion_energy: 0.45, outfit: {style: sinematik, garment: mantel, coat: "#17161b", inner: "#1e1c22", shirt: "#ece7dc",
+                 tie: "#a01622", trim: "#c22a34", lining: "#4a0f16", hat: {type: fedora, color: "#17161b", band: "#a01622"}, emblem: true, rim_light: "#ffb08a", eye_scale: 1.12, body: long_coat}}
+  sine_anak:    {name: Anak Laki-laki Tokoh (Sinematik), category: keluarga, motion_energy: 0.4, outfit: {style: sinematik, garment: jas, coat: "#1d1c22", inner: "#17161b", shirt: "#dcd8ce", tie: "#17161b", trim: "#8a7a58",
+                 hair: {type: poni, color: "#2a211c"}, eye_scale: 1.1, body: suit}}
+  sine_putri:   {name: Anak Perempuan Tokoh (Sinematik), category: keluarga, motion_energy: 0.4, outfit: {style: sinematik, garment: gaun, build: wanita, dress: "#1d1f2c", coat: "#1d1f2c", inner: "#1d1f2c", trim: "#8a7a58",
+                 hair: {type: panjang, color: "#1c1614"}, face: {lashes: true, lip: "#a8404c"}, eye_scale: 1.1, body: dress}}
+  sine_kekasih: {name: Kekasih (Sinematik), category: keluarga, motion_energy: 0.5, outfit: {style: sinematik, garment: gaun, build: wanita, dress: "#5c1420", coat: "#5c1420", inner: "#5c1420", trim: gold,
+                 hair: {type: panjang, color: "#2a1d1a"}, face: {lashes: true, lip: "#c23a48"}, eye_scale: 1.1, body: dress}}
+  sine_ibu:     {name: Ibu (Sinematik), category: keluarga, motion_energy: 0.45, outfit: {style: sinematik, garment: gaun, build: wanita, dress: "#2c2734", coat: "#2c2734", inner: "#2c2734", trim: gold,
+                 hijab: "#cdb891", face: {lashes: true, lip: "#b0445a"}, eye_scale: 1.1, body: dress}}
+  sine_ayah:    {name: Ayah (Sinematik), category: keluarga, motion_energy: 0.45, outfit: {style: sinematik, garment: jas, coat: "#2a2420", inner: "#1d1b20", shirt: "#ece7dc", tie: "#7a1a22", trim: gold,
+                 hair: {type: poni, color: "#33271f"}, eye_scale: 1.1, body: suit}}
+  sine_dokter:  {name: Dokter (Sinematik), category: profesi, motion_energy: 0.45, outfit: {style: sinematik, garment: mantel, coat: "#c9ccd2", inner: "#3b4450", shirt: "#e8ecf0", tie: "#2b4a66", trim: null, sleeve: "#c9ccd2",
+                 pants: "#262b33", gloves: "#141418", eyewear: {type: glasses}, eye_scale: 1.1, body: long_coat}}
+  sine_sahabat: {name: Sahabat yang Berkhianat (Sinematik), category: keluarga, motion_energy: 0.5, outfit: {style: sinematik, garment: jas, coat: "#1d2a33", inner: "#14171c", shirt: "#d8dcde", tie: "#20333d", trim: "#9fb0b8",
+                 eye_scale: 1.1, body: suit}}
+
+  # ------------------------------------------------------------ v7. CHICAGO 1931 (rekonstruksi; tokoh generik, bukan orang nyata)
+  c31_topi1: {name: Penonton Sidang 1 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#3a3634", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat_hand: "#cfc6b2", hat_band: "#1b191b", eye_scale: 1.1, body: suit}}
+  c31_topi2: {name: Penonton Sidang 2 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#222126", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat_hand: "#2b282a", hat_band: "#111013", eye_scale: 1.1, body: suit}}
+  c31_topi3: {name: Penonton Sidang 3 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#4a4540", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat_hand: "#a89f8e", hat_band: "#1b191b", eye_scale: 1.1, body: suit}}
+  c31_topi4: {name: Penonton Sidang 4 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#2a2c33", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat_hand: "#8b8375", hat_band: "#1b191b", eye_scale: 1.1, body: suit}}
+  c31_topi5: {name: Penonton Sidang 5 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#35302c", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat_hand: "#3a3633", hat_band: "#141214", eye_scale: 1.1, body: suit}}
+  c31_fotografer: {name: Fotografer Pers (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#4b443b", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat: {type: fedora, color: "#5a5146", band: "#2a2522"}, eye_scale: 1.1, body: suit}}
+  c31_detektif: {name: Penyelidik (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: mantel, coat: "#3b3a3c", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat: {type: fedora, color: "#3b3a3c", band: "#19181a"}, eye_scale: 1.1, body: suit}}
+  c31_jaksa: {name: Jaksa (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#2b2f38", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, eye_scale: 1.1, body: suit, hair: {type: poni, color: "#3a322b"}, eyewear: {type: round_glasses}}}
+  c31_hakim: {name: Hakim (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jubah, coat: "#141317", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, eye_scale: 1.1, body: suit, hair: {type: putih, color: "#d8d4cc"}, eyewear: {type: round_glasses}}}
+  c31_kaki: {name: Kaki Tangan (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#26252a", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, hat: {type: fedora, color: "#26252a", band: "#7a1a22"}, eye_scale: 1.1, body: suit}}
+  c31_juri1: {name: Juri 1 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#4c4641", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, eye_scale: 1.1, body: suit}}
+  c31_juri2: {name: Juri 2 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#2c2d33", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, eye_scale: 1.1, body: suit, hair: {type: putih, color: "#cfcac0"}}}
+  c31_juri3: {name: Juri 3 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#3b3531", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, eye_scale: 1.1, body: suit, eyewear: {type: round_glasses}}}
+  c31_juri4: {name: Juri 4 (1931), category: keluarga, motion_energy: 0.35, outfit: {style: sinematik, garment: jas, coat: "#565049", inner: "#1c1a1d", shirt: "#e6e0d2", tie: "#2a2528", trim: null, eye_scale: 1.1, body: suit, hair: {type: poni, color: "#4a3a2c"}}}
+
+  # ------------------------------------------------------------ v8. WARGA & PENGADILAN INDONESIA (ilustrasi; tokoh generik, tidak meniru orang nyata)
+  id_lansia:  {name: Lansia Pria (Ilustrasi), category: masyarakat, motion_energy: 0.3, outfit: {style: sinematik, garment: kemeja, build: lansia, coat: "#6b4a30", inner: "#6b4a30", motif: "#d8b06a", trim: null, pants: "#3a3630",
+               sarung: "#3d5a4c", hat: {type: peci, color: "#17171d"}, hair: {type: putih, color: "#d4d0c8"}, kumis: "#c9c5bc", keriput: true, buttons: false, eye_scale: 1.1, body: casual}}
+  id_ibu:     {name: Perempuan Paruh Baya (Ilustrasi), category: masyarakat, motion_energy: 0.35, outfit: {style: sinematik, garment: gaun, build: wanita, dress: "#2f4f7d", coat: "#2f4f7d", inner: "#2f4f7d", trim: null,
+               hijab: "#5f8a5a", keriput: true, eye_scale: 1.1, body: dress}}
+  id_pria:    {name: Pria Paruh Baya (Ilustrasi), category: masyarakat, motion_energy: 0.35, outfit: {style: sinematik, garment: kemeja, coat: "#7d8f9c", inner: "#7d8f9c", trim: null, pants: "#2f3236", buttons: false,
+               hair: {type: rapi, color: "#26211e"}, kumis: "#2b2522", eye_scale: 1.1, body: casual}}
+  id_hakim:   {name: Hakim Indonesia (Ilustrasi), category: profesi, motion_energy: 0.3, outfit: {style: sinematik, garment: jubah, coat: "#15141a", inner: "#9c1722", bef: true, shirt: "#9c1722", trim: null, eyewear: {type: glasses},
+               hair: {type: rapi, color: "#2a2422"}, eye_scale: 1.1, body: suit}}
+  id_advokat: {name: Kuasa Hukum (Ilustrasi), category: profesi, motion_energy: 0.4, outfit: {style: sinematik, garment: jubah, coat: "#17171c", inner: "#1d1d24", bef: true, shirt: "#1d1d24", trim: null,
+               hair: {type: rapi, color: "#1c1816"}, eye_scale: 1.1, body: suit}}
+  id_petugas: {name: Petugas Layanan (Ilustrasi), category: profesi, motion_energy: 0.4, outfit: {style: sinematik, garment: kemeja, coat: "#a08a5c", inner: "#a08a5c", trim: null, pants: "#5d5440", buttons: false,
+               hair: {type: rapi, color: "#231d1a"}, eye_scale: 1.1, body: uniform}}
+  id_buruh:   {name: Pekerja (Ilustrasi), category: profesi, motion_energy: 0.45, outfit: {style: sinematik, garment: kaos, coat: "#8f4a2c", inner: "#8f4a2c", trim: null, pants: "#2c3440", buttons: false,
+               hair: {type: rapi, color: "#1c1816"}, eye_scale: 1.1, body: casual}}
+  id_cucu:    {name: Cucu (Ilustrasi), category: masyarakat, motion_energy: 0.5, outfit: {style: sinematik, garment: kaos, build: anak, coat: "#c0392b", inner: "#c0392b", trim: null, pants: "#27364a", buttons: false,
+               hair: {type: rapi, color: "#1c1816"}, eye_scale: 1.2, body: casual}}
+
+  # ------------------------------------------------------------ v3. ANTAGONIS & KRIMINAL (untuk kisah nyata / edukasi waspada)
+  koruptor:    {name: Koruptor, category: kriminal, outfit: {body: suit, color: "#1a1a20", neck: {type: tie, color: "#8a6a1e"},
+                accessories: [gold_watch], build: kekar}, signature_props: [cash, money_bag]}
+  penipu_online: {name: Penipu Online, category: kriminal, outfit: {body: hoodie, color: "#2a2a30", headwear: {type: hood, color: "#2a2a30"}},
+                signature_props: [phone, credit_card]}
+  hacker:      {name: Peretas (Hacker), category: kriminal, outfit: {body: hoodie, color: "#121214", headwear: {type: hood, color: "#121214"},
+                eyewear: {type: visor}, dim_eyes: true}, signature_props: [laptop]}
+  preman:      {name: Preman, category: kriminal, outfit: {body: vest, color: "#2a2018", shirt_color: "#4a4a44", build: kekar,
+                headwear: {type: bandana, color: "#7a1a1a"}, accessories: [gold_watch]}, signature_props: [hammer]}
+  bos_mafia:   {name: Bos Mafia, category: kriminal, outfit: {body: long_coat, color: "#121214", trim: null, neck: {type: tie, color: "#7a1a1a"},
+                headwear: {type: fedora, color: "#1a1a1e", band: "#7a1a1a"}, accessories: [gold_watch]}, signature_props: [briefcase]}
+  pencuri:     {name: Pencuri, category: kriminal, outfit: {body: casual, color: "#1a1a1e", pattern: stripes, pattern_color: "#3a3a40",
+                headwear: {type: beanie, color: "#1a1a1e"}, eyewear: {type: sunglasses}, build: ramping}, signature_props: [money_bag]}
+  tahanan:     {name: Tahanan, category: kriminal, outfit: {body: casual, color: "#e07a20", pants: "#e07a20", print: "07"},
+                signature_props: [handcuffs]}
+
+
+  # ------------------------------------------------------------ MILITER SEJARAH (per peradaban/zaman/jenis pasukan)
+  # Setiap entri punya: civ (peradaban), era (rentang waktu), unit (jenis pasukan), basis (fakta) & interpretasi.
+  # Aturan: JANGAN mencampur perlengkapan lintas peradaban/zaman tanpa alasan historis.
+  # --- Eropa abad pertengahan
+  ksatria_norman: {name: Ksatria Norman, category: militer_abad_pertengahan, civ: eropa_barat_norman, era: "±1050–1200",
+                unit: kavaleri_berat,
+                basis: "Helm kerucut ber-nasal, baju rantai (hauberk) sampai lutut, perisai layang (kite) — tergambar pada Bayeux Tapestry (±1070-an).",
+                interpretasi: "Warna perisai & kain bebas (lambang heraldik baku belum umum sebelum ±1150).",
+                outfit: {body: casual, color: "#80848c", sleeve: "#80848c", pants: "#80848c", kit: hauberk, arms_kit: mail,
+                legs_kit: mail, lower: {type: kilt, color: "#7a7e86"}, headwear: {type: nasal_helm, color: "#a6aab2"},
+                shoes: "#3a2a1a", build: kekar}, signature_props: [kite_shield, longsword, spear]}
+  ksatria_templar: {name: Ksatria Templar, category: militer_abad_pertengahan, civ: ordo_templar, era: "±1150–1307",
+                unit: kavaleri_berat,
+                basis: "Mantel/surcoat putih bersalib merah (salib merah diberikan ±1147); helm silinder (great helm) umum sejak ±1220.",
+                interpretasi: "Perisai putih bersalib merah adalah penggambaran populer; panji Templar asli hitam-putih (Beauseant).",
+                outfit: {body: casual, color: "#80848c", sleeve: "#80848c", pants: "#80848c", kit: surcoat, surcoat_color: "#ece8de",
+                cross_color: "#b0141c", arms_kit: mail, legs_kit: mail, lower: {type: kilt, color: "#ece8de"},
+                headwear: {type: great_helm, color: "#b0b4bc"}, shoes: "#3a2a1a", build: kekar},
+                signature_props: [heater_templar, longsword]}
+  ksatria_zirah_lempeng: {name: Ksatria Zirah Lempeng, category: militer_abad_pertengahan, civ: eropa_barat, era: "±1420–1500",
+                unit: ksatria_berkuda_dan_berjalan,
+                basis: "Zirah lempeng penuh, helm armet ber-visor, pedang panjang dua tangan; perisai makin jarang dipakai.",
+                interpretasi: "Warna bulu helm bebas.",
+                outfit: {body: casual, color: "#9a9ea8", sleeve: "#9a9ea8", pants: "#9a9ea8", kit: plate, arms_kit: plate,
+                legs_kit: plate, headwear: {type: armet, color: "#b8bcc6", crest: "#8a141c"}, gloves: "#8a8e98",
+                shoes: "#7a7e88", build: kekar}, signature_props: [longsword, greatsword]}
+  pemanah_inggris: {name: Pemanah Busur Panjang Inggris, category: militer_abad_pertengahan, civ: inggris, era: "±1340–1450",
+                unit: pemanah,
+                basis: "Busur panjang (±1,8 m), gambeson berlapis, topi baja bertepi (kettle hat); pasukan penting di Crécy (1346) & Agincourt (1415).",
+                interpretasi: "Warna gambeson bebas.",
+                outfit: {body: casual, color: "#b8a47a", sleeve: "#b8a47a", pants: "#5a4a30", kit: gambeson, kit_color: "#c4b48c",
+                headwear: {type: kettle_hat, color: "#9a9ea6"}, shoes: "#3a2a1a"}, signature_props: [longbow]}
+  # --- Yunani kuno (bedakan Sparta vs Athena vs pasukan ringan)
+  hoplite_sparta: {name: Hoplite Sparta, category: militer_yunani_kuno, civ: sparta, era: "±480–370 SM", unit: infanteri_berat_phalanx,
+                basis: "Helm Korintus, perisai aspis, tombak dory, pedang pendek; jubah merah (phoinikis) disebut sumber kuno.",
+                interpretasi: "Lambang Λ (lambda) di perisai baru tercatat akhir abad ke-5 SM — untuk Thermopylae (480 SM) pakai aspis polos.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", kit: muscle_cuirass,
+                lower: {type: kilt, color: "#8a1a1a"}, legs_kit: greaves, cape: {color: "#9a1a1a", length: 30},
+                headwear: {type: corinthian, color: "#b4843e", crest: "#9a1a1a"}, shoes: "#4a3420", build: kekar},
+                signature_props: [aspis_lambda, dory_level, xiphos]}
+  hoplite_athena: {name: Hoplite Athena, category: militer_yunani_kuno, civ: athena, era: "±490–400 SM", unit: infanteri_berat_phalanx,
+                basis: "Linothorax (zirah linen berlapis) dengan pteruges, pelindung kaki perunggu, aspis, dory.",
+                interpretasi: "Lambang perisai hoplite Athena bersifat pribadi; burung hantu di sini pilihan artistik.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", kit: linothorax,
+                band_color: "#2a4a8a", lower: {type: kilt, color: "#e6dcc2"}, legs_kit: greaves,
+                headwear: {type: attic_helmet, color: "#b4843e", crest: "#1a1a1a"}, shoes: "#4a3420", build: kekar},
+                signature_props: [aspis_owl, dory_level]}
+  peltast_thrakia: {name: Peltast (Infanteri Ringan Thrakia), category: militer_yunani_kuno, civ: thrakia, era: "±450–300 SM",
+                unit: infanteri_ringan,
+                basis: "Perisai bulan sabit (pelte) dari anyaman, beberapa lembing, tanpa zirah berat; topi kulit rubah (alopekis).",
+                interpretasi: "Pola kain bebas.",
+                outfit: {body: casual, color: "#6a4a2a", pants: "#141416", lower: {type: kilt, color: "#6a4a2a"},
+                headwear: {type: alopekis, color: "#9a6a3a"}, shoes: "#4a3420", build: ramping}, signature_props: [pelte, javelin]}
+  # --- Eropa abad pertengahan: pemimpin & pasukan pendukung
+  raja_abad_pertengahan: {name: Raja Eropa Abad Pertengahan, category: militer_abad_pertengahan, civ: kerajaan_eropa_barat,
+                era: "±1150–1350", unit: pemimpin,
+                basis: "Raja di medan perang mengenakan baju rantai & surcoat berlambang kerajaan, mahkota di atas helm/coif.",
+                interpretasi: "Lambang & warna kerajaan generik (bukan kerajaan tertentu).",
+                outfit: {body: casual, color: "#80848c", sleeve: "#80848c", pants: "#80848c", kit: surcoat, surcoat_color: "#1c2c78",
+                arms_kit: mail, legs_kit: mail, lower: {type: kilt, color: "#1c2c78"}, cape: {color: "#7a1420", lining: "#e8e0cc"},
+                headwear: {type: crown, coif: true}, trim: gold, shoes: "#3a2a1a", build: kekar},
+                signature_props: [heater_royal, longsword]}
+  komandan_ksatria: {name: Komandan Ksatria, category: militer_abad_pertengahan, civ: eropa_barat, era: "±1220–1350",
+                unit: komandan_kavaleri,
+                basis: "Great helm, baju rantai, surcoat & perisai berlambang (heraldik) untuk dikenali di medan perang.",
+                interpretasi: "Lambang merah-emas generik.",
+                outfit: {body: casual, color: "#80848c", sleeve: "#80848c", pants: "#80848c", kit: surcoat, surcoat_color: "#8a141c",
+                arms_kit: mail, legs_kit: mail, lower: {type: kilt, color: "#8a141c"},
+                headwear: {type: great_helm, color: "#b8bcc6", trim_color: "#d4ac46"}, shoes: "#3a2a1a", build: kekar},
+                signature_props: [heater_shield, longsword, lance]}
+  pengawal_kerajaan_eropa: {name: Pengawal Kerajaan (Halberdier), category: militer_abad_pertengahan, civ: eropa_barat,
+                era: "±1400–1550", unit: pengawal,
+                basis: "Pengawal berhalberd (tombak-kapak), topi baja, gambeson/brigandine di bawah tunik berwarna kerajaan.",
+                interpretasi: "Warna tunik generik.",
+                outfit: {body: casual, color: "#1c2c78", sleeve: "#c4b48c", pants: "#2a2a30", kit: surcoat, kit_color: "#c4b48c",
+                surcoat_color: "#1c2c78", headwear: {type: kettle_hat, color: "#a6aab2"}, shoes: "#3a2a1a"},
+                signature_props: [halberd]}
+  infanteri_abad_pertengahan: {name: Infanteri Tombak Abad Pertengahan, category: militer_abad_pertengahan, civ: eropa_barat,
+                era: "±1250–1400", unit: infanteri_tombak,
+                basis: "Gambeson berlapis, topi baja bertepi, tombak & perisai heater — perlengkapan infanteri umum.",
+                interpretasi: "Warna bebas.",
+                outfit: {body: casual, color: "#a89470", sleeve: "#a89470", pants: "#4a3e2a", kit: gambeson, kit_color: "#b4a27a",
+                headwear: {type: kettle_hat, color: "#9a9ea6"}, shoes: "#3a2a1a"}, signature_props: [spear, heater_shield]}
+  # --- Yunani kuno: pemimpin & pasukan pendukung
+  raja_sparta: {name: Raja Sparta, category: militer_yunani_kuno, civ: sparta, era: "±490–370 SM", unit: pemimpin,
+                basis: "Sparta dipimpin dua raja yang juga memimpin pasukan di medan perang; perlengkapan hoplite.",
+                interpretasi: "Pembeda visual (jubah lebih panjang, jambul bertepi emas) adalah interpretasi artistik; bukan potret tokoh tertentu.",
+                extends: hoplite_sparta,
+                outfit: {cape: {color: "#9a1a1a", length: 36, lining: "#d4ac46"},
+                headwear: {type: corinthian, color: "#c8963e", crest: "#7a1010"}}, signature_props: [aspis, dory]}
+  strategos_athena: {name: Strategos (Jenderal) Athena, category: militer_yunani_kuno, civ: athena, era: "±500–400 SM",
+                unit: komandan,
+                basis: "Athena memilih 10 strategos (jenderal) tiap tahun; berzirah hoplite saat memimpin.",
+                interpretasi: "Warna jubah & jambul bebas.",
+                extends: hoplite_athena,
+                outfit: {cape: {color: "#2a4a8a", length: 28}, headwear: {type: attic_helmet, color: "#c8963e", crest: "#e8e0cc"}},
+                signature_props: [xiphos, aspis]}
+  pemanah_kreta: {name: Pemanah Kreta, category: militer_yunani_kuno, civ: kreta, era: "±500–200 SM", unit: pemanah,
+                basis: "Pemanah Kreta dikenal sebagai pasukan bayaran yang banyak dipakai negara-kota Yunani; zirah ringan.",
+                interpretasi: "Pakaian sederhana; warna bebas.",
+                outfit: {body: casual, color: "#7a5a3a", pants: "#141416", lower: {type: kilt, color: "#7a5a3a"}, belt: brown,
+                shoes: "#4a3420", build: ramping}, signature_props: [bow]}
+  kavaleri_yunani: {name: Kavaleri Yunani, category: militer_yunani_kuno, civ: athena, era: "±450–300 SM", unit: kavaleri,
+                basis: "Penunggang kuda Yunani tanpa sanggurdi, bersenjata lembing; jubah pendek (chlamys).",
+                interpretasi: "Helm tipe Attic tanpa jambul dipakai sebagai penanda; varian helm kavaleri lain (mis. Boeotia) menyusul.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", kit: linothorax,
+                band_color: "#8a1a1a", lower: {type: kilt, color: "#e6dcc2"}, cape: {color: "#8a1a1a", length: 20},
+                headwear: {type: attic_helmet, color: "#b4843e"}, shoes: "#4a3420"}, signature_props: [javelin]}
+
+  # ============================================================ GELOMBANG 2 — PERADABAN KUNO (militer)
+  # --- Romawi (masa Principatus)
+  legiuner_romawi: {name: Legiuner Romawi, category: militer_romawi, civ: romawi, era: "±10–250 M", unit: infanteri_berat,
+                basis: "Helm galea (tipe Imperial Gallic), lorica segmentata (±abad 1–3 M), scutum melengkung, gladius, pilum.",
+                interpretasi: "Warna merah scutum & motif petir/sayap mengikuti penggambaran populer; desain asli bervariasi per legiun.",
+                outfit: {body: casual, color: "#8a1a1a", sleeve: "#8a1a1a", pants: "#141416", kit: segmentata,
+                lower: {type: kilt, color: "#8a1a1a"}, headwear: {type: galea, color: "#b8bcc4"}, shoes: "#4a3420", build: kekar},
+                signature_props: [scutum, gladius, pilum]}
+  centurion_romawi: {name: Centurion Romawi, category: militer_romawi, civ: romawi, era: "±50 SM–250 M", unit: perwira,
+                basis: "Perwira pemimpin centuria; jambul helm melintang (transverse) & pelindung kaki menjadi pembeda pangkat.",
+                interpretasi: "Zirah sisik/rantai keperakan; jubah merah.",
+                outfit: {body: casual, color: "#8a1a1a", sleeve: "#8a1a1a", pants: "#141416", kit: scale, kit_color: "#a8a8b0",
+                lower: {type: kilt, color: "#8a1a1a"}, legs_kit: greaves, greaves_color: "#b8bcc4", cape: {color: "#9a1a1a", length: 26},
+                headwear: {type: galea, color: "#c8ccd4", crest: "#d8d0c0", transverse: true}, shoes: "#4a3420", build: kekar},
+                signature_props: [gladius, scutum]}
+  # --- Persia Akhemeniyah
+  pengawal_persia: {name: Pengawal Persia (relief Susa), category: militer_persia, civ: persia_akhemeniyah, era: "±520–330 SM",
+                unit: pengawal_kerajaan,
+                basis: "Relief bata glasir istana Darius I di Susa (±510 SM): jubah bermotif, pita kepala, tombak berujung bulat, busur & tabung panah.",
+                interpretasi: "Penyebutan 'pasukan Abadi' (Immortals) untuk figur ini adalah dugaan (British Museum: 'perhaps').",
+                outfit: {body: robe, color: "#c8a24a", trim: "#2a4a8a", headwear: {type: persian_fillet, color: "#e8e0cc"},
+                face: {beard: short, color: "#1a1612"}, shoes: "#c8a24a"}, signature_props: [persian_spear, bow]}
+  sparabara_persia: {name: Sparabara (Pembawa Perisai Persia), category: militer_persia, civ: persia_akhemeniyah, era: "±550–330 SM",
+                unit: infanteri_garis_depan,
+                basis: "Infanteri garis depan dengan perisai anyaman besar (spara) & tombak pendek, melindungi barisan pemanah di belakang.",
+                interpretasi: "Warna pakaian bebas.",
+                outfit: {body: robe, color: "#6a4a7a", trim: null, headwear: {type: persian_fillet, color: "#d8c8a0"},
+                face: {beard: short, color: "#1a1612"}, shoes: "#4a3420"}, signature_props: [spara, persian_spear]}
+  # --- Mesir Kerajaan Baru
+  prajurit_mesir_baru: {name: Prajurit Mesir Kerajaan Baru, category: militer_mesir, civ: mesir_kerajaan_baru, era: "±1550–1070 SM",
+                unit: infanteri,
+                basis: "Kilt linen, perisai tinggi berpuncak bulat dari kulit, pedang sabit khopesh (perunggu).",
+                interpretasi: "Kain penutup kepala polos; banyak prajurit juga digambarkan tanpa penutup kepala.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", lower: {type: kilt, color: "#ece4cc"},
+                headwear: {type: egypt_headcloth, color: "#e8e0c8"}, belt: gold, shoes: "#4a3420"},
+                signature_props: [khopesh, egypt_shield]}
+  pemanah_mesir: {name: Pemanah Mesir Kerajaan Baru, category: militer_mesir, civ: mesir_kerajaan_baru, era: "±1550–1070 SM",
+                unit: pemanah,
+                basis: "Pemanah bersenjata busur komposit, berpakaian kilt; juga bertugas di atas kereta perang.",
+                interpretasi: "Kereta perang menyusul di pustaka kendaraan.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", lower: {type: kilt, color: "#ece4cc"},
+                headwear: {type: headband, color: "#2a4a8a"}, shoes: "#4a3420", build: ramping}, signature_props: [bow]}
+  # --- Asyur Baru
+  prajurit_asyur: {name: Prajurit Tombak Asyur, category: militer_asyur, civ: asyur_baru, era: "±900–612 SM", unit: infanteri,
+                basis: "Relief istana Asyur: helm kerucut runcing, zirah sisik, perisai bulat, tombak; janggut panjang terawat.",
+                interpretasi: "Warna kain bebas.",
+                outfit: {body: casual, color: "#7a2a1a", sleeve: "#7a2a1a", pants: "#3a2a1a", kit: scale, kit_color: "#a07a40",
+                lower: {type: kilt, color: "#7a2a1a"}, headwear: {type: conical_helm, color: "#a6a8ae"},
+                face: {beard: long, color: "#141210"}, shoes: "#4a3420", build: kekar},
+                signature_props: [spear, round_shield_assyria]}
+  pemanah_asyur: {name: Pemanah Asyur, category: militer_asyur, civ: asyur_baru, era: "±900–612 SM", unit: pemanah,
+                basis: "Pemanah berhelm kerucut & berzirah sisik, sering dilindungi pembawa perisai besar.",
+                interpretasi: "—",
+                outfit: {body: casual, color: "#2a3a6a", sleeve: "#2a3a6a", pants: "#3a2a1a", kit: scale, kit_color: "#a07a40",
+                lower: {type: kilt, color: "#2a3a6a"}, headwear: {type: conical_helm, color: "#a6a8ae"},
+                face: {beard: long, color: "#141210"}, shoes: "#4a3420"}, signature_props: [bow]}
+  # --- Makedonia
+  phalangite_makedonia: {name: Phalangite Makedonia, category: militer_makedonia, civ: makedonia, era: "±359–300 SM",
+                unit: infanteri_pike,
+                basis: "Reformasi Philip II: sarissa (tombak ±5–6 m) dipegang dua tangan, perisai kecil tergantung di bahu, helm tipe Phrygia/Thrakia.",
+                interpretasi: "Motif bintang pada perisai adalah pilihan artistik.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", kit: linothorax, band_color: "#8a1a1a",
+                lower: {type: kilt, color: "#c8a24a"}, legs_kit: greaves, headwear: {type: phrygian_helm, color: "#b4843e"},
+                shoes: "#4a3420", build: kekar}, signature_props: [sarissa, small_round_shield]}
+  hetairoi_makedonia: {name: Kavaleri Pendamping (Hetairoi) Makedonia, category: militer_makedonia, civ: makedonia, era: "±359–300 SM",
+                unit: kavaleri_berat,
+                basis: "Kavaleri elite Makedonia: tombak kavaleri (xyston), kuiras, helm; tanpa sanggurdi.",
+                interpretasi: "Helm Attic dipakai sementara; helm Boeotia menyusul.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", kit: muscle_cuirass,
+                lower: {type: kilt, color: "#e6dcc2"}, cape: {color: "#c8a24a", length: 22},
+                headwear: {type: attic_helmet, color: "#b4843e", crest: "#e8e0cc"}, shoes: "#4a3420"}, signature_props: [lance, xiphos]}
+  # --- Viking
+  prajurit_viking: {name: Prajurit Viking, category: militer_viking, civ: skandinavia_viking, era: "±793–1066", unit: infanteri,
+                basis: "Perisai kayu bundar ber-umbo besi, tombak, helm besi bulat (Gjermundbu, abad ke-10). Helm bertanduk TIDAK historis.",
+                interpretasi: "Pola cat perisai bebas.",
+                outfit: {body: casual, color: "#5a4a3a", sleeve: "#5a4a3a", pants: "#3a3228", belt: brown,
+                headwear: {type: spectacle_helm, color: "#8e9098"}, face: {beard: short, color: "#b8743a"}, shoes: "#3a2a1a",
+                build: kekar}, signature_props: [viking_shield, spear]}
+  jarl_viking: {name: Jarl (Pemimpin) Viking, category: militer_viking, civ: skandinavia_viking, era: "±900–1066", unit: pemimpin,
+                basis: "Pemimpin kaya mampu memiliki baju rantai, pedang, & helm; kapak bergagang panjang populer akhir masa Viking.",
+                interpretasi: "Warna jubah bebas.",
+                outfit: {body: casual, color: "#80848c", sleeve: "#80848c", pants: "#3a3228", kit: hauberk, arms_kit: mail,
+                lower: {type: kilt, color: "#7a7e86"}, cape: {color: "#2a3a5a", length: 26},
+                headwear: {type: spectacle_helm, color: "#9a9ca4"}, face: {beard: long, color: "#c8843a"}, shoes: "#3a2a1a",
+                build: kekar}, signature_props: [dane_axe, longsword, viking_shield]}
+  # --- Mongol
+  pemanah_berkuda_mongol: {name: Pemanah Berkuda Mongol, category: militer_mongol, civ: kekaisaran_mongol, era: "±1206–1368",
+                unit: kavaleri_ringan_pemanah,
+                basis: "Busur komposit (tanduk, kayu, urat), zirah lamelar di atas mantel tebal (deel), helm kulit/besi sesuai kekayaan.",
+                interpretasi: "Warna deel bebas; perlengkapan tidak seragam di seluruh kekaisaran.",
+                outfit: {body: robe, color: "#2a4a6a", trim: "#c8a24a", kit: lamellar, kit_color: "#5a4632",
+                headwear: {type: mongol_helm, color: "#8e8c88", aventail: "#5a4632"}, shoes: "#3a2a1a"}, signature_props: [bow]}
+  komandan_mongol: {name: Komandan Mongol, category: militer_mongol, civ: kekaisaran_mongol, era: "±1206–1368", unit: komandan,
+                basis: "Perwira berzirah lamelar besi lebih lengkap, helm berpucuk dengan hiasan bulu.",
+                interpretasi: "Warna hiasan bebas.",
+                outfit: {body: robe, color: "#6a1a1a", trim: "#c8a24a", kit: lamellar, kit_color: "#3a3a40",
+                headwear: {type: mongol_helm, color: "#a6a6aa", aventail: "#3a3a40", crest: "#9a1a1a"}, shoes: "#3a2a1a",
+                face: {beard: short, color: "#141210"}}, signature_props: [bow, spear]}
+  # --- Tiongkok, Dinasti Qin (Tentara Terakota)
+  pemanah_qin: {name: Pemanah Busur Silang Qin, category: militer_tiongkok_kuno, civ: dinasti_qin, era: "±221–206 SM",
+                unit: pemanah_busur_silang,
+                basis: "Tentara Terakota: busur silang perunggu, rambut sanggul miring di puncak kepala, zirah lempeng kecil berpaku.",
+                interpretasi: "Warna asli patung sudah memudar; warna kain di sini rekonstruksi.",
+                outfit: {body: casual, color: "#3a5a4a", sleeve: "#3a5a4a", pants: "#2a2a30", kit: lamellar, kit_color: "#3a3028",
+                lower: {type: kilt, color: "#3a5a4a"}, headwear: {type: topknot, color: "#8a1a1a"},
+                face: {mustache: true, color: "#141210"}, shoes: "#3a2a1a"}, signature_props: [crossbow]}
+  infanteri_qin: {name: Infanteri Qin (Ji), category: militer_tiongkok_kuno, civ: dinasti_qin, era: "±221–206 SM", unit: infanteri,
+                basis: "Infanteri membawa ji (halberd: mata tombak + bilah kapak-belati ge) atau tombak.",
+                interpretasi: "Warna kain rekonstruksi.",
+                outfit: {body: casual, color: "#6a3a5a", sleeve: "#6a3a5a", pants: "#2a2a30", kit: lamellar, kit_color: "#3a3028",
+                lower: {type: kilt, color: "#6a3a5a"}, headwear: {type: topknot, color: "#2a4a8a"}, shoes: "#3a2a1a"},
+                signature_props: [ji]}
+  # --- India, Kekaisaran Maurya
+  pemanah_maurya: {name: Pemanah Maurya, category: militer_india_kuno, civ: maurya, era: "±322–185 SM", unit: pemanah,
+                basis: "Arrian: busur setinggi pemanah, ditopang di tanah & ditekan kaki kiri saat menarik; banyak infanteri tanpa zirah.",
+                interpretasi: "Ikat kepala & kain dhoti putih adalah rekonstruksi umum.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", lower: {type: sarung, color: "#ece6d4"},
+                headwear: {type: turban, color: "#ece6d4"}, accessories: [sash], sash_color: "#c8a24a", shoes: "#141416"},
+                signature_props: [bamboo_bow]}
+  infanteri_maurya: {name: Infanteri Pedang Maurya, category: militer_india_kuno, civ: maurya, era: "±322–185 SM", unit: infanteri,
+                basis: "Arrian: perisai kulit sapi mentah dipegang tangan kiri, pedang berbilah lebar.",
+                interpretasi: "Sebagian sumber modern menyebut jaket katun berlapis; di sini tanpa zirah.",
+                outfit: {body: casual, color: "#141416", sleeve: "#141416", pants: "#141416", lower: {type: sarung, color: "#d8b46a"},
+                headwear: {type: turban, color: "#8a1a1a"}, accessories: [sash], sash_color: "#ece6d4", shoes: "#141416", build: kekar},
+                signature_props: [longsword, oxhide_shield]}
+  # --- Nusantara
+  bhayangkara_majapahit: {name: Bhayangkara Majapahit (rekonstruksi), category: militer_nusantara, civ: majapahit, era: "±1293–1527",
+                unit: pengawal_kerajaan,
+                basis: "Istilah 'waju rante' (pakaian rantai besi) tercatat di istana Majapahit (1295); keris sebagai senjata pendamping.",
+                interpretasi: "Bukti fisik Majapahit terbatas: bentuk tameng, kain, & hiasan kepala adalah REKONSTRUKSI dari relief & catatan.",
+                outfit: {body: casual, color: "#80848c", sleeve: "#141416", pants: "#141416", kit: hauberk,
+                lower: {type: sarung, color: "#5a2a14", pattern: batik, pattern_color: "#c8a24a"},
+                headwear: {type: headband, color: "#c8a24a"}, belt: gold, shoes: "#141416"}, signature_props: [spear, tameng, keris]}
+  prajurit_mataram: {name: Prajurit Mataram Islam (rekonstruksi), category: militer_nusantara, civ: mataram_islam, era: "±1600–1700",
+                unit: infanteri_tombak,
+                basis: "Tombak & keris adalah senjata utama prajurit Jawa; Mataram menyerang Batavia (1628–1629).",
+                interpretasi: "Busana (blangkon, kain) direkonstruksi dari tradisi Jawa; seragam pasukan tidak terdokumentasi rinci.",
+                outfit: {body: casual, color: "#2a2a30", sleeve: "#2a2a30", pants: "#141416",
+                lower: {type: sarung, color: "#4a3018", pattern: batik, pattern_color: "#d8c08a"},
+                headwear: {type: blangkon, color: "#4a3018", motif: "#c8a24a"}, belt: brown, shoes: "#141416"},
+                signature_props: [spear, keris]}

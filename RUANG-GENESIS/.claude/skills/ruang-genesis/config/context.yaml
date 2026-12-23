@@ -1,0 +1,107 @@
+# RUANG GENESIS — kecerdasan kontekstual untuk scripts/auto_project.py
+# Kata kunci (huruf kecil, cocok sebagai awal kata: "kantor" juga mengenai "kantornya") yang muncul di NASKAH
+# menentukan lingkungan, waktu/cuaca, dan pemeran tiap adegan. Bila tidak ada yang cocok -> lingkungan genre.
+# Tambah kata kunci di sini tanpa menyentuh kode. Lingkungan religi tetap dibatasi pada daftar genre-nya.
+
+env_keywords:
+  strategy_room: [strategi, rencana besar, markas, peta dunia, taktik]
+  elite_library: [perpustakaan, buku, membaca, ilmu, belajar sendiri, pengetahuan]
+  city_rooftop: [atap gedung, rooftop, ambisi, kota di bawah, gedung tinggi]
+  mountain_peak: [puncak, gunung, mendaki, pendakian, tebing]
+  trading_room: [saham, trader, trading, grafik, bursa, kripto]
+  media_room: [berita, televisi, media, wartawan, siaran, propaganda]
+  ceo_office: [direktur, ceo, eksekutif, kantor pusat, perusahaan besar]
+  product_studio: [produk, peluncuran, kemasan, iklan]
+  street_night_rain: [jalanan, jalan raya, trotoar, ruko, pinggir jalan]
+  parliament: [parlemen, dpr, dewan, sidang paripurna, undang-undang, pemilu]
+  ancient_ruins: [reruntuhan, kuil kuno, peradaban kuno, pilar]
+  desert_pyramids: [piramida, firaun, mesir kuno, gurun]
+  sacred_courtyard: [masjid, serambi, kubah, azan]
+  village_ricefield: [sawah, desa, petani, kampung halaman, panen]
+  battlefield_ruins: [medan perang, reruntuhan kota, bom, ledakan, puing]
+  psych_lab: [otak, pikiran bawah sadar, psikolog, eksperimen psikologi, kognitif]
+  space_planet: [planet, bulan, antariksa, astronot, galaksi, alam semesta]
+  misty_forest: [hutan, kabut, tersesat, pepohonan]
+  lecture_hall: [kuliah, dosen, mahasiswa, kampus, seminar]
+  hospital_ward: [rumah sakit, dokter, perawat, pasien, sakit keras, operasi, infus]
+  courtroom: [pengadilan, hakim, jaksa, terdakwa, vonis, sidang]
+  office_open: [kantor, karyawan, pegawai, rekan kerja, atasan, lembur]
+  warung_kopi: [warung, kopi, ngopi, nongkrong]
+  pasar_tradisional: [pasar, pedagang, berdagang, harga cabai, sembako]
+  home_living: [ruang tamu, keluarga besar, televisi rumah]
+  candi_nusantara: [candi, borobudur, prambanan, stupa]
+  pendopo_jawa: [pendopo, keraton, gamelan, raja jawa, mataram]
+  colosseum: [romawi, gladiator, kaisar roma, colosseum]
+  throne_hall: [singgasana, raja, ratu, istana, takhta, kerajaan]
+  harbour_old: [pelabuhan, kapal, pelaut, dermaga, berlayar, kolonial, voc]
+  server_room: [server, peretas, hacker, data center, siber]
+  prison_cell: [penjara, sel, dipenjara, narapidana, jeruji]
+  podcast_studio: [podcast, wawancara, mikrofon, konten kreator]
+  factory_floor: [pabrik, buruh, mesin, produksi massal, industri]
+  meeting_room: [rapat, ruang rapat, meeting, dewan direksi, direksi, pemegang saham, negosiasi bisnis, presentasi]
+  shipyard: [galangan, galangan kapal, kapal baru, kapal tanker, dok kapal, industri maritim, perkapalan]
+  construction_site: [konstruksi, proyek bangunan, kontraktor, pembangunan gedung, kuli bangunan, mandor, infrastruktur]
+  beach_sunset: [pantai, laut, ombak, senja di pantai]
+  don_study: [ruang kerja, meja kerja, catur, bidak]
+  elite_lounge: [lounge, bar, negosiasi, kesepakatan, pesta elite]
+  interrogation_room: [interogasi, diinterogasi, introgasi, tersangka, pengakuan]
+  war_room: [bunker, komando, jenderal, operasi militer]
+  bank_vault: [brankas, bank, emas batangan, harta, kekayaan tersimpan]
+  detective_office: [detektif, investigasi, penyelidikan, petunjuk, kasus]
+  science_lab: [laboratorium, ilmuwan, kimia, penemuan, eksperimen]
+  observatory: [teleskop, bintang, langit malam, observatorium, astronomi]
+  islamic_library: [manuskrip, ulama, kitab, baitul hikmah]
+  desert_night_camp: [kafilah, padang pasir, unta, api unggun]
+  greek_stoa: [filsuf, socrates, plato, aristoteles, stoik, stoa, athena]
+  castle_hall: [kastil, ksatria, bangsawan eropa, perjamuan]
+  japan_dojo: [dojo, samurai, bela diri, pedang jepang, jepang]
+  classroom: [sekolah, guru, murid, kelas, ujian, siswa]
+  kampung_gang: [gang, tetangga, permukiman, rumah petak]
+  startup_garage: [startup, rintisan, garasi, aplikasi, pendiri]
+  castle_siege: [pengepungan, benteng, tembok kastil]
+  greek_pass: [thermopylae, sparta, phalanx, leonidas]
+  mongol_steppe: [mongol, jenghis, stepa, padang rumput]
+  viking_fjord: [viking, fjord, skandinavia]
+  persian_palace: [persia, persepolis, darius, xerxes]
+  qin_wall: [tembok besar, dinasti qin, tiongkok kuno]
+  india_stupa: [maurya, ashoka, india kuno]
+  kamar_tidur: [kamar tidur, ranjang, tidur, terbangun, tengah malam sendirian]
+  dapur_makan: [dapur, memasak, sarapan, makan malam, meja makan]
+  ruang_keluarga: [ruang keluarga, sofa, rumah kami, di rumah]
+  teras_rumah: [teras, pulang ke rumah, depan rumah, pintu rumah]
+  kafe_kencan: [kafe, kencan, makan berdua, pertemuan pertama]
+  taman_kota: [taman, jalan-jalan, bangku taman, berjalan bersama]
+
+keyword_senses:              # kata bermakna ganda: makna dipilih dari domain SELURUH naskah, bukan kalimat saja
+  pasar:                     # "Pasar selalu menghukum..." dalam kisah saham = pasar modal, bukan pasar tradisional
+    - {env: trading_room, when: [saham, investor, trader, bursa, investasi, kripto, pasar modal, reksa dana, obligasi, portofolio]}
+
+variant_keywords:            # -> shot.env_variant (plate per variasi dirender sekali lalu di-cache)
+  waktu:
+    pagi: [pagi, subuh, fajar, matahari terbit]
+    siang: [siang, terik]
+    sore: [sore, senja, petang, matahari terbenam]
+    malam: [malam, larut]
+    dini_hari: [dini hari, tengah malam, jam tiga pagi]
+  cuaca:
+    hujan: [hujan, gerimis]
+    badai: [badai, petir, guntur]
+    mendung: [mendung, kelabu, awan gelap]
+
+partner_keywords: [istri, suami, pasangan, kekasih, pacar, tunangan, pernikahan, rumah tangga, perempuan itu,
+                   wanita itu, ia mencintai, cintanya, berdua, laras]
+
+partner_outfit:               # varian kostum Laras menurut lingkungan (desain tetap, hanya busana)
+  rg-partner-rumah: [kamar_tidur, dapur_makan, ruang_keluarga, teras_rumah, home_living]
+  rg-partner-kerja: [office_open, ceo_office, startup_garage, trading_room, media_room, hospital_ward]
+  rg-partner-formal: [elite_lounge, kafe_kencan, throne_hall, castle_hall]
+
+narrator_outfit:              # varian resmi Sang Don per genre (references/character-bible.md)
+  rg-main-cloak: [world_history, warfare_history, civilization, islamic_history]
+  rg-main-scientist: [science]
+
+# Perlindungan brand: Laras (pasangan resmi Sang Don) TIDAK diperankan sebagai tokoh yang berselingkuh/berkhianat.
+# Bila naskah memuat kata ini, pasangan otomatis memakai tokoh generik.
+partner_sensitive_keywords: [selingkuh, berselingkuh, perselingkuhan, mengkhianati, dikhianati, pengkhianatan,
+                             orang ketiga, pelakor, affair]
+partner_neutral: wanita_modern
