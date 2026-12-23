@@ -7,3 +7,4 @@
 
 Untuk render ulang: salin isi folder ini ke `projects/lima-beban/`, jalankan `build_v2.py`, lalu `render.py`.
 `voice.wav` (versi olahan: EQ + jeda) dibuat oleh `buat_voice_wav.py` dari `voice-bambang.mp3`; jalankan sebelum `build_v2.py`.
+- `buat_musik.py` — musik asli (sintesis, bebas lisensi) untuk versi bermusik; memakai `timeline.json`, `voice.wav`, dan `mix.wav` hasil render.

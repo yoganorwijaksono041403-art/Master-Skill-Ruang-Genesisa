@@ -1,0 +1,1966 @@
+{
+  "provider": "file",
+  "keep_timing": true,
+  "sample_rate": 48000,
+  "total_duration": 107.756,
+  "segments": [
+    {
+      "id": "s01",
+      "start": 0.66,
+      "end": 4.161,
+      "duration": 3.501,
+      "text": "Lima beban... yang Allah tidak pernah memintamu pikul!",
+      "meaning": "Lima batu berlabel jatuh satu per satu ke pundak tokoh",
+      "beat": "hook",
+      "words": [
+        {
+          "word": "Lima",
+          "start": 0.66,
+          "end": 0.94
+        },
+        {
+          "word": "beban...",
+          "start": 0.94,
+          "end": 1.407
+        },
+        {
+          "word": "yang",
+          "start": 1.765,
+          "end": 2.02
+        },
+        {
+          "word": "Allah",
+          "start": 2.02,
+          "end": 2.368
+        },
+        {
+          "word": "tidak",
+          "start": 2.523,
+          "end": 2.9
+        },
+        {
+          "word": "pernah",
+          "start": 2.9,
+          "end": 3.14
+        },
+        {
+          "word": "memintamu",
+          "start": 3.14,
+          "end": 3.7
+        },
+        {
+          "word": "pikul!",
+          "start": 3.7,
+          "end": 4.161
+        }
+      ],
+      "prosody": {
+        "duration": 3.501,
+        "syl_per_sec": 6.54,
+        "words_per_sec": 2.29,
+        "loudness_db": -17.36,
+        "pitch_hz": 225.4,
+        "pitch_range_st": 9.54,
+        "end_slope_st": -2.28,
+        "internal_pauses": 2,
+        "tempo": "sedang",
+        "intensity": "kuat",
+        "intonation": "turun",
+        "arousal": 0.902,
+        "pause_after": 0.793,
+        "mood": "tegas",
+        "energy_factor": 1.253
+      }
+    },
+    {
+      "id": "s02",
+      "start": 4.954,
+      "end": 6.987,
+      "duration": 2.033,
+      "text": "Pernah nggak, kamu merasa lelah...",
+      "meaning": "Tokoh letih di kamarnya",
+      "beat": "konteks",
+      "words": [
+        {
+          "word": "Pernah",
+          "start": 4.954,
+          "end": 5.281
+        },
+        {
+          "word": "nggak,",
+          "start": 5.281,
+          "end": 5.454
+        },
+        {
+          "word": "kamu",
+          "start": 5.93,
+          "end": 6.161
+        },
+        {
+          "word": "merasa",
+          "start": 6.161,
+          "end": 6.561
+        },
+        {
+          "word": "lelah...",
+          "start": 6.561,
+          "end": 6.987
+        }
+      ],
+      "prosody": {
+        "duration": 2.033,
+        "syl_per_sec": 6.49,
+        "words_per_sec": 2.46,
+        "loudness_db": -22.6,
+        "pitch_hz": 123.1,
+        "pitch_range_st": 9.31,
+        "end_slope_st": -3.49,
+        "internal_pauses": 1,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.206,
+        "pause_after": 0.554,
+        "mood": "netral",
+        "energy_factor": 0.942
+      }
+    },
+    {
+      "id": "s03",
+      "start": 7.541,
+      "end": 9.654,
+      "duration": 2.113,
+      "text": "padahal tidak sedang melakukan apa-apa?",
+      "meaning": "Hanya duduk; jam berdetak",
+      "beat": "konteks",
+      "words": [
+        {
+          "word": "padahal",
+          "start": 7.541,
+          "end": 8.321
+        },
+        {
+          "word": "tidak",
+          "start": 8.321,
+          "end": 8.561
+        },
+        {
+          "word": "sedang",
+          "start": 8.561,
+          "end": 8.761
+        },
+        {
+          "word": "melakukan",
+          "start": 8.761,
+          "end": 9.201
+        },
+        {
+          "word": "apa-apa?",
+          "start": 9.201,
+          "end": 9.654
+        }
+      ],
+      "prosody": {
+        "duration": 2.113,
+        "syl_per_sec": 7.73,
+        "words_per_sec": 2.37,
+        "loudness_db": -23.83,
+        "pitch_hz": 131.7,
+        "pitch_range_st": 5.5,
+        "end_slope_st": 0.85,
+        "internal_pauses": 1,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "hidup",
+        "arousal": -0.111,
+        "pause_after": 0.911,
+        "mood": "netral",
+        "energy_factor": 0.969
+      }
+    },
+    {
+      "id": "s04",
+      "start": 10.565,
+      "end": 11.312,
+      "duration": 0.747,
+      "text": "Tubuhmu diam.",
+      "meaning": "Diam total",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Tubuhmu",
+          "start": 10.565,
+          "end": 11.021
+        },
+        {
+          "word": "diam.",
+          "start": 11.021,
+          "end": 11.312
+        }
+      ],
+      "prosody": {
+        "duration": 0.747,
+        "syl_per_sec": 5.56,
+        "words_per_sec": 2.68,
+        "loudness_db": -19.98,
+        "pitch_hz": 153.1,
+        "pitch_range_st": 6.58,
+        "end_slope_st": -2.93,
+        "internal_pauses": 0,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.062,
+        "pause_after": 0.528,
+        "mood": "netral",
+        "energy_factor": 0.983
+      }
+    },
+    {
+      "id": "s05",
+      "start": 11.84,
+      "end": 13.405,
+      "duration": 1.565,
+      "text": "Tapi pikiranmu terus berperang.",
+      "meaning": "Badai pikiran meledak di sekitar kepala",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 11.84,
+          "end": 12.061
+        },
+        {
+          "word": "pikiranmu",
+          "start": 12.061,
+          "end": 12.701
+        },
+        {
+          "word": "terus",
+          "start": 12.701,
+          "end": 13.021
+        },
+        {
+          "word": "berperang.",
+          "start": 13.021,
+          "end": 13.405
+        }
+      ],
+      "prosody": {
+        "duration": 1.565,
+        "syl_per_sec": 8.53,
+        "words_per_sec": 2.56,
+        "loudness_db": -20.35,
+        "pitch_hz": 200.0,
+        "pitch_range_st": 9.59,
+        "end_slope_st": -4.04,
+        "internal_pauses": 0,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.924,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.259
+      }
+    },
+    {
+      "id": "s06",
+      "start": 14.185,
+      "end": 16.671,
+      "duration": 2.486,
+      "text": "Pertama. Kecemasan tentang hari esok.",
+      "meaning": "Batu HARI ESOK menyala",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Pertama.",
+          "start": 14.185,
+          "end": 14.683
+        },
+        {
+          "word": "Kecemasan",
+          "start": 15.083,
+          "end": 15.684
+        },
+        {
+          "word": "tentang",
+          "start": 15.684,
+          "end": 16.004
+        },
+        {
+          "word": "hari",
+          "start": 16.004,
+          "end": 16.324
+        },
+        {
+          "word": "esok.",
+          "start": 16.324,
+          "end": 16.671
+        }
+      ],
+      "prosody": {
+        "duration": 2.486,
+        "syl_per_sec": 6.99,
+        "words_per_sec": 2.01,
+        "loudness_db": -20.53,
+        "pitch_hz": 207.8,
+        "pitch_range_st": 8.75,
+        "end_slope_st": -1.33,
+        "internal_pauses": 1,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "hidup",
+        "arousal": 0.788,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.221
+      }
+    },
+    {
+      "id": "s07",
+      "start": 17.451,
+      "end": 20.765,
+      "duration": 3.314,
+      "text": "Takut gagal. Takut kehilangan. Takut masa depan.",
+      "meaning": "Tiga ketakutan muncul saat disebut",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Takut",
+          "start": 17.451,
+          "end": 17.75
+        },
+        {
+          "word": "gagal.",
+          "start": 17.75,
+          "end": 18.152
+        },
+        {
+          "word": "Takut",
+          "start": 18.538,
+          "end": 18.87
+        },
+        {
+          "word": "kehilangan.",
+          "start": 18.87,
+          "end": 19.44
+        },
+        {
+          "word": "Takut",
+          "start": 19.817,
+          "end": 20.23
+        },
+        {
+          "word": "masa",
+          "start": 20.23,
+          "end": 20.47
+        },
+        {
+          "word": "depan.",
+          "start": 20.47,
+          "end": 20.765
+        }
+      ],
+      "prosody": {
+        "duration": 3.314,
+        "syl_per_sec": 7.14,
+        "words_per_sec": 2.11,
+        "loudness_db": -20.69,
+        "pitch_hz": 208.5,
+        "pitch_range_st": 13.08,
+        "end_slope_st": -5.47,
+        "internal_pauses": 2,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.895,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.251
+      }
+    },
+    {
+      "id": "s08",
+      "start": 21.545,
+      "end": 23.138,
+      "duration": 1.593,
+      "text": "Padahal Allah mengingatkan:",
+      "meaning": "Mushaf terbuka di bawah langit bintang",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "Padahal",
+          "start": 21.545,
+          "end": 22.16
+        },
+        {
+          "word": "Allah",
+          "start": 22.16,
+          "end": 22.48
+        },
+        {
+          "word": "mengingatkan:",
+          "start": 22.48,
+          "end": 23.138
+        }
+      ],
+      "prosody": {
+        "duration": 1.593,
+        "syl_per_sec": 6.34,
+        "words_per_sec": 1.88,
+        "loudness_db": -22.16,
+        "pitch_hz": 121.7,
+        "pitch_range_st": 5.36,
+        "end_slope_st": -2.75,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.495,
+        "pause_after": 0.563,
+        "mood": "khidmat",
+        "energy_factor": 0.861
+      }
+    },
+    {
+      "id": "s09",
+      "start": 23.701,
+      "end": 27.549,
+      "duration": 3.848,
+      "text": "tidak ada seorang pun yang tahu pasti apa yang akan dikerjakannya besok.",
+      "meaning": "Jalan berkabut; kalender esok hanya tanda tanya",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "tidak",
+          "start": 23.701,
+          "end": 24.0
+        },
+        {
+          "word": "ada",
+          "start": 24.0,
+          "end": 24.16
+        },
+        {
+          "word": "seorang",
+          "start": 24.16,
+          "end": 24.64
+        },
+        {
+          "word": "pun",
+          "start": 24.64,
+          "end": 24.84
+        },
+        {
+          "word": "yang",
+          "start": 24.84,
+          "end": 25.04
+        },
+        {
+          "word": "tahu",
+          "start": 25.04,
+          "end": 25.28
+        },
+        {
+          "word": "pasti",
+          "start": 25.28,
+          "end": 25.92
+        },
+        {
+          "word": "apa",
+          "start": 25.92,
+          "end": 26.24
+        },
+        {
+          "word": "yang",
+          "start": 26.24,
+          "end": 26.4
+        },
+        {
+          "word": "akan",
+          "start": 26.4,
+          "end": 26.64
+        },
+        {
+          "word": "dikerjakannya",
+          "start": 26.64,
+          "end": 27.2
+        },
+        {
+          "word": "besok.",
+          "start": 27.2,
+          "end": 27.549
+        }
+      ],
+      "prosody": {
+        "duration": 3.848,
+        "syl_per_sec": 7.52,
+        "words_per_sec": 3.12,
+        "loudness_db": -22.39,
+        "pitch_hz": 136.8,
+        "pitch_range_st": 8.1,
+        "end_slope_st": -5.29,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.251,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 1.07
+      }
+    },
+    {
+      "id": "s10",
+      "start": 28.329,
+      "end": 30.884,
+      "duration": 2.555,
+      "text": "Kedua. Dosa yang sudah kamu tobati.",
+      "meaning": "Batu pertama jatuh; DOSA LALU menyala",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Kedua.",
+          "start": 28.329,
+          "end": 28.804
+        },
+        {
+          "word": "Dosa",
+          "start": 29.166,
+          "end": 29.667
+        },
+        {
+          "word": "yang",
+          "start": 29.667,
+          "end": 29.907
+        },
+        {
+          "word": "sudah",
+          "start": 29.907,
+          "end": 30.227
+        },
+        {
+          "word": "kamu",
+          "start": 30.227,
+          "end": 30.427
+        },
+        {
+          "word": "tobati.",
+          "start": 30.427,
+          "end": 30.884
+        }
+      ],
+      "prosody": {
+        "duration": 2.555,
+        "syl_per_sec": 5.94,
+        "words_per_sec": 2.35,
+        "loudness_db": -20.44,
+        "pitch_hz": 200.0,
+        "pitch_range_st": 12.04,
+        "end_slope_st": -8.75,
+        "internal_pauses": 1,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.721,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.202
+      }
+    },
+    {
+      "id": "s11",
+      "start": 31.664,
+      "end": 32.621,
+      "duration": 0.957,
+      "text": "Kamu sudah berhenti.",
+      "meaning": "Tokoh berhenti melangkah di gang gelap",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Kamu",
+          "start": 31.664,
+          "end": 31.925
+        },
+        {
+          "word": "sudah",
+          "start": 31.925,
+          "end": 32.165
+        },
+        {
+          "word": "berhenti.",
+          "start": 32.165,
+          "end": 32.621
+        }
+      ],
+      "prosody": {
+        "duration": 0.957,
+        "syl_per_sec": 7.78,
+        "words_per_sec": 3.13,
+        "loudness_db": -22.8,
+        "pitch_hz": 109.2,
+        "pitch_range_st": 3.7,
+        "end_slope_st": -0.42,
+        "internal_pauses": 0,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "datar",
+        "arousal": -0.415,
+        "pause_after": 0.572,
+        "mood": "netral",
+        "energy_factor": 0.884
+      }
+    },
+    {
+      "id": "s12",
+      "start": 33.193,
+      "end": 35.217,
+      "duration": 2.024,
+      "text": "Tapi masih terus menghukum dirimu sendiri.",
+      "meaning": "Mengurung diri dalam penjara rasa bersalah",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 33.193,
+          "end": 33.445
+        },
+        {
+          "word": "masih",
+          "start": 33.445,
+          "end": 33.765
+        },
+        {
+          "word": "terus",
+          "start": 33.765,
+          "end": 34.045
+        },
+        {
+          "word": "menghukum",
+          "start": 34.045,
+          "end": 34.485
+        },
+        {
+          "word": "dirimu",
+          "start": 34.485,
+          "end": 34.885
+        },
+        {
+          "word": "sendiri.",
+          "start": 34.885,
+          "end": 35.217
+        }
+      ],
+      "prosody": {
+        "duration": 2.024,
+        "syl_per_sec": 8.15,
+        "words_per_sec": 2.96,
+        "loudness_db": -23.06,
+        "pitch_hz": 121.1,
+        "pitch_range_st": 8.78,
+        "end_slope_st": -4.78,
+        "internal_pauses": 0,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.233,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 1.065
+      }
+    },
+    {
+      "id": "s13",
+      "start": 35.997,
+      "end": 38.591,
+      "duration": 2.594,
+      "text": "Padahal Allah menerima tobat hamba-hamba-Nya,",
+      "meaning": "Tokoh menengadahkan tangan, cahaya turun",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "Padahal",
+          "start": 35.997,
+          "end": 36.662
+        },
+        {
+          "word": "Allah",
+          "start": 36.662,
+          "end": 37.022
+        },
+        {
+          "word": "menerima",
+          "start": 37.022,
+          "end": 37.542
+        },
+        {
+          "word": "tobat",
+          "start": 37.542,
+          "end": 37.942
+        },
+        {
+          "word": "hamba-hamba-Nya,",
+          "start": 37.942,
+          "end": 38.591
+        }
+      ],
+      "prosody": {
+        "duration": 2.594,
+        "syl_per_sec": 6.61,
+        "words_per_sec": 1.93,
+        "loudness_db": -22.23,
+        "pitch_hz": 129.0,
+        "pitch_range_st": 5.67,
+        "end_slope_st": -4.07,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.321,
+        "pause_after": 0.345,
+        "mood": "netral",
+        "energy_factor": 0.91
+      }
+    },
+    {
+      "id": "s14",
+      "start": 38.936,
+      "end": 40.794,
+      "duration": 1.858,
+      "text": "dan memaafkan kesalahan-kesalahan.",
+      "meaning": "Belenggu putus di langit terbuka",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "dan",
+          "start": 38.936,
+          "end": 39.169
+        },
+        {
+          "word": "memaafkan",
+          "start": 39.169,
+          "end": 39.782
+        },
+        {
+          "word": "kesalahan-kesalahan.",
+          "start": 39.782,
+          "end": 40.794
+        }
+      ],
+      "prosody": {
+        "duration": 1.858,
+        "syl_per_sec": 6.78,
+        "words_per_sec": 1.61,
+        "loudness_db": -23.72,
+        "pitch_hz": 116.7,
+        "pitch_range_st": 6.68,
+        "end_slope_st": -5.33,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.494,
+        "pause_after": 0.78,
+        "mood": "khidmat",
+        "energy_factor": 0.862
+      }
+    },
+    {
+      "id": "s15",
+      "start": 41.574,
+      "end": 44.675,
+      "duration": 3.101,
+      "text": "Ketiga. Segala sesuatu di luar kemampuanmu.",
+      "meaning": "DOSA LALU jatuh; DI LUAR KUASA menyala",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Ketiga.",
+          "start": 41.574,
+          "end": 42.108
+        },
+        {
+          "word": "Segala",
+          "start": 42.445,
+          "end": 42.961
+        },
+        {
+          "word": "sesuatu",
+          "start": 42.961,
+          "end": 43.521
+        },
+        {
+          "word": "di",
+          "start": 43.521,
+          "end": 43.681
+        },
+        {
+          "word": "luar",
+          "start": 43.681,
+          "end": 44.001
+        },
+        {
+          "word": "kemampuanmu.",
+          "start": 44.001,
+          "end": 44.675
+        }
+      ],
+      "prosody": {
+        "duration": 3.101,
+        "syl_per_sec": 5.84,
+        "words_per_sec": 1.93,
+        "loudness_db": -21.05,
+        "pitch_hz": 177.8,
+        "pitch_range_st": 11.0,
+        "end_slope_st": -6.4,
+        "internal_pauses": 1,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.477,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.134
+      }
+    },
+    {
+      "id": "s16",
+      "start": 45.455,
+      "end": 47.578,
+      "duration": 2.123,
+      "text": "Tidak semua orang harus kamu selamatkan.",
+      "meaning": "Semua orang menuntut; tokoh memberi batas",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Tidak",
+          "start": 45.455,
+          "end": 45.799
+        },
+        {
+          "word": "semua",
+          "start": 45.799,
+          "end": 46.119
+        },
+        {
+          "word": "orang",
+          "start": 46.119,
+          "end": 46.439
+        },
+        {
+          "word": "harus",
+          "start": 46.439,
+          "end": 46.839
+        },
+        {
+          "word": "kamu",
+          "start": 46.839,
+          "end": 47.039
+        },
+        {
+          "word": "selamatkan.",
+          "start": 47.039,
+          "end": 47.578
+        }
+      ],
+      "prosody": {
+        "duration": 2.123,
+        "syl_per_sec": 7.04,
+        "words_per_sec": 2.83,
+        "loudness_db": -21.76,
+        "pitch_hz": 165.8,
+        "pitch_range_st": 12.96,
+        "end_slope_st": -6.99,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.708,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.198
+      }
+    },
+    {
+      "id": "s17",
+      "start": 48.358,
+      "end": 52.518,
+      "duration": 4.16,
+      "text": "Allah tidak membebani seseorang, melainkan sesuai dengan kesanggupannya.",
+      "meaning": "Timbangan beban menjadi seimbang",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "Allah",
+          "start": 48.358,
+          "end": 48.784
+        },
+        {
+          "word": "tidak",
+          "start": 48.784,
+          "end": 49.024
+        },
+        {
+          "word": "membebani",
+          "start": 49.024,
+          "end": 49.544
+        },
+        {
+          "word": "seseorang,",
+          "start": 49.544,
+          "end": 50.133
+        },
+        {
+          "word": "melainkan",
+          "start": 50.51,
+          "end": 51.024
+        },
+        {
+          "word": "sesuai",
+          "start": 51.024,
+          "end": 51.584
+        },
+        {
+          "word": "dengan",
+          "start": 51.584,
+          "end": 51.824
+        },
+        {
+          "word": "kesanggupannya.",
+          "start": 51.824,
+          "end": 52.518
+        }
+      ],
+      "prosody": {
+        "duration": 4.16,
+        "syl_per_sec": 6.2,
+        "words_per_sec": 1.92,
+        "loudness_db": -23.09,
+        "pitch_hz": 130.1,
+        "pitch_range_st": 6.86,
+        "end_slope_st": -3.5,
+        "internal_pauses": 1,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.434,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 0.879
+      }
+    },
+    {
+      "id": "s18",
+      "start": 53.298,
+      "end": 55.528,
+      "duration": 2.23,
+      "text": "Keempat. Dan ini yang paling berat...",
+      "meaning": "DI LUAR KUASA jatuh; HATI ORANG menyala",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Keempat.",
+          "start": 53.298,
+          "end": 53.865
+        },
+        {
+          "word": "Dan",
+          "start": 54.312,
+          "end": 54.623
+        },
+        {
+          "word": "ini",
+          "start": 54.623,
+          "end": 54.943
+        },
+        {
+          "word": "yang",
+          "start": 54.943,
+          "end": 55.103
+        },
+        {
+          "word": "paling",
+          "start": 55.103,
+          "end": 55.343
+        },
+        {
+          "word": "berat...",
+          "start": 55.343,
+          "end": 55.528
+        }
+      ],
+      "prosody": {
+        "duration": 2.23,
+        "syl_per_sec": 6.8,
+        "words_per_sec": 2.69,
+        "loudness_db": -21.46,
+        "pitch_hz": 116.8,
+        "pitch_range_st": 17.24,
+        "end_slope_st": -3.97,
+        "internal_pauses": 1,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.514,
+        "pause_after": 0.619,
+        "mood": "bersemangat",
+        "energy_factor": 1.144
+      }
+    },
+    {
+      "id": "s19",
+      "start": 56.147,
+      "end": 58.134,
+      "duration": 1.987,
+      "text": "mengubah hati orang yang kamu cintai.",
+      "meaning": "Membujuk pasangan yang berpaling",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "mengubah",
+          "start": 56.147,
+          "end": 56.623
+        },
+        {
+          "word": "hati",
+          "start": 56.623,
+          "end": 56.943
+        },
+        {
+          "word": "orang",
+          "start": 56.943,
+          "end": 57.263
+        },
+        {
+          "word": "yang",
+          "start": 57.263,
+          "end": 57.423
+        },
+        {
+          "word": "kamu",
+          "start": 57.423,
+          "end": 57.663
+        },
+        {
+          "word": "cintai.",
+          "start": 57.663,
+          "end": 58.134
+        }
+      ],
+      "prosody": {
+        "duration": 1.987,
+        "syl_per_sec": 6.56,
+        "words_per_sec": 3.02,
+        "loudness_db": -23.36,
+        "pitch_hz": 118.4,
+        "pitch_range_st": 3.78,
+        "end_slope_st": -1.88,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "datar",
+        "arousal": -0.653,
+        "pause_after": 0.78,
+        "mood": "khidmat",
+        "energy_factor": 0.817
+      }
+    },
+    {
+      "id": "s20",
+      "start": 58.914,
+      "end": 60.683,
+      "duration": 1.769,
+      "text": "Semakin keras kamu memaksanya,",
+      "meaning": "Memaksa; pasangan makin menjauh",
+      "beat": "klimaks",
+      "words": [
+        {
+          "word": "Semakin",
+          "start": 58.914,
+          "end": 59.376
+        },
+        {
+          "word": "keras",
+          "start": 59.376,
+          "end": 59.776
+        },
+        {
+          "word": "kamu",
+          "start": 59.776,
+          "end": 60.016
+        },
+        {
+          "word": "memaksanya,",
+          "start": 60.016,
+          "end": 60.683
+        }
+      ],
+      "prosody": {
+        "duration": 1.769,
+        "syl_per_sec": 6.59,
+        "words_per_sec": 2.26,
+        "loudness_db": -21.21,
+        "pitch_hz": 174.4,
+        "pitch_range_st": 6.92,
+        "end_slope_st": -2.59,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.381,
+        "pause_after": 0.306,
+        "mood": "netral",
+        "energy_factor": 1.107
+      }
+    },
+    {
+      "id": "s21",
+      "start": 60.989,
+      "end": 62.574,
+      "duration": 1.585,
+      "text": "semakin dalam kamu terluka.",
+      "meaning": "Ditinggal sendiri, hati retak",
+      "beat": "klimaks",
+      "words": [
+        {
+          "word": "semakin",
+          "start": 60.989,
+          "end": 61.456
+        },
+        {
+          "word": "dalam",
+          "start": 61.456,
+          "end": 61.856
+        },
+        {
+          "word": "kamu",
+          "start": 61.856,
+          "end": 62.096
+        },
+        {
+          "word": "terluka.",
+          "start": 62.096,
+          "end": 62.574
+        }
+      ],
+      "prosody": {
+        "duration": 1.585,
+        "syl_per_sec": 6.85,
+        "words_per_sec": 2.52,
+        "loudness_db": -20.78,
+        "pitch_hz": 168.5,
+        "pitch_range_st": 9.49,
+        "end_slope_st": -7.44,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.595,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.166
+      }
+    },
+    {
+      "id": "s22",
+      "start": 63.354,
+      "end": 65.972,
+      "duration": 2.618,
+      "text": "Bahkan kepada Rasulullah, Allah berfirman:",
+      "meaning": "Simbolis: gurun malam & mushaf, tanpa figur",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "Bahkan",
+          "start": 63.354,
+          "end": 63.823
+        },
+        {
+          "word": "kepada",
+          "start": 63.823,
+          "end": 64.143
+        },
+        {
+          "word": "Rasulullah,",
+          "start": 64.143,
+          "end": 64.797
+        },
+        {
+          "word": "Allah",
+          "start": 65.074,
+          "end": 65.423
+        },
+        {
+          "word": "berfirman:",
+          "start": 65.423,
+          "end": 65.972
+        }
+      ],
+      "prosody": {
+        "duration": 2.618,
+        "syl_per_sec": 6.17,
+        "words_per_sec": 1.91,
+        "loudness_db": -22.59,
+        "pitch_hz": 132.2,
+        "pitch_range_st": 5.29,
+        "end_slope_st": -3.38,
+        "internal_pauses": 1,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.472,
+        "pause_after": 0.78,
+        "mood": "khidmat",
+        "energy_factor": 0.868
+      }
+    },
+    {
+      "id": "s23",
+      "start": 66.752,
+      "end": 70.178,
+      "duration": 3.426,
+      "text": "engkau tidak dapat memberi petunjuk kepada orang yang engkau kasihi,",
+      "meaning": "Simbolis: hutan berkabut tanpa arah, tanpa figur",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "engkau",
+          "start": 66.752,
+          "end": 67.142
+        },
+        {
+          "word": "tidak",
+          "start": 67.142,
+          "end": 67.422
+        },
+        {
+          "word": "dapat",
+          "start": 67.422,
+          "end": 67.822
+        },
+        {
+          "word": "memberi",
+          "start": 67.822,
+          "end": 68.142
+        },
+        {
+          "word": "petunjuk",
+          "start": 68.142,
+          "end": 68.582
+        },
+        {
+          "word": "kepada",
+          "start": 68.582,
+          "end": 68.982
+        },
+        {
+          "word": "orang",
+          "start": 68.982,
+          "end": 69.302
+        },
+        {
+          "word": "yang",
+          "start": 69.302,
+          "end": 69.462
+        },
+        {
+          "word": "engkau",
+          "start": 69.462,
+          "end": 69.702
+        },
+        {
+          "word": "kasihi,",
+          "start": 69.702,
+          "end": 70.178
+        }
+      ],
+      "prosody": {
+        "duration": 3.426,
+        "syl_per_sec": 7.69,
+        "words_per_sec": 2.92,
+        "loudness_db": -22.67,
+        "pitch_hz": 129.3,
+        "pitch_range_st": 4.73,
+        "end_slope_st": -2.62,
+        "internal_pauses": 0,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.083,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 0.977
+      }
+    },
+    {
+      "id": "s24",
+      "start": 70.958,
+      "end": 74.469,
+      "duration": 3.511,
+      "text": "tetapi Allah memberi petunjuk kepada orang yang Dia kehendaki.",
+      "meaning": "Simbolis: jalan terang menuju matahari, tanpa figur",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "tetapi",
+          "start": 70.958,
+          "end": 71.393
+        },
+        {
+          "word": "Allah",
+          "start": 71.393,
+          "end": 71.793
+        },
+        {
+          "word": "memberi",
+          "start": 71.793,
+          "end": 72.153
+        },
+        {
+          "word": "petunjuk",
+          "start": 72.153,
+          "end": 72.593
+        },
+        {
+          "word": "kepada",
+          "start": 72.593,
+          "end": 72.993
+        },
+        {
+          "word": "orang",
+          "start": 72.993,
+          "end": 73.393
+        },
+        {
+          "word": "yang",
+          "start": 73.393,
+          "end": 73.553
+        },
+        {
+          "word": "Dia",
+          "start": 73.553,
+          "end": 73.873
+        },
+        {
+          "word": "kehendaki.",
+          "start": 73.873,
+          "end": 74.469
+        }
+      ],
+      "prosody": {
+        "duration": 3.511,
+        "syl_per_sec": 7.38,
+        "words_per_sec": 2.56,
+        "loudness_db": -22.03,
+        "pitch_hz": 150.9,
+        "pitch_range_st": 9.16,
+        "end_slope_st": -5.44,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.465,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.13
+      }
+    },
+    {
+      "id": "s25",
+      "start": 75.249,
+      "end": 78.182,
+      "duration": 2.933,
+      "text": "Lalu mengapa kamu merasa harus mengendalikan hati manusia?",
+      "meaning": "Narator memegang tali kendali",
+      "beat": "klimaks",
+      "words": [
+        {
+          "word": "Lalu",
+          "start": 75.249,
+          "end": 75.479
+        },
+        {
+          "word": "mengapa",
+          "start": 75.479,
+          "end": 75.959
+        },
+        {
+          "word": "kamu",
+          "start": 75.959,
+          "end": 76.159
+        },
+        {
+          "word": "merasa",
+          "start": 76.159,
+          "end": 76.559
+        },
+        {
+          "word": "harus",
+          "start": 76.559,
+          "end": 76.879
+        },
+        {
+          "word": "mengendalikan",
+          "start": 76.879,
+          "end": 77.439
+        },
+        {
+          "word": "hati",
+          "start": 77.439,
+          "end": 77.679
+        },
+        {
+          "word": "manusia?",
+          "start": 77.679,
+          "end": 78.182
+        }
+      ],
+      "prosody": {
+        "duration": 2.933,
+        "syl_per_sec": 7.83,
+        "words_per_sec": 2.73,
+        "loudness_db": -20.61,
+        "pitch_hz": 195.1,
+        "pitch_range_st": 8.85,
+        "end_slope_st": -2.01,
+        "internal_pauses": 0,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.847,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.237
+      }
+    },
+    {
+      "id": "s26",
+      "start": 78.962,
+      "end": 81.207,
+      "duration": 2.245,
+      "text": "Kelima. Hasil dari perjuanganmu.",
+      "meaning": "HATI ORANG jatuh; HASIL menyala",
+      "beat": "konflik",
+      "words": [
+        {
+          "word": "Kelima.",
+          "start": 78.962,
+          "end": 79.445
+        },
+        {
+          "word": "Hasil",
+          "start": 79.795,
+          "end": 80.298
+        },
+        {
+          "word": "dari",
+          "start": 80.298,
+          "end": 80.538
+        },
+        {
+          "word": "perjuanganmu.",
+          "start": 80.538,
+          "end": 81.207
+        }
+      ],
+      "prosody": {
+        "duration": 2.245,
+        "syl_per_sec": 6.25,
+        "words_per_sec": 1.78,
+        "loudness_db": -20.81,
+        "pitch_hz": 155.3,
+        "pitch_range_st": 13.69,
+        "end_slope_st": -6.42,
+        "internal_pauses": 1,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.583,
+        "pause_after": 0.78,
+        "mood": "bersemangat",
+        "energy_factor": 1.163
+      }
+    },
+    {
+      "id": "s27",
+      "start": 81.987,
+      "end": 83.083,
+      "duration": 1.096,
+      "text": "Kamu sudah berusaha.",
+      "meaning": "Lembur mengetik",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Kamu",
+          "start": 81.987,
+          "end": 82.257
+        },
+        {
+          "word": "sudah",
+          "start": 82.257,
+          "end": 82.537
+        },
+        {
+          "word": "berusaha.",
+          "start": 82.537,
+          "end": 83.083
+        }
+      ],
+      "prosody": {
+        "duration": 1.096,
+        "syl_per_sec": 7.48,
+        "words_per_sec": 2.74,
+        "loudness_db": -23.67,
+        "pitch_hz": 113.3,
+        "pitch_range_st": 4.61,
+        "end_slope_st": -1.84,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "hidup",
+        "arousal": -0.47,
+        "pause_after": 0.421,
+        "mood": "tenang",
+        "energy_factor": 0.868
+      }
+    },
+    {
+      "id": "s28",
+      "start": 83.504,
+      "end": 84.368,
+      "duration": 0.864,
+      "text": "Sudah berdoa.",
+      "meaning": "Menengadahkan tangan di kamar",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Sudah",
+          "start": 83.504,
+          "end": 83.897
+        },
+        {
+          "word": "berdoa.",
+          "start": 83.897,
+          "end": 84.368
+        }
+      ],
+      "prosody": {
+        "duration": 0.864,
+        "syl_per_sec": 5.0,
+        "words_per_sec": 2.31,
+        "loudness_db": -22.38,
+        "pitch_hz": 136.8,
+        "pitch_range_st": 5.66,
+        "end_slope_st": -0.03,
+        "internal_pauses": 0,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "hidup",
+        "arousal": -0.665,
+        "pause_after": 0.503,
+        "mood": "tenang",
+        "energy_factor": 0.814
+      }
+    },
+    {
+      "id": "s29",
+      "start": 84.871,
+      "end": 86.484,
+      "duration": 1.613,
+      "text": "Tapi hasilnya belum juga datang.",
+      "meaning": "Menunggu; pasir waktu habis",
+      "beat": "eskalasi",
+      "words": [
+        {
+          "word": "Tapi",
+          "start": 84.871,
+          "end": 85.257
+        },
+        {
+          "word": "hasilnya",
+          "start": 85.257,
+          "end": 85.577
+        },
+        {
+          "word": "belum",
+          "start": 85.577,
+          "end": 85.817
+        },
+        {
+          "word": "juga",
+          "start": 85.817,
+          "end": 86.137
+        },
+        {
+          "word": "datang.",
+          "start": 86.137,
+          "end": 86.484
+        }
+      ],
+      "prosody": {
+        "duration": 1.613,
+        "syl_per_sec": 7.38,
+        "words_per_sec": 3.1,
+        "loudness_db": -22.44,
+        "pitch_hz": 142.9,
+        "pitch_range_st": 8.63,
+        "end_slope_st": -4.14,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.309,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 1.087
+      }
+    },
+    {
+      "id": "s30",
+      "start": 87.264,
+      "end": 88.208,
+      "duration": 0.944,
+      "text": "Allah berfirman:",
+      "meaning": "Mushaf saat fajar",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "Allah",
+          "start": 87.264,
+          "end": 87.707
+        },
+        {
+          "word": "berfirman:",
+          "start": 87.707,
+          "end": 88.208
+        }
+      ],
+      "prosody": {
+        "duration": 0.944,
+        "syl_per_sec": 5.43,
+        "words_per_sec": 2.12,
+        "loudness_db": -22.7,
+        "pitch_hz": 125.0,
+        "pitch_range_st": 6.19,
+        "end_slope_st": -4.65,
+        "internal_pauses": 0,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.667,
+        "pause_after": 0.473,
+        "mood": "khidmat",
+        "energy_factor": 0.813
+      }
+    },
+    {
+      "id": "s31",
+      "start": 88.681,
+      "end": 90.572,
+      "duration": 1.891,
+      "text": "apabila engkau telah membulatkan tekad,",
+      "meaning": "Tokoh mengepalkan tekad",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "apabila",
+          "start": 88.681,
+          "end": 89.187
+        },
+        {
+          "word": "engkau",
+          "start": 89.187,
+          "end": 89.507
+        },
+        {
+          "word": "telah",
+          "start": 89.507,
+          "end": 89.72
+        },
+        {
+          "word": "membulatkan",
+          "start": 89.72,
+          "end": 90.307
+        },
+        {
+          "word": "tekad,",
+          "start": 90.307,
+          "end": 90.572
+        }
+      ],
+      "prosody": {
+        "duration": 1.891,
+        "syl_per_sec": 8.48,
+        "words_per_sec": 2.64,
+        "loudness_db": -21.66,
+        "pitch_hz": 128.0,
+        "pitch_range_st": 4.05,
+        "end_slope_st": -1.77,
+        "internal_pauses": 0,
+        "tempo": "cepat",
+        "intensity": "normal",
+        "intonation": "datar",
+        "arousal": 0.231,
+        "pause_after": 0.452,
+        "mood": "netral",
+        "energy_factor": 1.065
+      }
+    },
+    {
+      "id": "s32",
+      "start": 91.024,
+      "end": 92.867,
+      "duration": 1.843,
+      "text": "maka bertawakallah kepada Allah.",
+      "meaning": "Danau tenang, matahari terbit",
+      "beat": "bukti",
+      "words": [
+        {
+          "word": "maka",
+          "start": 91.024,
+          "end": 91.387
+        },
+        {
+          "word": "bertawakallah",
+          "start": 91.387,
+          "end": 92.147
+        },
+        {
+          "word": "kepada",
+          "start": 92.147,
+          "end": 92.587
+        },
+        {
+          "word": "Allah.",
+          "start": 92.587,
+          "end": 92.867
+        }
+      ],
+      "prosody": {
+        "duration": 1.843,
+        "syl_per_sec": 7.36,
+        "words_per_sec": 2.17,
+        "loudness_db": -23.17,
+        "pitch_hz": 134.5,
+        "pitch_range_st": 8.5,
+        "end_slope_st": -5.67,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.112,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 1.031
+      }
+    },
+    {
+      "id": "s33",
+      "start": 93.647,
+      "end": 95.362,
+      "duration": 1.715,
+      "text": "Kamu bukan terlalu lemah.",
+      "meaning": "Batu terakhir jatuh; tokoh tegak",
+      "beat": "pembalikan",
+      "words": [
+        {
+          "word": "Kamu",
+          "start": 93.647,
+          "end": 94.168
+        },
+        {
+          "word": "bukan",
+          "start": 94.168,
+          "end": 94.648
+        },
+        {
+          "word": "terlalu",
+          "start": 94.648,
+          "end": 95.088
+        },
+        {
+          "word": "lemah.",
+          "start": 95.088,
+          "end": 95.362
+        }
+      ],
+      "prosody": {
+        "duration": 1.715,
+        "syl_per_sec": 5.73,
+        "words_per_sec": 2.33,
+        "loudness_db": -22.16,
+        "pitch_hz": 119.4,
+        "pitch_range_st": 5.76,
+        "end_slope_st": -3.97,
+        "internal_pauses": 0,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.637,
+        "pause_after": 0.78,
+        "mood": "khidmat",
+        "energy_factor": 0.822
+      }
+    },
+    {
+      "id": "s34",
+      "start": 96.142,
+      "end": 99.402,
+      "duration": 3.26,
+      "text": "Kamu hanya terlalu lama memikul yang bukan tanggung jawabmu.",
+      "meaning": "Menatap lima batu yang tergeletak",
+      "beat": "pelajaran",
+      "words": [
+        {
+          "word": "Kamu",
+          "start": 96.142,
+          "end": 96.423
+        },
+        {
+          "word": "hanya",
+          "start": 96.423,
+          "end": 96.663
+        },
+        {
+          "word": "terlalu",
+          "start": 96.663,
+          "end": 97.063
+        },
+        {
+          "word": "lama",
+          "start": 97.063,
+          "end": 97.503
+        },
+        {
+          "word": "memikul",
+          "start": 97.503,
+          "end": 98.023
+        },
+        {
+          "word": "yang",
+          "start": 98.023,
+          "end": 98.303
+        },
+        {
+          "word": "bukan",
+          "start": 98.303,
+          "end": 98.663
+        },
+        {
+          "word": "tanggung",
+          "start": 98.663,
+          "end": 98.983
+        },
+        {
+          "word": "jawabmu.",
+          "start": 98.983,
+          "end": 99.402
+        }
+      ],
+      "prosody": {
+        "duration": 3.26,
+        "syl_per_sec": 6.83,
+        "words_per_sec": 2.76,
+        "loudness_db": -21.23,
+        "pitch_hz": 142.9,
+        "pitch_range_st": 7.66,
+        "end_slope_st": -3.5,
+        "internal_pauses": 0,
+        "tempo": "sedang",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.193,
+        "pause_after": 0.78,
+        "mood": "netral",
+        "energy_factor": 1.054
+      }
+    },
+    {
+      "id": "s35",
+      "start": 100.182,
+      "end": 101.38,
+      "duration": 1.198,
+      "text": "Perjuangkan bagianmu.",
+      "meaning": "Melangkah ringan di pagi hari",
+      "beat": "penutup",
+      "words": [
+        {
+          "word": "Perjuangkan",
+          "start": 100.182,
+          "end": 100.914
+        },
+        {
+          "word": "bagianmu.",
+          "start": 100.914,
+          "end": 101.38
+        }
+      ],
+      "prosody": {
+        "duration": 1.198,
+        "syl_per_sec": 5.17,
+        "words_per_sec": 1.67,
+        "loudness_db": -20.77,
+        "pitch_hz": 148.2,
+        "pitch_range_st": 11.57,
+        "end_slope_st": -9.2,
+        "internal_pauses": 0,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": 0.051,
+        "pause_after": 0.563,
+        "mood": "netral",
+        "energy_factor": 1.014
+      }
+    },
+    {
+      "id": "s36",
+      "start": 101.943,
+      "end": 104.656,
+      "duration": 2.713,
+      "text": "Sisanya... serahkan kepada Allah.",
+      "meaning": "Lengan terbuka menghadap fajar",
+      "beat": "penutup",
+      "words": [
+        {
+          "word": "Sisanya...",
+          "start": 101.943,
+          "end": 102.65
+        },
+        {
+          "word": "serahkan",
+          "start": 103.245,
+          "end": 103.954
+        },
+        {
+          "word": "kepada",
+          "start": 103.954,
+          "end": 104.274
+        },
+        {
+          "word": "Allah.",
+          "start": 104.274,
+          "end": 104.656
+        }
+      ],
+      "prosody": {
+        "duration": 2.713,
+        "syl_per_sec": 5.45,
+        "words_per_sec": 1.47,
+        "loudness_db": -24.52,
+        "pitch_hz": 110.3,
+        "pitch_range_st": 6.44,
+        "end_slope_st": -3.03,
+        "internal_pauses": 1,
+        "tempo": "lambat",
+        "intensity": "normal",
+        "intonation": "turun",
+        "arousal": -0.836,
+        "pause_after": 0.0,
+        "mood": "khidmat",
+        "energy_factor": 0.766
+      }
+    }
+  ]
+}
