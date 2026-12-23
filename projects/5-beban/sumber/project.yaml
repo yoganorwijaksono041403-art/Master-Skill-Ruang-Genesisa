@@ -1,0 +1,1154 @@
+project:
+  id: lima-beban
+  title: 5 Beban yang Allah Tidak Pernah Memintamu Pikul
+  title_card: false
+  format: vertical
+  genre: motivation
+  voice:
+    provider: file
+    file: voice.wav
+    words_file: words.json
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+  motion:
+    energy: 0.45
+research:
+  verified: true
+  claims:
+  - claim: QS. Luqman 31:34
+    type: fakta
+    sources:
+    - Al-Qur'an Luqman 31:34; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+  - claim: QS. Asy-Syura 42:25
+    type: fakta
+    sources:
+    - Al-Qur'an Asy-Syura 42:25; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+  - claim: QS. Al-Baqarah 2:286
+    type: fakta
+    sources:
+    - Al-Qur'an Al-Baqarah 2:286; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+  - claim: QS. Al-Qashash 28:56
+    type: fakta
+    sources:
+    - Al-Qur'an Al-Qashash 28:56; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+  - claim: QS. Ali 'Imran 3:159
+    type: fakta
+    sources:
+    - Al-Qur'an Ali 'Imran 3:159; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+segments:
+- id: s01
+  beat: hook
+  text: Lima beban... yang Allah tidak pernah memintamu pikul!
+  meaning: Lima batu berlabel jatuh satu per satu ke pundak tokoh
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: pikul_beban
+      expression: kaget_berat
+      stage: center
+      gestures: none
+      scale: 2.2
+      dy: 1.25
+      burden:
+        stack:
+        - HARI ESOK
+        - DOSA LALU
+        - DI LUAR KUASA
+        - HATI ORANG
+        - HASIL
+        fall_in:
+        - 0.42
+        - 0.66
+        - 0.9
+        - 1.14
+        - 1.38
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: LIMA BEBAN YANG ALLAH TIDAK PERNAH MEMINTAMU PIKUL
+      emphasis:
+      - LIMA
+      - BEBAN
+      - TIDAK
+      - PERNAH
+      at_word: Lima
+      position: top
+      max_lines: 3
+      size: 0.074
+    sfx:
+    - type: impact
+      gain: 0.8
+      at_word: tidak
+    env_variant:
+      waktu: malam
+      cuaca: badai
+- id: s02
+  beat: konteks
+  text: Pernah nggak, kamu merasa lelah...
+  meaning: Tokoh letih di kamarnya
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: exhausted
+      expression: lelah
+      stage: center
+      gestures: none
+      at_word: merasa
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: dip
+    env_variant:
+      waktu: malam
+- id: s03
+  beat: konteks
+  text: padahal tidak sedang melakukan apa-apa?
+  meaning: Hanya duduk; jam berdetak
+  shot:
+    env: kamar_tidur
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: duduk
+      expression: lelah
+      stage: center
+      gestures: none
+      scale: 1.25
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    sfx:
+    - type: clock
+      gain: 0.9
+      at: 0.2
+    - type: clock
+      gain: 0.9
+      at: 1.2
+    env_variant:
+      waktu: malam
+- id: s04
+  beat: konflik
+  text: Tubuhmu diam.
+  meaning: Diam total
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: diam
+      expression: lelah
+      stage: center
+      gestures: none
+    camera:
+      move: drift
+      amount: 0.03
+    transition: cut
+    ambience: none
+    env_variant:
+      waktu: malam
+- id: s05
+  beat: konflik
+  text: Tapi pikiranmu terus berperang.
+  meaning: Badai pikiran meledak di sekitar kepala
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: cover_ears
+      expression: cemas
+      stage: center
+      gestures: none
+      expression_to: panik
+      change_word: berperang
+    camera:
+      move: push_in
+      amount: 0.1
+      handheld: 1.4
+    transition: cut
+    light:
+      type: flicker
+      strength: 0.3
+    overlay:
+    - type: storm
+      at_word: Tapi
+      peak_word: berperang
+      x: 0.5
+      y: 0.29
+      r: 0.25
+      words:
+      - TAGIHAN?
+      - GAGAL?
+      - MASA LALU
+      - BESOK?
+      - KERJAAN
+      - SALAHKU?
+    sfx:
+    - type: riser
+      gain: 0.6
+      at: 0
+    - type: heartbeat
+      gain: 0.9
+      at_word: pikiranmu
+    - type: impact
+      gain: 0.7
+      at_word: berperang
+    env_variant:
+      waktu: malam
+- id: s06
+  beat: konflik
+  text: Pertama. Kecemasan tentang hari esok.
+  meaning: Batu HARI ESOK menyala
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: pikul_beban
+      expression: cemas
+      stage: center
+      gestures: none
+      burden:
+        stack:
+        - HARI ESOK
+        - DOSA LALU
+        - DI LUAR KUASA
+        - HATI ORANG
+        - HASIL
+        glow: HARI ESOK
+        glow_at: 0.2
+      scale: 2.2
+      dy: 1.25
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 1
+      text: KECEMASAN TENTANG HARI ESOK
+      at_word: Pertama
+    env_variant:
+      waktu: malam
+      cuaca: badai
+- id: s07
+  beat: eskalasi
+  text: Takut gagal. Takut kehilangan. Takut masa depan.
+  meaning: Tiga ketakutan muncul saat disebut
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: look_around
+      expression: takut
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    overlay:
+    - type: icons
+      position: top
+      items:
+      - icon: x
+        label: TAKUT GAGAL
+        at: 0.02
+      - icon: heart_broken
+        label: TAKUT KEHILANGAN
+        at: 1.107
+      - icon: question
+        label: TAKUT MASA DEPAN
+        at: 2.386
+    sfx:
+    - type: heartbeat
+      gain: 0.7
+      at: 0.1
+    - type: heartbeat
+      gain: 0.7
+      at: 1.1
+    - type: heartbeat
+      gain: 0.8
+      at: 2.2
+    env_variant:
+      waktu: malam
+- id: s08
+  beat: bukti
+  text: 'Padahal Allah mengingatkan:'
+  meaning: Mushaf terbuka di bawah langit bintang
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/bintang.jpg
+    - type: mushaf
+      at: 0.05
+    - type: caption
+      text: 'QS. LUQMAN: 34'
+      at: 0.1
+- id: s09
+  beat: bukti
+  text: tidak ada seorang pun yang tahu pasti apa yang akan dikerjakannya besok.
+  meaning: Jalan berkabut; kalender esok hanya tanda tanya
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/jalan_kabut.jpg
+    - type: caption
+      text: 'QS. LUQMAN: 34'
+      at: 0.1
+    - type: calendar
+      at_word: tahu
+      flip_word: besok
+      y: 0.2
+      scale: 0.42
+    sfx:
+    - type: wind
+      gain: 0.8
+      at: 0.1
+- id: s10
+  beat: konflik
+  text: Kedua. Dosa yang sudah kamu tobati.
+  meaning: Batu pertama jatuh; DOSA LALU menyala
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: pikul_beban
+      expression: sedih
+      stage: center
+      gestures: none
+      burden:
+        stack:
+        - HARI ESOK
+        - DOSA LALU
+        - DI LUAR KUASA
+        - HATI ORANG
+        - HASIL
+        glow: DOSA LALU
+        glow_at: 1.0
+        drop:
+          label: HARI ESOK
+          at: 0.0
+        ground: []
+      scale: 2.2
+      dy: 1.25
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 2
+      text: DOSA YANG SUDAH KAMU TOBATI
+      at_word: Kedua
+    env_variant:
+      waktu: malam
+      cuaca: hujan
+- id: s11
+  beat: eskalasi
+  text: Kamu sudah berhenti.
+  meaning: Tokoh berhenti melangkah di gang gelap
+  shot:
+    env: kampung_gang
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: walk
+      expression: serius
+      stage: center
+      gestures: none
+      scale: 1.35
+      params:
+        stop_at: 1.0
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    env_variant:
+      waktu: malam
+- id: s12
+  beat: eskalasi
+  text: Tapi masih terus menghukum dirimu sendiri.
+  meaning: Mengurung diri dalam penjara rasa bersalah
+  shot:
+    env: prison_cell
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: menunduk
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: 0.3
+      scale: 0.82
+      expression_to: menangis
+      change_word: menghukum
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    sfx:
+    - type: impact
+      gain: 0.5
+      at: 0.05
+- id: s13
+  beat: bukti
+  text: Padahal Allah menerima tobat hamba-hamba-Nya,
+  meaning: Tokoh menengadahkan tangan, cahaya turun
+  shot:
+    env: sacred_courtyard
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: berdoa_duduk
+      expression: tenang
+      stage: center
+      gestures: none
+      scale: 1.7
+      dy: -0.2
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    light:
+      type: sweep
+      strength: 0.32
+    particles:
+      type: dust
+    overlay:
+    - type: caption
+      text: 'QS. ASY-SYURA: 25'
+      at: 0.1
+    sfx:
+    - type: shimmer
+      gain: 0.8
+      at_word: menerima
+- id: s14
+  beat: bukti
+  text: dan memaafkan kesalahan-kesalahan.
+  meaning: Belenggu putus di langit terbuka
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/langit_ampunan.jpg
+    - type: caption
+      text: 'QS. ASY-SYURA: 25'
+      at: 0.1
+    - type: icon
+      icon: chain_broken
+      at_word: memaafkan
+      scale: 0.42
+      position: center
+      disc: true
+- id: s15
+  beat: konflik
+  text: Ketiga. Segala sesuatu di luar kemampuanmu.
+  meaning: DOSA LALU jatuh; DI LUAR KUASA menyala
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: pikul_beban
+      expression: stres
+      stage: center
+      gestures: none
+      burden:
+        stack:
+        - DOSA LALU
+        - DI LUAR KUASA
+        - HATI ORANG
+        - HASIL
+        glow: DI LUAR KUASA
+        glow_at: 1.0
+        drop:
+          label: DOSA LALU
+          at: 0.0
+        ground:
+        - HARI ESOK
+      scale: 2.2
+      dy: 1.25
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 3
+      text: SEGALA SESUATU DI LUAR KEMAMPUANMU
+      at_word: Ketiga
+    env_variant:
+      waktu: malam
+- id: s16
+  beat: eskalasi
+  text: Tidak semua orang harus kamu selamatkan.
+  meaning: Semua orang menuntut; tokoh memberi batas
+  shot:
+    env: office_open
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: stop_hand
+      expression: determinasi
+      stage: center
+      gestures: none
+      scale: 1.6
+      at_word: harus
+    - char: karyawati
+      action: beckon
+      expression: khawatir
+      stage: center
+      gestures: none
+      dx: -0.72
+      scale: 1.4
+      dy: -0.12
+    - char: pegawai_kantoran
+      action: shake_fist
+      expression: kesal
+      stage: center
+      gestures: none
+      dx: 0.72
+      scale: 1.4
+      dy: -0.12
+      t_offset: 0.35
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: bubbles
+      fade_word: selamatkan
+      items:
+      - text: TOLONG AKU!
+        x: 0.25
+        y: 0.25
+        tail: 0
+        at: 0.1
+      - text: SEKARANG!
+        x: 0.75
+        y: 0.21
+        tail: 0
+        at: 0.4
+      - text: KAMU HARUS BISA!
+        x: 0.5
+        y: 0.13
+        tail: 0
+        at: 0.7
+    env_variant:
+      waktu: malam
+- id: s17
+  beat: bukti
+  text: Allah tidak membebani seseorang, melainkan sesuai dengan kesanggupannya.
+  meaning: Timbangan beban menjadi seimbang
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/jalan_gunung.jpg
+    - type: caption
+      text: 'QS. AL-BAQARAH: 286'
+      at: 0.1
+    - type: balance
+      at_word: membebani
+      level_word: sesuai
+      left: BEBAN
+      right: DAYAMU
+      y: 0.25
+- id: s18
+  beat: konflik
+  text: Keempat. Dan ini yang paling berat...
+  meaning: DI LUAR KUASA jatuh; HATI ORANG menyala
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: pikul_beban
+      expression: sedih
+      stage: center
+      gestures: none
+      burden:
+        stack:
+        - DI LUAR KUASA
+        - HATI ORANG
+        - HASIL
+        glow: HATI ORANG
+        glow_at: 1.0
+        drop:
+          label: DI LUAR KUASA
+          at: 0.0
+        ground:
+        - HARI ESOK
+        - DOSA LALU
+      scale: 2.2
+      dy: 1.25
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 4
+      text: DAN INI YANG PALING BERAT
+      at_word: Keempat
+    env_variant:
+      waktu: dini_hari
+- id: s19
+  beat: konflik
+  text: mengubah hati orang yang kamu cintai.
+  meaning: Membujuk pasangan yang berpaling
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: talk_to
+      expression: penuh_harap
+      stage: center
+      gestures: key
+      dx: -0.27
+      scale: 0.8
+    - char: wanita_modern
+      action: menyilang
+      expression: dingin
+      stage: center
+      gestures: none
+      dx: 0.27
+      scale: 0.78
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: icon
+      icon: heart
+      at_word: hati
+      scale: 0.24
+      position: top
+    env_variant:
+      waktu: malam
+- id: s20
+  beat: klimaks
+  text: Semakin keras kamu memaksanya,
+  meaning: Memaksa; pasangan makin menjauh
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: argue
+      expression: marah
+      stage: center
+      gestures: none
+      dx: -0.27
+      scale: 0.8
+      partner: 1
+    - char: wanita_modern
+      action: stop_hand
+      expression: kesal
+      stage: center
+      gestures: none
+      dx: 0.29
+      scale: 0.78
+      params:
+        direction: -1
+    camera:
+      move: push_in
+      amount: 0.09
+      handheld: 1.5
+    transition: cut
+    sfx:
+    - type: riser
+      gain: 0.6
+      at: 0.1
+    env_variant:
+      waktu: malam
+- id: s21
+  beat: klimaks
+  text: semakin dalam kamu terluka.
+  meaning: Ditinggal sendiri, hati retak
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: hand_on_heart
+      expression: sakit_hati
+      stage: center
+      gestures: none
+      expression_to: menangis
+      change_word: terluka
+    camera:
+      move: pull_out
+      amount: 0.07
+    transition: cut
+    overlay:
+    - type: icon
+      icon: heart_broken
+      at_word: terluka
+      scale: 0.28
+      position: top
+    env_variant:
+      waktu: malam
+- id: s22
+  beat: bukti
+  text: 'Bahkan kepada Rasulullah, Allah berfirman:'
+  meaning: 'Simbolis: gurun malam & mushaf, tanpa figur'
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    particles:
+      type: stars
+    overlay:
+    - type: mushaf
+      at_word: Allah
+      y: 0.4
+    - type: caption
+      text: 'QS. AL-QASHASH: 56'
+      at: 0.1
+- id: s23
+  beat: bukti
+  text: engkau tidak dapat memberi petunjuk kepada orang yang engkau kasihi,
+  meaning: 'Simbolis: hutan berkabut tanpa arah, tanpa figur'
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/hutan_kabut.jpg
+      zoom: out
+    - type: caption
+      text: 'QS. AL-QASHASH: 56'
+      at: 0.1
+    sfx:
+    - type: wind
+      gain: 0.9
+      at: 0.2
+- id: s24
+  beat: bukti
+  text: tetapi Allah memberi petunjuk kepada orang yang Dia kehendaki.
+  meaning: 'Simbolis: jalan terang menuju matahari, tanpa figur'
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/jalan_terang.jpg
+    - type: caption
+      text: 'QS. AL-QASHASH: 56'
+      at: 0.1
+    sfx:
+    - type: shimmer
+      gain: 0.9
+      at_word: petunjuk
+- id: s25
+  beat: klimaks
+  text: Lalu mengapa kamu merasa harus mengendalikan hati manusia?
+  meaning: Narator memegang tali kendali
+  shot:
+    env: city_rooftop
+    shot: medium
+    cast:
+    - char: rg-main
+      action: puppeteer
+      expression: tajam
+      stage: center
+      gestures: none
+      speaking: true
+      scale: 0.92
+      dy: -0.06
+    - char: pria_modern
+      action: diam
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: -0.2
+      scale: 0.36
+      dy: 0.03
+    - char: wanita_modern
+      action: diam
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: 0.2
+      scale: 0.36
+      dy: 0.03
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: zoom
+    sfx:
+    - type: impact
+      gain: 0.7
+      at_word: kamu
+    env_variant:
+      waktu: malam
+      cuaca: badai
+- id: s26
+  beat: konflik
+  text: Kelima. Hasil dari perjuanganmu.
+  meaning: HATI ORANG jatuh; HASIL menyala
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: pikul_beban
+      expression: lelah
+      stage: center
+      gestures: none
+      burden:
+        stack:
+        - HATI ORANG
+        - HASIL
+        glow: HASIL
+        glow_at: 1.0
+        drop:
+          label: HATI ORANG
+          at: 0.0
+        ground:
+        - HARI ESOK
+        - DOSA LALU
+        - DI LUAR KUASA
+      scale: 2.2
+      dy: 1.25
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: chapter
+      number: 5
+      text: HASIL DARI PERJUANGANMU
+      at_word: Kelima
+    env_variant:
+      waktu: dini_hari
+      cuaca: mendung
+- id: s27
+  beat: eskalasi
+  text: Kamu sudah berusaha.
+  meaning: Lembur mengetik
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: mengetik
+      expression: fokus
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    sfx:
+    - type: tick
+      at: 0.15
+      gain: 0.45
+    - type: tick
+      at: 0.32
+      gain: 0.45
+    - type: tick
+      at: 0.49
+      gain: 0.45
+    - type: tick
+      at: 0.66
+      gain: 0.45
+    - type: tick
+      at: 0.8300000000000001
+      gain: 0.45
+    - type: tick
+      at: 1.0
+      gain: 0.45
+    - type: tick
+      at: 1.17
+      gain: 0.45
+    env_variant:
+      waktu: malam
+- id: s28
+  beat: eskalasi
+  text: Sudah berdoa.
+  meaning: Menengadahkan tangan di kamar
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: berdoa
+      expression: tenang
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.04
+    transition: fade
+    env_variant:
+      waktu: dini_hari
+- id: s29
+  beat: eskalasi
+  text: Tapi hasilnya belum juga datang.
+  meaning: Menunggu; pasir waktu habis
+  shot:
+    env: office_open
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: menunggu_jam
+      expression: kecewa
+      stage: center
+      gestures: none
+      scale: 1.7
+      at_word: belum
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: icon
+      icon: hourglass
+      at_word: hasilnya
+      scale: 0.24
+      disc: true
+      position: top
+    sfx:
+    - type: clock
+      gain: 0.9
+      at: 0.6
+    env_variant:
+      waktu: malam
+- id: s30
+  beat: bukti
+  text: 'Allah berfirman:'
+  meaning: Mushaf saat fajar
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/fajar.jpg
+    - type: mushaf
+      at: 0.0
+    - type: caption
+      text: 'QS. ALI ''IMRAN: 159'
+      at: 0.1
+- id: s31
+  beat: bukti
+  text: apabila engkau telah membulatkan tekad,
+  meaning: Tokoh mengepalkan tekad
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: tekad
+      expression: determinasi
+      stage: center
+      gestures: none
+      at_word: membulatkan
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    overlay:
+    - type: caption
+      text: 'QS. ALI ''IMRAN: 159'
+      at: 0.1
+    env_variant:
+      waktu: dini_hari
+- id: s32
+  beat: bukti
+  text: maka bertawakallah kepada Allah.
+  meaning: Danau tenang, matahari terbit
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/danau_fajar.jpg
+    - type: caption
+      text: 'QS. ALI ''IMRAN: 159'
+      at: 0.1
+    sfx:
+    - type: shimmer
+      gain: 0.9
+      at_word: bertawakallah
+- id: s33
+  beat: pembalikan
+  text: Kamu bukan terlalu lemah.
+  meaning: Batu terakhir jatuh; tokoh tegak
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: lepas_beban
+      expression: lelah
+      stage: center
+      gestures: none
+      scale: 2.2
+      dy: 1.25
+      burden:
+        stack:
+        - HASIL
+        ground:
+        - HARI ESOK
+        - DOSA LALU
+        - DI LUAR KUASA
+        - HATI ORANG
+        drop:
+          label: HASIL
+          at: 0.35
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: kinetic
+      text: KAMU BUKAN TERLALU LEMAH
+      emphasis:
+      - BUKAN
+      at_word: Kamu
+      position: top
+    env_variant:
+      waktu: pagi
+- id: s34
+  beat: pelajaran
+  text: Kamu hanya terlalu lama memikul yang bukan tanggung jawabmu.
+  meaning: Menatap lima batu yang tergeletak
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: look_down
+      expression: tenang
+      stage: center
+      gestures: none
+      scale: 2.2
+      dy: 0.8
+      burden:
+        stack: []
+        ground:
+        - HARI ESOK
+        - DOSA LALU
+        - DI LUAR KUASA
+        - HATI ORANG
+        - HASIL
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: BUKAN TANGGUNG JAWABMU
+      emphasis:
+      - BUKAN
+      at_word: bukan
+      position: top
+    sfx:
+    - type: impact
+      gain: 0.6
+      at_word: bukan
+    env_variant:
+      waktu: pagi
+- id: s35
+  beat: penutup
+  text: Perjuangkan bagianmu.
+  meaning: Melangkah ringan di pagi hari
+  shot:
+    env: kampung_gang
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: walk_happy
+      expression: yakin
+      stage: center
+      gestures: none
+      scale: 1.5
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    env_variant:
+      waktu: pagi
+- id: s36
+  beat: penutup
+  text: Sisanya... serahkan kepada Allah.
+  meaning: Lengan terbuka menghadap fajar
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: berdoa
+      expression: tenang
+      stage: center
+      gestures: none
+      at_word: serahkan
+    camera:
+      move: rise
+      amount: 0.09
+    transition: fade
+    overlay:
+    - type: kinetic
+      text: SERAHKAN KEPADA ALLAH
+      emphasis:
+      - ALLAH
+      at_word: serahkan
+      position: top
+    sfx:
+    - type: shimmer
+      gain: 1.0
+      at_word: serahkan
+    env_variant:
+      waktu: pagi
