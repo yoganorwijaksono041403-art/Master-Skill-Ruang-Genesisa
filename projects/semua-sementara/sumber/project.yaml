@@ -1,0 +1,1106 @@
+project:
+  id: semua-sementara
+  title: Semua yang Ada di Dunia Ini Hanyalah Sementara
+  title_card: false
+  format: vertical
+  genre: motivation
+  voice:
+    provider: file
+    file: voice.wav
+    words_file: words.json
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+  motion:
+    energy: 0.45
+research:
+  verified: true
+  claims:
+  - claim: QS. Ar-Rahman 55:26-27
+    type: fakta
+    sources:
+    - Al-Qur'an Ar-Rahman 55:26-27; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+  - claim: QS. Ali 'Imran 3:185
+    type: fakta
+    sources:
+    - Al-Qur'an Ali 'Imran 3:185; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+  - claim: QS. Al-A'la 87:17
+    type: fakta
+    sources:
+    - Al-Qur'an Al-A'la 87:17; terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)
+segments:
+- id: s01
+  beat: hook
+  text: Semua yang ada di dunia ini... hanyalah sementara!
+  meaning: Kota gemerlap runtuh menjadi debu, tersisa padang tandus
+  shot:
+    env: city_rooftop
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: terbuka
+      expression: bangga
+      stage: center
+      gestures: none
+      scale: 2.3
+      dy: 0.45
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    overlay:
+    - type: crumble
+      path: foto/gurun_senja.jpg
+      at_word: hanyalah
+      spread: 1.5
+    - type: kinetic
+      text: SEMUA YANG ADA DI DUNIA INI HANYALAH SEMENTARA
+      emphasis:
+      - SEMENTARA
+      at_word: Semua
+      position: top
+      max_lines: 3
+      size: 0.074
+    sfx:
+    - type: riser
+      gain: 0.6
+      at: 0.5
+    - type: impact
+      gain: 1.0
+      at_word: sementara
+    env_variant:
+      waktu: malam
+- id: s02
+  beat: konteks
+  text: Masalahmu, sementara.
+  meaning: Awan masalah di atas kepala lenyap
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: cover_ears
+      expression: stres
+      stage: center
+      gestures: none
+      expression_to: tenang
+      change_word: sementara
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: dissolve
+      items:
+      - icon: problem
+        x: 0.5
+        y: 0.105
+        size: 0.3
+        at_word: Masalahmu
+      spread: 0.9
+      fade_word: sementara
+    env_variant:
+      waktu: malam
+- id: s03
+  beat: konteks
+  text: Kesedihanmu, sementara.
+  meaning: Hati yang patah ikut lenyap
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: menunduk
+      expression: menangis
+      stage: center
+      gestures: none
+      expression_to: tenang
+      change_word: sementara
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: dissolve
+      items:
+      - icon: heart_broken
+        x: 0.5
+        y: 0.105
+        size: 0.26
+        at_word: Kesedihanmu
+      spread: 0.9
+      fade_word: sementara
+    env_variant:
+      waktu: malam
+- id: s04
+  beat: pembalikan
+  text: Bahkan bahagiamu pun... sementara.
+  meaning: Hati bahagia pun menjadi debu
+  shot:
+    env: beach_sunset
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: laugh
+      expression: bahagia
+      stage: center
+      gestures: none
+      expression_to: sedih
+      change_word: sementara
+    camera:
+      move: pull_out
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: dissolve
+      items:
+      - icon: heart
+        x: 0.5
+        y: 0.105
+        size: 0.26
+        at_word: bahagiamu
+      spread: 0.9
+      fade_word: sementara
+    sfx:
+    - type: impact
+      gain: 0.5
+      at_word: sementara
+- id: s05
+  beat: eskalasi
+  text: Hartamu. Jabatanmu. Popularitasmu. Kesombonganmu. Tidak satu pun akan bertahan.
+  meaning: Empat kebanggaan muncul satu per satu lalu runtuh bersama
+  shot:
+    env: throne_hall
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: berkacak
+      expression: bangga
+      stage: center
+      gestures: none
+      scale: 1.75
+      dy: 0.3
+      expression_to: kaget_berat
+      change_word: bertahan
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: dip
+    overlay:
+    - type: dissolve
+      items:
+      - icon: coins
+        x: 0.17
+        y: 0.24
+        size: 0.25
+        at_word: Hartamu
+      - icon: chair
+        x: 0.39
+        y: 0.15
+        size: 0.25
+        at_word: Jabatanmu
+      - icon: phone
+        x: 0.62
+        y: 0.15
+        size: 0.25
+        at_word: Popularitasmu
+      - icon: crown
+        x: 0.84
+        y: 0.24
+        size: 0.25
+        at_word: Kesombonganmu
+      spread: 1.1
+      fade_word: satu
+    sfx:
+    - type: impact
+      gain: 0.7
+      at_word: kesombonganmu
+    - type: boom
+      gain: 0.7
+      at_word: bertahan
+- id: s06
+  beat: bukti
+  text: 'Allah berfirman:'
+  meaning: Mushaf di bawah bimasakti
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: dip
+    overlay:
+    - type: photo
+      path: foto/bimasakti.jpg
+    - type: mushaf
+      at: 0.0
+    - type: caption
+      text: 'QS. AR-RAHMAN: 26–27'
+      at: 0.1
+- id: s07
+  beat: bukti
+  text: semua yang ada di bumi itu akan binasa.
+  meaning: Bumi runtuh menjadi debu di angkasa
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/bimasakti.jpg
+      zoom: out
+    - type: dissolve
+      items:
+      - icon: globe
+        x: 0.5
+        y: 0.37
+        size: 0.62
+        at: 0.05
+      spread: 1.0
+      fade_word: binasa
+    - type: caption
+      text: 'QS. AR-RAHMAN: 26–27'
+      at: 0.1
+    sfx:
+    - type: boom
+      gain: 0.9
+      at_word: binasa
+- id: s08
+  beat: bukti
+  text: Dan tetap kekal Zat Tuhanmu, yang mempunyai kebesaran dan kemuliaan.
+  meaning: Langit luas yang tenang, tanpa figur
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/langit_luas.jpg
+      pan: 1
+    - type: caption
+      text: 'QS. AR-RAHMAN: 26–27'
+      at: 0.1
+    sfx:
+    - type: shimmer
+      gain: 0.8
+      at_word: kekal
+- id: s09
+  beat: konflik
+  text: Tapi kita terlalu sibuk mengejar dunia.
+  meaning: Tokoh berlari mengejar dunia yang selalu selangkah di depan
+  shot:
+    env: street_night_rain
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: run
+      expression: serius
+      stage: center
+      gestures: none
+      scale: 1.5
+      params:
+        in_place: true
+    camera:
+      move: pan_right
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: dissolve
+      items:
+      - icon: globe
+        x: 0.74
+        y: 0.33
+        size: 0.3
+        at: 0.05
+      spread: 0.9
+    sfx:
+    - type: step
+      gain: 0.8
+      at: 0.15
+    - type: step
+      gain: 0.8
+      at: 0.45
+    - type: step
+      gain: 0.8
+      at: 0.75
+    - type: step
+      gain: 0.8
+      at: 1.05
+    - type: step
+      gain: 0.8
+      at: 1.35
+    - type: step
+      gain: 0.8
+      at: 1.65
+    env_variant:
+      waktu: malam
+- id: s10
+  beat: konflik
+  text: Terlalu bangga atas apa yang kita capai.
+  meaning: Memamerkan piala
+  shot:
+    env: ceo_office
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: proud
+      expression: bangga
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: dissolve
+      items:
+      - icon: trophy
+        x: 0.5
+        y: 0.1
+        size: 0.27
+        at_word: bangga
+      spread: 0.9
+    sfx:
+    - type: shimmer
+      gain: 0.6
+      at_word: bangga
+    env_variant:
+      waktu: malam
+- id: s11
+  beat: eskalasi
+  text: Padahal lima jam lagi pun, kita tidak tahu.
+  meaning: Jarum melaju lima jam lalu angka lenyap
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/jalan_kabut.jpg
+    - type: clock5
+      at: 0.05
+      fade_word: tidak
+      scale: 0.34
+      y: 0.33
+    sfx:
+    - type: sting
+      gain: 0.6
+      at_word: tidak
+- id: s12
+  beat: eskalasi
+  text: Hari ini tertawa,
+  meaning: Tertawa di rumah
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: laugh
+      expression: bahagia
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.04
+    transition: cut
+    env_variant:
+      waktu: siang
+- id: s13
+  beat: eskalasi
+  text: besok mungkin menangis.
+  meaning: Menangis sendirian di tengah hujan malam
+  shot:
+    env: kampung_gang
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: menunduk
+      expression: menangis
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: whip
+    env_variant:
+      waktu: malam
+      cuaca: hujan
+- id: s14
+  beat: eskalasi
+  text: Hari ini punya segalanya,
+  meaning: Dikelilingi harta
+  shot:
+    env: ceo_office
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: welcome_arms
+      expression: bangga
+      stage: center
+      gestures: none
+      scale: 1.9
+      dy: 0.5
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: cut
+    overlay:
+    - type: dissolve
+      items:
+      - icon: coins
+        x: 0.2
+        y: 0.21
+        size: 0.28
+        at: 0.05
+      - icon: trophy
+        x: 0.5
+        y: 0.13
+        size: 0.26
+        at: 0.2
+      - icon: crown
+        x: 0.8
+        y: 0.21
+        size: 0.26
+        at: 0.35
+      spread: 0.9
+    env_variant:
+      waktu: siang
+- id: s15
+  beat: eskalasi
+  text: besok mungkin kehilangan.
+  meaning: Semuanya lenyap, tangan kosong
+  shot:
+    env: ceo_office
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: shocked
+      expression: kaget_berat
+      stage: center
+      gestures: none
+      scale: 1.9
+      dy: 0.5
+      expression_to: sedih
+      change_word: kehilangan
+    camera:
+      move: pull_out
+      amount: 0.07
+    transition: whip
+    overlay:
+    - type: dissolve
+      items:
+      - icon: coins
+        x: 0.2
+        y: 0.21
+        size: 0.28
+        at: 0.05
+      - icon: trophy
+        x: 0.5
+        y: 0.13
+        size: 0.26
+        at: 0.05
+      - icon: crown
+        x: 0.8
+        y: 0.21
+        size: 0.26
+        at: 0.05
+      spread: 0.8
+      fade_word: mungkin
+    env_variant:
+      waktu: malam
+- id: s16
+  beat: eskalasi
+  text: Hari ini kuat,
+  meaning: Berdiri gagah di puncak
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: tekad
+      expression: determinasi
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: cut
+    sfx:
+    - type: impact
+      gain: 0.5
+      at_word: kuat
+    env_variant:
+      waktu: pagi
+- id: s17
+  beat: eskalasi
+  text: besok mungkin butuh pertolongan.
+  meaning: Lemah di rumah sakit, ditopang orang lain
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: menunduk
+      expression: lelah
+      stage: center
+      gestures: none
+      dx: 0.22
+      scale: 0.85
+    - char: dokter
+      action: pat_shoulder
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: -0.24
+      scale: 0.88
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: whip
+    sfx:
+    - type: heartbeat
+      gain: 0.8
+      at: 0.2
+    - type: heartbeat
+      gain: 0.6
+      at: 1.1
+- id: s18
+  beat: misteri
+  text: Bahkan dirimu tidak tahu...
+  meaning: Menatap langit yang gelap
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: look_up
+      expression: khawatir
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: dip
+    env_variant:
+      waktu: dini_hari
+- id: s19
+  beat: misteri
+  text: apakah besok kamu masih melihat cahaya matahari,
+  meaning: Matahari di atas lembah
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/matahari.jpg
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: cahaya
+- id: s20
+  beat: klimaks
+  text: atau menghadap kematian.
+  meaning: Gundukan tanah dan nisan polos di malam berkabut
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: dip
+    overlay:
+    - type: photo
+      path: foto/makam_malam.jpg
+    - type: grave
+      at: 0.0
+    sfx:
+    - type: wind
+      gain: 1.0
+      at: 0
+    - type: boom
+      gain: 1.1
+      at_word: kematian
+- id: s21
+  beat: klimaks
+  text: Satu hal yang pasti... setiap yang bernyawa akan merasakan mati.
+  meaning: Lilin menyala dalam gelap, padam tepat di kata mati
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: dip
+    overlay:
+    - type: candle
+      fade_word: mati
+    - type: caption
+      text: 'QS. ALI ''IMRAN: 185'
+      at: 0.1
+    sfx:
+    - type: heartbeat
+      gain: 0.7
+      at: 0.3
+    - type: heartbeat
+      gain: 0.75
+      at: 1.4
+    - type: heartbeat
+      gain: 0.8
+      at: 2.5
+    - type: heartbeat
+      gain: 0.9
+      at: 3.5
+- id: s22
+  beat: klimaks
+  text: Jabatan tidak bisa menundanya.
+  meaning: Pejabat menahan waktu, pasir tetap jatuh
+  shot:
+    env: meeting_room
+    shot: medium
+    cast:
+    - char: ceo
+      action: stop_hand
+      expression: panik
+      stage: center
+      gestures: none
+      scale: 0.84
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: dip
+    overlay:
+    - type: icon
+      icon: hourglass
+      at_word: Jabatan
+      scale: 0.25
+      position: top
+      disc: true
+    sfx:
+    - type: impact
+      gain: 0.7
+      at: 0.05
+    - type: clock
+      gain: 0.8
+      at: 0.5
+    env_variant:
+      waktu: malam
+- id: s23
+  beat: klimaks
+  text: Kekayaan tidak bisa menyuapnya.
+  meaning: Harta yang disodorkan menjadi debu
+  shot:
+    env: bank_vault
+    shot: medium
+    cast:
+    - char: pengusaha
+      action: memberi
+      expression: khawatir
+      stage: center
+      gestures: none
+      dx: -0.12
+      scale: 0.86
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: cut
+    overlay:
+    - type: dissolve
+      items:
+      - icon: coins
+        x: 0.79
+        y: 0.385
+        size: 0.3
+        at_word: Kekayaan
+      spread: 0.9
+      fade_word: tidak
+    sfx:
+    - type: impact
+      gain: 0.7
+      at: 0.05
+- id: s24
+  beat: klimaks
+  text: Kecerdasan tidak bisa menebak kapan ia datang.
+  meaning: Ilmuwan dikepung hitungan yang tak terjawab
+  shot:
+    env: science_lab
+    shot: medium
+    cast:
+    - char: ilmuwan
+      action: rub_chin
+      expression: bingung
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    overlay:
+    - type: storm
+      at_word: Kecerdasan
+      peak_word: kapan
+      x: 0.5
+      y: 0.29
+      r: 0.25
+      words:
+      - 23:59?
+      - 2031?
+      - 07:15?
+      - JUMAT?
+      - 2058?
+      - SUBUH?
+    sfx:
+    - type: impact
+      gain: 0.7
+      at: 0.05
+    - type: sting
+      gain: 0.6
+      at_word: kapan
+- id: s25
+  beat: pelajaran
+  text: Maka jangan sombong saat di atas.
+  meaning: Di puncak gedung, kepala tertunduk rendah hati
+  shot:
+    env: city_rooftop
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: menunduk
+      expression: bangga
+      stage: center
+      gestures: none
+      at_word: sombong
+      expression_to: tenang
+      change_word: sombong
+    camera:
+      move: rise
+      amount: 0.07
+    transition: dip
+    env_variant:
+      waktu: pagi
+- id: s26
+  beat: pelajaran
+  text: Jangan putus asa saat di bawah.
+  meaning: Terpuruk, lalu cahaya turun dan ia bangkit
+  shot:
+    env: mountain_peak
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: bangkit_pelan
+      expression: sedih
+      stage: center
+      gestures: none
+      scale: 2.2
+      dy: 1.1
+      expression_to: tenang
+      change_word: bawah
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    light:
+      type: sweep
+      strength: 0.45
+    particles:
+      type: dust
+    env_variant:
+      waktu: malam
+      cuaca: hujan
+- id: s27
+  beat: pelajaran
+  text: Jangan lupa bersyukur saat bahagia.
+  meaning: Keluarga berkumpul, menengadahkan tangan
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: berdoa
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: -0.25
+      scale: 0.8
+    - char: wanita_modern
+      action: berdoa
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0.25
+      scale: 0.76
+    camera:
+      move: push_in
+      amount: 0.04
+    transition: fade
+    sfx:
+    - type: shimmer
+      gain: 0.8
+      at_word: bersyukur
+    env_variant:
+      waktu: siang
+- id: s28
+  beat: pembalikan
+  text: Sebab dunia hanya tempat singgah. Bukan tempat tinggal.
+  meaning: Musafir berkoper di perkemahan; perkemahannya runtuh menjadi debu
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: berkoper
+      expression: tenang
+      stage: center
+      gestures: none
+      scale: 1.8
+      dy: 0.25
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    overlay:
+    - type: crumble
+      path: foto/gurun_senja.jpg
+      at_word: Bukan
+      spread: 1.1
+    sfx:
+    - type: wind
+      gain: 0.6
+      at: 0.1
+    - type: boom
+      gain: 0.6
+      at_word: Bukan
+- id: s29
+  beat: bukti
+  text: 'Allah mengingatkan:'
+  meaning: Mushaf saat fajar
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/fajar_pohon.jpg
+    - type: mushaf
+      at: 0.0
+    - type: caption
+      text: 'QS. AL-A''LA: 17'
+      at: 0.1
+- id: s30
+  beat: bukti
+  text: kehidupan akhirat itu lebih baik, dan lebih kekal.
+  meaning: Danau tenang, cahaya fajar
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: fade
+    overlay:
+    - type: photo
+      path: foto/danau_fajar.jpg
+    - type: caption
+      text: 'QS. AL-A''LA: 17'
+      at: 0.1
+    sfx:
+    - type: shimmer
+      gain: 0.9
+      at_word: kekal
+- id: s31
+  beat: pembalikan
+  text: Jadi jangan habiskan hidupmu, mengejar yang pasti kamu tinggalkan.
+  meaning: Dunia yang dikejar runtuh; ia berhenti berlari
+  shot:
+    env: street_night_rain
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: run
+      expression: serius
+      stage: center
+      gestures: none
+      scale: 1.7
+      params:
+        in_place: true
+        stop_at: 3.32
+      expression_to: sedih
+      change_word: tinggalkan
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: dip
+    overlay:
+    - type: dissolve
+      items:
+      - icon: globe
+        x: 0.76
+        y: 0.27
+        size: 0.34
+        at: 0.05
+      spread: 1.1
+      fade_word: pasti
+    env_variant:
+      waktu: malam
+- id: s32
+  beat: solusi
+  text: Perbaiki dirimu.
+  meaning: Berdoa di pelataran
+  shot:
+    env: sacred_courtyard
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: berdoa_duduk
+      expression: tenang
+      stage: center
+      gestures: none
+      scale: 1.7
+      dy: -0.2
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    light:
+      type: sweep
+      strength: 0.3
+- id: s33
+  beat: solusi
+  text: Jaga hatimu.
+  meaning: Tangan di dada
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: hand_on_heart
+      expression: tenang
+      stage: center
+      gestures: none
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: icon
+      icon: heart
+      at_word: hatimu
+      scale: 0.22
+      position: top
+    env_variant:
+      waktu: dini_hari
+- id: s34
+  beat: solusi
+  text: Perbanyak kebaikanmu.
+  meaning: Memberi bantuan kepada kakek di gang
+  shot:
+    env: kampung_gang
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: give_item
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: -0.27
+      scale: 0.82
+    - char: kakek
+      action: receive_item
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0.27
+      scale: 0.8
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: kebaikanmu
+    env_variant:
+      waktu: pagi
+- id: s35
+  beat: klimaks
+  text: Karena yang menentukan akhirmu, bukan seberapa banyak milikmu.
+  meaning: 'Timbangan: amal lebih berat daripada harta'
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    ambience: none
+    transition: dip
+    overlay:
+    - type: photo
+      path: foto/gurun_senja.jpg
+    - type: balance
+      at_word: menentukan
+      level_word: bukan
+      left: HARTA
+      right: AMAL
+      final: -13
+      y: 0.27
+    sfx:
+    - type: boom
+      gain: 0.7
+      at_word: bukan
+- id: s36
+  beat: penutup
+  text: Tapi bagaimana kamu menjalani hidup...
+  meaning: Melangkah ringan di pagi hari
+  shot:
+    env: kampung_gang
+    shot: wide
+    cast:
+    - char: pria_modern
+      action: walk_happy
+      expression: tenang
+      stage: center
+      gestures: none
+      scale: 1.5
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    env_variant:
+      waktu: pagi
+- id: s37
+  beat: penutup
+  text: yang Allah titipkan kepadamu.
+  meaning: Menengadah syukur menghadap fajar
+  shot:
+    env: mountain_peak
+    shot: medium
+    cast:
+    - char: pria_modern
+      action: berdoa
+      expression: tenang
+      stage: center
+      gestures: none
+    camera:
+      move: rise
+      amount: 0.08
+    transition: fade
+    overlay:
+    - type: kinetic
+      text: YANG ALLAH TITIPKAN KEPADAMU
+      emphasis:
+      - ALLAH
+      at_word: yang
+      position: top
+    sfx:
+    - type: shimmer
+      gain: 1.0
+      at_word: Allah
+    env_variant:
+      waktu: pagi
