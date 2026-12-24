@@ -1288,14 +1288,6 @@ segments:
     env: kampung_gang
     shot: wide
     cast:
-    - char: ibu
-      action: nod
-      expression: bahagia
-      stage: center
-      gestures: none
-      dx: -0.52
-      scale: 1.0
-      dy: -0.16
     - char: pedagang
       action: wave
       expression: bahagia
