@@ -40,9 +40,9 @@ segments:
     env: city_rooftop
     shot: wide
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: terbuka
-      expression: bangga
+      expression: yakin
       stage: center
       gestures: none
       scale: 2.3
@@ -81,7 +81,7 @@ segments:
     env: office_open
     shot: medium
     cast:
-    - char: pria_modern
+    - char: ayah
       action: cover_ears
       expression: stres
       stage: center
@@ -112,7 +112,7 @@ segments:
     env: kamar_tidur
     shot: medium
     cast:
-    - char: pria_modern
+    - char: ibu
       action: menunduk
       expression: menangis
       stage: center
@@ -143,11 +143,12 @@ segments:
     env: beach_sunset
     shot: medium
     cast:
-    - char: pria_modern
+    - char: anak_perempuan
       action: laugh
       expression: bahagia
       stage: center
       gestures: none
+      scale: 1.35
       expression_to: sedih
       change_word: sementara
     camera:
@@ -176,9 +177,9 @@ segments:
     env: throne_hall
     shot: wide
     cast:
-    - char: pria_modern
+    - char: rg-main-king
       action: berkacak
-      expression: bangga
+      expression: dominan
       stage: center
       gestures: none
       scale: 1.75
@@ -298,7 +299,7 @@ segments:
     env: street_night_rain
     shot: wide
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: run
       expression: serius
       stage: center
@@ -348,9 +349,9 @@ segments:
     env: ceo_office
     shot: medium
     cast:
-    - char: pria_modern
+    - char: influencer
       action: proud
-      expression: bangga
+      expression: yakin
       stage: center
       gestures: none
     camera:
@@ -402,7 +403,7 @@ segments:
     env: ruang_keluarga
     shot: medium
     cast:
-    - char: pria_modern
+    - char: rg-partner
       action: laugh
       expression: bahagia
       stage: center
@@ -421,7 +422,7 @@ segments:
     env: kampung_gang
     shot: medium
     cast:
-    - char: pria_modern
+    - char: rg-partner
       action: menunduk
       expression: menangis
       stage: center
@@ -441,9 +442,9 @@ segments:
     env: ceo_office
     shot: wide
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: welcome_arms
-      expression: bangga
+      expression: bahagia
       stage: center
       gestures: none
       scale: 1.9
@@ -481,7 +482,7 @@ segments:
     env: ceo_office
     shot: wide
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: shocked
       expression: kaget_berat
       stage: center
@@ -524,7 +525,7 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
-    - char: pria_modern
+    - char: jenderal
       action: tekad
       expression: determinasi
       stage: center
@@ -547,14 +548,14 @@ segments:
     env: hospital_ward
     shot: medium
     cast:
-    - char: pria_modern
+    - char: jenderal
       action: menunduk
       expression: lelah
       stage: center
       gestures: none
       dx: 0.22
       scale: 0.85
-    - char: dokter
+    - char: perawat
       action: pat_shoulder
       expression: tenang
       stage: center
@@ -580,7 +581,7 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: look_up
       expression: khawatir
       stage: center
@@ -667,7 +668,7 @@ segments:
     env: meeting_room
     shot: medium
     cast:
-    - char: ceo
+    - char: pejabat
       action: stop_hand
       expression: panik
       stage: center
@@ -701,7 +702,7 @@ segments:
     env: bank_vault
     shot: medium
     cast:
-    - char: pengusaha
+    - char: rg-main-king
       action: memberi
       expression: khawatir
       stage: center
@@ -731,10 +732,10 @@ segments:
   text: Kecerdasan tidak bisa menebak kapan ia datang.
   meaning: Ilmuwan dikepung hitungan yang tak terjawab
   shot:
-    env: science_lab
+    env: elite_library
     shot: medium
     cast:
-    - char: ilmuwan
+    - char: akademisi
       action: rub_chin
       expression: bingung
       stage: center
@@ -748,7 +749,7 @@ segments:
       at_word: Kecerdasan
       peak_word: kapan
       x: 0.5
-      y: 0.29
+      y: 0.36
       r: 0.25
       words:
       - 23:59?
@@ -772,9 +773,9 @@ segments:
     env: city_rooftop
     shot: medium
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: menunduk
-      expression: bangga
+      expression: dominan
       stage: center
       gestures: none
       at_word: sombong
@@ -794,7 +795,7 @@ segments:
     env: mountain_peak
     shot: wide
     cast:
-    - char: pria_modern
+    - char: buruh
       action: bangkit_pelan
       expression: sedih
       stage: center
@@ -823,20 +824,28 @@ segments:
     env: ruang_keluarga
     shot: medium
     cast:
-    - char: pria_modern
+    - char: ayah
       action: berdoa
       expression: bahagia
       stage: center
       gestures: none
-      dx: -0.25
-      scale: 0.8
-    - char: wanita_modern
+      dx: -0.34
+      scale: 0.74
+    - char: ibu
       action: berdoa
       expression: bahagia
       stage: center
       gestures: none
-      dx: 0.25
-      scale: 0.76
+      dx: 0.34
+      scale: 0.72
+    - char: anak_laki
+      action: berdoa
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0
+      scale: 0.72
+      t_offset: 0.3
     camera:
       move: push_in
       amount: 0.04
@@ -855,8 +864,8 @@ segments:
     env: desert_night_camp
     shot: wide
     cast:
-    - char: pria_modern
-      action: berkoper
+    - char: pedagang_kafilah
+      action: carry_lantern
       expression: tenang
       stage: center
       gestures: none
@@ -924,7 +933,7 @@ segments:
     env: street_night_rain
     shot: wide
     cast:
-    - char: pria_modern
+    - char: rg-main-white
       action: run
       expression: serius
       stage: center
@@ -959,7 +968,7 @@ segments:
     env: sacred_courtyard
     shot: wide
     cast:
-    - char: pria_modern
+    - char: santri
       action: berdoa_duduk
       expression: tenang
       stage: center
@@ -981,7 +990,7 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
-    - char: pria_modern
+    - char: nenek
       action: hand_on_heart
       expression: tenang
       stage: center
@@ -1006,7 +1015,7 @@ segments:
     env: kampung_gang
     shot: medium
     cast:
-    - char: pria_modern
+    - char: santri
       action: give_item
       expression: bahagia
       stage: center
@@ -1062,7 +1071,7 @@ segments:
     env: kampung_gang
     shot: wide
     cast:
-    - char: pria_modern
+    - char: santri
       action: walk_happy
       expression: tenang
       stage: center
@@ -1082,7 +1091,7 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
-    - char: pria_modern
+    - char: santri
       action: berdoa
       expression: tenang
       stage: center
