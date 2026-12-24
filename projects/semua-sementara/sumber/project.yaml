@@ -273,7 +273,7 @@ segments:
 - id: s08
   beat: bukti
   text: Dan tetap kekal Zat Tuhanmu, yang mempunyai kebesaran dan kemuliaan.
-  meaning: Langit luas yang tenang, tanpa figur
+  meaning: Bumi telah lenyap; langit terus berputar, tanpa figur
   shot:
     env: desert_night_camp
     shot: wide
@@ -282,8 +282,13 @@ segments:
     transition: fade
     overlay:
     - type: photo
-      path: foto/langit_luas.jpg
-      pan: 1
+      path: foto/bimasakti.jpg
+      zoom: out
+    - type: startrails
+      at: 0.0
+      y: 0.27
+      horizon: 0.54
+      grow: 4.2
     - type: caption
       text: 'QS. AR-RAHMAN: 26–27'
       at: 0.1
@@ -457,19 +462,19 @@ segments:
     - type: dissolve
       items:
       - icon: coins
-        x: 0.2
-        y: 0.21
-        size: 0.28
+        x: 0.17
+        y: 0.23
+        size: 0.25
         at: 0.05
-      - icon: trophy
+      - icon: house
         x: 0.5
-        y: 0.13
-        size: 0.26
+        y: 0.14
+        size: 0.32
         at: 0.2
-      - icon: crown
-        x: 0.8
-        y: 0.21
-        size: 0.26
+      - icon: car
+        x: 0.82
+        y: 0.23
+        size: 0.31
         at: 0.35
       spread: 0.9
     env_variant:
@@ -499,19 +504,19 @@ segments:
     - type: dissolve
       items:
       - icon: coins
-        x: 0.2
-        y: 0.21
-        size: 0.28
+        x: 0.17
+        y: 0.23
+        size: 0.25
         at: 0.05
-      - icon: trophy
+      - icon: house
         x: 0.5
-        y: 0.13
-        size: 0.26
+        y: 0.14
+        size: 0.32
         at: 0.05
-      - icon: crown
-        x: 0.8
-        y: 0.21
-        size: 0.26
+      - icon: car
+        x: 0.82
+        y: 0.23
+        size: 0.31
         at: 0.05
       spread: 0.8
       fade_word: mungkin
@@ -586,10 +591,17 @@ segments:
       expression: khawatir
       stage: center
       gestures: none
+      scale: 0.84
     camera:
       move: push_in
-      amount: 0.07
+      amount: 0.05
     transition: dip
+    overlay:
+    - type: calendar
+      at_word: Bahkan
+      flip_word: tidak
+      y: 0.075
+      scale: 0.3
     env_variant:
       waktu: dini_hari
 - id: s19
@@ -605,6 +617,9 @@ segments:
     overlay:
     - type: photo
       path: foto/matahari.jpg
+    - type: sunfade
+      y: 0.295
+      fade_word: matahari
     sfx:
     - type: shimmer
       gain: 0.7
@@ -612,7 +627,7 @@ segments:
 - id: s20
   beat: klimaks
   text: atau menghadap kematian.
-  meaning: Gundukan tanah dan nisan polos di malam berkabut
+  meaning: Gundukan tanah, nisan polos, dan fedora yang tertinggal
   shot:
     env: desert_night_camp
     shot: wide

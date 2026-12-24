@@ -33,7 +33,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/project.schema.json b/sc
 \ No newline at end of file
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schemas/shot.schema.json
 --- a/schemas/shot.schema.json	2026-12-23 11:33:41.073158169 +0000
-+++ b/schemas/shot.schema.json	2026-12-24 11:38:21.176399403 +0000
++++ b/schemas/shot.schema.json	2026-12-24 12:21:41.979499226 +0000
 @@ -151,6 +151,10 @@
            "at_word": {
              "type": "string",
@@ -71,7 +71,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
                  ]
                },
                "at": {
-@@ -293,7 +305,18 @@
+@@ -293,7 +305,20 @@
                "icons",
                "chat",
                "versus",
@@ -87,11 +87,13 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
 +              "crumble",
 +              "candle",
 +              "clock5",
-+              "grave"
++              "grave",
++              "startrails",
++              "sunfade"
              ]
            },
            "text": {
-@@ -653,4 +676,4 @@
+@@ -653,4 +678,4 @@
        "description": "Suara latar shot (auto: dari cuaca env_variant, selain itu room tone halus)"
      }
    }
@@ -208,8 +210,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/character.py b/scripts/c
              hl, hr = hands["armL"], hands["armR"]
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scripts/dust_graphics.py
 --- a/scripts/dust_graphics.py	1970-01-01 00:00:00.000000000 +0000
-+++ b/scripts/dust_graphics.py	2026-12-24 11:57:25.574054681 +0000
-@@ -0,0 +1,362 @@
++++ b/scripts/dust_graphics.py	2026-12-24 12:21:41.951595272 +0000
+@@ -0,0 +1,433 @@
 +"""RUANG GENESIS — Kefanaan: benda & dunia yang hancur menjadi debu.
 +dissolve (benda muncul lalu runtuh), crumble (seluruh layar runtuh menampakkan foto lain), candle (lilin padam),
 +clock5 (jarum berputar beberapa jam lalu menjadi tanda tanya), grave (gundukan & nisan polos), hourglass_big."""
@@ -305,6 +307,26 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scrip
 +        y, x = np.mgrid[0:q, 0:q] / q
 +        a[..., :3] *= np.clip(1.32 - 1.15 * np.hypot(x - .34, y - .3), .25, 1.3)[..., None]
 +        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
++    elif name == "house":
++        d.polygon(P((.5, .1), (.96, .46), (.04, .46)), fill=(138, 44, 38), outline=DK, width=lw)
++        d.rectangle(B(.7, .14, .79, .34), fill=(112, 84, 66), outline=DK, width=lw)
++        d.rectangle(B(.13, .45, .87, .92), fill=(236, 222, 194), outline=DK, width=lw)
++        d.rectangle(B(.6, .45, .87, .92), fill=(208, 190, 160))
++        d.rounded_rectangle(B(.41, .6, .59, .92), radius=q * .02, fill=(92, 54, 30), outline=g, width=lw)
++        d.ellipse(B(.54, .75, .565, .775), fill=gl)
++        for x in (.2, .66):
++            d.rectangle(B(x, .56, x + .14, .73), fill=(255, 222, 130), outline=(92, 54, 30), width=lw * 2)
++            d.line(P((x + .07, .56), (x + .07, .73)), fill=(92, 54, 30), width=lw)
++    elif name == "car":
++        d.polygon(P((.2, .5), (.32, .3), (.66, .3), (.82, .5)), fill=(120, 20, 26), outline=DK, width=lw)
++        d.polygon(P((.26, .49), (.35, .34), (.48, .34), (.48, .49)), fill=(172, 206, 226))
++        d.polygon(P((.52, .34), (.64, .34), (.75, .49), (.52, .49)), fill=(140, 180, 206))
++        d.rounded_rectangle(B(.05, .47, .96, .7), radius=q * .07, fill=(168, 30, 34), outline=DK, width=lw)
++        d.rectangle(B(.09, .6, .92, .63), fill=gl)
++        d.ellipse(B(.87, .51, .95, .58), fill=(255, 240, 180))
++        for x in (.26, .75):
++            d.ellipse(B(x - .11, .58, x + .11, .80), fill=(20, 20, 22), outline=DK, width=lw)
++            d.ellipse(B(x - .055, .635, x + .055, .745), fill=(190, 190, 198), outline=g, width=lw)
 +    elif name == "problem":                                           # awan masalah kusut
 +        for cx, cy, r in ((.3, .5, .2), (.5, .37, .25), (.71, .48, .21), (.5, .57, .22)):
 +            d.ellipse(B(cx - r, cy - r, cx + r, cy + r), fill=(52, 50, 60))
@@ -552,6 +574,11 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scrip
 +        d.rounded_rectangle([x0, y0, x1, h * .86], radius=q * .045, fill=(128, 130, 140, 255), outline=(52, 54, 62, 255), width=4)
 +        d.rounded_rectangle([x0 + q * .06, y0 + q * .02, x1 - 6, h * .86], radius=q * .02, fill=(84, 86, 96, 255))
 +    im.alpha_composite(soil)
++    hx, hy = q * .5, h * .545                                        # fedora pemiliknya tertinggal di atas pusara
++    d.ellipse([hx - q * .125, hy - h * .035, hx + q * .125, hy + h * .055], fill=(24, 20, 24, 255), outline=(150, 34, 38, 255), width=4)
++    d.polygon([(hx - q * .075, hy + h * .01), (hx - q * .066, hy - h * .15), (hx - q * .03, hy - h * .185), (hx, hy - h * .155), (hx + q * .03, hy - h * .185),
++               (hx + q * .066, hy - h * .15), (hx + q * .075, hy + h * .01)], fill=(34, 29, 34, 255), outline=(150, 34, 38, 255), width=4)
++    d.polygon([(hx - q * .074, hy + h * .012), (hx - q * .071, hy - h * .04), (hx + q * .071, hy - h * .04), (hx + q * .074, hy + h * .012)], fill=(142, 24, 30, 255))
 +    return im.resize((S, S // 2), Image.LANCZOS)
 +
 +
@@ -571,7 +598,53 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scrip
 +    img.alpha_composite(g, (max(0, x), y), (max(0, -x), 0, S, S // 2))
 +
 +
-+DUST = {"dissolve": dissolve, "candle": candle, "clock5": clock5, "grave": grave}
++@lru_cache(maxsize=1)
++def _stars():
++    rng = np.random.default_rng(12)
++    n = 260
++    return np.sqrt(rng.random(n)) * 1.5 + .03, rng.random(n) * math.tau, rng.random(n), rng.random(n)
++
++
++def startrails(img, ov, tl, W, H):
++    """Jejak bintang memanjang mengitari satu titik: waktu berlalu, langit tetap berputar pada porosnya."""
++    t = tl - float(ov.get("at", 0))
++    if t <= 0:
++        return
++    k = clamp(t / .8)
++    cx, cy, hor = W * .5, H * float(ov.get("y", .3)), H * float(ov.get("horizon", .62))
++    r, a0, b, c = _stars()
++    L = 4 + 46 * ease_in_out(clamp(t / float(ov.get("grow", 4.5))))
++    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++    d = ImageDraw.Draw(lay)
++    for i in range(len(r)):
++        R = r[i] * W * .8
++        e = math.degrees(a0[i]) + t * 4
++        col = (255, 236, 200) if c[i] > .6 else (206, 220, 255)
++        d.arc([cx - R, cy - R, cx + R, cy + R], e - L, e, fill=col + (int(k * (50 + 150 * b[i])),), width=max(1, int(W * (.0012 + .0022 * b[i]))))
++    m = np.ones((H, 1), np.float32)
++    y = np.arange(H)[:, None]
++    m = np.clip((hor - y) / (H * .1), 0, 1)
++    al = np.asarray(lay.split()[3], np.float32) * m
++    lay.putalpha(Image.fromarray(al.astype(np.uint8)))
++    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(W * .004)))
++    img.alpha_composite(lay)
++
++
++def sunfade(img, ov, tl, W, H):
++    """Berkas matahari hidup lalu meredup menjelang akhir (ov.fade): siang terakhir seseorang."""
++    x, y = W * float(ov.get("x", .5)), H * float(ov.get("y", .3))
++    q = clamp((tl - float(ov.get("fade", 99))) / .7)
++    from story_graphics import _rays
++    S = int(W * (1.5 + .06 * math.sin(tl * 2)))
++    R = _alpha(_rays(int(W * .6)).rotate(tl * 9, resample=Image.BILINEAR).resize((S, S), Image.BILINEAR), clamp(tl / .5) * (1 - q) * .95)
++    x0, y0 = int(x - S / 2), int(y - S / 2)
++    cx0, cy0 = max(0, -x0), max(0, -y0)
++    img.alpha_composite(R.crop((cx0, cy0, min(S, W - x0), min(S, H - y0))), (max(0, x0), max(0, y0)))
++    if q > 0:
++        img.alpha_composite(Image.new("RGBA", (W, H), (8, 8, 20, int(205 * ease_in_out(q)))))
++
++
++DUST = {"dissolve": dissolve, "candle": candle, "clock5": clock5, "grave": grave, "startrails": startrails, "sunfade": sunfade}
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/mograph.py b/scripts/mograph.py
 --- a/scripts/mograph.py	2026-12-23 11:33:41.076618108 +0000
 +++ b/scripts/mograph.py	2026-12-23 12:58:33.167019981 +0000
