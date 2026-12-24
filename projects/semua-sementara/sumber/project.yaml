@@ -40,6 +40,23 @@ segments:
     env: city_rooftop
     shot: wide
     cast:
+    - char: pengawal
+      action: berdiri_tegak
+      expression: serius
+      stage: center
+      gestures: none
+      dx: -0.95
+      scale: 1.9
+      dy: 0.3
+    - char: pengawal
+      action: berdiri_tegak
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.95
+      scale: 1.9
+      dy: 0.3
+      t_offset: 0.7
     - char: rg-main
       action: terbuka
       expression: yakin
@@ -81,11 +98,20 @@ segments:
     env: office_open
     shot: medium
     cast:
+    - char: direktur
+      action: wag_finger
+      expression: kesal
+      stage: center
+      gestures: none
+      dx: 0.27
+      scale: 0.8
     - char: ayah
       action: cover_ears
       expression: stres
       stage: center
       gestures: none
+      dx: -0.25
+      scale: 0.84
       expression_to: tenang
       change_word: sementara
     camera:
@@ -112,11 +138,20 @@ segments:
     env: kamar_tidur
     shot: medium
     cast:
+    - char: anak_perempuan
+      action: comfort
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: -0.3
+      scale: 0.8
     - char: ibu
       action: menunduk
       expression: menangis
       stage: center
       gestures: none
+      dx: 0.17
+      scale: 0.86
       expression_to: tenang
       change_word: sementara
     camera:
@@ -143,12 +178,21 @@ segments:
     env: beach_sunset
     shot: medium
     cast:
+    - char: anak_laki
+      action: laugh
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0.27
+      scale: 1.05
+      t_offset: 0.4
     - char: anak_perempuan
       action: laugh
       expression: bahagia
       stage: center
       gestures: none
-      scale: 1.35
+      dx: -0.25
+      scale: 1.1
       expression_to: sedih
       change_word: sementara
     camera:
@@ -177,6 +221,27 @@ segments:
     env: throne_hall
     shot: wide
     cast:
+    - char: pejabat
+      action: bow_to
+      expression: serius
+      stage: center
+      gestures: none
+      dx: -0.82
+      scale: 1.35
+      dy: 0.2
+      params:
+        direction: 1
+    - char: pengusaha
+      action: bow_to
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.82
+      scale: 1.35
+      dy: 0.2
+      params:
+        direction: -1
+      t_offset: 0.3
     - char: rg-main
       action: berkacak
       expression: dominan
@@ -304,11 +369,34 @@ segments:
     env: street_night_rain
     shot: wide
     cast:
+    - char: pengusaha
+      action: run
+      expression: serius
+      stage: center
+      gestures: none
+      dx: -0.85
+      scale: 1.15
+      dy: -0.1
+      t_offset: 0.21
+      params:
+        in_place: true
+    - char: influencer
+      action: run
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.5
+      scale: 1.1
+      dy: -0.14
+      t_offset: 0.37
+      params:
+        in_place: true
     - char: rg-main
       action: run
       expression: serius
       stage: center
       gestures: none
+      dx: -0.15
       scale: 1.5
       params:
         in_place: true
@@ -354,11 +442,28 @@ segments:
     env: ceo_office
     shot: medium
     cast:
+    - char: fotografer
+      action: clap
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: -0.4
+      scale: 0.74
+    - char: jurnalis
+      action: clap
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0.4
+      scale: 0.74
+      t_offset: 0.35
     - char: rg-main
       action: proud
       expression: yakin
       stage: center
       gestures: none
+      scale: 0.9
+      dy: 0.03
     camera:
       move: push_in
       amount: 0.05
@@ -408,11 +513,21 @@ segments:
     env: ruang_keluarga
     shot: medium
     cast:
+    - char: wanita_modern
+      action: laugh
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0.27
+      scale: 0.8
+      t_offset: 0.45
     - char: rg-partner
       action: laugh
       expression: bahagia
       stage: center
       gestures: none
+      dx: -0.25
+      scale: 0.86
     camera:
       move: push_in
       amount: 0.04
@@ -447,6 +562,23 @@ segments:
     env: ceo_office
     shot: wide
     cast:
+    - char: karyawati
+      action: clap
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: -0.85
+      scale: 1.45
+      dy: 0.25
+    - char: direktur
+      action: clap
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: 0.85
+      scale: 1.45
+      dy: 0.25
+      t_offset: 0.3
     - char: rg-main
       action: welcome_arms
       expression: bahagia
@@ -530,11 +662,28 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
+    - char: prajurit
+      action: hormat
+      expression: serius
+      stage: center
+      gestures: none
+      dx: -0.42
+      scale: 0.76
+    - char: prajurit
+      action: hormat
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.42
+      scale: 0.76
+      t_offset: 0.12
     - char: jenderal
       action: tekad
       expression: determinasi
       stage: center
       gestures: none
+      scale: 0.94
+      dy: 0.03
     camera:
       move: push_in
       amount: 0.05
@@ -788,11 +937,20 @@ segments:
     env: city_rooftop
     shot: medium
     cast:
+    - char: petugas_kebersihan
+      action: sweep
+      expression: netral
+      stage: center
+      gestures: none
+      dx: 0.3
+      scale: 0.84
     - char: rg-main
-      action: menunduk
+      action: tip_hat
       expression: dominan
       stage: center
       gestures: none
+      dx: -0.25
+      scale: 0.88
       at_word: sombong
       expression_to: tenang
       change_word: sombong
@@ -810,11 +968,20 @@ segments:
     env: mountain_peak
     shot: wide
     cast:
+    - char: petani
+      action: comfort
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: -0.75
+      scale: 2.0
+      dy: 1.05
     - char: buruh
       action: bangkit_pelan
       expression: sedih
       stage: center
       gestures: none
+      dx: 0.25
       scale: 2.2
       dy: 1.1
       expression_to: tenang
@@ -879,6 +1046,22 @@ segments:
     env: desert_night_camp
     shot: wide
     cast:
+    - char: ilmuwan_klasik
+      action: bersila
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: -0.85
+      scale: 1.4
+      dy: 0.1
+    - char: nenek
+      action: bersila
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: 0.95
+      scale: 1.35
+      dy: 0.1
     - char: pedagang_kafilah
       action: carry_lantern
       expression: tenang
@@ -983,6 +1166,23 @@ segments:
     env: sacred_courtyard
     shot: wide
     cast:
+    - char: ustadz
+      action: berdoa_duduk
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: -0.85
+      scale: 1.35
+      dy: -0.35
+    - char: santri
+      action: berdoa_duduk
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: 0.85
+      scale: 1.35
+      dy: -0.35
+      t_offset: 0.4
     - char: rg-main-nohat
       action: berdoa_duduk_terbuka
       expression: tenang
@@ -1035,15 +1235,17 @@ segments:
       expression: bahagia
       stage: center
       gestures: none
-      dx: -0.27
+      dx: -0.3
+      partner: 1
       scale: 0.82
     - char: kakek
       action: receive_item
       expression: bahagia
       stage: center
       gestures: none
-      dx: 0.27
+      dx: 0.3
       scale: 0.8
+      partner: 0
     camera:
       move: push_in
       amount: 0.05
@@ -1086,6 +1288,21 @@ segments:
     env: kampung_gang
     shot: wide
     cast:
+    - char: ibu
+      action: nod
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: -0.52
+      scale: 1.0
+      dy: -0.16
+    - char: pedagang
+      action: wave
+      expression: bahagia
+      stage: center
+      gestures: none
+      dx: -1.0
+      scale: 1.25
     - char: rg-main-nohat
       action: walk_happy
       expression: tenang
@@ -1106,11 +1323,28 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
+    - char: rg-partner
+      action: berdoa
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: -0.4
+      scale: 0.8
+    - char: ayah
+      action: berdoa
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: 0.4
+      scale: 0.82
+      t_offset: 0.3
     - char: rg-main-nohat
       action: berdoa_terbuka
       expression: tenang
       stage: center
       gestures: none
+      scale: 0.96
+      dy: 0.03
     camera:
       move: rise
       amount: 0.08
