@@ -95,7 +95,7 @@ segments:
   text: Masalahmu, sementara.
   meaning: Awan masalah di atas kepala lenyap
   shot:
-    env: office_open
+    env: trading_room
     shot: medium
     cast:
     - char: manipulator
@@ -128,8 +128,6 @@ segments:
         at_word: Masalahmu
       spread: 0.9
       fade_word: sementara
-    env_variant:
-      waktu: malam
 - id: s03
   beat: konteks
   text: Kesedihanmu, sementara.
@@ -439,7 +437,7 @@ segments:
   text: Terlalu bangga atas apa yang kita capai.
   meaning: Memamerkan piala
   shot:
-    env: ceo_office
+    env: elite_lounge
     shot: medium
     cast:
     - char: intelijen
@@ -448,22 +446,22 @@ segments:
       stage: center
       gestures: none
       dx: -0.4
-      scale: 0.74
+      scale: 0.66
     - char: rg-partner-kerja
       action: clap
       expression: bahagia
       stage: center
       gestures: none
       dx: 0.4
-      scale: 0.74
+      scale: 0.66
       t_offset: 0.35
     - char: rg-main
       action: proud
       expression: yakin
       stage: center
       gestures: none
-      scale: 0.9
-      dy: 0.03
+      scale: 0.8
+      dy: 0.02
     camera:
       move: push_in
       amount: 0.05
@@ -481,8 +479,6 @@ segments:
     - type: shimmer
       gain: 0.6
       at_word: bangga
-    env_variant:
-      waktu: malam
 - id: s11
   beat: eskalasi
   text: Padahal lima jam lagi pun, kita tidak tahu.
@@ -510,7 +506,7 @@ segments:
   text: Hari ini tertawa,
   meaning: Tertawa di rumah
   shot:
-    env: ruang_keluarga
+    env: kafe_kencan
     shot: medium
     cast:
     - char: pilot
@@ -532,14 +528,12 @@ segments:
       move: push_in
       amount: 0.04
     transition: cut
-    env_variant:
-      waktu: siang
 - id: s13
   beat: eskalasi
   text: besok mungkin menangis.
   meaning: Menangis sendirian di tengah hujan malam
   shot:
-    env: kampung_gang
+    env: taman_kota
     shot: medium
     cast:
     - char: rg-partner
@@ -659,7 +653,7 @@ segments:
   text: Hari ini kuat,
   meaning: Berdiri gagah di puncak
   shot:
-    env: mountain_peak
+    env: war_room
     shot: medium
     cast:
     - char: swat
@@ -667,23 +661,23 @@ segments:
       expression: serius
       stage: center
       gestures: none
-      dx: -0.42
-      scale: 0.76
+      dx: -0.41
+      scale: 0.64
     - char: swat
       action: hormat
       expression: serius
       stage: center
       gestures: none
-      dx: 0.42
-      scale: 0.76
+      dx: 0.41
+      scale: 0.64
       t_offset: 0.12
     - char: jenderal
       action: tekad
       expression: determinasi
       stage: center
       gestures: none
-      scale: 0.94
-      dy: 0.03
+      scale: 0.78
+      dy: 0.02
     camera:
       move: push_in
       amount: 0.05
@@ -692,8 +686,6 @@ segments:
     - type: impact
       gain: 0.5
       at_word: kuat
-    env_variant:
-      waktu: pagi
 - id: s17
   beat: eskalasi
   text: besok mungkin butuh pertolongan.
@@ -732,7 +724,7 @@ segments:
   text: Bahkan dirimu tidak tahu...
   meaning: Menatap langit yang gelap
   shot:
-    env: mountain_peak
+    env: misty_forest
     shot: medium
     cast:
     - char: rg-main
@@ -751,8 +743,6 @@ segments:
       flip_word: tidak
       y: 0.075
       scale: 0.3
-    env_variant:
-      waktu: dini_hari
 - id: s19
   beat: misteri
   text: apakah besok kamu masih melihat cahaya matahari,
@@ -829,7 +819,7 @@ segments:
   text: Jabatan tidak bisa menundanya.
   meaning: Pejabat menahan waktu, pasir tetap jatuh
   shot:
-    env: meeting_room
+    env: castle_hall
     shot: medium
     cast:
     - char: penguasa
@@ -856,8 +846,6 @@ segments:
     - type: clock
       gain: 0.8
       at: 0.5
-    env_variant:
-      waktu: malam
 - id: s23
   beat: klimaks
   text: Kekayaan tidak bisa menyuapnya.
@@ -965,7 +953,7 @@ segments:
   text: Jangan putus asa saat di bawah.
   meaning: Terpuruk, lalu cahaya turun dan ia bangkit
   shot:
-    env: mountain_peak
+    env: construction_site
     shot: wide
     cast:
     - char: pemadam_kebakaran
@@ -973,17 +961,15 @@ segments:
       expression: tenang
       stage: center
       gestures: none
-      dx: -0.75
-      scale: 2.0
-      dy: 1.05
+      dx: -0.6
+      scale: 1.6
     - char: buruh
       action: bangkit_pelan
       expression: sedih
       stage: center
       gestures: none
-      dx: 0.25
-      scale: 2.2
-      dy: 1.1
+      dx: 0.35
+      scale: 1.6
       expression_to: tenang
       change_word: bawah
     camera:
@@ -996,8 +982,7 @@ segments:
     particles:
       type: dust
     env_variant:
-      waktu: malam
-      cuaca: hujan
+      waktu: sore
 - id: s27
   beat: pelajaran
   text: Jangan lupa bersyukur saat bahagia.
@@ -1202,7 +1187,7 @@ segments:
   text: Jaga hatimu.
   meaning: Tangan di dada
   shot:
-    env: mountain_peak
+    env: islamic_library
     shot: medium
     cast:
     - char: rg-partner-formal
@@ -1220,8 +1205,6 @@ segments:
       at_word: hatimu
       scale: 0.22
       position: top
-    env_variant:
-      waktu: dini_hari
 - id: s34
   beat: solusi
   text: Perbanyak kebaikanmu.
