@@ -40,7 +40,7 @@ segments:
     env: city_rooftop
     shot: wide
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: terbuka
       expression: yakin
       stage: center
@@ -177,7 +177,7 @@ segments:
     env: throne_hall
     shot: wide
     cast:
-    - char: rg-main-king
+    - char: rg-main
       action: berkacak
       expression: dominan
       stage: center
@@ -299,7 +299,7 @@ segments:
     env: street_night_rain
     shot: wide
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: run
       expression: serius
       stage: center
@@ -349,7 +349,7 @@ segments:
     env: ceo_office
     shot: medium
     cast:
-    - char: influencer
+    - char: rg-main
       action: proud
       expression: yakin
       stage: center
@@ -442,7 +442,7 @@ segments:
     env: ceo_office
     shot: wide
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: welcome_arms
       expression: bahagia
       stage: center
@@ -482,7 +482,7 @@ segments:
     env: ceo_office
     shot: wide
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: shocked
       expression: kaget_berat
       stage: center
@@ -581,7 +581,7 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: look_up
       expression: khawatir
       stage: center
@@ -702,7 +702,7 @@ segments:
     env: bank_vault
     shot: medium
     cast:
-    - char: rg-main-king
+    - char: rg-main
       action: memberi
       expression: khawatir
       stage: center
@@ -773,7 +773,7 @@ segments:
     env: city_rooftop
     shot: medium
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: menunduk
       expression: dominan
       stage: center
@@ -933,7 +933,7 @@ segments:
     env: street_night_rain
     shot: wide
     cast:
-    - char: rg-main-white
+    - char: rg-main
       action: run
       expression: serius
       stage: center
@@ -968,8 +968,8 @@ segments:
     env: sacred_courtyard
     shot: wide
     cast:
-    - char: santri
-      action: berdoa_duduk
+    - char: rg-main-nohat
+      action: berdoa_duduk_terbuka
       expression: tenang
       stage: center
       gestures: none
@@ -1015,7 +1015,7 @@ segments:
     env: kampung_gang
     shot: medium
     cast:
-    - char: santri
+    - char: rg-main-nohat
       action: give_item
       expression: bahagia
       stage: center
@@ -1071,7 +1071,7 @@ segments:
     env: kampung_gang
     shot: wide
     cast:
-    - char: santri
+    - char: rg-main-nohat
       action: walk_happy
       expression: tenang
       stage: center
@@ -1091,8 +1091,8 @@ segments:
     env: mountain_peak
     shot: medium
     cast:
-    - char: santri
-      action: berdoa
+    - char: rg-main-nohat
+      action: berdoa_terbuka
       expression: tenang
       stage: center
       gestures: none
