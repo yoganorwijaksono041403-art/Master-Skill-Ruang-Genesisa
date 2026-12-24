@@ -337,26 +337,30 @@ segments:
         y: 0.24
         size: 0.25
         at: 0.05
+        hold: true
       - icon: chair
         x: 0.39
         y: 0.15
         size: 0.25
         at: 0.05
+        hold: true
       - icon: phone
         x: 0.62
         y: 0.15
         size: 0.25
         at: 0.05
+        hold: true
       - icon: crown
         x: 0.84
         y: 0.24
         size: 0.25
         at: 0.05
+        hold: true
       spread: 1.1
       fade_word: satu
     sfx:
     - type: boom
-      gain: 0.8
+      gain: 0.55
       at_word: satu
 - id: s07
   beat: bukti
@@ -404,7 +408,7 @@ segments:
       at: 0.1
     sfx:
     - type: boom
-      gain: 0.9
+      gain: 0.6
       at_word: binasa
 - id: s09
   beat: bukti
@@ -556,9 +560,9 @@ segments:
         at_word: bangga
       spread: 0.9
     sfx:
-    - type: shimmer
-      gain: 0.6
-      at_word: bangga
+    - type: applause
+      gain: 0.55
+      at: 0.1
 - id: s12
   beat: eskalasi
   text: Padahal lima jam lagi pun, kita tidak tahu.
@@ -660,6 +664,10 @@ segments:
       gestures: none
       scale: 1.9
       dy: 0.5
+    sfx:
+    - type: applause
+      gain: 0.5
+      at: 0.1
     camera:
       move: push_in
       amount: 0.05
@@ -714,16 +722,19 @@ segments:
         y: 0.23
         size: 0.25
         at: 0.05
+        hold: true
       - icon: house
         x: 0.5
         y: 0.14
         size: 0.32
         at: 0.05
+        hold: true
       - icon: car
         x: 0.82
         y: 0.23
         size: 0.31
         at: 0.05
+        hold: true
       spread: 0.8
       fade_word: mungkin
     env_variant:
@@ -860,10 +871,10 @@ segments:
       at: 0.0
     sfx:
     - type: wind
-      gain: 1.0
+      gain: 0.55
       at: 0
     - type: boom
-      gain: 1.1
+      gain: 0.5
       at_word: kematian
 - id: s22
   beat: klimaks
@@ -1061,6 +1072,10 @@ segments:
       strength: 0.45
     particles:
       type: dust
+    sfx:
+    - type: shimmer
+      gain: 0.6
+      at_word: bawah
     env_variant:
       waktu: sore
 - id: s28

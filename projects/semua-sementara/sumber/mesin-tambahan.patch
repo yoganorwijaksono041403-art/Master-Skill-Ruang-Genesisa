@@ -33,7 +33,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/project.schema.json b/sc
 \ No newline at end of file
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schemas/shot.schema.json
 --- a/schemas/shot.schema.json	2026-12-23 11:33:41.073158169 +0000
-+++ b/schemas/shot.schema.json	2026-12-24 12:48:59.599335059 +0000
++++ b/schemas/shot.schema.json	2026-12-24 12:50:43.881621995 +0000
 @@ -151,6 +151,10 @@
            "at_word": {
              "type": "string",
@@ -54,7 +54,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
 +            "stone",
 +            "paper",
 +            "step",
-+            "wind"
++            "wind", "applause"
            ]
          },
          {
@@ -67,7 +67,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
 +                  "stone",
 +                  "paper",
 +                  "step",
-+                  "wind"
++                  "wind", "applause"
                  ]
                },
                "at": {
@@ -103,7 +103,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
 \ No newline at end of file
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/audio_sync.py b/scripts/audio_sync.py
 --- a/scripts/audio_sync.py	2026-12-23 11:33:41.073537315 +0000
-+++ b/scripts/audio_sync.py	2026-12-24 11:38:21.184518383 +0000
++++ b/scripts/audio_sync.py	2026-12-24 12:50:43.880998996 +0000
 @@ -209,6 +209,8 @@
          if not src.exists():
              raise FileNotFoundError(f"File voice-over tidak ada: {src}")
@@ -148,7 +148,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/audio_sync.py b/scripts/
  def _build_voice_keep_timing(project: dict, build_dir: Path, x: np.ndarray, bounds, timing) -> dict:
      """Voice-over pengguna dipakai UTUH: jeda, tempo, dan napas asli dipertahankan (tidak dipotong lalu diberi
      jeda seragam). Hanya senyap di awal yang dipangkas agar kalimat pertama mulai di lead_in."""
-@@ -393,7 +423,36 @@
+@@ -393,7 +423,48 @@
  
  
  def sfx2(kind: str, rng=None) -> np.ndarray:
@@ -171,6 +171,18 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/audio_sync.py b/scripts/
 +            y = _lowpass(_lowpass(w, 40), 24) * np.sin(np.pi * tt / d) ** 2
 +        return (y / np.max(np.abs(y)) * {"stone": .95, "paper": .35, "step": .4, "wind": .45}[kind]).astype(np.float32)
      rng = rng if rng is not None else np.random.default_rng(7)
++    if kind == "applause":                                      # tepuk tangan beberapa orang
++        n = int(1.9 * SR)
++        y = np.zeros(n, np.float32)
++        for who in range(5):
++            t0, per = rng.random() * 0.2, 0.21 + 0.05 * rng.random()
++            while t0 < 1.7:
++                m = int(0.045 * SR)
++                c = _bp(rng.standard_normal(m).astype(np.float32), 5 + who, 34) * np.exp(-np.arange(m) / SR * 95)
++                i0 = int(t0 * SR)
++                y[i0:i0 + m] += c * (0.6 + 0.4 * rng.random()) * min(1, (1.8 - t0) / 0.6)
++                t0 += per * (0.9 + 0.2 * rng.random())
++        return (y / (np.abs(y).max() or 1) * 0.7).astype(np.float32)
 +    if kind in ("dust", "blowout"):                             # butiran debu runtuh tertiup / lilin padam
 +        n = int((1.7 if kind == "dust" else 0.9) * SR)
 +        x = rng.standard_normal(n).astype(np.float32)
@@ -211,7 +223,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/character.py b/scripts/c
              hl, hr = hands["armL"], hands["armR"]
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scripts/dust_graphics.py
 --- a/scripts/dust_graphics.py	1970-01-01 00:00:00.000000000 +0000
-+++ b/scripts/dust_graphics.py	2026-12-24 12:48:59.595363210 +0000
++++ b/scripts/dust_graphics.py	2026-12-24 12:50:43.880145662 +0000
 @@ -0,0 +1,453 @@
 +"""RUANG GENESIS — Kefanaan: benda & dunia yang hancur menjadi debu.
 +dissolve (benda muncul lalu runtuh), crumble (seluruh layar runtuh menampakkan foto lain), candle (lilin padam),
@@ -393,7 +405,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scrip
 +    f0 = float(ov.get("fade", 99))
 +    dur = float(ov.get("spread", .9))
 +    for i, it in enumerate(ov.get("items") or []):
-+        t = tl - float(it.get("at", .1))
++        t = tl + 2 if it.get("hold") else tl - float(it.get("at", .1))       # hold: lanjutan adegan sebelumnya
 +        if t <= 0:
 +            continue
 +        S = int(W * it.get("size", .3))
@@ -797,7 +809,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/overlays.py b/scripts/ov
          elif t in MOGRAPH:
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/scripts/render_video.py
 --- a/scripts/render_video.py	2026-12-23 11:33:41.077118962 +0000
-+++ b/scripts/render_video.py	2026-12-24 12:49:38.919379455 +0000
++++ b/scripts/render_video.py	2026-12-24 12:50:43.880679876 +0000
 @@ -30,6 +30,7 @@
  from animate import pose_at  # noqa: E402
  from common import (REPO_ROOT, clamp, color, ease_in_out, font, frame_size, load_yaml, render_cfg,  # noqa: E402
@@ -962,7 +974,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
 +            elif t == "calendar":
 +                cues.append((st + float(ov.get("flip_at", 1.0)), "paper", 1.0))
 +            elif t == "dissolve":
-+                cues += [(st + float(it.get("at", .1)), "pop", 0.7) for it in ov.get("items") or []]
++                cues += [(st + float(it.get("at", .1)), "pop", 0.7) for it in ov.get("items") or [] if not it.get("hold")]
 +                if ov.get("fade") is not None:
 +                    cues.append((st + float(ov["fade"]), "dust", 0.9))
 +            elif t == "crumble":
