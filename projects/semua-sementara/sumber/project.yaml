@@ -1100,6 +1100,7 @@ segments:
       gestures: none
       dx: 0.34
       scale: 0.72
+      t_offset: 0.9
     - char: anak_laki
       action: berdoa
       expression: bahagia
