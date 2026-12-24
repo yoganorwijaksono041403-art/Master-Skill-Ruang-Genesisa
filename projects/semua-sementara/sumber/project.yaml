@@ -103,6 +103,8 @@ segments:
       expression: kesal
       stage: center
       gestures: none
+      expression_to: netral
+      change_word: sementara
       dx: 0.27
       scale: 0.8
     - char: trader
@@ -213,8 +215,8 @@ segments:
       at_word: sementara
 - id: s05
   beat: eskalasi
-  text: Hartamu. Jabatanmu. Popularitasmu. Kesombonganmu. Tidak satu pun akan bertahan.
-  meaning: Empat kebanggaan muncul satu per satu lalu runtuh bersama
+  text: Hartamu. Jabatanmu. Popularitasmu. Kesombonganmu.
+  meaning: Empat kebanggaan muncul; raja dan samurai menunduk
   shot:
     env: throne_hall
     shot: wide
@@ -247,8 +249,6 @@ segments:
       gestures: none
       scale: 1.75
       dy: 0.3
-      expression_to: kaget_berat
-      change_word: bertahan
     camera:
       move: push_in
       amount: 0.09
@@ -276,16 +276,89 @@ segments:
         y: 0.24
         size: 0.25
         at_word: Kesombonganmu
-      spread: 1.1
-      fade_word: satu
+      spread: 0.9
     sfx:
     - type: impact
       gain: 0.7
       at_word: kesombonganmu
-    - type: boom
-      gain: 0.7
-      at_word: bertahan
 - id: s06
+  beat: pembalikan
+  text: Tidak satu pun akan bertahan.
+  meaning: Semua runtuh; raja dan samurai pergi meninggalkannya
+  shot:
+    env: throne_hall
+    shot: wide
+    cast:
+    - char: penguasa
+      action: walk
+      expression: serius
+      stage: center
+      gestures: none
+      dx: -0.72
+      scale: 1.35
+      dy: 0.2
+      travel: -0.38
+      params:
+        direction: -1
+        in_place: true
+        free: true
+    - char: samurai
+      action: walk
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.72
+      scale: 1.35
+      dy: 0.2
+      travel: 0.38
+      params:
+        direction: 1
+        in_place: true
+        free: true
+    - char: rg-main
+      action: gasp
+      expression: dominan
+      stage: center
+      gestures: none
+      scale: 1.75
+      dy: 0.3
+      at_word: akan
+      expression_to: kaget_berat
+      change_word: satu
+    camera:
+      move: pull_out
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: dissolve
+      items:
+      - icon: coins
+        x: 0.17
+        y: 0.24
+        size: 0.25
+        at: 0.05
+      - icon: chair
+        x: 0.39
+        y: 0.15
+        size: 0.25
+        at: 0.05
+      - icon: phone
+        x: 0.62
+        y: 0.15
+        size: 0.25
+        at: 0.05
+      - icon: crown
+        x: 0.84
+        y: 0.24
+        size: 0.25
+        at: 0.05
+      spread: 1.1
+      fade_word: satu
+    sfx:
+    - type: boom
+      gain: 0.8
+      at_word: satu
+- id: s07
   beat: bukti
   text: 'Allah berfirman:'
   meaning: Mushaf di bawah bimasakti
@@ -303,7 +376,7 @@ segments:
     - type: caption
       text: 'QS. AR-RAHMAN: 26–27'
       at: 0.1
-- id: s07
+- id: s08
   beat: bukti
   text: semua yang ada di bumi itu akan binasa.
   meaning: Bumi runtuh menjadi debu di angkasa
@@ -333,7 +406,7 @@ segments:
     - type: boom
       gain: 0.9
       at_word: binasa
-- id: s08
+- id: s09
   beat: bukti
   text: Dan tetap kekal Zat Tuhanmu, yang mempunyai kebesaran dan kemuliaan.
   meaning: Bumi telah lenyap; langit terus berputar, tanpa figur
@@ -359,7 +432,7 @@ segments:
     - type: shimmer
       gain: 0.8
       at_word: kekal
-- id: s09
+- id: s10
   beat: konflik
   text: Tapi kita terlalu sibuk mengejar dunia.
   meaning: Tokoh berlari mengejar dunia yang selalu selangkah di depan
@@ -372,32 +445,38 @@ segments:
       expression: serius
       stage: center
       gestures: none
-      dx: -0.85
+      dx: -1.02
       scale: 1.15
       dy: -0.1
       t_offset: 0.21
+      travel: 0.24
       params:
         in_place: true
+        free: true
     - char: bangsawan_eropa
       action: run
       expression: serius
       stage: center
       gestures: none
-      dx: 0.5
+      dx: 0.18
       scale: 1.1
       dy: -0.14
       t_offset: 0.37
+      travel: 0.3
       params:
         in_place: true
+        free: true
     - char: rg-main
       action: run
       expression: serius
       stage: center
       gestures: none
-      dx: -0.15
+      dx: -0.48
       scale: 1.5
+      travel: 0.27
       params:
         in_place: true
+        free: true
     camera:
       move: pan_right
       amount: 0.09
@@ -406,10 +485,11 @@ segments:
     - type: dissolve
       items:
       - icon: globe
-        x: 0.74
-        y: 0.33
+        x: 0.62
+        y: 0.31
         size: 0.3
         at: 0.05
+        drift: 0.085
       spread: 0.9
     sfx:
     - type: step
@@ -432,7 +512,7 @@ segments:
       at: 1.65
     env_variant:
       waktu: malam
-- id: s10
+- id: s11
   beat: konflik
   text: Terlalu bangga atas apa yang kita capai.
   meaning: Memamerkan piala
@@ -479,7 +559,7 @@ segments:
     - type: shimmer
       gain: 0.6
       at_word: bangga
-- id: s11
+- id: s12
   beat: eskalasi
   text: Padahal lima jam lagi pun, kita tidak tahu.
   meaning: Jarum melaju lima jam lalu angka lenyap
@@ -501,7 +581,7 @@ segments:
     - type: sting
       gain: 0.6
       at_word: tidak
-- id: s12
+- id: s13
   beat: eskalasi
   text: Hari ini tertawa,
   meaning: Tertawa di rumah
@@ -528,7 +608,7 @@ segments:
       move: push_in
       amount: 0.04
     transition: cut
-- id: s13
+- id: s14
   beat: eskalasi
   text: besok mungkin menangis.
   meaning: Menangis sendirian di tengah hujan malam
@@ -548,7 +628,7 @@ segments:
     env_variant:
       waktu: malam
       cuaca: hujan
-- id: s14
+- id: s15
   beat: eskalasi
   text: Hari ini punya segalanya,
   meaning: Dikelilingi harta
@@ -605,7 +685,7 @@ segments:
       spread: 0.9
     env_variant:
       waktu: siang
-- id: s15
+- id: s16
   beat: eskalasi
   text: besok mungkin kehilangan.
   meaning: Semuanya lenyap, tangan kosong
@@ -648,7 +728,7 @@ segments:
       fade_word: mungkin
     env_variant:
       waktu: malam
-- id: s16
+- id: s17
   beat: eskalasi
   text: Hari ini kuat,
   meaning: Berdiri gagah di puncak
@@ -686,7 +766,7 @@ segments:
     - type: impact
       gain: 0.5
       at_word: kuat
-- id: s17
+- id: s18
   beat: eskalasi
   text: besok mungkin butuh pertolongan.
   meaning: Lemah di rumah sakit, ditopang orang lain
@@ -695,11 +775,11 @@ segments:
     shot: medium
     cast:
     - char: jenderal
-      action: menunduk
+      action: duduk
       expression: lelah
       stage: center
       gestures: none
-      dx: 0.22
+      dx: 0.2
       scale: 0.85
     - char: dokter_bedah
       action: pat_shoulder
@@ -719,7 +799,7 @@ segments:
     - type: heartbeat
       gain: 0.6
       at: 1.1
-- id: s18
+- id: s19
   beat: misteri
   text: Bahkan dirimu tidak tahu...
   meaning: Menatap langit yang gelap
@@ -743,7 +823,7 @@ segments:
       flip_word: tidak
       y: 0.075
       scale: 0.3
-- id: s19
+- id: s20
   beat: misteri
   text: apakah besok kamu masih melihat cahaya matahari,
   meaning: Matahari di atas lembah
@@ -763,7 +843,7 @@ segments:
     - type: shimmer
       gain: 0.7
       at_word: cahaya
-- id: s20
+- id: s21
   beat: klimaks
   text: atau menghadap kematian.
   meaning: Gundukan tanah, nisan polos, dan fedora yang tertinggal
@@ -785,7 +865,7 @@ segments:
     - type: boom
       gain: 1.1
       at_word: kematian
-- id: s21
+- id: s22
   beat: klimaks
   text: Satu hal yang pasti... setiap yang bernyawa akan merasakan mati.
   meaning: Lilin menyala dalam gelap, padam tepat di kata mati
@@ -814,7 +894,7 @@ segments:
     - type: heartbeat
       gain: 0.9
       at: 3.5
-- id: s22
+- id: s23
   beat: klimaks
   text: Jabatan tidak bisa menundanya.
   meaning: Pejabat menahan waktu, pasir tetap jatuh
@@ -846,7 +926,7 @@ segments:
     - type: clock
       gain: 0.8
       at: 0.5
-- id: s23
+- id: s24
   beat: klimaks
   text: Kekayaan tidak bisa menyuapnya.
   meaning: Harta yang disodorkan menjadi debu
@@ -879,7 +959,7 @@ segments:
     - type: impact
       gain: 0.7
       at: 0.05
-- id: s24
+- id: s25
   beat: klimaks
   text: Kecerdasan tidak bisa menebak kapan ia datang.
   meaning: Ilmuwan dikepung hitungan yang tak terjawab
@@ -917,7 +997,7 @@ segments:
     - type: sting
       gain: 0.6
       at_word: kapan
-- id: s25
+- id: s26
   beat: pelajaran
   text: Maka jangan sombong saat di atas.
   meaning: Di puncak gedung, kepala tertunduk rendah hati
@@ -948,7 +1028,7 @@ segments:
     transition: dip
     env_variant:
       waktu: pagi
-- id: s26
+- id: s27
   beat: pelajaran
   text: Jangan putus asa saat di bawah.
   meaning: Terpuruk, lalu cahaya turun dan ia bangkit
@@ -983,7 +1063,7 @@ segments:
       type: dust
     env_variant:
       waktu: sore
-- id: s27
+- id: s28
   beat: pelajaran
   text: Jangan lupa bersyukur saat bahagia.
   meaning: Keluarga berkumpul, menengadahkan tangan
@@ -1023,7 +1103,7 @@ segments:
       at_word: bersyukur
     env_variant:
       waktu: siang
-- id: s28
+- id: s29
   beat: pembalikan
   text: Sebab dunia hanya tempat singgah. Bukan tempat tinggal.
   meaning: Musafir berkoper di perkemahan; perkemahannya runtuh menjadi debu
@@ -1070,7 +1150,7 @@ segments:
     - type: boom
       gain: 0.6
       at_word: Bukan
-- id: s29
+- id: s30
   beat: bukti
   text: 'Allah mengingatkan:'
   meaning: Mushaf saat fajar
@@ -1088,7 +1168,7 @@ segments:
     - type: caption
       text: 'QS. AL-A''LA: 17'
       at: 0.1
-- id: s30
+- id: s31
   beat: bukti
   text: kehidupan akhirat itu lebih baik, dan lebih kekal.
   meaning: Danau tenang, cahaya fajar
@@ -1101,6 +1181,8 @@ segments:
     overlay:
     - type: photo
       path: foto/danau_fajar.jpg
+    - type: birds
+      y: 0.25
     - type: caption
       text: 'QS. AL-A''LA: 17'
       at: 0.1
@@ -1108,7 +1190,7 @@ segments:
     - type: shimmer
       gain: 0.9
       at_word: kekal
-- id: s31
+- id: s32
   beat: pembalikan
   text: Jadi jangan habiskan hidupmu, mengejar yang pasti kamu tinggalkan.
   meaning: Dunia yang dikejar runtuh; ia berhenti berlari
@@ -1122,8 +1204,9 @@ segments:
       stage: center
       gestures: none
       scale: 1.7
+      dx: -0.5
       params:
-        in_place: true
+        speed: 13
         stop_at: 3.32
       expression_to: sedih
       change_word: tinggalkan
@@ -1135,15 +1218,47 @@ segments:
     - type: dissolve
       items:
       - icon: globe
-        x: 0.76
-        y: 0.27
-        size: 0.34
+        x: 0.62
+        y: 0.25
+        size: 0.32
         at: 0.05
+        drift: 0.045
       spread: 1.1
       fade_word: pasti
+    sfx:
+    - type: step
+      gain: 0.75
+      at: 0.15
+    - type: step
+      gain: 0.75
+      at: 0.47
+    - type: step
+      gain: 0.75
+      at: 0.79
+    - type: step
+      gain: 0.75
+      at: 1.11
+    - type: step
+      gain: 0.75
+      at: 1.43
+    - type: step
+      gain: 0.75
+      at: 1.75
+    - type: step
+      gain: 0.75
+      at: 2.07
+    - type: step
+      gain: 0.75
+      at: 2.39
+    - type: step
+      gain: 0.75
+      at: 2.71
+    - type: step
+      gain: 0.75
+      at: 3.03
     env_variant:
       waktu: malam
-- id: s32
+- id: s33
   beat: solusi
   text: Perbaiki dirimu.
   meaning: Berdoa di pelataran
@@ -1182,7 +1297,7 @@ segments:
     light:
       type: sweep
       strength: 0.3
-- id: s33
+- id: s34
   beat: solusi
   text: Jaga hatimu.
   meaning: Tangan di dada
@@ -1205,7 +1320,7 @@ segments:
       at_word: hatimu
       scale: 0.22
       position: top
-- id: s34
+- id: s35
   beat: solusi
   text: Perbanyak kebaikanmu.
   meaning: Memberi bantuan kepada kakek di gang
@@ -1239,7 +1354,7 @@ segments:
       at_word: kebaikanmu
     env_variant:
       waktu: pagi
-- id: s35
+- id: s36
   beat: klimaks
   text: Karena yang menentukan akhirmu, bukan seberapa banyak milikmu.
   meaning: 'Timbangan: amal lebih berat daripada harta'
@@ -1263,7 +1378,7 @@ segments:
     - type: boom
       gain: 0.7
       at_word: bukan
-- id: s36
+- id: s37
   beat: penutup
   text: Tapi bagaimana kamu menjalani hidup...
   meaning: Melangkah ringan di pagi hari
@@ -1290,7 +1405,7 @@ segments:
     transition: fade
     env_variant:
       waktu: pagi
-- id: s37
+- id: s38
   beat: penutup
   text: yang Allah titipkan kepadamu.
   meaning: Menengadah syukur menghadap fajar
