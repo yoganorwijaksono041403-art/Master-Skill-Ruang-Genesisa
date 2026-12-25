@@ -1,0 +1,1932 @@
+[
+ {
+  "id": "s01",
+  "words": [
+   {
+    "word": "Dua",
+    "start": 0.0,
+    "end": 0.415
+   },
+   {
+    "word": "kata",
+    "start": 0.415,
+    "end": 0.71
+   },
+   {
+    "word": "sederhana,",
+    "start": 0.71,
+    "end": 1.262
+   }
+  ]
+ },
+ {
+  "id": "s02",
+  "words": [
+   {
+    "word": "yang",
+    "start": 1.586,
+    "end": 1.916
+   },
+   {
+    "word": "bisa",
+    "start": 1.916,
+    "end": 2.181
+   },
+   {
+    "word": "membuat",
+    "start": 2.181,
+    "end": 2.486
+   },
+   {
+    "word": "sesama",
+    "start": 2.486,
+    "end": 2.921
+   },
+   {
+    "word": "Muslim",
+    "start": 2.921,
+    "end": 3.426
+   },
+   {
+    "word": "saling",
+    "start": 3.426,
+    "end": 3.786
+   },
+   {
+    "word": "menghakimi:",
+    "start": 3.786,
+    "end": 4.282
+   }
+  ]
+ },
+ {
+  "id": "s03",
+  "words": [
+   {
+    "word": "Selamat",
+    "start": 4.774,
+    "end": 5.359
+   },
+   {
+    "word": "Natal!",
+    "start": 5.359,
+    "end": 5.808
+   }
+  ]
+ },
+ {
+  "id": "s04",
+  "words": [
+   {
+    "word": "Setiap",
+    "start": 6.372,
+    "end": 6.872
+   },
+   {
+    "word": "Desember,",
+    "start": 6.872,
+    "end": 7.477
+   }
+  ]
+ },
+ {
+  "id": "s05",
+  "words": [
+   {
+    "word": "dua",
+    "start": 7.941,
+    "end": 8.251
+   },
+   {
+    "word": "kata",
+    "start": 8.251,
+    "end": 8.581
+   },
+   {
+    "word": "ini",
+    "start": 8.581,
+    "end": 8.821
+   },
+   {
+    "word": "kembali",
+    "start": 8.821,
+    "end": 9.291
+   },
+   {
+    "word": "diperdebatkan.",
+    "start": 9.291,
+    "end": 9.982
+   }
+  ]
+ },
+ {
+  "id": "s06",
+  "words": [
+   {
+    "word": "Ada",
+    "start": 10.647,
+    "end": 10.912
+   },
+   {
+    "word": "yang",
+    "start": 10.912,
+    "end": 11.042
+   },
+   {
+    "word": "mengatakan",
+    "start": 11.042,
+    "end": 11.502
+   },
+   {
+    "word": "boleh.",
+    "start": 11.502,
+    "end": 11.839
+   },
+   {
+    "word": "Ada",
+    "start": 12.351,
+    "end": 12.745
+   },
+   {
+    "word": "yang",
+    "start": 12.745,
+    "end": 12.866
+   },
+   {
+    "word": "mengatakan",
+    "start": 12.866,
+    "end": 13.37
+   },
+   {
+    "word": "haram.",
+    "start": 13.37,
+    "end": 13.779
+   }
+  ]
+ },
+ {
+  "id": "s07",
+  "words": [
+   {
+    "word": "Tapi",
+    "start": 14.371,
+    "end": 14.743
+   },
+   {
+    "word": "pernahkah",
+    "start": 14.946,
+    "end": 15.491
+   },
+   {
+    "word": "kita",
+    "start": 15.491,
+    "end": 15.701
+   },
+   {
+    "word": "berhenti",
+    "start": 15.701,
+    "end": 16.071
+   },
+   {
+    "word": "sejenak,",
+    "start": 16.071,
+    "end": 16.51
+   }
+  ]
+ },
+ {
+  "id": "s08",
+  "words": [
+   {
+    "word": "dan",
+    "start": 16.838,
+    "end": 17.113
+   },
+   {
+    "word": "melihat",
+    "start": 17.113,
+    "end": 17.488
+   },
+   {
+    "word": "bagaimana",
+    "start": 17.488,
+    "end": 18.008
+   },
+   {
+    "word": "Islam",
+    "start": 18.008,
+    "end": 18.363
+   },
+   {
+    "word": "memperlakukan",
+    "start": 18.363,
+    "end": 18.988
+   },
+   {
+    "word": "manusia",
+    "start": 18.988,
+    "end": 19.543
+   },
+   {
+    "word": "yang",
+    "start": 19.543,
+    "end": 19.648
+   },
+   {
+    "word": "berbeda",
+    "start": 19.648,
+    "end": 20.073
+   },
+   {
+    "word": "keyakinan?",
+    "start": 20.073,
+    "end": 20.546
+   }
+  ]
+ },
+ {
+  "id": "s09",
+  "words": [
+   {
+    "word": "Mari",
+    "start": 21.638,
+    "end": 21.948
+   },
+   {
+    "word": "kembali",
+    "start": 21.948,
+    "end": 22.353
+   },
+   {
+    "word": "ke",
+    "start": 22.353,
+    "end": 22.453
+   },
+   {
+    "word": "masa",
+    "start": 22.453,
+    "end": 22.703
+   },
+   {
+    "word": "Rasulullah.",
+    "start": 22.703,
+    "end": 23.251
+   }
+  ]
+ },
+ {
+  "id": "s10",
+  "words": [
+   {
+    "word": "Seorang",
+    "start": 23.839,
+    "end": 24.294
+   },
+   {
+    "word": "anak",
+    "start": 24.294,
+    "end": 24.504
+   },
+   {
+    "word": "Yahudi",
+    "start": 24.504,
+    "end": 24.919
+   },
+   {
+    "word": "yang",
+    "start": 24.919,
+    "end": 25.106
+   },
+   {
+    "word": "biasa",
+    "start": 25.106,
+    "end": 25.559
+   },
+   {
+    "word": "melayani",
+    "start": 25.559,
+    "end": 25.989
+   },
+   {
+    "word": "beliau,",
+    "start": 25.989,
+    "end": 26.405
+   }
+  ]
+ },
+ {
+  "id": "s11",
+  "words": [
+   {
+    "word": "jatuh",
+    "start": 26.686,
+    "end": 26.986
+   },
+   {
+    "word": "sakit.",
+    "start": 26.986,
+    "end": 27.282
+   },
+   {
+    "word": "Rasulullah",
+    "start": 27.922,
+    "end": 28.647
+   },
+   {
+    "word": "datang",
+    "start": 28.647,
+    "end": 28.997
+   },
+   {
+    "word": "menjenguk.",
+    "start": 28.997,
+    "end": 29.312
+   },
+   {
+    "word": "Duduk",
+    "start": 29.823,
+    "end": 30.238
+   },
+   {
+    "word": "di",
+    "start": 30.238,
+    "end": 30.373
+   },
+   {
+    "word": "dekatnya.",
+    "start": 30.373,
+    "end": 30.778
+   }
+  ]
+ },
+ {
+  "id": "s12",
+  "words": [
+   {
+    "word": "Di",
+    "start": 31.488,
+    "end": 31.668
+   },
+   {
+    "word": "hari",
+    "start": 31.668,
+    "end": 31.928
+   },
+   {
+    "word": "lain,",
+    "start": 31.928,
+    "end": 32.32
+   },
+   {
+    "word": "jenazah",
+    "start": 32.656,
+    "end": 33.206
+   },
+   {
+    "word": "seorang",
+    "start": 33.206,
+    "end": 33.636
+   },
+   {
+    "word": "Yahudi",
+    "start": 33.636,
+    "end": 34.061
+   },
+   {
+    "word": "melintas.",
+    "start": 34.061,
+    "end": 34.573
+   },
+   {
+    "word": "Rasulullah",
+    "start": 35.13,
+    "end": 35.91
+   },
+   {
+    "word": "berdiri.",
+    "start": 35.91,
+    "end": 36.444
+   }
+  ]
+ },
+ {
+  "id": "s13",
+  "words": [
+   {
+    "word": "Ketika",
+    "start": 37.111,
+    "end": 37.416
+   },
+   {
+    "word": "dipertanyakan,",
+    "start": 37.416,
+    "end": 38.227
+   },
+   {
+    "word": "beliau",
+    "start": 38.515,
+    "end": 38.92
+   },
+   {
+    "word": "menjawab:",
+    "start": 38.92,
+    "end": 39.247
+   },
+   {
+    "word": "bukankah",
+    "start": 39.885,
+    "end": 40.73
+   },
+   {
+    "word": "ia",
+    "start": 40.73,
+    "end": 40.855
+   },
+   {
+    "word": "juga",
+    "start": 40.855,
+    "end": 41.233
+   },
+   {
+    "word": "manusia?",
+    "start": 41.5,
+    "end": 42.085
+   }
+  ]
+ },
+ {
+  "id": "s14",
+  "words": [
+   {
+    "word": "Lalu,",
+    "start": 43.173,
+    "end": 43.552
+   },
+   {
+    "word": "lihat",
+    "start": 43.801,
+    "end": 44.276
+   },
+   {
+    "word": "Umar",
+    "start": 44.276,
+    "end": 44.491
+   },
+   {
+    "word": "bin",
+    "start": 44.491,
+    "end": 44.661
+   },
+   {
+    "word": "Khattab.",
+    "start": 44.661,
+    "end": 44.906
+   },
+   {
+    "word": "Ketika",
+    "start": 45.417,
+    "end": 45.777
+   },
+   {
+    "word": "Yerusalem",
+    "start": 45.777,
+    "end": 46.262
+   },
+   {
+    "word": "berada",
+    "start": 46.262,
+    "end": 46.687
+   },
+   {
+    "word": "di",
+    "start": 46.687,
+    "end": 46.812
+   },
+   {
+    "word": "bawah",
+    "start": 46.812,
+    "end": 47.022
+   },
+   {
+    "word": "kepemimpinannya,",
+    "start": 47.022,
+    "end": 47.889
+   }
+  ]
+ },
+ {
+  "id": "s15",
+  "words": [
+   {
+    "word": "riwayat",
+    "start": 48.236,
+    "end": 48.636
+   },
+   {
+    "word": "mencatat,",
+    "start": 48.636,
+    "end": 49.059
+   },
+   {
+    "word": "Umar",
+    "start": 49.427,
+    "end": 49.817
+   },
+   {
+    "word": "menjamin",
+    "start": 49.817,
+    "end": 50.402
+   },
+   {
+    "word": "keselamatan",
+    "start": 50.402,
+    "end": 51.002
+   },
+   {
+    "word": "penduduk",
+    "start": 51.002,
+    "end": 51.312
+   },
+   {
+    "word": "Kristennya.",
+    "start": 51.312,
+    "end": 51.81
+   }
+  ]
+ },
+ {
+  "id": "s16",
+  "words": [
+   {
+    "word": "Jiwa",
+    "start": 52.193,
+    "end": 52.653
+   },
+   {
+    "word": "mereka.",
+    "start": 52.653,
+    "end": 53.028
+   },
+   {
+    "word": "Harta",
+    "start": 53.316,
+    "end": 53.791
+   },
+   {
+    "word": "mereka.",
+    "start": 53.791,
+    "end": 54.133
+   },
+   {
+    "word": "Rumah",
+    "start": 54.444,
+    "end": 54.994
+   },
+   {
+    "word": "dan",
+    "start": 54.994,
+    "end": 55.234
+   },
+   {
+    "word": "gereja",
+    "start": 55.234,
+    "end": 55.679
+   },
+   {
+    "word": "mereka.",
+    "start": 55.679,
+    "end": 56.044
+   }
+  ]
+ },
+ {
+  "id": "s17",
+  "words": [
+   {
+    "word": "Dikisahkan,",
+    "start": 56.668,
+    "end": 57.444
+   },
+   {
+    "word": "Umar",
+    "start": 57.721,
+    "end": 58.041
+   },
+   {
+    "word": "dipersilakan",
+    "start": 58.041,
+    "end": 58.736
+   },
+   {
+    "word": "salat",
+    "start": 58.736,
+    "end": 59.066
+   },
+   {
+    "word": "di",
+    "start": 59.066,
+    "end": 59.211
+   },
+   {
+    "word": "dalam",
+    "start": 59.211,
+    "end": 59.446
+   },
+   {
+    "word": "Gereja",
+    "start": 59.446,
+    "end": 59.836
+   },
+   {
+    "word": "Makam",
+    "start": 59.836,
+    "end": 60.121
+   },
+   {
+    "word": "Kudus.",
+    "start": 60.121,
+    "end": 60.526
+   }
+  ]
+ },
+ {
+  "id": "s18",
+  "words": [
+   {
+    "word": "Tapi",
+    "start": 61.059,
+    "end": 61.374
+   },
+   {
+    "word": "ia",
+    "start": 61.374,
+    "end": 61.461
+   },
+   {
+    "word": "menolak.",
+    "start": 61.689,
+    "end": 62.249
+   }
+  ]
+ },
+ {
+  "id": "s19",
+  "words": [
+   {
+    "word": "Mengapa?",
+    "start": 63.035,
+    "end": 63.519
+   }
+  ]
+ },
+ {
+  "id": "s20",
+  "words": [
+   {
+    "word": "Karena",
+    "start": 64.174,
+    "end": 64.589
+   },
+   {
+    "word": "ia",
+    "start": 64.589,
+    "end": 64.709
+   },
+   {
+    "word": "khawatir,",
+    "start": 64.709,
+    "end": 65.283
+   },
+   {
+    "word": "generasi",
+    "start": 65.577,
+    "end": 66.112
+   },
+   {
+    "word": "Muslim",
+    "start": 66.112,
+    "end": 66.497
+   },
+   {
+    "word": "setelahnya",
+    "start": 66.497,
+    "end": 67.037
+   },
+   {
+    "word": "menjadikan",
+    "start": 67.037,
+    "end": 67.567
+   },
+   {
+    "word": "itu",
+    "start": 67.567,
+    "end": 67.792
+   },
+   {
+    "word": "alasan,",
+    "start": 67.792,
+    "end": 68.284
+   }
+  ]
+ },
+ {
+  "id": "s21",
+  "words": [
+   {
+    "word": "untuk",
+    "start": 68.535,
+    "end": 68.765
+   },
+   {
+    "word": "mengambil",
+    "start": 68.765,
+    "end": 69.4
+   },
+   {
+    "word": "alih",
+    "start": 69.4,
+    "end": 69.595
+   },
+   {
+    "word": "gereja",
+    "start": 69.595,
+    "end": 69.92
+   },
+   {
+    "word": "tersebut.",
+    "start": 69.92,
+    "end": 70.259
+   }
+  ]
+ },
+ {
+  "id": "s22",
+  "words": [
+   {
+    "word": "Ia",
+    "start": 70.827,
+    "end": 71.027
+   },
+   {
+    "word": "tidak",
+    "start": 71.027,
+    "end": 71.322
+   },
+   {
+    "word": "ingin",
+    "start": 71.322,
+    "end": 71.572
+   },
+   {
+    "word": "kekuasaannya",
+    "start": 71.572,
+    "end": 72.272
+   },
+   {
+    "word": "menjadi",
+    "start": 72.272,
+    "end": 72.672
+   },
+   {
+    "word": "alasan",
+    "start": 72.672,
+    "end": 73.157
+   },
+   {
+    "word": "untuk",
+    "start": 73.157,
+    "end": 73.362
+   },
+   {
+    "word": "merampas",
+    "start": 73.362,
+    "end": 73.897
+   },
+   {
+    "word": "hak",
+    "start": 73.897,
+    "end": 74.067
+   },
+   {
+    "word": "orang",
+    "start": 74.067,
+    "end": 74.347
+   },
+   {
+    "word": "lain.",
+    "start": 74.347,
+    "end": 74.569
+   }
+  ]
+ },
+ {
+  "id": "s23",
+  "words": [
+   {
+    "word": "Dari",
+    "start": 75.178,
+    "end": 75.513
+   },
+   {
+    "word": "sini",
+    "start": 75.513,
+    "end": 75.758
+   },
+   {
+    "word": "kita",
+    "start": 75.758,
+    "end": 76.049
+   },
+   {
+    "word": "belajar",
+    "start": 76.049,
+    "end": 76.459
+   },
+   {
+    "word": "satu",
+    "start": 76.459,
+    "end": 76.719
+   },
+   {
+    "word": "hal.",
+    "start": 76.719,
+    "end": 76.898
+   }
+  ]
+ },
+ {
+  "id": "s24",
+  "words": [
+   {
+    "word": "Menjaga",
+    "start": 77.276,
+    "end": 77.786
+   },
+   {
+    "word": "keyakinan,",
+    "start": 77.786,
+    "end": 78.376
+   },
+   {
+    "word": "tidak",
+    "start": 78.599,
+    "end": 78.899
+   },
+   {
+    "word": "harus",
+    "start": 78.899,
+    "end": 79.369
+   },
+   {
+    "word": "dengan",
+    "start": 79.369,
+    "end": 79.594
+   },
+   {
+    "word": "merendahkan",
+    "start": 79.594,
+    "end": 80.229
+   },
+   {
+    "word": "keyakinan",
+    "start": 80.229,
+    "end": 80.714
+   },
+   {
+    "word": "orang",
+    "start": 80.714,
+    "end": 80.944
+   },
+   {
+    "word": "lain.",
+    "start": 80.944,
+    "end": 81.167
+   }
+  ]
+ },
+ {
+  "id": "s25",
+  "words": [
+   {
+    "word": "Lalu,",
+    "start": 82.133,
+    "end": 82.465
+   },
+   {
+    "word": "bagaimana",
+    "start": 82.646,
+    "end": 83.166
+   },
+   {
+    "word": "dengan",
+    "start": 83.166,
+    "end": 83.441
+   },
+   {
+    "word": "ucapan",
+    "start": 83.441,
+    "end": 83.766
+   },
+   {
+    "word": "Selamat",
+    "start": 83.766,
+    "end": 84.041
+   },
+   {
+    "word": "Natal?",
+    "start": 84.041,
+    "end": 84.419
+   }
+  ]
+ },
+ {
+  "id": "s26",
+  "words": [
+   {
+    "word": "Apakah",
+    "start": 84.857,
+    "end": 85.212
+   },
+   {
+    "word": "otomatis",
+    "start": 85.212,
+    "end": 85.782
+   },
+   {
+    "word": "berarti",
+    "start": 85.782,
+    "end": 86.132
+   },
+   {
+    "word": "kita",
+    "start": 86.132,
+    "end": 86.352
+   },
+   {
+    "word": "mengakui",
+    "start": 86.352,
+    "end": 86.872
+   },
+   {
+    "word": "keyakinan",
+    "start": 86.872,
+    "end": 87.327
+   },
+   {
+    "word": "mereka?",
+    "start": 87.327,
+    "end": 87.65
+   }
+  ]
+ },
+ {
+  "id": "s27",
+  "words": [
+   {
+    "word": "Persoalannya",
+    "start": 88.263,
+    "end": 89.033
+   },
+   {
+    "word": "tidak",
+    "start": 89.033,
+    "end": 89.343
+   },
+   {
+    "word": "sesederhana",
+    "start": 89.343,
+    "end": 89.963
+   },
+   {
+    "word": "itu.",
+    "start": 89.963,
+    "end": 90.224
+   }
+  ]
+ },
+ {
+  "id": "s28",
+  "words": [
+   {
+    "word": "Para",
+    "start": 90.632,
+    "end": 90.962
+   },
+   {
+    "word": "ulama",
+    "start": 90.962,
+    "end": 91.322
+   },
+   {
+    "word": "berbeda",
+    "start": 91.322,
+    "end": 91.752
+   },
+   {
+    "word": "pendapat.",
+    "start": 91.752,
+    "end": 92.109
+   }
+  ]
+ },
+ {
+  "id": "s29",
+  "words": [
+   {
+    "word": "Ada",
+    "start": 92.504,
+    "end": 92.749
+   },
+   {
+    "word": "yang",
+    "start": 92.749,
+    "end": 92.944
+   },
+   {
+    "word": "melarang,",
+    "start": 92.944,
+    "end": 93.377
+   },
+   {
+    "word": "karena",
+    "start": 93.549,
+    "end": 93.864
+   },
+   {
+    "word": "mempertimbangkan",
+    "start": 93.864,
+    "end": 94.589
+   },
+   {
+    "word": "konsekuensi",
+    "start": 94.589,
+    "end": 95.224
+   },
+   {
+    "word": "teologis",
+    "start": 95.224,
+    "end": 95.799
+   },
+   {
+    "word": "dari",
+    "start": 95.799,
+    "end": 96.029
+   },
+   {
+    "word": "ucapan",
+    "start": 96.029,
+    "end": 96.359
+   },
+   {
+    "word": "tersebut.",
+    "start": 96.359,
+    "end": 96.706
+   }
+  ]
+ },
+ {
+  "id": "s30",
+  "words": [
+   {
+    "word": "Ada",
+    "start": 97.175,
+    "end": 97.42
+   },
+   {
+    "word": "yang",
+    "start": 97.42,
+    "end": 97.51
+   },
+   {
+    "word": "membolehkan,",
+    "start": 97.51,
+    "end": 98.138
+   },
+   {
+    "word": "selama",
+    "start": 98.348,
+    "end": 98.738
+   },
+   {
+    "word": "dimaksudkan",
+    "start": 98.738,
+    "end": 99.333
+   },
+   {
+    "word": "sebagai",
+    "start": 99.333,
+    "end": 99.673
+   },
+   {
+    "word": "penghormatan",
+    "start": 99.673,
+    "end": 100.363
+   },
+   {
+    "word": "dan",
+    "start": 100.363,
+    "end": 100.503
+   },
+   {
+    "word": "hubungan",
+    "start": 100.503,
+    "end": 100.878
+   },
+   {
+    "word": "sosial,",
+    "start": 100.878,
+    "end": 101.391
+   }
+  ]
+ },
+ {
+  "id": "s31",
+  "words": [
+   {
+    "word": "bukan",
+    "start": 101.641,
+    "end": 102.006
+   },
+   {
+    "word": "pembenaran",
+    "start": 102.006,
+    "end": 102.586
+   },
+   {
+    "word": "terhadap",
+    "start": 102.586,
+    "end": 102.946
+   },
+   {
+    "word": "akidah",
+    "start": 102.946,
+    "end": 103.446
+   },
+   {
+    "word": "agama",
+    "start": 103.446,
+    "end": 103.761
+   },
+   {
+    "word": "lain.",
+    "start": 103.761,
+    "end": 103.987
+   }
+  ]
+ },
+ {
+  "id": "s32",
+  "words": [
+   {
+    "word": "Allah",
+    "start": 104.603,
+    "end": 104.973
+   },
+   {
+    "word": "berfirman:",
+    "start": 104.973,
+    "end": 105.515
+   },
+   {
+    "word": "Allah",
+    "start": 106.092,
+    "end": 106.472
+   },
+   {
+    "word": "tidak",
+    "start": 106.472,
+    "end": 106.822
+   },
+   {
+    "word": "melarang",
+    "start": 106.822,
+    "end": 107.157
+   },
+   {
+    "word": "kamu",
+    "start": 107.157,
+    "end": 107.437
+   },
+   {
+    "word": "berbuat",
+    "start": 107.437,
+    "end": 107.872
+   },
+   {
+    "word": "baik",
+    "start": 107.872,
+    "end": 108.227
+   },
+   {
+    "word": "dan",
+    "start": 108.227,
+    "end": 108.397
+   },
+   {
+    "word": "berlaku",
+    "start": 108.397,
+    "end": 108.802
+   },
+   {
+    "word": "adil,",
+    "start": 108.802,
+    "end": 109.179
+   }
+  ]
+ },
+ {
+  "id": "s33",
+  "words": [
+   {
+    "word": "terhadap",
+    "start": 109.477,
+    "end": 109.822
+   },
+   {
+    "word": "orang-orang",
+    "start": 109.822,
+    "end": 110.432
+   },
+   {
+    "word": "yang",
+    "start": 110.432,
+    "end": 110.582
+   },
+   {
+    "word": "tidak",
+    "start": 110.582,
+    "end": 111.007
+   },
+   {
+    "word": "memerangimu",
+    "start": 111.007,
+    "end": 111.592
+   },
+   {
+    "word": "karena",
+    "start": 111.592,
+    "end": 111.882
+   },
+   {
+    "word": "agama,",
+    "start": 111.882,
+    "end": 112.304
+   }
+  ]
+ },
+ {
+  "id": "s34",
+  "words": [
+   {
+    "word": "dan",
+    "start": 112.595,
+    "end": 112.82
+   },
+   {
+    "word": "tidak",
+    "start": 112.82,
+    "end": 113.045
+   },
+   {
+    "word": "mengusir",
+    "start": 113.045,
+    "end": 113.475
+   },
+   {
+    "word": "kamu",
+    "start": 113.475,
+    "end": 113.755
+   },
+   {
+    "word": "dari",
+    "start": 113.755,
+    "end": 114.025
+   },
+   {
+    "word": "negerimu.",
+    "start": 114.025,
+    "end": 114.462
+   }
+  ]
+ },
+ {
+  "id": "s35",
+  "words": [
+   {
+    "word": "Sesungguhnya",
+    "start": 114.946,
+    "end": 115.716
+   },
+   {
+    "word": "Allah",
+    "start": 115.947,
+    "end": 116.352
+   },
+   {
+    "word": "mencintai",
+    "start": 116.352,
+    "end": 117.102
+   },
+   {
+    "word": "orang-orang",
+    "start": 117.102,
+    "end": 117.667
+   },
+   {
+    "word": "yang",
+    "start": 117.667,
+    "end": 117.782
+   },
+   {
+    "word": "berlaku",
+    "start": 117.782,
+    "end": 118.162
+   },
+   {
+    "word": "adil.",
+    "start": 118.162,
+    "end": 118.497
+   }
+  ]
+ },
+ {
+  "id": "s36",
+  "words": [
+   {
+    "word": "Menghormati",
+    "start": 119.542,
+    "end": 120.562
+   },
+   {
+    "word": "bukan",
+    "start": 120.562,
+    "end": 120.987
+   },
+   {
+    "word": "berarti",
+    "start": 120.987,
+    "end": 121.417
+   },
+   {
+    "word": "meyakini.",
+    "start": 121.417,
+    "end": 121.912
+   }
+  ]
+ },
+ {
+  "id": "s37",
+  "words": [
+   {
+    "word": "Berbuat",
+    "start": 122.304,
+    "end": 122.734
+   },
+   {
+    "word": "baik",
+    "start": 122.734,
+    "end": 122.995
+   },
+   {
+    "word": "bukan",
+    "start": 123.182,
+    "end": 123.657
+   },
+   {
+    "word": "berarti",
+    "start": 123.657,
+    "end": 124.067
+   },
+   {
+    "word": "mencampuradukkan",
+    "start": 124.067,
+    "end": 125.072
+   },
+   {
+    "word": "ibadah.",
+    "start": 125.072,
+    "end": 125.401
+   }
+  ]
+ },
+ {
+  "id": "s38",
+  "words": [
+   {
+    "word": "Dan",
+    "start": 125.76,
+    "end": 126.005
+   },
+   {
+    "word": "menjaga",
+    "start": 126.005,
+    "end": 126.415
+   },
+   {
+    "word": "akidah,",
+    "start": 126.415,
+    "end": 126.854
+   },
+   {
+    "word": "bukan",
+    "start": 127.082,
+    "end": 127.507
+   },
+   {
+    "word": "berarti",
+    "start": 127.507,
+    "end": 127.892
+   },
+   {
+    "word": "kehilangan",
+    "start": 127.892,
+    "end": 128.457
+   },
+   {
+    "word": "kemanusiaan.",
+    "start": 128.457,
+    "end": 129.135
+   }
+  ]
+ },
+ {
+  "id": "s39",
+  "words": [
+   {
+    "word": "Jika",
+    "start": 129.676,
+    "end": 130.011
+   },
+   {
+    "word": "kamu",
+    "start": 130.011,
+    "end": 130.361
+   },
+   {
+    "word": "memilih",
+    "start": 130.361,
+    "end": 130.716
+   },
+   {
+    "word": "tidak",
+    "start": 130.716,
+    "end": 130.976
+   },
+   {
+    "word": "mengucapkannya,",
+    "start": 130.976,
+    "end": 131.804
+   },
+   {
+    "word": "karena",
+    "start": 131.957,
+    "end": 132.262
+   },
+   {
+    "word": "mengikuti",
+    "start": 132.262,
+    "end": 132.732
+   },
+   {
+    "word": "ulama",
+    "start": 132.732,
+    "end": 133.097
+   },
+   {
+    "word": "yang",
+    "start": 133.097,
+    "end": 133.232
+   },
+   {
+    "word": "melarang,",
+    "start": 133.232,
+    "end": 133.692
+   }
+  ]
+ },
+ {
+  "id": "s40",
+  "words": [
+   {
+    "word": "pilihan",
+    "start": 133.98,
+    "end": 134.395
+   },
+   {
+    "word": "itu",
+    "start": 134.395,
+    "end": 134.705
+   },
+   {
+    "word": "harus",
+    "start": 134.705,
+    "end": 135.055
+   },
+   {
+    "word": "dihormati.",
+    "start": 135.055,
+    "end": 135.577
+   }
+  ]
+ },
+ {
+  "id": "s41",
+  "words": [
+   {
+    "word": "Jika",
+    "start": 136.076,
+    "end": 136.351
+   },
+   {
+    "word": "saudaramu",
+    "start": 136.351,
+    "end": 136.941
+   },
+   {
+    "word": "mengucapkannya,",
+    "start": 136.941,
+    "end": 137.771
+   },
+   {
+    "word": "karena",
+    "start": 137.771,
+    "end": 138.161
+   },
+   {
+    "word": "mengikuti",
+    "start": 138.161,
+    "end": 138.636
+   },
+   {
+    "word": "ulama",
+    "start": 138.636,
+    "end": 138.961
+   },
+   {
+    "word": "yang",
+    "start": 138.961,
+    "end": 139.111
+   },
+   {
+    "word": "membolehkan,",
+    "start": 139.111,
+    "end": 139.736
+   }
+  ]
+ },
+ {
+  "id": "s42",
+  "words": [
+   {
+    "word": "jangan",
+    "start": 140.007,
+    "end": 140.487
+   },
+   {
+    "word": "buru-buru",
+    "start": 140.487,
+    "end": 141.037
+   },
+   {
+    "word": "menuduhnya",
+    "start": 141.037,
+    "end": 141.492
+   },
+   {
+    "word": "kehilangan",
+    "start": 141.492,
+    "end": 142.005
+   },
+   {
+    "word": "iman.",
+    "start": 142.005,
+    "end": 142.311
+   }
+  ]
+ },
+ {
+  "id": "s43",
+  "words": [
+   {
+    "word": "Jangan",
+    "start": 142.55,
+    "end": 142.965
+   },
+   {
+    "word": "sampai",
+    "start": 142.965,
+    "end": 143.505
+   },
+   {
+    "word": "kita",
+    "start": 143.505,
+    "end": 143.725
+   },
+   {
+    "word": "begitu",
+    "start": 143.725,
+    "end": 144.09
+   },
+   {
+    "word": "sibuk",
+    "start": 144.09,
+    "end": 144.54
+   },
+   {
+    "word": "menjaga",
+    "start": 144.54,
+    "end": 144.915
+   },
+   {
+    "word": "identitas",
+    "start": 144.915,
+    "end": 145.38
+   },
+   {
+    "word": "keagamaan,",
+    "start": 145.38,
+    "end": 146.039
+   }
+  ]
+ },
+ {
+  "id": "s44",
+  "words": [
+   {
+    "word": "sampai",
+    "start": 146.524,
+    "end": 146.914
+   },
+   {
+    "word": "lupa",
+    "start": 146.914,
+    "end": 147.279
+   },
+   {
+    "word": "menjaga",
+    "start": 147.279,
+    "end": 147.649
+   },
+   {
+    "word": "akhlak.",
+    "start": 147.649,
+    "end": 148.062
+   }
+  ]
+ },
+ {
+  "id": "s45",
+  "words": [
+   {
+    "word": "Kita",
+    "start": 148.712,
+    "end": 149.007
+   },
+   {
+    "word": "boleh",
+    "start": 149.007,
+    "end": 149.332
+   },
+   {
+    "word": "berbeda",
+    "start": 149.332,
+    "end": 149.682
+   },
+   {
+    "word": "keyakinan.",
+    "start": 149.682,
+    "end": 150.213
+   },
+   {
+    "word": "Berbeda",
+    "start": 150.697,
+    "end": 151.092
+   },
+   {
+    "word": "ibadah.",
+    "start": 151.092,
+    "end": 151.561
+   }
+  ]
+ },
+ {
+  "id": "s46",
+  "words": [
+   {
+    "word": "Bahkan",
+    "start": 152.069,
+    "end": 152.584
+   },
+   {
+    "word": "berbeda",
+    "start": 152.584,
+    "end": 153.199
+   },
+   {
+    "word": "memahami",
+    "start": 153.199,
+    "end": 153.579
+   },
+   {
+    "word": "hukum",
+    "start": 153.579,
+    "end": 153.889
+   },
+   {
+    "word": "agama.",
+    "start": 153.889,
+    "end": 154.225
+   }
+  ]
+ },
+ {
+  "id": "s47",
+  "words": [
+   {
+    "word": "Tapi",
+    "start": 154.816,
+    "end": 155.081
+   },
+   {
+    "word": "jangan",
+    "start": 155.081,
+    "end": 155.341
+   },
+   {
+    "word": "biarkan",
+    "start": 155.341,
+    "end": 155.766
+   },
+   {
+    "word": "perbedaan",
+    "start": 155.766,
+    "end": 156.256
+   },
+   {
+    "word": "itu,",
+    "start": 156.256,
+    "end": 156.614
+   },
+   {
+    "word": "menghilangkan",
+    "start": 156.808,
+    "end": 157.503
+   },
+   {
+    "word": "rasa",
+    "start": 157.503,
+    "end": 157.798
+   },
+   {
+    "word": "hormat",
+    "start": 157.798,
+    "end": 158.203
+   },
+   {
+    "word": "dan",
+    "start": 158.203,
+    "end": 158.353
+   },
+   {
+    "word": "keadilan.",
+    "start": 158.353,
+    "end": 158.804
+   }
+  ]
+ },
+ {
+  "id": "s48",
+  "words": [
+   {
+    "word": "Teguhlah",
+    "start": 159.431,
+    "end": 160.006
+   },
+   {
+    "word": "dalam",
+    "start": 160.006,
+    "end": 160.326
+   },
+   {
+    "word": "akidah,",
+    "start": 160.326,
+    "end": 160.744
+   },
+   {
+    "word": "tapi",
+    "start": 161.126,
+    "end": 161.536
+   },
+   {
+    "word": "jangan",
+    "start": 161.536,
+    "end": 161.886
+   },
+   {
+    "word": "kehilangan",
+    "start": 161.886,
+    "end": 162.396
+   },
+   {
+    "word": "akhlak.",
+    "start": 162.396,
+    "end": 162.77
+   }
+  ]
+ },
+ {
+  "id": "s49",
+  "words": [
+   {
+    "word": "Karena",
+    "start": 163.337,
+    "end": 163.707
+   },
+   {
+    "word": "menjadi",
+    "start": 163.707,
+    "end": 164.002
+   },
+   {
+    "word": "Muslim",
+    "start": 164.002,
+    "end": 164.397
+   },
+   {
+    "word": "yang",
+    "start": 164.397,
+    "end": 164.552
+   },
+   {
+    "word": "taat,",
+    "start": 164.552,
+    "end": 164.866
+   }
+  ]
+ },
+ {
+  "id": "s50",
+  "words": [
+   {
+    "word": "bukan",
+    "start": 165.339,
+    "end": 165.694
+   },
+   {
+    "word": "alasan",
+    "start": 165.694,
+    "end": 166.204
+   },
+   {
+    "word": "untuk",
+    "start": 166.204,
+    "end": 166.364
+   },
+   {
+    "word": "berhenti",
+    "start": 166.364,
+    "end": 166.889
+   },
+   {
+    "word": "menjadi",
+    "start": 166.889,
+    "end": 167.209
+   },
+   {
+    "word": "manusia",
+    "start": 167.209,
+    "end": 167.719
+   },
+   {
+    "word": "yang",
+    "start": 167.719,
+    "end": 167.839
+   },
+   {
+    "word": "beradab.",
+    "start": 167.839,
+    "end": 168.205
+   }
+  ]
+ },
+ {
+  "id": "s51",
+  "words": [
+   {
+    "word": "Wallahu",
+    "start": 168.87,
+    "end": 169.555
+   },
+   {
+    "word": "a'lam",
+    "start": 169.555,
+    "end": 169.945
+   },
+   {
+    "word": "bish-shawab.",
+    "start": 169.945,
+    "end": 170.623
+   }
+  ]
+ }
+]

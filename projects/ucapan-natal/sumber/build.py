@@ -1,0 +1,128 @@
+"""'Selamat Natal: Antara Akidah dan Akhlak': voice.wav + waktu kata + 51 adegan (klip 3D Blender).
+pakai: build.py <voice-bambang.mp3> <words_raw.json>"""
+import json,re,subprocess,sys,yaml,numpy as np
+from pathlib import Path
+P=Path(__file__).parent; src,wf=sys.argv[1:3]; SR=48000
+nm=lambda w:"".join(c for c in w.lower() if c.isalnum())
+log=subprocess.run(["ffmpeg","-hide_banner","-nostats","-i",src,"-af","silencedetect=noise=-38dB:d=0.15","-f","null","-"],capture_output=True,text=True).stderr
+sil=[(float(e)-float(d),float(e)) for e,d in re.findall(r"silence_end: ([\d.]+) \| silence_duration: ([\d.]+)",log)]
+ch=[];s=0.
+for a,b in sil: ch.append((s,a)); s=b
+if len(ch)==79: ch.append((s,170.62))
+GAP={}
+af="highpass=f=65,bass=g=2.5:f=120,equalizer=f=3400:t=q:w=1.1:g=2.5,acompressor=threshold=-24dB:ratio=2.2:attack=12:release=160:makeup=2"
+x=np.frombuffer(subprocess.run(["ffmpeg","-v","error","-i",src,"-af",af,"-ac","1","-ar",str(SR),"-f","f32le","-"],capture_output=True,check=True).stdout,np.float32)
+out=[];off=[];add=0.;last=0
+for i,(a,b) in enumerate(ch):
+    if i in GAP:
+        g=a-ch[i-1][1]; e=max(0,GAP[i]-g)
+        if e:
+            m=int((ch[i-1][1]+g/2)*SR); out+=[x[last:m],np.zeros(int(e*SR),np.float32)]; last=m; add+=int(e*SR)/SR
+    off.append(add)
+out.append(x[last:int((ch[-1][1]+.25)*SR)]); v=np.concatenate(out); v=v*.89/np.abs(v).max()
+f=int(.02*SR); v[-f:]*=np.linspace(1,0,f)
+subprocess.run(["ffmpeg","-v","error","-y","-f","f32le","-ar",str(SR),"-ac","1","-i","-",str(P/"voice.wav")],input=v.astype(np.float32).tobytes(),check=True)
+raw=[];tag=False
+for w in json.load(open(wf)):
+    t=w["text"]
+    if t.startswith("["): tag=True
+    if not tag: raw.append(w)
+    if t.endswith("]"): tag=False
+H="pria_modern"; WN="wanita_modern"
+def c(char,action,expr,**k): return dict(char=char,action=action,expression=expr,**{"stage":"center","gestures":"none",**k})
+def cam(m,a=.06,**k): return dict(move=m,amount=a,**k)
+def kin(t,em,w,**k): return dict(type="kinetic",text=t,emphasis=em,at_word=w,**{"position":"top",**k})
+def cap(t): return dict(type="caption",text=t,at=.1)
+def ph(f,**k): return dict(type="photo",path=f"foto/{f}.jpg",**k)
+def fx(t,w=None,g=1.,at=None): return {"type":t,"gain":g,**({"at_word":w} if w else {"at":at or 0})}
+def it(icon,x,y,size,w=None,at=None,**k): return dict(icon=icon,x=x,y=y,size=size,**({"at_word":w} if w else {"at":at or .05}),**k)
+def dis(items,fade=None,spread=.9): return dict(type="dissolve",items=items,spread=spread,**({"fade_word":fade} if fade else {}))
+def crum(f,w,spread=1.4): return dict(type="crumble",path=f"foto/{f}.jpg",at_word=w,spread=spread)
+def E(env,shot="medium",waktu=None,cuaca=None,**k):
+    d=dict(env=env,shot=shot,**k)
+    if waktu: d["env_variant"]={"waktu":waktu,**({"cuaca":cuaca} if cuaca else {})}
+    return d
+def sky(cu="fade",**k): return dict(env="desert_night_camp",shot="wide",cast=[],ambience="none",transition=cu,**k)
+def kl(n,**k): return dict(type="clip",path=f"klip/{n}",**k)
+def K3(n,cu="fade",ov=(),covers=None,**k): return sky(cu,overlay=[kl(n,**({"covers":covers} if covers else {})),*ov],**k)
+QS="QS. AL-MUMTAHANAH: 8"; D="rg-main"; N="rg-main-nohat"
+S=[
+(1,"hook","Dua kata sederhana,","Sang Don mengangkat dua jari",E("elite_lounge","medium",cast=[c(D,"count_fingers","serius",scale=.95)],camera=cam("push_in",.08),transition="cut",sfx=[fx("riser",at=.1,g=.45)])),
+(1,"hook","yang bisa membuat sesama Muslim saling menghakimi:","Dua Muslim saling menuding",E("kampung_gang","medium","pagi",cast=[c("ayah","point_at","kesal",dx=-.29,scale=.84,partner=1),c("pengusaha","argue","marah",dx=.29,scale=.84,partner=0)],camera=cam("push_in",.08,handheld=.8),transition="whip")),
+(1,"hook","Selamat Natal!","Prasasti SELAMAT NATAL terbelah",K3("retak","cut",covers="Selamat Natal!",sfx=[fx("impact",at=.12,g=.9),fx("glass_crack",at=.58,g=1.),fx("boom",at=.6,g=.8)])),
+(1,"konteks","Setiap Desember,","Kalender berganti ke 25 Desember",K3("desember","dip",sfx=[fx("paper",at=.35,g=1.1)])),
+(1,"konteks","dua kata ini kembali diperdebatkan.","Grup percakapan memanas",E("kafe_kencan","medium",cast=[c(D,"scroll_phone","khawatir",dx=0,scale=.62,dy=.10)],camera=cam("push_in",.05),transition="fade",overlay=[dict(type="chat",contact="Grup Keluarga",at=.05,messages=[{"text":"Haram! Jangan ucapkan!","at":.25,"from":"kiri"},{"text":"Boleh kok, demi tetangga","at":1.0,"from":"kanan"},{"text":"Kamu kurang ilmu!","at":1.75,"from":"kiri"}])])),
+(2,"konteks","Ada yang mengatakan boleh. Ada yang mengatakan haram.","Dua papan kayu bergantung",K3("papan","cut",sfx=[fx("chain",at=.12,g=.45),fx("chain",at=1.72,g=.6),fx("impact",at=1.72,g=.4)])),
+(2,"konteks","Tapi| pernahkah kita berhenti sejenak,","Sang Don menghentikan perdebatan",E("kampung_gang","medium","pagi",cast=[c("ayah","diam","netral",dx=-.40,scale=.70),c("pengusaha","diam","netral",dx=.40,scale=.70,t_offset=.6),c(D,"stop_hand","serius",scale=.86,at_word="berhenti")],camera=cam("push_in",.07),transition="dip",sfx=[fx("impact","berhenti",.55)])),
+(1,"konteks","dan melihat bagaimana Islam memperlakukan manusia yang berbeda keyakinan?","Lilin berbeda bentuk, cahaya yang sama",K3("lilin","fade",sfx=[fx("shimmer",at=.2,g=.4),fx("shimmer",at=2.0,g=.5)])),
+(1,"misteri","Mari kembali ke masa Rasulullah.","Permukiman bata lumpur saat fajar",K3("madinah","dip",sfx=[fx("wind",at=.0,g=.8)])),
+(1,"misteri","Seorang anak Yahudi yang biasa melayani beliau,","Kendi dan mangkuk di atas meja",K3("kendi","fade")),
+(3,"misteri","jatuh sakit. Rasulullah datang menjenguk. Duduk di dekatnya.","Anak di pembaringan; pintu terbuka, bangku di sisinya. Tanpa figur suci",K3("sakit","fade",sfx=[fx("creak",at=1.25,g=.8),fx("shimmer",at=2.1,g=.5)])),
+(3,"misteri","Di hari lain, jenazah seorang Yahudi melintas. Rasulullah berdiri.","Iringan jenazah saat senja. Tanpa figur suci",K3("iringan","dip",sfx=[fx("wind",at=.1,g=.8),fx("step",at=.6,g=.6),fx("step",at=1.15,g=.6),fx("step",at=1.7,g=.6),fx("step",at=2.25,g=.6),fx("step",at=2.8,g=.6),fx("boom","berdiri",.6)])),
+(4,"klimaks","Ketika dipertanyakan, beliau menjawab: bukankah ia juga| manusia?","Sosok berbeda warna, bayangan manusia yang sama",K3("patung","dip",ov=[kin("BUKANKAH IA JUGA MANUSIA?",["MANUSIA"],"bukankah")],sfx=[fx("heartbeat",at=.6,g=.6),fx("heartbeat",at=1.6,g=.65),fx("boom","bukankah",.5),fx("shimmer","manusia",.7)])),
+(3,"eskalasi","Lalu,| lihat Umar bin Khattab. Ketika Yerusalem berada di bawah kepemimpinannya,","Gerbang Yerusalem terbuka. Tanpa figur sahabat",K3("yerusalem","dip",sfx=[fx("creak",at=1.6,g=.95),fx("wind",at=.2,g=.5)])),
+(2,"bukti","riwayat mencatat, Umar menjamin keselamatan penduduk Kristennya.","Piagam jaminan digelar lalu disegel",K3("gulungan","fade",sfx=[fx("paper",at=.2,g=.9),fx("paper",at=1.2,g=.8),fx("stone",at=2.95,g=.8)])),
+(3,"bukti","Jiwa mereka. Harta mereka. Rumah dan gereja mereka.","Tiga hal yang dijamin, disorot satu per satu",K3("harta","dip",sfx=[fx("boom",at=.05,g=.35),fx("coins",at=1.2,g=.8),fx("shimmer",at=2.4,g=.6)])),
+(2,"eskalasi","Dikisahkan, Umar dipersilakan salat di dalam Gereja Makam Kudus.","Pintu gereja dibuka lebar",K3("undang","dip",sfx=[fx("creak",at=.55,g=1.)])),
+(2,"klimaks","Tapi ia| menolak.","Sajadah tergelar di luar, di depan tangga gereja",K3("sajadah","cut",sfx=[fx("paper",at=.15,g=.9),fx("boom","menolak",.7)])),
+(1,"klimaks","Mengapa?","Sang Don bertanya-tanya",E("elite_library","medium",cast=[c(D,"rub_chin","bingung",scale=1.25)],camera=cam("push_in",.08),transition="dip")),
+(2,"eskalasi","Karena ia khawatir, generasi Muslim setelahnya menjadikan itu alasan,","Bayang-bayang massa merayapi dinding gereja",K3("bayangan","dip",sfx=[fx("wind",at=.0,g=.5),fx("step",at=1.5,g=.7),fx("step",at=1.9,g=.75),fx("step",at=2.3,g=.8),fx("step",at=2.7,g=.85),fx("step",at=3.1,g=.9),fx("riser",at=2.4,g=.5)])),
+(1,"eskalasi","untuk mengambil alih gereja tersebut.","Pintu dibanting, dirantai, digembok",K3("gembok","cut",sfx=[fx("creak",at=.0,g=.6),fx("impact",at=.55,g=.9),fx("chain",at=.98,g=1.)])),
+(1,"pembalikan","Ia tidak ingin kekuasaannya menjadi alasan untuk merampas hak orang lain.","Pedang kekuasaan diletakkan",K3("pedang","dip",sfx=[fx("swoosh",at=.6,g=.6),fx("metal",at=2.25,g=.8)])),
+(1,"pelajaran","Dari sini kita belajar satu hal.","Sang Don menarik pelajaran",E("city_rooftop","medium","pagi",cast=[c(D,"point_up","yakin",scale=.95,at_word="satu")],camera=cam("push_in",.06),transition="dip")),
+(2,"pelajaran","Menjaga keyakinan, tidak harus dengan merendahkan keyakinan orang lain.","Masjid dan gereja berdampingan di bawah bulan",K3("bertetangga","fade",sfx=[fx("shimmer",at=.6,g=.7)])),
+(2,"konflik","Lalu,| bagaimana dengan ucapan Selamat Natal?","Sang Don menyalami tetangganya",E("ruang_keluarga","medium","siang",cast=[c(D,"handshake","serius",dx=-.24,scale=.82,partner=1),c("musisi","handshake","bahagia",dx=.24,scale=.80,partner=0)],camera=cam("push_in",.05),transition="dip")),
+(1,"konflik","Apakah otomatis berarti kita mengakui keyakinan mereka?","Domino UCAPAN jatuh beruntun, tetapi AKIDAH tetap tegak",K3("domino","fade",sfx=[fx("tick",at=round(.42+.2*q,2),g=1.1) for q in range(9)]+[fx("impact",at=2.35,g=.6)])),
+(1,"konflik","Persoalannya tidak sesederhana itu.","Tali yang bersimpul rumit",K3("simpul","fade",sfx=[fx("swoosh",at=.1,g=.6)])),
+(1,"bukti","Para ulama berbeda pendapat.","Dua ulama berdiskusi dengan tenang",E("islamic_library","medium",cast=[c("guru_bijak","talk_to","bijaksana",dx=-.36,scale=1.25,partner=1),c("ilmuwan_klasik","listen_to","serius",dx=.36,scale=1.25,partner=0)],camera=cam("push_in",.05),transition="fade")),
+(2,"bukti","Ada yang melarang, karena mempertimbangkan konsekuensi teologis dari ucapan tersebut.","Kitab dijaga di bawah sungkup kaca",K3("akidah","dip",sfx=[fx("swoosh",at=.5,g=.5),fx("metal",at=1.65,g=.4)])),
+(2,"bukti","Ada yang membolehkan, selama dimaksudkan sebagai penghormatan dan hubungan sosial,","Berbagi hadiah dengan tetangga",E("kafe_kencan","medium",cast=[c(D,"give_item","bahagia",dx=-.27,scale=.84,partner=1),c("pilot","receive_item","bahagia",dx=.27,scale=.84,partner=0)],camera=cam("push_in",.07),transition="dip",sfx=[fx("shimmer","penghormatan",.5)])),
+(1,"bukti","bukan pembenaran terhadap akidah agama lain.","Tetap beribadah menurut keyakinannya sendiri",E("sacred_courtyard","wide",cast=[c("ustadz","berdoa_duduk","tenang",dx=-.85,scale=1.35,dy=-.35),c("santri","berdoa_duduk","tenang",dx=.85,scale=1.35,dy=-.35,t_offset=.4),c(N,"berdoa_duduk_terbuka","tenang",scale=1.7,dy=-.2)],camera=cam("push_in",.06),transition="fade")),
+(2,"bukti","Allah berfirman: Allah tidak melarang kamu berbuat baik dan berlaku adil,","Mushaf terbuka bermandi cahaya",K3("mushaf","dip",ov=[cap(QS)],sfx=[fx("shimmer",at=.3,g=.8)])),
+(1,"bukti","terhadap orang-orang yang tidak memerangimu karena agama,","Perisai tergeletak, bunga tumbuh di sisinya",K3("perisai","fade",ov=[cap(QS)])),
+(1,"bukti","dan tidak mengusir kamu dari negerimu.","Rumah yang pintunya tetap terbuka",K3("rumah","fade",ov=[cap(QS)],sfx=[fx("creak",at=.35,g=.6)])),
+(2,"bukti","Sesungguhnya| Allah mencintai orang-orang yang berlaku adil.","Timbangan menjadi seimbang",K3("adil","fade",ov=[cap(QS)],sfx=[fx("metal",at=1.6,g=.3),fx("shimmer","adil",.6)])),
+(1,"klimaks","Menghormati bukan berarti meyakini.","MENGHORMATI tidak sama dengan MEYAKINI, huruf logam",K3("kata","dip",covers="Menghormati bukan berarti meyakini.",sfx=[fx("impact",at=.38,g=.7),fx("metal",at=.4,g=.5),fx("impact",at=1.68,g=.7)])),
+(2,"klimaks","Berbuat baik| bukan berarti mencampuradukkan ibadah.","Membantu kakek tetangga",E("kampung_gang","medium","pagi",cast=[c(D,"give_item","bahagia",dx=-.27,scale=.82,partner=1),c("kakek","receive_item","bahagia",dx=.27,scale=.8,partner=0)],camera=cam("push_in",.05),transition="fade")),
+(2,"klimaks","Dan menjaga akidah, bukan berarti kehilangan kemanusiaan.","Satu pelita menyala, lalu menerangi yang lain",K3("pelita","dip",sfx=[fx("shimmer",at=1.6,g=.7)])),
+(2,"pelajaran","Jika kamu memilih tidak mengucapkannya, karena mengikuti ulama yang melarang,","Menolak dengan santun",E("ruang_keluarga","medium","malam",cast=[c("musisi","listen_to","tenang",dx=.27,scale=.82,partner=1),c("ustadz","hand_on_heart","tenang",dx=-.27,scale=.84)],camera=cam("push_in",.06),transition="dip")),
+(1,"pelajaran","pilihan itu harus dihormati.","Sang Don mengangkat topi tanda hormat",E("kampung_gang","wide","pagi",cast=[c("ustadz","nod","tenang",dx=.55,scale=1.35),c(D,"tip_hat","tenang",dx=-.45,scale=1.5,at_word="dihormati")],camera=cam("push_in",.05),transition="fade")),
+(1,"pelajaran","Jika saudaramu mengucapkannya,~ karena mengikuti ulama yang membolehkan,","Bertukar salam hangat dengan tetangga",E("kafe_kencan","medium",cast=[c("ibu","handshake","bahagia",dx=-.25,scale=.82,partner=1),c("rg-partner-formal","handshake","bahagia",dx=.25,scale=.84,partner=0)],camera=cam("push_in",.06),transition="dip")),
+(1,"pelajaran","jangan buru-buru menuduhnya kehilangan iman.","Sang Don menahan tuduhan",E("taman_kota","medium","malam","hujan",cast=[c("ibu","menunduk","sedih",dx=-.80,scale=.92),c("manipulator","wag_finger","kesal",dx=.84,scale=1.0,expression_to="netral",change_word="menuduhnya"),c(D,"stop_hand","tajam",dx=0,scale=1.06,at_word="jangan")],camera=cam("push_in",.07),transition="whip",sfx=[fx("impact","jangan",.6)])),
+(1,"klimaks","Jangan sampai kita begitu sibuk menjaga identitas keagamaan,","Sibuk berswafoto, kakek terabaikan",E("street_night_rain","wide","malam",cast=[c("kakek","berlutut","sedih",dx=-.80,scale=1.35),c("influencer","selfie","yakin",dx=.38,scale=1.7)],camera=cam("push_in",.07),transition="dip",sfx=[fx("tick",at=1.0,g=1.),fx("tick",at=2.3,g=1.)])),
+(1,"klimaks","sampai lupa menjaga akhlak.","Kakek sendirian di gang gelap",E("kampung_gang","wide","malam",cast=[c("kakek","putus_asa","sedih",scale=1.75,dy=.1)],camera=cam("pull_out",.08),transition="fade",sfx=[fx("heartbeat",at=.4,g=.6),fx("heartbeat",at=1.3,g=.5)])),
+(2,"solusi","Kita boleh berbeda keyakinan. Berbeda ibadah.","Pemuka agama berbeda berdiri berdampingan",E("city_rooftop","medium","pagi",cast=[c("ustadz","berdiri_tegak","tenang",dx=-.40,scale=.84),c("biksu","nod","tenang",dx=.40,scale=.84,t_offset=.5),c("pendeta","berdiri_tegak","tenang",dx=0,scale=.88,t_offset=.9)],camera=cam("rise",.07),transition="dip")),
+(1,"solusi","Bahkan berbeda memahami hukum agama.","Dua cendekiawan bertukar pendapat",E("elite_library","medium",cast=[c("akademisi","explain","serius",dx=-.36,scale=1.2),c("ilmuwan_klasik","listen_to","bijaksana",dx=.36,scale=1.2,partner=0)],camera=cam("push_in",.05),transition="fade")),
+(2,"solusi","Tapi jangan biarkan perbedaan itu, menghilangkan rasa hormat dan keadilan.","Mangkuk pecah disatukan kembali dengan emas",K3("kintsugi","dip",sfx=[fx("glass_crack",at=.16,g=.9),fx("swoosh",at=1.7,g=.6),fx("metal",at=3.02,g=.5),fx("shimmer",at=3.1,g=.8)])),
+(2,"penutup","Teguhlah dalam akidah, tapi jangan kehilangan akhlak.","Neraca AKIDAH dan AKHLAK seimbang",K3("neraca","dip",sfx=[fx("metal",at=1.9,g=.3),fx("shimmer","akhlak",.7)])),
+(1,"penutup","Karena menjadi Muslim yang taat,","Bermunajat di antara kitab",E("islamic_library","medium",cast=[c(N,"berdoa_terbuka","tenang",scale=1.35)],camera=cam("push_in",.05),transition="dip",light={"type":"sweep","strength":.25})),
+(1,"penutup","bukan alasan untuk berhenti menjadi manusia yang beradab.","Berjalan bersama warga di pagi hari",E("kampung_gang","wide","pagi",cast=[c("kakek","walk","bahagia",dx=-.95,scale=1.2,travel=.17,params={"in_place":True,"free":True}),c("ibu","walk","bahagia",dx=.45,scale=1.2,travel=.17,t_offset=.3,params={"in_place":True,"free":True}),c(N,"walk_happy","tenang",dx=-.25,scale=1.5,travel=.17,params={"in_place":True,"free":True})],camera=cam("push_in",.05),transition="fade",sfx=[fx("shimmer","beradab",.6)])),
+(1,"penutup","Wallahu a'lam bish-shawab.","Fajar di atas danau",sky("fade",overlay=[ph("danau_fajar"),dict(type="birds",y=.25)],sfx=[fx("shimmer",at=.2,g=.8)])),
+]
+assert sum(x[0] for x in S)==len(ch)==80,(sum(x[0] for x in S),len(ch))
+segs=[];wout=[];pi=0;wi=0
+for k,(n,beat,t,m,sh) in enumerate(S,1):
+    phr=[[]]
+    for w in t.split():
+        phr[-1].append(w.rstrip("|~"))
+        if re.search(r"[.,!?:|]$",w): phr.append([])
+    phr=[p for p in phr if p]; assert len(phr)==n,(t,n,phr)
+    W=[]
+    for p in phr:
+        a,b=ch[pi];o=off[pi]
+        for j,w in enumerate(p):
+            r=raw[wi]; assert nm(r["text"])==nm(w),(r,w); wi+=1
+            st=max(a,r["start"]) if j or pi==0 else a
+            en=b if j==len(p)-1 else min(b,max(st+.06,raw[wi]["start"]))
+            W.append(dict(word=w,start=round(st+o,3),end=round(max(en,st+.05)+o,3)))
+        pi+=1
+    segs.append(dict(id=f"s{k:02d}",beat=beat,text=t.replace("|","").replace("~",""),meaning=m,shot=json.loads(json.dumps(sh)))); wout.append(dict(id=f"s{k:02d}",words=W))
+assert wi==len(raw)
+(P/"words.json").write_text(json.dumps(wout,ensure_ascii=False,indent=1))
+Q="terjemahan Indonesia dalam paket quran-json 3.1.2 (npmjs.com/package/quran-json)"
+claims=[dict(claim=f"QS. {r}",type="fakta",sources=[f"Al-Qur'an {r}; {Q}"]) for r in ["Al-Mumtahanah 60:8"]]
+claims+=[dict(claim=a,type="fakta",sources=[b]) for a,b in (("Nabi menjenguk anak Yahudi yang sakit","Shahih al-Bukhari 1356; https://en.tohed.com/hadith/bukhari/1356"),("Nabi berdiri ketika jenazah Yahudi lewat","Shahih al-Bukhari 1312, https://sunnah.com/bukhari:1312; Shahih Muslim 961"),("Jaminan Umar dan kisah penolakan salat di gereja (riwayat; keaslian teks diperdebatkan)","https://en.wikipedia.org/wiki/Umar%27s_Assurance; https://en.wikipedia.org/wiki/Mosque_of_Omar_(Jerusalem)"))]
+proj=dict(project=dict(id="ucapan-natal",title="Selamat Natal: Antara Akidah dan Akhlak",title_card=False,format="vertical",genre="motivation",voice=dict(provider="file",file="voice.wav",words_file="words.json",prosody_drive=True),music=dict(enabled=False),sfx=dict(auto=True,volume=1.0),motion=dict(energy=.45)),research=dict(verified=True,claims=claims),segments=segs)
+class D(yaml.SafeDumper): ignore_aliases=lambda *a:True
+(P/"project.yaml").write_text(yaml.dump(proj,Dumper=D,allow_unicode=True,sort_keys=False,width=110))
+print(len(segs),"shot; voice",round(len(v)/SR,2),"dtk")

@@ -1,0 +1,1109 @@
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/project.schema.json b/schemas/project.schema.json
+--- a/schemas/project.schema.json	2026-12-23 11:33:41.073035725 +0000
++++ b/schemas/project.schema.json	2026-12-23 11:33:41.099214613 +0000
+@@ -75,6 +75,10 @@
+               "type": "boolean",
+               "default": true,
+               "description": "takaran gerak pembicara mengikuti prosodi suara (tempo, intensitas, nada)"
++            },
++            "words_file": {
++              "type": "string",
++              "description": "JSON waktu kata terukur (forced alignment), relatif ke folder proyek"
+             }
+           }
+         },
+@@ -141,6 +145,11 @@
+               "default": 1.0
+             }
+           }
++        },
++        "title_card": {
++          "type": "boolean",
++          "default": true,
++          "description": "false = tanpa kartu judul otomatis di shot pertama"
+         }
+       }
+     },
+@@ -226,4 +235,4 @@
+       }
+     }
+   }
+-}
++}
+\ No newline at end of file
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schemas/shot.schema.json
+--- a/schemas/shot.schema.json	2026-12-23 11:33:41.073158169 +0000
++++ b/schemas/shot.schema.json	2026-12-25 06:51:03.967535916 +0000
+@@ -151,6 +151,10 @@
+           "at_word": {
+             "type": "string",
+             "description": "Aksi dimulai saat kata ini diucapkan (sinkron narasi); tanpa ini aksi mulai di awal shot"
++          },
++          "burden": {
++            "type": "object",
++            "description": "Batu beban berlabel di atas pemeran (scripts/burden.py)"
+           }
+         }
+       }
+@@ -224,7 +228,11 @@
+             "thunder",
+             "swoosh",
+             "sting",
+-            "clock"
++            "clock",
++            "stone",
++            "paper",
++            "step",
++            "wind", "applause", "creak", "chain", "metal", "coins", "dust", "blowout"
+           ]
+         },
+         {
+@@ -251,7 +259,11 @@
+                   "thunder",
+                   "swoosh",
+                   "sting",
+-                  "clock"
++                  "clock",
++                  "stone",
++                  "paper",
++                  "step",
++                  "wind", "applause", "creak", "chain", "metal", "coins", "dust", "blowout"
+                 ]
+               },
+               "at": {
+@@ -293,7 +305,22 @@
+               "icons",
+               "chat",
+               "versus",
+-              "swap"
++              "swap",
++              "photo",
++              "mushaf",
++              "storm",
++              "bubbles",
++              "calendar",
++              "balance",
++              "dissolve",
++              "crumble",
++              "candle",
++              "clock5",
++              "grave",
++              "startrails",
++              "sunfade",
++              "birds",
++              "clip"
+             ]
+           },
+           "text": {
+@@ -653,4 +680,4 @@
+       "description": "Suara latar shot (auto: dari cuaca env_variant, selain itu room tone halus)"
+     }
+   }
+-}
++}
+\ No newline at end of file
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/audio_sync.py b/scripts/audio_sync.py
+--- a/scripts/audio_sync.py	2026-12-23 11:33:41.073537315 +0000
++++ b/scripts/audio_sync.py	2026-12-25 06:51:03.967127575 +0000
+@@ -209,6 +209,8 @@
+         if not src.exists():
+             raise FileNotFoundError(f"File voice-over tidak ada: {src}")
+         x = read_wav_any(src)
++        if vcfg.get("words_file"):                    # waktu kata TERUKUR (forced alignment) menang atas deteksi jeda
++            return _build_voice_from_words(project, build_dir, x, build_dir.parent / vcfg["words_file"], timing)
+         bounds = split_by_silence(x, len(segs))
+         if vcfg.get("keep_timing", True):
+             return _build_voice_keep_timing(project, build_dir, x, bounds, timing)
+@@ -251,6 +253,34 @@
+             s["prosody"] = {"error": str(e), "energy_factor": 1.0}
+ 
+ 
++def _build_voice_from_words(project: dict, build_dir: Path, x: np.ndarray, words_file: Path, timing) -> dict:
++    """Rekaman utuh + berkas waktu kata [{id, words: [{word, start, end}]}] (detik pada rekaman). Teks tiap segmen
++    harus sama persis dengan naskah, sehingga subtitle/grafis/SFX memakai waktu ucapan sebenarnya."""
++    lead, tail = float(timing["lead_in"]), float(timing["tail"])
++    data = {d["id"]: d["words"] for d in json.loads(words_file.read_text())}
++    tl, clips = [], []
++    for s in project["segments"]:
++        ws = data[s["id"]]
++        if [w["word"] for w in ws] != s["text"].split():
++            raise ValueError(f"{s['id']}: kata pada {words_file.name} berbeda dari naskah")
++        a, b = ws[0]["start"], ws[-1]["end"]
++        clips.append(x[int(a * SR):int(b * SR)])
++        tl.append({"id": s["id"], "start": round(lead + a, 3), "end": round(lead + b, 3), "duration": round(b - a, 3),
++                   "text": s["text"], "meaning": s.get("meaning", ""), "beat": s.get("beat", ""),
++                   "words": [dict(word=w["word"], start=round(lead + w["start"], 3), end=round(lead + w["end"], 3)) for w in ws]})
++    last = tl[-1]["end"]
++    total = last + 0.9 + tail
++    voice = np.zeros(int(total * SR) + 1, np.float32)
++    i0 = int(lead * SR)
++    n = min(len(x), len(voice) - i0)
++    voice[i0:i0 + n] = x[:n]
++    _attach_prosody(tl, clips, [tl[i + 1]["start"] - tl[i]["end"] for i in range(len(tl) - 1)] + [0.0])
++    write_wav(build_dir / "voice.wav", voice)
++    timeline = {"provider": "file", "keep_timing": True, "sample_rate": SR, "total_duration": round(total, 3), "segments": tl}
++    (build_dir / "timeline.json").write_text(json.dumps(timeline, indent=2, ensure_ascii=False))
++    return timeline
++
++
+ def _build_voice_keep_timing(project: dict, build_dir: Path, x: np.ndarray, bounds, timing) -> dict:
+     """Voice-over pengguna dipakai UTUH: jeda, tempo, dan napas asli dipertahankan (tidak dipotong lalu diberi
+     jeda seragam). Hanya senyap di awal yang dipangkas agar kalimat pertama mulai di lead_in."""
+@@ -393,7 +423,77 @@
+ 
+ 
+ def sfx2(kind: str, rng=None) -> np.ndarray:
++    if kind in ("stone", "paper", "step", "wind"):          # batu jatuh, kertas dibalik, langkah, angin
++        r = np.random.default_rng(11)
++        d = {"stone": 1.1, "paper": 0.42, "step": 0.22, "wind": 2.4}[kind]
++        n = int(d * SR)
++        tt = np.arange(n) / SR
++        w = r.standard_normal(n).astype(np.float32)
++        if kind == "stone":
++            y = np.sin(2 * np.pi * (74 * tt - 26 * np.minimum(tt, .35) ** 2)) * np.exp(-tt * 9) + _lowpass(w, 26) * np.exp(-tt * 11) * 2.6
++            for t0, g in ((.05, .5), (.13, .32), (.24, .2), (.37, .12)):                      # kerikil susulan
++                m = tt >= t0
++                y[m] += (_lowpass(w, 7)[m] * np.exp(-(tt[m] - t0) * 42)) * g * 1.8
++        elif kind == "paper":
++            y = (w - _lowpass(w, 9)) * np.sin(np.pi * np.clip(tt / d, 0, 1)) ** 1.5 * (0.6 + 0.4 * np.sin(2 * np.pi * 23 * tt)) * .5
++        elif kind == "step":
++            y = _lowpass(w, 22) * np.exp(-tt * 34) * 2 + _lowpass(w, 5) * np.exp(-tt * 60) * .4
++        else:
++            y = _lowpass(_lowpass(w, 40), 24) * np.sin(np.pi * tt / d) ** 2
++        return (y / np.max(np.abs(y)) * {"stone": .95, "paper": .35, "step": .4, "wind": .45}[kind]).astype(np.float32)
+     rng = rng if rng is not None else np.random.default_rng(7)
++    if kind == "creak":                                         # pintu kayu besar: derit engsel + geseran berat
++        n = int(1.9 * SR); tt = np.arange(n) / SR
++        f = 74 + 34 * np.sin(tt * 2.1) + 9 * np.sin(tt * 13)
++        ph = 2 * np.pi * np.cumsum(f) / SR
++        saw = sum(np.sin(k * ph) / k ** .8 for k in range(1, 14))
++        gate = np.clip(.45 + .55 * np.sin(tt * 31 + 5 * np.sin(tt * 3)), 0, 1)
++        rub = _bp(rng.standard_normal(n).astype(np.float32), 24, 260)
++        y = (saw * gate * .16 + rub * 2.2) * np.clip(tt / .15, 0, 1) * np.clip((1.9 - tt) / .5, 0, 1)
++        return (y / np.abs(y).max() * .6).astype(np.float32)
++    if kind == "chain":                                         # rantai & gembok menghantam pintu
++        n = int(1.1 * SR); y = np.zeros(n, np.float32)
++        for q in range(17):
++            m = int(.16 * SR); u = np.arange(m) / SR; f0 = rng.uniform(1500, 4600)
++            c = sum(np.sin(2 * np.pi * f0 * r * u) * np.exp(-u * d_) for r, d_ in ((1, 38), (1.51, 55), (2.27, 80)))
++            i0 = int(min(.92, abs(rng.normal(.10, .16))) * SR); y[i0:i0 + m] += (c * rng.uniform(.2, 1))[:n - i0]
++        u = np.arange(n) / SR; y += 2.4 * np.sin(2 * np.pi * 88 * u) * np.exp(-u * 13)
++        return (y / np.abs(y).max() * .7).astype(np.float32)
++    if kind == "metal":                                         # logam diletakkan: dentang panjang
++        n = int(1.8 * SR); u = np.arange(n) / SR
++        y = sum(a_ * np.sin(2 * np.pi * f_ * u + p_) * np.exp(-u * d_) for f_, a_, d_, p_ in
++                ((612, 1, 3.4, 0), (1490, .7, 4.6, 1), (2718, .5, 6.5, 2), (4205, .3, 9, .4), (5630, .18, 12, 1.2)))
++        y = y + _bp(rng.standard_normal(n).astype(np.float32), 4, 60) * np.exp(-u * 60) * 3
++        return (y / np.abs(y).max() * .55).astype(np.float32)
++    if kind == "coins":                                         # koin bergemerincing
++        n = int(1.0 * SR); y = np.zeros(n, np.float32)
++        for q in range(13):
++            m = int(.22 * SR); u = np.arange(m) / SR; f0 = rng.uniform(3200, 6800); i0 = int(rng.random() ** 1.4 * .7 * SR)
++            y[i0:i0 + m] += ((np.sin(2 * np.pi * f0 * u) + .5 * np.sin(2 * np.pi * f0 * 1.47 * u)) * np.exp(-u * 26) * rng.uniform(.3, 1))[:n - i0]
++        return (y / np.abs(y).max() * .5).astype(np.float32)
++    if kind == "applause":                                      # tepuk tangan beberapa orang
++        n = int(1.9 * SR)
++        y = np.zeros(n, np.float32)
++        for who in range(5):
++            t0, per = rng.random() * 0.2, 0.21 + 0.05 * rng.random()
++            while t0 < 1.7:
++                m = int(0.045 * SR)
++                c = _bp(rng.standard_normal(m).astype(np.float32), 5 + who, 34) * np.exp(-np.arange(m) / SR * 95)
++                i0 = int(t0 * SR)
++                y[i0:i0 + m] += c * (0.6 + 0.4 * rng.random()) * min(1, (1.8 - t0) / 0.6)
++                t0 += per * (0.9 + 0.2 * rng.random())
++        return (y / (np.abs(y).max() or 1) * 0.7).astype(np.float32)
++    if kind in ("dust", "blowout"):                             # butiran debu runtuh tertiup / lilin padam
++        n = int((1.7 if kind == "dust" else 0.9) * SR)
++        x = rng.standard_normal(n).astype(np.float32)
++        tt = np.arange(n) / SR
++        if kind == "dust":
++            hiss = _bp(x, 3, 40) * np.clip(tt / 0.25, 0, 1) * np.exp(-tt * 2.1)
++            grit = (rng.random(n) > 0.9965) * rng.standard_normal(n) * np.exp(-tt * 1.8)
++            y = hiss * 1.1 + _bp(grit.astype(np.float32), 2, 24) * 3.5
++        else:
++            y = _bp(x, 6, 90) * np.clip(tt / 0.04, 0, 1) * np.exp(-tt * 7)
++        return (y / (np.abs(y).max() or 1) * 0.8).astype(np.float32)
+     if kind == "boom":                        # dentum sinematik dalam (sub-bass + udara)
+         n = int(2.2 * SR); t = np.arange(n) / SR
+         x = np.sin(2 * np.pi * (48 - 18 * np.minimum(t, 1.5)) * t) * np.exp(-t * 1.8)
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/burden.py b/scripts/burden.py
+--- a/scripts/burden.py	2026-12-23 11:33:41.073254300 +0000
++++ b/scripts/burden.py	2026-12-23 11:42:09.238865637 +0000
+@@ -17,7 +17,7 @@
+ ORDER = ["HARI ESOK", "DOSA LALU", "DI LUAR KUASA", "HATI ORANG", "HASIL"]      # atas -> bawah
+ SIZE = {n: (36 + 4.5 * i, 15.5) for i, n in enumerate(ORDER)}
+ TOP_HEAD = -50.5
+-REST = {"HARI ESOK": (47, 0), "DOSA LALU": (-49, 0), "DI LUAR KUASA": (51, 13.5), "HATI ORANG": (-52, 13.5), "HASIL": (50, 27)}
++REST = {"HARI ESOK": (45, 0), "DOSA LALU": (-44, 0), "DI LUAR KUASA": (47, 13.5), "HATI ORANG": (-45, 13.5), "HASIL": (45, 27)}
+ 
+ 
+ @lru_cache(maxsize=96)
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/character.py b/scripts/character.py
+--- a/scripts/character.py	2026-12-23 11:33:41.076057033 +0000
++++ b/scripts/character.py	2026-12-23 12:58:06.839279010 +0000
+@@ -2989,6 +2989,8 @@
+         hands = {"armL": sk["armL"][2], "armR": sk["armR"][2]}
+         if pose.prop_L:
+             draw_prop(pen, pose.prop_L, hands["armL"], _fdir(sk, "armL"), f, rim)
++        if "arms_front" in pose.fx:         # kedua lengan di depan badan (berdoa, melihat jam)
++            draw_arm(pen, sk, back_arm, pose, o, rim)
+         draw_arm(pen, sk, front_arm, pose, o, rim)
+         if pose.prop_both:
+             hl, hr = hands["armL"], hands["armR"]
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dust_graphics.py b/scripts/dust_graphics.py
+--- a/scripts/dust_graphics.py	1970-01-01 00:00:00.000000000 +0000
++++ b/scripts/dust_graphics.py	2026-12-24 12:50:43.880145662 +0000
+@@ -0,0 +1,453 @@
++"""RUANG GENESIS — Kefanaan: benda & dunia yang hancur menjadi debu.
++dissolve (benda muncul lalu runtuh), crumble (seluruh layar runtuh menampakkan foto lain), candle (lilin padam),
++clock5 (jarum berputar beberapa jam lalu menjadi tanda tanya), grave (gundukan & nisan polos), hourglass_big."""
++from __future__ import annotations
++
++import math
++from functools import lru_cache
++from pathlib import Path
++
++import numpy as np
++from PIL import Image, ImageDraw, ImageFilter
++
++from common import clamp, color, ease_in_out, ease_out, font
++from mograph import _alpha, ease_back, icon_image, vis
++
++GOLD, GOLD_L = color("gold"), color("gold_light")
++DK = (26, 20, 16)
++
++
++@lru_cache(maxsize=24)
++def art(name: str, S: int) -> Image.Image:
++    q = S * 2
++    im = Image.new("RGBA", (q, q), (0, 0, 0, 0))
++    d = ImageDraw.Draw(im)
++    lw = max(3, q // 70)
++    P = lambda *a: [(x * q, y * q) for x, y in a]
++    B = lambda x0, y0, x1, y1: [x0 * q, y0 * q, x1 * q, y1 * q]
++    g, gl, gd = GOLD + (255,), GOLD_L + (255,), (138, 98, 36, 255)
++    if name == "coins":
++        for cx, n in ((.24, 4), (.52, 8), (.79, 5)):
++            for i in range(n):
++                y = .86 - i * .083
++                d.ellipse(B(cx - .135, y - .015, cx + .135, y + .085), fill=gd, outline=DK, width=lw)
++                d.ellipse(B(cx - .135, y - .05, cx + .135, y + .05), fill=g, outline=DK, width=lw)
++                d.ellipse(B(cx - .095, y - .033, cx + .095, y + .033), outline=gl, width=lw)
++    elif name == "chair":                                             # kursi jabatan
++        d.rounded_rectangle(B(.27, .05, .73, .62), radius=q * .1, fill=(58, 26, 24), outline=g, width=lw * 2)
++        for x in (.4, .5, .6):
++            for y in (.17, .3, .43):
++                d.ellipse(B(x - .013, y - .013, x + .013, y + .013), fill=gl)
++        for sx in (-1, 1):
++            d.rounded_rectangle([min(q * (.5 + sx * .24), q * (.5 + sx * .33)), q * .42, max(q * (.5 + sx * .24), q * (.5 + sx * .33)), q * .68], radius=q * .03, fill=(80, 36, 32), outline=g, width=lw)
++        d.rounded_rectangle(B(.24, .58, .76, .72), radius=q * .05, fill=(80, 36, 32), outline=g, width=lw * 2)
++        d.rectangle(B(.48, .72, .52, .86), fill=gd)
++        d.line(P((.26, .95), (.5, .85), (.74, .95)), fill=g, width=lw * 3)
++    elif name == "phone":                                             # popularitas: hati & pengikut
++        d.rounded_rectangle(B(.27, .03, .73, .97), radius=q * .07, fill=(20, 20, 26), outline=g, width=lw * 2)
++        d.rounded_rectangle(B(.31, .1, .69, .88), radius=q * .02, fill=(48, 54, 74))
++        d.ellipse(B(.43, .16, .57, .30), fill=(210, 204, 194))
++        d.pieslice(B(.37, .30, .63, .56), 180, 360, fill=(210, 204, 194))
++        h = icon_image("heart", int(q * .27))
++        im.alpha_composite(h, (int(q * .365), int(q * .46)))
++        d.text((q * .5, q * .8), "1M+", font=font("body", int(q * .11)), anchor="mm", fill=(255, 255, 255))
++    elif name == "crown":
++        d.polygon(P((.12, .74), (.07, .30), (.29, .5), (.5, .14), (.71, .5), (.93, .30), (.88, .74)), fill=g, outline=DK, width=lw)
++        d.polygon(P((.5, .14), (.71, .5), (.93, .30), (.88, .74), (.5, .74)), fill=(188, 142, 52))
++        d.rounded_rectangle(B(.11, .71, .89, .86), radius=q * .03, fill=gd, outline=DK, width=lw)
++        for x, y in ((.07, .28), (.5, .12), (.93, .28)):
++            d.ellipse(B(x - .05, y - .05, x + .05, y + .05), fill=gl, outline=DK, width=lw)
++        for x in (.28, .5, .72):
++            d.ellipse(B(x - .04, .745, x + .04, .825), fill=(170, 30, 34), outline=gl, width=lw)
++    elif name == "trophy":
++        for sx in (-1, 1):
++            d.arc([q * (.5 + sx * .27 - .15), q * .14, q * (.5 + sx * .27 + .15), q * .44], 0, 360, fill=g, width=lw * 3)
++        d.pieslice(B(.25, -.26, .75, .58), 0, 180, fill=g, outline=DK, width=lw)
++        d.pieslice(B(.5, -.26, .75, .58), 0, 90, fill=(188, 142, 52))
++        d.rectangle(B(.25, .1, .75, .17), fill=gl)
++        d.rectangle(B(.465, .56, .535, .76), fill=gd)
++        d.rounded_rectangle(B(.31, .75, .69, .92), radius=q * .02, fill=(52, 30, 22), outline=g, width=lw)
++        d.text((q * .5, q * .33), "1", font=font("title", int(q * .25)), anchor="mm", fill=(80, 52, 14))
++    elif name == "globe":
++        d.ellipse(B(.08, .08, .92, .92), fill=(34, 84, 128), outline=gl, width=lw * 2)
++        rng = np.random.default_rng(21)
++        n = np.zeros((q, q), np.float32)
++        for k, a in ((5, .55), (11, .28), (26, .12), (60, .05)):
++            n += np.asarray(Image.fromarray((rng.random((k, k)) * 255).astype(np.uint8)).resize((q, q), Image.BICUBIC), np.float32) / 255 * a
++        th = np.quantile(n, .60)
++        rgba = np.zeros((q, q, 4), np.float32)
++        hi = np.clip((n - th) / .16, 0, 1)[..., None]
++        rgba[..., :3] = np.array([88, 132, 70]) * (1 - hi) + np.array([158, 140, 92]) * hi
++        rgba[..., 3] = np.clip((n - th) / .012, 0, 1) * 255
++        land = Image.fromarray(rgba.astype(np.uint8))
++        cl = np.zeros((q, q), np.float32)
++        for k, a in ((7, .5), (18, .3), (44, .2)):
++            cl += np.asarray(Image.fromarray((rng.random((k * 2, k)) * 255).astype(np.uint8)).resize((q, q), Image.BICUBIC), np.float32) / 255 * a
++        cw = np.full((q, q, 4), 245, np.uint8)
++        cw[..., 3] = np.clip((cl - np.quantile(cl, .74)) / .16, 0, .8) * 255
++        land.alpha_composite(Image.fromarray(cw))
++        m = Image.new("L", im.size, 0)
++        ImageDraw.Draw(m).ellipse(B(.095, .095, .905, .905), fill=255)
++        im.paste(Image.alpha_composite(im, land), (0, 0), m)
++        a = np.asarray(im).astype(np.float32).copy()
++        y, x = np.mgrid[0:q, 0:q] / q
++        a[..., :3] *= np.clip(1.32 - 1.15 * np.hypot(x - .34, y - .3), .25, 1.3)[..., None]
++        im = Image.fromarray(np.clip(a, 0, 255).astype(np.uint8))
++    elif name == "house":
++        d.polygon(P((.5, .1), (.96, .46), (.04, .46)), fill=(138, 44, 38), outline=DK, width=lw)
++        d.rectangle(B(.7, .14, .79, .34), fill=(112, 84, 66), outline=DK, width=lw)
++        d.rectangle(B(.13, .45, .87, .92), fill=(236, 222, 194), outline=DK, width=lw)
++        d.rectangle(B(.6, .45, .87, .92), fill=(208, 190, 160))
++        d.rounded_rectangle(B(.41, .6, .59, .92), radius=q * .02, fill=(92, 54, 30), outline=g, width=lw)
++        d.ellipse(B(.54, .75, .565, .775), fill=gl)
++        for x in (.2, .66):
++            d.rectangle(B(x, .56, x + .14, .73), fill=(255, 222, 130), outline=(92, 54, 30), width=lw * 2)
++            d.line(P((x + .07, .56), (x + .07, .73)), fill=(92, 54, 30), width=lw)
++    elif name == "car":
++        d.polygon(P((.2, .5), (.32, .3), (.66, .3), (.82, .5)), fill=(120, 20, 26), outline=DK, width=lw)
++        d.polygon(P((.26, .49), (.35, .34), (.48, .34), (.48, .49)), fill=(172, 206, 226))
++        d.polygon(P((.52, .34), (.64, .34), (.75, .49), (.52, .49)), fill=(140, 180, 206))
++        d.rounded_rectangle(B(.05, .47, .96, .7), radius=q * .07, fill=(168, 30, 34), outline=DK, width=lw)
++        d.rectangle(B(.09, .6, .92, .63), fill=gl)
++        d.ellipse(B(.87, .51, .95, .58), fill=(255, 240, 180))
++        for x in (.26, .75):
++            d.ellipse(B(x - .11, .58, x + .11, .80), fill=(20, 20, 22), outline=DK, width=lw)
++            d.ellipse(B(x - .055, .635, x + .055, .745), fill=(190, 190, 198), outline=g, width=lw)
++    elif name == "problem":                                           # awan masalah kusut
++        for cx, cy, r in ((.3, .5, .2), (.5, .37, .25), (.71, .48, .21), (.5, .57, .22)):
++            d.ellipse(B(cx - r, cy - r, cx + r, cy + r), fill=(52, 50, 60))
++        rng = np.random.default_rng(4)
++        th = np.linspace(0, 26, 170)
++        d.line([(q * (.5 + .27 * math.sin(t * 1.31 + 1) * math.cos(t * .37)), q * (.47 + .19 * math.sin(t * 1.73))) for t in th], fill=(188, 180, 168), width=lw, joint="curve")
++        d.polygon(P((.5, .66), (.4, .84), (.49, .83), (.43, .99), (.62, .78), (.52, .79), (.6, .66)), fill=gl, outline=DK)
++    else:
++        return icon_image(name, S)
++    return im.resize((S, S), Image.LANCZOS)
++
++
++@lru_cache(maxsize=40)
++def _field(w: int, h: int, seed: int, mode: str) -> np.ndarray:
++    """Waktu runtuh tiap piksel 0..1 (derau multi-skala + arah)."""
++    rng = np.random.default_rng(seed)
++    n = np.zeros((h, w), np.float32)
++    for k, a in ((6, .5), (17, .3), (55, .2)):
++        g = Image.fromarray((rng.random((max(2, k * h // w), k)) * 255).astype(np.uint8)).resize((w, h), Image.BICUBIC)
++        n += np.asarray(g, np.float32) / 255 * a
++    y, x = np.mgrid[0:h, 0:w].astype(np.float32)
++    dirn = (1 - x / w) * .75 + y / h * .25 if mode == "wind" else y / h * .8 + (1 - x / w) * .2
++    f = dirn * .62 + n * .38
++    return (f - f.min()) / (f.max() - f.min())
++
++
++def _bits(d, xs, ys, cols, tb, u, dur, wpx, wind, a0=235, life=1.15, size=.0042):
++    """Butir debu: lahir saat pikselnya runtuh, terbawa angin, mengecil, lenyap."""
++    for i in range(len(xs)):
++        age = (u - tb[i]) * dur
++        if age <= 0 or age > life:
++            continue
++        k = age / life
++        r1, r2 = (i * .618) % 1, (i * .381) % 1
++        x = xs[i] + wind * wpx * (.05 * age + .26 * age * age) * (.5 + r1) + math.sin(age * 5 + i) * wpx * .006
++        y = ys[i] - wpx * age * (.10 * r2 + .02) + wpx * .05 * age * age * r1
++        r = wpx * size * (.5 + r2) * (1 - .6 * k)
++        d.ellipse([x - r, y - r, x + r, y + r], fill=cols[i] + (int(a0 * (1 - k) ** .8),))
++
++
++def _crumble_sprite(img, spr, x0, y0, u, dur, W, seed):
++    w, h = spr.size
++    F = _field(w, h, seed, "wind")
++    a = np.asarray(spr).copy()
++    keep = np.clip((F - u * 1.04 + .02) / .03, 0, 1)
++    edge = np.clip(1 - np.abs(F - u * 1.04) / .05, 0, 1)[..., None] * .8
++    rgb = a[..., :3] * (1 - edge) + np.array(GOLD_L, np.float32) * edge
++    al = a[..., 3].copy()
++    b = np.dstack([rgb, al * keep]).astype(np.uint8)
++    lay = Image.fromarray(b)
++    img.alpha_composite(lay, (max(0, x0), max(0, y0)), (max(0, -x0), max(0, -y0), w, h))
++    ys, xs = np.nonzero(al > 90)
++    if not len(xs):
++        return
++    rng = np.random.default_rng(seed + 1)
++    ii = rng.choice(len(xs), min(420, len(xs)), replace=False)
++    cols = [tuple(int(.6 * c + .4 * g) for c, g in zip(a[ys[i], xs[i], :3], GOLD_L)) for i in ii]
++    _bits(ImageDraw.Draw(img, "RGBA"), xs[ii] + x0, ys[ii] + y0, cols, F[ys[ii], xs[ii]] / 1.04, u, dur, W, 1.0)
++
++
++def dissolve(img, ov, tl, W, H):
++    """items: [{icon, x, y, size, at}] muncul satu per satu; seluruhnya runtuh mulai ov.fade selama ov.spread detik."""
++    f0 = float(ov.get("fade", 99))
++    dur = float(ov.get("spread", .9))
++    for i, it in enumerate(ov.get("items") or []):
++        t = tl + 2 if it.get("hold") else tl - float(it.get("at", .1))       # hold: lanjutan adegan sebelumnya
++        if t <= 0:
++            continue
++        S = int(W * it.get("size", .3))
++        pop = .5 + .5 * ease_back(clamp(t / .4))
++        S1 = max(8, int(S * pop)) if t < .5 else S
++        spr = art(it["icon"], S)
++        if S1 != S:
++            spr = spr.resize((S1, S1), Image.BILINEAR)
++        x = W * it.get("x", .5) + W * it.get("drift", 0) * t
++        y = H * it.get("y", .2) + math.sin(t * 1.9 + i) * H * .004
++        x0, y0 = int(x - S1 / 2), int(y - S1 / 2)
++        u = (tl - f0 - .1 * i) / dur
++        if u <= 0:
++            sh = Image.new("RGBA", spr.size, (0, 0, 0, 0))
++            sh.putalpha(spr.split()[3].filter(ImageFilter.GaussianBlur(S * .03)).point(lambda v: int(v * .5 * clamp(t / .2))))
++            for s, off in ((sh, int(S * .03)), (_alpha(spr, clamp(t / .15)), 0)):
++                xx, yy = x0, y0 + off
++                if xx < W and xx + S1 > 0:
++                    img.alpha_composite(s, (max(0, xx), max(0, yy)), (max(0, -xx), max(0, -yy), S1, S1))
++        elif u < 1 + 1.3 / dur and 0 <= x0 and x0 + S1 <= W:
++            _crumble_sprite(img, spr, x0, y0, u, dur, W, 11 + i)
++
++
++def crumble(img, ov, tl, W, H, project_dir=None):
++    """Seluruh layar runtuh menjadi debu (dari atas) dan menampakkan foto lain."""
++    from story_graphics import photo
++    u = (tl - float(ov.get("at", 1.0))) / float(ov.get("spread", 1.4))
++    if u <= 0:
++        return
++    dst = Image.new("RGBA", (W, H), (0, 0, 0, 255))
++    photo(dst, ov, tl, W, H, project_dir)
++    dur = float(ov.get("spread", 1.4))
++    if u < 1.05:
++        w, h = W // 2, H // 2
++        F = _field(w, h, 5, "down")
++        m = Image.fromarray((np.clip((F - u * 1.05 + .03) / .03, 0, 1) * 255).astype(np.uint8)).resize((W, H), Image.BILINEAR)
++        e = Image.fromarray((np.clip(1 - np.abs(F - u * 1.05) / .035, 0, 1) * 200).astype(np.uint8)).resize((W, H), Image.BILINEAR)
++        src = img.copy()
++        src.paste(Image.new("RGBA", (W, H), GOLD_L + (255,)), (0, 0), e)
++        dst.paste(src, (0, 0), m)
++    if u < 1 + 1.2 / dur:
++        rng = np.random.default_rng(9)
++        n = 1500
++        xs, ys = rng.random(n) * W, rng.random(n) * H
++        F = _field(W // 2, H // 2, 5, "down")
++        tb = F[np.minimum(ys / 2, H // 2 - 1).astype(int), np.minimum(xs / 2, W // 2 - 1).astype(int)] / 1.05
++        px = np.asarray(img)[np.minimum(ys, H - 1).astype(int), np.minimum(xs, W - 1).astype(int), :3]
++        cols = [tuple(int(.55 * c + .45 * g) for c, g in zip(p, (214, 184, 128))) for p in px]
++        _bits(ImageDraw.Draw(dst, "RGBA"), xs, ys, cols, tb, u, dur, W, 1.0, 225, 1.2, .0048)
++    img.paste(dst, (0, 0))
++
++
++@lru_cache(maxsize=2)
++def _pool(W, H):
++    y, x = np.mgrid[0:H // 4, 0:W // 4].astype(np.float32)
++    r = np.hypot((x - W / 8) / (W / 4), (y - H * .1) / (W / 4))
++    g = np.exp(-(r * 1.75) ** 2)
++    g = np.asarray(Image.fromarray((g * 255).astype(np.uint8)).resize((W, H), Image.BICUBIC), np.float32) / 255
++    return g[..., None]
++
++
++def candle(img, ov, tl, W, H):
++    """Lilin di ruang gelap; nyala mengecil lalu PADAM tepat pada kata kunci (ov.fade), menyisakan asap."""
++    t0 = float(ov.get("fade", 99))
++    out = tl - t0
++    lit = 1.0 if out < 0 else max(0., 1 - out / .16)
++    warn = clamp(1 - (t0 - tl) / 1.5) if out < 0 else 1                       # makin gelisah menjelang padam
++    fl = 1 + (.05 + .13 * warn) * math.sin(tl * 13) * math.sin(tl * 7.3 + 1) + .04 * math.sin(tl * 23)
++    amb = .10 + .90 * lit * fl * (1 - .18 * warn)
++    base = _pool(W, H) * np.array([150, 88, 36], np.float32) * amb + np.array([9, 9, 13], np.float32)
++    fr = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
++    cx, top, bot, w = W * .5, H * .47, H * .70, W * .075
++    ty = np.linspace(0, 1, 60)
++    d = ImageDraw.Draw(fr)
++    d.ellipse([cx - W * .2, bot - W * .03, cx + W * .2, bot + W * .055], fill=tuple(int(c * (.25 + .75 * amb)) for c in (112, 78, 32)))
++    d.ellipse([cx - W * .165, bot - W * .025, cx + W * .165, bot + W * .035], fill=tuple(int(c * (.25 + .75 * amb)) for c in (70, 46, 20)))
++    for i in range(int(top), int(bot)):
++        v = (i - top) / (bot - top)
++        k = (.16 + amb * (1.0 - .62 * v))
++        for sx, ex, m in ((-w, -w * .4, .8), (-w * .4, w * .3, 1.0), (w * .3, w, .7)):
++            d.line([(cx + sx, i), (cx + ex, i)], fill=tuple(int(min(255, c * k * m)) for c in (244, 222, 184)))
++    fr.paste(fr.filter(ImageFilter.GaussianBlur(W * .006)).crop((int(cx - w * .85), int(top), int(cx + w * .85), int(bot - W * .02))), (int(cx - w * .85), int(top)))
++    d = ImageDraw.Draw(fr)
++    d.ellipse([cx - w, top - W * .02, cx + w, top + W * .02], fill=tuple(int(min(255, c * (.2 + amb))) for c in (250, 226, 180)))
++    d.rounded_rectangle([cx + w * .45, top, cx + w * .8, top + H * .05], radius=W * .015, fill=tuple(int(min(255, c * (.18 + amb * .85))) for c in (248, 228, 192)))
++    wy = top - W * .055
++    d.line([(cx, top + W * .004), (cx + W * .004, wy)], fill=(30, 22, 18), width=max(3, W // 150))
++    if lit > 0:
++        lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++        dl = ImageDraw.Draw(lay)
++        sway = (.012 + .03 * warn) * W * math.sin(tl * 5.1) * math.sin(tl * 2.3)
++        for s, col in ((1.0, (255, 140, 36, 235)), (.72, (255, 206, 96, 255)), (.42, (255, 248, 220, 255))):
++            hh, ww = W * .25 * s * lit * fl * (1 - .25 * warn), W * .046 * s
++            pts = []
++            for a in np.linspace(0, math.pi * 2, 40):
++                v = (1 - math.cos(a)) / 2                                    # 0 dasar .. 1 ujung
++                pts.append((cx + math.sin(a) * ww * (1 - v) ** .55 * 1.35 + sway * v * v, wy + W * .02 - hh * v))
++            dl.polygon(pts, fill=col)
++        glow = lay.filter(ImageFilter.GaussianBlur(W * .035))
++        fr.alpha_composite(glow)
++        fr.alpha_composite(glow)
++        fr.alpha_composite(lay.filter(ImageFilter.GaussianBlur(W * .004)))
++    if out > 0:
++        e = max(0, 1 - out / 1.3)
++        d.ellipse([cx - W * .008, wy - W * .008, cx + W * .012, wy + W * .012], fill=(255, int(70 + 70 * e), 30, int(255 * e)))
++        sm = Image.new("L", (W // 2, H // 2), 0)
++        ds = ImageDraw.Draw(sm)
++        for i in range(70):
++            v = i / 70
++            age = out - v * 1.1
++            if age <= 0:
++                continue
++            yy = wy - age * H * .17
++            xx = cx + math.sin(age * 3.4 + 1) * W * .055 * age + math.sin(age * 7) * W * .012
++            r = W * (.006 + .02 * age)
++            ds.ellipse([(xx - r) / 2, (yy - r) / 2, (xx + r) / 2, (yy + r) / 2], fill=int(130 * math.exp(-age * .9)))
++        sm = sm.filter(ImageFilter.GaussianBlur(W * .006)).resize((W, H), Image.BILINEAR)
++        s = Image.new("RGBA", (W, H), (196, 196, 206, 0))
++        s.putalpha(sm)
++        fr.alpha_composite(s)
++    img.paste(fr, (0, 0))
++
++
++def clock5(img, ov, tl, W, H):
++    """Jam dinding: jarum melaju lima jam, lalu angka lenyap dan tersisa tanda tanya (ov.fade)."""
++    k = vis(ov, tl, .3)
++    if k <= 0:
++        return
++    t = tl - float(ov.get("at", .1))
++    q = float(ov.get("fade", 99))
++    R = W * float(ov.get("scale", .33))
++    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++    d = ImageDraw.Draw(lay)
++    cx, cy = W / 2, H * float(ov.get("y", .36))
++    sh = Image.new("L", (W, H), 0)
++    ImageDraw.Draw(sh).ellipse([cx - R * 1.06, cy - R * .98, cx + R * 1.06, cy + R * 1.14], fill=170)
++    s = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++    s.putalpha(sh.filter(ImageFilter.GaussianBlur(W * .02)).point(lambda v: int(v * k)))
++    img.alpha_composite(s)
++    d.ellipse([cx - R * 1.06, cy - R * 1.06, cx + R * 1.06, cy + R * 1.06], fill=GOLD)
++    d.ellipse([cx - R, cy - R, cx + R, cy + R], fill=(24, 21, 24), outline=(110, 80, 30), width=max(2, W // 200))
++    g = clamp((tl - q) / .3)
++    f = font("title", int(R * .24))
++    for i in range(1, 13):
++        a = math.radians(i * 30 - 90)
++        fall = g * R * .5 * (1 + .5 * math.sin(i))
++        d.text((cx + math.cos(a) * R * .8, cy + math.sin(a) * R * .8 + fall), str(i), font=f, anchor="mm", fill=GOLD_L + (int(255 * (1 - g)),))
++    hrs = 7 + 5 * ease_in_out(clamp((t - .1) / max(.5, q - float(ov.get("at", .1)) - .25)))
++    if g < 1:
++        for ang, L, wd in ((hrs * 30, .48, .055), (hrs * 360, .72, .034)):
++            a = math.radians(ang - 90)
++            d.line([(cx - math.cos(a) * R * .1, cy - math.sin(a) * R * .1), (cx + math.cos(a) * R * L, cy + math.sin(a) * R * L)], fill=(246, 240, 226, int(255 * (1 - g))), width=int(R * wd))
++        d.ellipse([cx - R * .05, cy - R * .05, cx + R * .05, cy + R * .05], fill=GOLD_L + (int(255 * (1 - g)),))
++    if g > 0:
++        z = ease_back(clamp((tl - q) / .4))
++        d.text((cx, cy), "?", font=font("title", max(8, int(R * 1.25 * z))), anchor="mm", fill=GOLD_L + (int(255 * g),))
++    img.alpha_composite(_alpha(lay, k))
++
++
++@lru_cache(maxsize=2)
++def _grave(S):
++    q = S * 2
++    im = Image.new("RGBA", (q, q // 2), (0, 0, 0, 0))
++    h = q // 2
++    m = Image.new("L", (q, h), 0)
++    pts = [(q * .06, h * .93)] + [(q * (.06 + .88 * i / 30), h * (.93 - .36 * math.sin(math.pi * i / 30) ** .55)) for i in range(31)] + [(q * .94, h * .93)]
++    ImageDraw.Draw(m).polygon(pts, fill=255)
++    rng = np.random.default_rng(3)
++    tex = np.zeros((h, q), np.float32)
++    for k, a in ((14, .4), (60, .35), (200, .25)):
++        tex += np.asarray(Image.fromarray((rng.random((k // 2, k)) * 255).astype(np.uint8)).resize((q, h), Image.BICUBIC), np.float32) / 255 * a
++    yy = np.linspace(1.5, .35, h)[:, None]
++    base = np.array([86, 80, 84], np.float32) * ((.35 + .95 * tex) * yy)[..., None]
++    soil = Image.fromarray(np.clip(base, 0, 255).astype(np.uint8)).convert("RGBA")
++    soil.putalpha(m.filter(ImageFilter.GaussianBlur(3)))
++    d = ImageDraw.Draw(im)
++    for x, hh in ((.2, .74), (.8, .58)):                              # dua nisan polos tanpa tulisan
++        x0, x1, y0 = q * (x - .05), q * (x + .05), h * (.82 - hh)
++        d.rounded_rectangle([x0, y0, x1, h * .86], radius=q * .045, fill=(128, 130, 140, 255), outline=(52, 54, 62, 255), width=4)
++        d.rounded_rectangle([x0 + q * .06, y0 + q * .02, x1 - 6, h * .86], radius=q * .02, fill=(84, 86, 96, 255))
++    im.alpha_composite(soil)
++    hx, hy = q * .5, h * .545                                        # fedora pemiliknya tertinggal di atas pusara
++    d.ellipse([hx - q * .125, hy - h * .035, hx + q * .125, hy + h * .055], fill=(24, 20, 24, 255), outline=(150, 34, 38, 255), width=4)
++    d.polygon([(hx - q * .075, hy + h * .01), (hx - q * .066, hy - h * .15), (hx - q * .03, hy - h * .185), (hx, hy - h * .155), (hx + q * .03, hy - h * .185),
++               (hx + q * .066, hy - h * .15), (hx + q * .075, hy + h * .01)], fill=(34, 29, 34, 255), outline=(150, 34, 38, 255), width=4)
++    d.polygon([(hx - q * .074, hy + h * .012), (hx - q * .071, hy - h * .04), (hx + q * .071, hy - h * .04), (hx + q * .074, hy + h * .012)], fill=(142, 24, 30, 255))
++    return im.resize((S, S // 2), Image.LANCZOS)
++
++
++def grave(img, ov, tl, W, H):
++    k = vis(ov, tl, .35)
++    if k <= 0:
++        return
++    z = 1 + .05 * tl
++    S = int(W * .82 * z)
++    g = _alpha(_grave(int(W * .82)).resize((S, S // 2), Image.BICUBIC), k)
++    x, y = int(W / 2 - S / 2), int(H * .60 - S * .3)
++    sh = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++    m = Image.new("L", (W, H), 0)
++    ImageDraw.Draw(m).ellipse([x + S * .02, y + S * .40, x + S * .98, y + S * .53], fill=int(190 * k))
++    sh.putalpha(m.filter(ImageFilter.GaussianBlur(W * .02)))
++    img.alpha_composite(sh)
++    img.alpha_composite(g, (max(0, x), y), (max(0, -x), 0, S, S // 2))
++
++
++@lru_cache(maxsize=1)
++def _stars():
++    rng = np.random.default_rng(12)
++    n = 340
++    return rng.random(n) ** .8 * 1.25 + .03, rng.random(n) * math.tau, rng.random(n), rng.random(n)
++
++
++def startrails(img, ov, tl, W, H):
++    """Jejak bintang memanjang mengitari satu titik: waktu berlalu, langit tetap berputar pada porosnya."""
++    t = tl - float(ov.get("at", 0))
++    if t <= 0:
++        return
++    k = clamp(t / .8)
++    cx, cy, hor = W * .5, H * float(ov.get("y", .3)), H * float(ov.get("horizon", .62))
++    r, a0, b, c = _stars()
++    L = 6 + 74 * ease_in_out(clamp(t / float(ov.get("grow", 4.5))))
++    lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
++    d = ImageDraw.Draw(lay)
++    for i in range(len(r)):
++        R = r[i] * W * .8
++        e = math.degrees(a0[i]) + t * 4
++        col = (255, 236, 200) if c[i] > .6 else (206, 220, 255)
++        d.arc([cx - R, cy - R, cx + R, cy + R], e - L, e, fill=col + (int(k * (95 + 160 * b[i])),), width=max(1, int(W * (.0018 + .0030 * b[i]))))
++    m = np.ones((H, 1), np.float32)
++    y = np.arange(H)[:, None]
++    m = np.clip((hor - y) / (H * .1), 0, 1)
++    al = np.asarray(lay.split()[3], np.float32) * m
++    lay.putalpha(Image.fromarray(al.astype(np.uint8)))
++    img.alpha_composite(lay.filter(ImageFilter.GaussianBlur(W * .004)))
++    img.alpha_composite(lay)
++
++
++def sunfade(img, ov, tl, W, H):
++    """Berkas matahari hidup lalu meredup menjelang akhir (ov.fade): siang terakhir seseorang."""
++    x, y = W * float(ov.get("x", .5)), H * float(ov.get("y", .3))
++    q = clamp((tl - float(ov.get("fade", 99))) / .7)
++    from story_graphics import _rays
++    S = int(W * (1.5 + .06 * math.sin(tl * 2)))
++    R = _alpha(_rays(int(W * .6)).rotate(tl * 9, resample=Image.BILINEAR).resize((S, S), Image.BILINEAR), clamp(tl / .5) * (1 - q) * .55)
++    x0, y0 = int(x - S / 2), int(y - S / 2)
++    cx0, cy0 = max(0, -x0), max(0, -y0)
++    img.alpha_composite(R.crop((cx0, cy0, min(S, W - x0), min(S, H - y0))), (max(0, x0), max(0, y0)))
++    if q > 0:
++        img.alpha_composite(Image.new("RGBA", (W, H), (8, 8, 20, int(205 * ease_in_out(q)))))
++
++
++def birds(img, ov, tl, W, H):
++    """Sekawanan burung terbang pulang melintasi langit (kepak sayap, jarak berbeda-beda)."""
++    n = int(ov.get("count", 9))
++    q = 2
++    lay = Image.new("RGBA", (W * q // 2, H * q // 2), (0, 0, 0, 0))
++    w, h = lay.size
++    d = ImageDraw.Draw(lay)
++    for i in range(n):
++        side = (i + 1) // 2 * (1 if i % 2 else -1)
++        s = w * (.030 - .0011 * abs(side)) * (1 + .12 * math.sin(i * 2.4))
++        x = w * (-.12 + .23 * tl) - abs(side) * w * .052 + math.sin(tl * .8 + i) * w * .006
++        y = h * (float(ov.get("y", .24)) - .018 * tl) + side * h * .014 + math.sin(tl * 1.7 + i * 1.3) * h * .003
++        f = math.sin(tl * (8.5 + .7 * math.sin(i)) + i * 1.9)
++        for sx in (-1, 1):
++            e, tp = (x + sx * s * .45, y - s * (.10 + .34 * f)), (x + sx * s, y - s * (.02 + .52 * f) + s * .1)
++            d.line([(x, y), e, tp], fill=(38, 28, 26, 235), width=max(2, int(s * .13)), joint="curve")
++        d.ellipse([x - s * .11, y - s * .07, x + s * .2, y + s * .1], fill=(38, 28, 26, 240))
++    img.alpha_composite(lay.resize((W, H), Image.LANCZOS) if lay.size != (W, H) else lay)
++
++
++DUST = {"dissolve": dissolve, "candle": candle, "clock5": clock5, "grave": grave, "startrails": startrails, "sunfade": sunfade, "birds": birds}
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/mograph.py b/scripts/mograph.py
+--- a/scripts/mograph.py	2026-12-23 11:33:41.076618108 +0000
++++ b/scripts/mograph.py	2026-12-23 12:58:33.167019981 +0000
+@@ -15,6 +15,7 @@
+ import math
+ from functools import lru_cache
+ 
++import numpy as np
+ from PIL import Image, ImageDraw, ImageFilter
+ 
+ from common import clamp, color, ease_in_out, ease_out, font
+@@ -50,16 +51,23 @@
+ 
+ 
+ def _band(img, y0, y1, k, strength=150):
+-    """Pita gelap lembut di belakang teks agar terbaca di atas latar apa pun."""
+-    W = img.width
+-    lay = Image.new("L", (W, max(1, int(y1 - y0))), 0)
+-    h = lay.height
+-    for yy in range(h):
+-        e = max(0.0, math.sin(math.pi * yy / max(1, h - 1))) ** 0.6   # sin(pi) bisa -1e-16 -> pangkat pecahan kompleks
+-        lay.paste(int(strength * e * k), (0, yy, W, yy + 1))
++    """Gradien gelap di belakang teks: tepi halus; di area atas layar menyambung dari tepi atas (bukan pita)."""
++    W, H = img.size
++    y0, y1 = max(0, int(y0)), min(H, int(y1))
++    top = y0 < H * 0.14
++    y1 = min(H, int(y1 + (H * 0.05 if top else 0)))
++    if top:
++        y0 = 0
++    h = y1 - y0
++    if h <= 2 or k <= 0:
++        return
++    u = np.linspace(0, 1, h)
++    a = (1 - np.clip((u - 0.45) / 0.55, 0, 1)) if top else np.clip(np.minimum(u, 1 - u) / 0.35, 0, 1)
++    a = a * a * (3 - 2 * a) * strength * k
++    lay = Image.fromarray(np.repeat(a.astype(np.uint8)[:, None], W, 1), "L")
+     band = Image.new("RGBA", (W, h), (0, 0, 0, 0))
+     band.putalpha(lay)
+-    img.alpha_composite(band, (0, int(y0)))
++    img.alpha_composite(band, (0, y0))
+ 
+ 
+ # ============================================================== ikon vektor
+@@ -294,7 +302,7 @@
+     lh = fs * 1.16
+     y0 = y_for(ov.get("position"), H, "center")
+     if (ov.get("position") or "center") == "top":
+-        y0 = H * 0.065                                   # sedikit lebih tinggi: ruang kepala tokoh di shot medium
++        y0 = H * 0.08                                   # sedikit lebih tinggi: ruang kepala tokoh di shot medium
+     _band(img, y0 - lh * 0.6, y0 + lh * (len(lines) + 0.4), k, 160)
+     d = ImageDraw.Draw(img)
+     for li, ln in enumerate(lines):
+@@ -328,6 +336,12 @@
+         return
+     size = W * float(ov.get("scale", 0.3))
+     cy = y_for(ov.get("position"), H, "upper") + size / 2
++    if ov.get("disc"):                                  # piringan gelap: ikon terbaca di atas foto/latar terang
++        kd = ease_out(clamp((tl - float(ov.get("at", 0.15))) / 0.25)) * k
++        r = int(size * 0.62 * (0.7 + 0.3 * kd))
++        lay = Image.new("RGBA", (r * 2 + 4, r * 2 + 4), (0, 0, 0, 0))
++        ImageDraw.Draw(lay).ellipse([2, 2, r * 2, r * 2], fill=(14, 12, 14, int(215 * kd)), outline=GOLD + (int(255 * kd),), width=max(3, int(W / 160)))
++        img.alpha_composite(lay, (int(W / 2 - r - 2), max(0, int(cy - r - 2))))
+     _place_icon(img, ov.get("icon", "question"), W / 2, cy, size, tl, float(ov.get("at", 0.15)), k)
+     if ov.get("label"):
+         t = tl - float(ov.get("at", 0.15)) - 0.3
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/motion_library.py b/scripts/motion_library.py
+--- a/scripts/motion_library.py	2026-12-23 11:33:41.076703524 +0000
++++ b/scripts/motion_library.py	2026-12-24 12:15:04.179431250 +0000
+@@ -479,6 +479,33 @@
+                       osc=[("root_dy", 0.6, 1.0, 0, 0.6)])
+ L["first_aid"] = clip([(0, "berdiri"), (0.5, dict(hand_R=(12, -2), prop_R="first_aid", lean=4, expression="cemas"))],
+                      osc=[("look", 0.7, 0.5, 0, 0.6), ("hand_R.x", 1.2, 0.9, 0, 0.6), ("head_tilt", 2.0, 0.5, 0, 0.6)])
++# memikul tumpukan batu di atas kepala: lutut menekuk, tubuh gemetar menahan berat
++_PIKUL = dict(hand_L=(-14, -48), hand_R=(14, -48), bend_L=1, bend_R=-1, root_dy=5, feet=(-8, 8), shrug_L=-2, shrug_R=-2,
++              head_tilt=0, expression="lelah")
++L["pikul_beban"] = clip([(0, dict(pose="berdiri", **_PIKUL))],
++                        osc=[("root_dy", 0.7, 1.1, 0, 0), ("lean", 1.6, 0.32, 0, 0), ("head_tilt", 1.5, 0.27, 0.4, 0)])
++# beban terakhir jatuh: tangan turun, napas lepas, badan tegak
++L["lepas_beban"] = clip([(0, dict(pose="berdiri", **_PIKUL)), (0.45, dict(root_dy=6)),
++                         (1.1, dict(pose="berdiri", hand_L=(-15, -6), hand_R=(15, -6), root_dy=0, feet=(-6, 6), head_tilt=-5,
++                                    expression="lega" if "lega" in POSES else "tenang")),
++                         (1.9, dict(pose="berdiri", feet=(-5, 5), expression="penuh_harap"))])
++# menengadahkan tangan berdoa (berdiri / duduk bersila)
++_DOA = dict(hand_L=(-5, -20), hand_R=(5, -20), bend_L=-1, bend_R=1, head_tilt=3, look_y=0.6, eye_open=0.35, expression="tenang",
++            fx=("arms_front",))
++L["berdoa"] = clip([(0, "berdiri"), (0.55, dict(_DOA))], osc=[("root_dy", 0.35, 0.22, 0, 0.6)])
++L["berdoa_duduk"] = clip([(0, dict(_DOA, pose="bersila"))], plant=False, osc=[("head_tilt", 1.2, 0.2, 0, 0)])
++# berdoa dengan tangan sedikit terbuka: tetap terbaca pada pemeran berbusana gelap
++_DOA_L = dict(_DOA, hand_L=(-15, -24), hand_R=(15, -24))
++L["berdoa_terbuka"] = clip([(0, "berdiri"), (0.55, dict(_DOA_L))], osc=[("root_dy", 0.35, 0.22, 0, 0.6)])
++L["berdoa_duduk_terbuka"] = clip([(0, dict(_DOA_L, pose="bersila"))], plant=False, osc=[("head_tilt", 1.2, 0.2, 0, 0)])
++# mengepalkan tekad (kepalan terangkat, ditahan) / menunggu sambil melihat jam tangan
++L["tekad"] = clip([(0, "berdiri"), (0.3, dict(hand_R=(17, -31), bend_R=-1, expression="determinasi", ease="snap"))],
++                  osc=[("hand_R.y", -0.6, 0.5, 0, 0.4)])
++# berlutut lesu lalu perlahan berdiri menatap ke atas
++L["bangkit_pelan"] = clip([(0, dict(pose="berlutut", head_tilt=14, look_y=0.8)), (0.9, dict(pose="berlutut", head_tilt=12, look_y=0.8)),
++                          (1.7, dict(pose="berdiri", head_tilt=-6, look_y=-0.7))])
++L["menunggu_jam"] = clip([(0, "berdiri"), (0.5, dict(hand_L=(2, -17), bend_L=-1, head_tilt=8, look_y=0.8, fx=("arms_front",),
++                                                    expression="kecewa"))], osc=[("head_tilt", 1.0, 0.3, 0, 0.6)])
+ L["wipe_sweat"] = clip([(0, "berdiri"), (0.5, dict(hand_R=(6, -45), bend_R=-1, head_tilt=-4, expression="lelah")),
+                         (1.1, dict(hand_R=(-6, -45))), (1.5, "berdiri")])
+ 
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/overlays.py b/scripts/overlays.py
+--- a/scripts/overlays.py	2026-12-23 11:33:41.076835055 +0000
++++ b/scripts/overlays.py	2026-12-25 06:49:02.960543174 +0000
+@@ -21,9 +21,11 @@
+ 
+ from common import clamp, color, ease_in_out, font
+ import mograph as MG
++import dust_graphics as DG
++import story_graphics as SG
+ 
+ MOGRAPH = {"chapter": MG.chapter, "kinetic": MG.kinetic, "icon": MG.icon, "icons": MG.icons, "chat": MG.chat,
+-           "versus": MG.versus, "swap": MG.swap}
++           "versus": MG.versus, "swap": MG.swap, **SG.STORY, **DG.DUST}
+ 
+ GOLD, GOLD_L, WHITE, BLACK = color("gold"), color("gold_light"), color("white"), color("black")
+ 
+@@ -239,6 +241,12 @@
+             list_(img, ov, tl, W, H)
+         elif t == "timeline":
+             timeline(img, ov, tl, W, H)
++        elif t == "clip":
++            SG.clip(img, ov, tl, W, H, project_dir)
++        elif t == "photo":
++            SG.photo(img, ov, tl, W, H, project_dir)
++        elif t == "crumble":
++            DG.crumble(img, ov, tl, W, H, project_dir)
+         elif t == "image":
+             image(img, ov, tl, W, H, project_dir)
+         elif t in MOGRAPH:
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/scripts/render_video.py
+--- a/scripts/render_video.py	2026-12-23 11:33:41.077118962 +0000
++++ b/scripts/render_video.py	2026-12-25 06:49:02.962366455 +0000
+@@ -30,6 +30,7 @@
+ from animate import pose_at  # noqa: E402
+ from common import (REPO_ROOT, clamp, color, ease_in_out, font, frame_size, load_yaml, render_cfg,  # noqa: E402
+                     smooth_noise, worker_count)
++import burden as BD  # noqa: E402
+ from compose import BODY_UNITS, ENV_DIR, _ambient, place, render_figure  # noqa: E402
+ from generate_assets import logo_card  # noqa: E402
+ from overlays import draw_overlays  # noqa: E402
+@@ -124,12 +125,13 @@
+         sh.setdefault("shot", "wide")
+         sh.setdefault("transition", "fade" if i else "cut")
+     title = project["project"].get("title", "")
++    show_title = project["project"].get("title_card", True)
+     for i, sh in enumerate(shots):
+         apply_headroom(sh)
+         resolve_sync(sh)
+-        sh["_cover"] = subtitle_cover(sh, title if i == 0 else "")
++        sh["_cover"] = subtitle_cover(sh, title if i == 0 and show_title else "")
+     return dict(shots=shots, total=total, tail_start=total - tail, fmt=fmt, preview=preview,
+-                env_mouth=env_mouth.tolist(), title=project["project"].get("title", ""))
++                env_mouth=env_mouth.tolist(), title=title if show_title else "")
+ 
+ 
+ # ================================================================ sinkron grafis/efek <-> kata narasi
+@@ -174,6 +176,13 @@
+             t = t_of(ov["until_word"], lead=0.0)
+             if t is not None:
+                 ov["until"] = t
++        for key in ("flip", "peak", "level", "fade"):       # story_graphics: kata pemicu perubahan di dalam grafis
++            if ov.get(key + "_word"):
++                t = t_of(ov[key + "_word"], lead=0.05)
++                if t is not None:
++                    ov["fade" if key == "fade" else key if key == "peak" else key + "_at"] = t
++        if ov.get("type") == "photo":
++            ov.setdefault("dur", sh["end"] - sh["start"])
+         if ov.get("swap_word"):
+             t = t_of(ov["swap_word"], lead=0.0)
+             if t is not None:
+@@ -239,8 +248,12 @@
+                 for it in ov.get("items") or []]
+     elif t == "icon":
+         out.append(ov.get("label", ""))
++    elif t == "calendar":
++        out.append("besok")
+     elif t in ("versus", "swap"):
+         out += [ov.get("left", ""), ov.get("right", "")]
++    if ov.get("covers"):
++        out += ov["covers"] if isinstance(ov["covers"], list) else [ov["covers"]]
+     return [[_norm(x) for x in str(o).split() if _norm(x)] for o in out if o]
+ 
+ 
+@@ -507,6 +520,10 @@
+                                  * kl * ppu + float(c.get("travel", 0)) * t * st["height_px"] for t in ts])
+             g = {"char": c["char"], "offset_px": 0.0, "params": {}, "fix": None}
+             x = path(prm)
++            if prm.get("free"):                          # lintasan ditentukan sutradara (kelompok bergerak, tokoh pergi)
++                g.update(ok=True, range_px=[round(float(x.min()), 1), round(float(x.max()), 1)])
++                sh["guard"].append(g)
++                continue
+             moving = float(np.ptp(x)) > 0.05 * h
+             if moving or not (np.all(x >= lo) and np.all(x <= hi)):
+                 o_lo, o_hi = float(np.max(lo - x)), float(np.min(hi - x))
+@@ -627,6 +644,9 @@
+         guard = (sh.get("guard") or [])[gi] if gi is not None and gi < len(sh.get("guard") or []) else {}
+         prm.update(guard.get("params", {}))
+         pose = pose_at(c.get("action", "idle"), tl + float(c.get("t_offset", 0.0)), dur, prm)
++        if c.get("burden"):
++            from dataclasses import replace as _rep
++            pose = _rep(pose, root_dy=pose.root_dy + BD.dip(c["burden"], tl))
+         h = st["height_px"] * float(c.get("scale", 1.0))
+         # perpindahan badan (root_dx) dipindah dari kanvas figur ke penempatan di frame: kanvas figur berukuran tetap,
+         # sehingga root_dx besar (berjalan > 2 dtk) dulu membuat badan terpotong/hilang dari kanvasnya sendiri
+@@ -639,10 +659,15 @@
+         fx = (st["foot_px"][0] + (float(c.get("dx", 0)) + float(c.get("travel", 0)) * tl) * st["height_px"]
+               + rd * _leg_scale(c["char"]) * ppu + float(guard.get("offset_px", 0.0)))
+         fy = st["foot_px"][1] + float(c.get("dy", 0)) * st["height_px"]
++        if c.get("burden"):                                # beban batu di belakang kepala/tangan pemeran
++            frame = BD.draw(frame, c["burden"], tl, (fx, fy), ppu, pose, amb[c.get("stage", "center")])
+         frame = place(frame, fig, foot, (fx, fy), ambient=amb[c.get("stage", "center")])
+     k = ease_in_out(clamp(tl / dur))
+     pw, ph = plate.size
+     cx, cy, cw, ch = _camera(sh, k, t, W, H, pw, ph, meta.get("overscan", 1.12))
++    for t0 in [x for c in sh.get("cast") or [] if c.get("burden") for x in BD.impacts(c["burden"])]:   # getar benturan
++        if 0 <= tl - t0 < 0.35:
++            cy += math.sin((tl - t0) * 55) * math.exp(-(tl - t0) * 11) * ph * 0.007
+     out = _crop(frame, cx, cy, cw, ch, W, H).convert("RGBA")
+     if front is not None:      # lapisan depan bergerak lebih jauh (parallax) & sedikit lebih besar
+         orbit = str((sh.get("camera") or {}).get("move", "")).startswith("orbit")
+@@ -655,6 +680,35 @@
+ 
+ 
+ # ---------------------------------------------------------------- overlay
++def subtitle_chunks(words, hidden, n):
++    """Potong per frasa (tanda baca / kata yang disembunyikan), lalu bagi rata maks n kata: tidak pernah menyambung
++    dua bagian kalimat yang tidak berurutan dan tidak menyisakan satu kata yatim."""
++    runs, cur = [], []
++    for i, w in enumerate(words):
++        if i in hidden:
++            if cur:
++                runs.append(cur)
++            cur = []
++            continue
++        cur.append(w)
++        if w["word"][-1] in ".,!?;:":
++            runs.append(cur)
++            cur = []
++    if cur:
++        runs.append(cur)
++    out = []
++    for r in runs:
++        k = max(math.ceil(len(r) / n), math.ceil(sum(len(w["word"]) + 1 for w in r) / 27))
++        k = min(k, len(r))
++        p = 0
++        for j in range(k):
++            q = round((j + 1) * len(r) / k)
++            if q > p:
++                out.append(r[p:q])
++            p = q
++    return out
++
++
+ def _subtitle(img, words, t, W, H, sh=None):
+     """Subtitle kata-per-kata (maks N kata/baris), kata aktif emas, di atas zona UI platform. Kata yang sedang
+     tampil sebagai teks grafis (sh['_cover']) tidak diulang di subtitle."""
+@@ -663,20 +717,18 @@
+     if not rc.get("enabled", True) or not words or mode == "off":
+         return img
+     if sh is not None and mode != "on" and sh.get("_cover"):
+-        hidden = {i for i, a, b in sh["_cover"] if a <= t <= b}
+-        words = [w for i, w in enumerate(words) if i not in hidden]
+-        if not words:
+-            return img
+-    n = int(rc.get("max_words_per_line", 4))
+-    chunks, cur = [], []
+-    for w in words:
+-        cur.append(w)
+-        if len(cur) >= n or w["word"][-1] in ".,!?;:":
+-            chunks.append(cur)
+-            cur = []
+-    if cur:
+-        chunks.append(cur)
+-    act = next((c for c in chunks if c[0]["start"] - 0.05 <= t <= c[-1]["end"] + 0.15), None)
++        # kata yang tampil di grafis dibuang untuk seluruh shot (bukan hanya saat t) -> potongan subtitle stabil
++        hidden = {i for i, a, b in sh["_cover"] if a <= words[i]["end"] and b >= words[i]["start"]}
++    else:
++        hidden = set()
++    chunks = subtitle_chunks(words, hidden, int(rc.get("max_words_per_line", 4)))
++    act = None
++    for i, c in enumerate(chunks):                 # muncul tepat saat kata pertama, hilang saat kata terakhir selesai
++        nxt = chunks[i + 1][0]["start"] if i + 1 < len(chunks) else 1e9
++        end = nxt if nxt - c[-1]["end"] < 0.18 else c[-1]["end"] + 0.06
++        if c[0]["start"] - 0.02 <= t < min(end, nxt - 0.02):
++            act = c
++            break
+     if not act:
+         return img
+     d = ImageDraw.Draw(img)
+@@ -873,7 +925,38 @@
+                 cues += [(at, "tick", 0.7), (at + 0.85, "boom", 0.3)]
+             elif t == "swap":
+                 cues.append((st + float(ov.get("swap_at", ov.get("at", 0.15) + 1.2)), "whoosh", 0.7))
++        for ov in sh.get("overlay") or []:
++            t, at = ov.get("type"), st + float(ov.get("at", 0.15))
++            if t == "mushaf":
++                cues.append((at, "shimmer", 0.8))
++            elif t == "calendar":
++                cues.append((st + float(ov.get("flip_at", 1.0)), "paper", 1.0))
++            elif t == "dissolve":
++                cues += [(st + float(it.get("at", .1)), "pop", 0.7) for it in ov.get("items") or [] if not it.get("hold")]
++                if ov.get("fade") is not None:
++                    cues.append((st + float(ov["fade"]), "dust", 0.9))
++            elif t == "crumble":
++                cues.append((at, "dust", 1.5))
++            elif t == "candle":
++                cues.append((st + float(ov.get("fade", 1)), "blowout", 1.0))
++            elif t == "clock5":
++                cues += [(at + .15 * j, "tick", 0.45) for j in range(int((float(ov.get("fade", 1.5)) - float(ov.get("at", .15))) / .15))]
++            elif t == "bubbles":
++                cues += [(st + float(it.get("at", 0.1 + 0.25 * j)), "pop", 0.8) for j, it in enumerate(ov.get("items") or [])]
++            elif t == "balance":
++                cues += [(at + 0.6, "tick", 0.7), (st + float(ov.get("level_at", 2.0)), "shimmer", 0.6)]
+         for c in sh.get("cast", []):
++            b = c.get("burden") or {}
++            cues += [(st + float(t0), "stone", 0.95) for t0 in b.get("fall_in") or []]
++            if b.get("drop"):
++                cues += [(st + float(b["drop"].get("at", 0.2)), "swoosh", 0.4),
++                         (st + float(b["drop"].get("at", 0.2)) + 0.62, "stone", 1.25)]
++            if c.get("action") in ("walk", "stroll", "walk_happy"):
++                sa = float((c.get("params") or {}).get("stop_at", 99))
++                k = 0.2
++                while k < min(dur - 0.1, sa):
++                    cues.append((st + k, "step", 0.8))
++                    k += 0.5
+             spec = ACTION_SFX.get(c.get("action", ""))
+             if spec == "heartbeat":
+                 k = st + 0.2
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/story_graphics.py b/scripts/story_graphics.py
+--- a/scripts/story_graphics.py	2026-12-23 11:33:41.073268191 +0000
++++ b/scripts/story_graphics.py	2026-12-25 06:49:02.959436869 +0000
+@@ -27,12 +27,35 @@
+     for y in range(160):
+         for x in range(90):
+             r = math.hypot((x - 45) / 60, (y - 80) / 105)
+-            s.putpixel((x, y), int(255 * min(0.72, max(0.0, (r - 0.45) * 0.95) + (0.16 if y < 30 else 0))))
++            s.putpixel((x, y), int(255 * min(0.72, max(0.0, (r - 0.45) * 0.95) + 0.24 * max(0.0, 1 - y / 55) ** 1.5)))
+     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+     lay.putalpha(s.resize((W, H), Image.BICUBIC))
+     return lay
+ 
+ 
++@lru_cache(maxsize=2)
++def _clip_files(d):
++    return tuple(sorted(str(p) for p in Path(d).glob("*.jpg")))
++
++
++@lru_cache(maxsize=4)
++def _clip_frame(path, W, H):
++    im = Image.open(path).convert("RGB")
++    return im if im.size == (W, H) else im.resize((W, H), Image.LANCZOS)
++
++
++def clip(img, ov, tl, W, H, project_dir=None):
++    """Adegan 3D pra-render (Blender/Cycles) layar penuh: folder frame JPG 30 fps, sinkron dengan waktu shot."""
++    p = Path(ov["path"])
++    if not p.is_absolute() and project_dir:
++        p = Path(project_dir) / p
++    fs = _clip_files(str(p))
++    if not fs:
++        raise FileNotFoundError(f"klip 3D kosong: {p}")
++    i = int(round((tl + float(ov.get("start", 0))) * float(ov.get("fps", 30))))
++    img.paste(_clip_frame(fs[max(0, min(len(fs) - 1, i))], W, H), (0, 0))
++
++
+ def photo(img, ov, tl, W, H, project_dir=None):
+     p = Path(ov["path"])
+     if not p.is_absolute() and project_dir:
+@@ -215,13 +238,14 @@
+     ImageDraw.Draw(sh).rounded_rectangle([s * .15, s * .17, s * 1.15, s * 1.3], radius=s * .06, fill=(0, 0, 0, 150))
+     sh = sh.filter(ImageFilter.GaussianBlur(s * .05))
+     img.alpha_composite(_alpha(sh, k), (int(x0 - s * .15), int(y0 - s * .13)))
+-    img.alpha_composite(_alpha(page("BESOK", "?", (150, 112, 40, 255)), k), (int(x0), int(y0)))
+-    u = clamp((tl - float(ov.get("flip_at", 1.0))) / 0.55)
++    u = clamp((tl - float(ov.get("flip_at", 1.0)) + 0.3) / 0.5)        # selesai terbalik saat kata "besok" terdengar
++    if u > 0:
++        img.alpha_composite(_alpha(page("BESOK", "?", (150, 112, 40, 255)), k), (int(x0), int(y0)))
+     if u < 1:
+-        p = page("HARI INI", "✓" if False else "KINI", (40, 36, 34, 255)) if False else page("HARI INI", "1", (40, 36, 34, 255))
++        p = page("HARI INI", "1", (40, 36, 34, 255))
+         nh = max(1, int(p.height * math.cos(u * math.pi / 2)))
+         p = p.resize((p.width, nh), Image.BILINEAR)
+-        img.alpha_composite(_alpha(p, k * (1 - u * .3)), (int(x0), int(y0)))
++        img.alpha_composite(_alpha(p, k), (int(x0), int(y0)))
+     d = ImageDraw.Draw(img)
+     for sx in (.25, .75):
+         d.rounded_rectangle([x0 + s * sx - s * .025, y0 - s * .07, x0 + s * sx + s * .025, y0 + s * .08], radius=s * .02,
+@@ -237,7 +261,8 @@
+     u = tl - float(ov.get("level_at", 2.0))
+     ang = math.radians(13) * ease_in_out(clamp((t - .2) / .6))
+     if u > 0:
+-        ang *= math.exp(-u * 3.2) * math.cos(u * 7)
++        fin = math.radians(float(ov.get("final", 0)))
++        ang = fin + (ang - fin) * math.exp(-u * 3.2) * math.cos(u * 7)
+     cx, y = W / 2, H * float(ov.get("y", .27))
+     L, a = W * .29, int(255 * k)
+     lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
