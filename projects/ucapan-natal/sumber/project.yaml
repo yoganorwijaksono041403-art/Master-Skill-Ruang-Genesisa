@@ -1327,7 +1327,7 @@ segments:
       expression: sedih
       stage: center
       gestures: none
-      scale: 1.75
+      scale: 0.92
       dy: 0.1
     camera:
       move: pull_out
