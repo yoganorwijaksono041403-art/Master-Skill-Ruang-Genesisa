@@ -1,5 +1,5 @@
 1
-00:00:00,500 --> 00:00:01,862
+00:00:00,600 --> 00:00:01,862
 Dua kata sederhana,
 
 2
@@ -295,19 +295,19 @@ berbuat baik dan berlaku
 adil,
 
 75
-00:01:49,977 --> 00:01:51,506
+00:01:49,977 --> 00:01:51,372
 terhadap orang-orang yang tidak
 
 76
-00:01:51,507 --> 00:01:52,904
+00:01:51,373 --> 00:01:52,904
 memerangimu karena agama,
 
 77
-00:01:53,095 --> 00:01:54,254
+00:01:53,095 --> 00:01:54,292
 dan tidak mengusir kamu
 
 78
-00:01:54,255 --> 00:01:55,062
+00:01:54,293 --> 00:01:55,062
 dari negerimu.
 
 79
@@ -359,11 +359,11 @@ melarang,
 pilihan itu harus dihormati.
 
 91
-00:02:16,576 --> 00:02:18,270
+00:02:16,576 --> 00:02:18,328
 Jika saudaramu mengucapkannya,
 
 92
-00:02:18,271 --> 00:02:19,610
+00:02:18,329 --> 00:02:19,610
 karena mengikuti ulama yang
 
 93
