@@ -137,6 +137,55 @@ for i,s_ in SK.items():
 for j,q in enumerate(S[30][4]["cast"]): q.update(action="berdoa_terbuka",t_offset=.4*j,dx=(-.42,.42,0)[j],depth=(.5,.5,0)[j])
 for i,(wd,cm_,_) in WORLD.items():
     sh=S[i-1][4]; hh=(sh.get("camera") or {}).get("handheld"); sh["world"]=wd; sh["camera"]={**cm_,**({"handheld":hh} if hh else {})}
+
+# ===== revisi 2: pemeran & lokasi nyata menggantikan maket, komposisi bervariasi, kerumunan =====
+def WS(w,cast,cu="fade",mv="push_in",amt=.06,**k): return dict(env="desert_night_camp",shot="wide",cast=cast,world=w,camera=dict(move=mv,amount=amt),transition=cu,**k)
+def g(char,action="diam",expr="netral",dx=0,depth=0,scale=.95,**k): return c(char,action,expr,dx=dx,depth=depth,scale=scale,**k)
+def ganti(i,meaning,sh): S[i-1]=(*S[i-1][:3],meaning,sh)
+def ramai(i,*L): S[i-1][4]["world"]["crowd"]=list(L)
+SENJA=(1.14,.97,.80)
+ganti(8,"Tuan rumah Muslim membagi makanan kepada tetangga berbeda keyakinan",WS(dict(hdr="palermo_square",yaw=196,ev=-1.0,tint=HANGAT,wall=26,dist=3.3,crowd=[g("biksu","diam","tersenyum",.62,1.0),g("nenek","tepuk_tangan","senang",-.66,1.1,.88),g("anak_perempuan","diam","senang",.30,1.5,.7),g("pria_modern","diam","tersenyum",-.30,1.7)]),[g("ustadz","give_item","tersenyum",-.27,partner=1),g("pendeta","receive_item","senang",.27,partner=0)],"fade","orbit_right",.07,ambience="ramai",sfx=[fx("step",at=.1,g=.5)]))
+ganti(9,"Kafilah melintasi gurun saat fajar. Tanpa figur suci",WS(dict(hdr="goegap",yaw=158,ev=-1.0,tint=(1.10,.95,.80),wall=30,dist=5.6,camz=1.1,pitch=1.0,haze=.03,crowd=[g("pedagang_kafilah","walk","netral",-1.25,.9,.95,t_offset=.3)]),[g("pedagang_kafilah","walk","netral",-.62,0),g("warga_kuno_c","walk","netral",-.05,.5,.95,t_offset=.5)],"dip","pan_right",.05,ambience="gurun",overlay=[cap("MADINAH, ABAD KE-7")],sfx=[fx("wind",at=0,g=.8),fx("step",at=.4,g=.4),fx("step",at=.9,g=.4)]))
+ganti(10,"Seorang anak membawa kotak bekal di lorong rumah batu",WS(dict(hdr="bellapais_abbey_cloister",yaw=92,ev=-1.2,tint=HANGAT,wall=11,dist=3.1,camz=1.0,pitch=-1),[g("anak_kuno","carry_box","tersenyum",-.12,0,.80)],"fade","orbit_left",.06,ambience="kota",sfx=[fx("step",at=.2,g=.6),fx("step",at=.75,g=.6),fx("step",at=1.3,g=.6)]))
+ganti(12,"Iringan orang memikul usungan jenazah saat senja. Tanpa figur suci",WS(dict(hdr="kourion_stadium",yaw=34,ev=-1.15,tint=SENJA,sat=1.35,con=1.28,wall=30,dist=5.0,camz=1.15,pitch=.5,haze=.03,
+  props=[dict(path="foto/usungan.png",wm=3.41,anchor=.5,z=1.42,dx=-.55,depth=.18,travel=.13)],
+  crowd=[g("kakek_kuno","walk","sedih",-1.55,.1,.95,travel=0,t_offset=.2,params=dict(in_place=True)),g("ibu_kuno","walk","sedih",-1.95,.5,.92,t_offset=.6,params=dict(in_place=True)),g("warga_kuno_b","walk","sedih",-2.35,.1,.95,t_offset=.1,params=dict(in_place=True))]),
+  [g("warga_kuno_a","walk","sedih",-1.13,.0,.95,t_offset=.0,params=dict(in_place=True)),g("warga_kuno_b","walk","sedih",.03,.0,.95,t_offset=.45,params=dict(in_place=True)),g("warga_kuno_c","walk","sedih",-1.03,.4,.95,t_offset=.25,params=dict(in_place=True)),g("pedagang_kafilah","walk","sedih",.13,.4,.95,t_offset=.65,params=dict(in_place=True))],"fade","rise",.05,ambience="gurun",sfx=[fx("step",at=.3+.55*k,g=.45) for k in range(7)]))
+for q in S[11][4]["cast"]+S[11][4]["world"]["crowd"]: q["travel"]=.13
+sh13=S[12][4]; ov13=[o for o in sh13["overlay"] if o.get("type")!="clip"]
+ganti(13,"Beragam manusia, berbeda pakaian dan keyakinan, muncul dari gelap ke cahaya",WS(dict(hdr="bellapais_abbey_ruins",yaw=182,ev=-1.0,tint=HANGAT,wall=12,dist=3.7,pitch=1.0,terang=[2.6,3.6,.22],crowd=[g("anak_perempuan","diam","tersenyum",-.21,-.35,.66),g("biksu","diam","tenang",.72,.9),g("wanita_modern","diam","tersenyum",-.74,.9)]),[g("kakek","diam","tersenyum",-.46,.1,.92),g("ibu","diam","tersenyum",.02,.35),g("pendeta","diam","tenang",.46,.1)],"fade","push_in",.07,ambience="kota",overlay=ov13,sfx=sh13.get("sfx",[])))
+ganti(14,"Penduduk kota batu tua berjalan di antara reruntuhan. Tanpa figur sahabat",WS(dict(hdr="bellapais_abbey_ruins",yaw=48,ev=-.9,tint=(1.12,.96,.80),wall=13,dist=4.8,camz=1.2,pitch=2.5,crowd=[g("ibu_kuno","diam","netral",.70,1.6,.9),g("anak_kuno","walk","tersenyum",-.95,1.2,.72)]),[g("pedagang_kafilah","walk","netral",-.75,0),g("pendeta","listen_to","tenang",.24,.5,partner=2),g("warga_kuno_c","talk_to","netral",.62,.4,partner=1)],"dip","orbit_right",.08,ambience="kota",overlay=[cap("YERUSALEM, ABAD KE-7")],sfx=[fx("boom",at=.05,g=.6),fx("step",at=.5,g=.4),fx("step",at=1.05,g=.4)]))
+ganti(17,"Dari sudut pandang tamu: para pemuka gereja mempersilakan masuk. Umar tidak digambarkan",WS(dict(hdr="small_cathedral",yaw=312,ev=-1.2,tint=(1.04,.97,.88),wall=9,ceil=9,dist=3.0,gloss=.10,crowd=[g("ibu_kuno","diam","tersenyum",-.72,1.7,.9),g("kakek_kuno","diam","tersenyum",.72,1.6,.9)]),[g("pendeta","invite","tersenyum",-.30),g("penguasa","bow_to","tersenyum",.34,.5) if False else g("pendeta","diam","tersenyum",.36,.7,.92)],"dip","push_in",.09,ambience="room",sfx=[fx("creak",at=.0,g=.8),fx("step",at=1.2,g=.4),fx("step",at=1.75,g=.4)]))
+ganti(18,"Sajadah tergelar di luar gereja",WS(dict(hdr="small_cathedral_02",yaw=352,ev=-1.0,tint=HANGAT,wall=20,dist=3.4,camz=1.55,pitch=-12,decal=[dict(path="foto/sajadah.png",x=-.05,y=3.05,w=1.05,l=1.80,rot=-5,unroll=[.15,1.0])]),[],"cut","push_in",.05,ambience="kota",sfx=[fx("paper",at=.15,g=.9),fx("boom","menolak",.7)]))
+ganti(20,"Generasi berikutnya berdatangan dan menunjuk gereja itu",WS(dict(hdr="small_cathedral_02",yaw=2,ev=-1.7,tint=(1.12,.88,.76),wall=20,dist=4.4,camz=1.0,pitch=3.5,con=1.22,crowd=[g("warga_kuno_c","walk","serius",-1.30,.9,.95,t_offset=.3,travel=-.04),g("ilmuwan_klasik","diam","serius",.30,1.7),g("warga_kuno_b","talk_to","serius",.72,1.0,partner=1)]),[g("warga_kuno_a","walk","serius",-1.05,0,travel=-.02),g("pedagang_kafilah","point_at","serius",.02,.7,partner=2),g("guru_bijak","listen_to","serius",.42,.3,partner=1)],"dip","push_in",.06,ambience="ramai",sfx=[fx("step",at=.2+.45*k,g=.4) for k in range(6)]))
+ganti(24,"Ustaz dan pendeta berjalan dan berjabat tangan di alun-alun",WS(dict(hdr="palermo_square",yaw=152,ev=-1.1,tint=SENJA,wall=28,dist=2.9,crowd=[g("ibu","diam","tersenyum",-.72,1.8),g("biksu","diam","tersenyum",.75,1.6),g("anak_laki","diam","senang",-.44,1.9,.72),g("mahasiswi","diam","tersenyum",.46,2.2)]),[g("ustadz","handshake","tersenyum",-.25,partner=1),g("pendeta","handshake","tersenyum",.25,partner=0)],"fade","orbit_left",.09,ambience="kota",sfx=[fx("shimmer",at=.4,g=.4)]))
+ganti(34,"Keluarga berkumpul aman di rumahnya sendiri, pintu terbuka",WS(dict(hdr="small_empty_house",yaw=4,ev=-1.0,tint=HANGAT,wall=4.6,ceil=2.7,dist=2.75,crowd=[g("anak_laki","diam","senang",-.05,-.25,.66)]),[g("ayah","welcome_arms","tersenyum",-.34,.1),g("ibu","diam","senang",.34,.1)],"fade","push_in",.06,ambience="kota",overlay=[cap(QS)],sfx=[fx("creak",at=.2,g=.6)]))
+ganti(51,"Sang Don menatap fajar di bukit",WS(dict(hdr="kourion_stadium",yaw=50,ev=-1.25,tint=SENJA,sat=1.45,con=1.3,wall=40,dist=4.6,camz=1.0,pitch=5,haze=.03),[g(D,"diam","tenang",-.36)],"fade","rise",.08,ambience="kota",sfx=S[50][4].get("sfx",[])))
+S[50][4]["overlay"]=[dict(type="birds",y=.25)]
+S[5][4]["overlay"][0]["covers"]=["boleh","haram"]
+# kerumunan & pemeran pendukung
+ramai(2,g("mahasiswa","diam","khawatir",-.17,3.2),g("nenek","diam","khawatir",.13,2.6,.9))
+ramai(5,g("mahasiswi","scroll_phone","kesal",-.58,2.3),g("pria_modern","scroll_phone","kesal",.60,2.1))
+ramai(7,g("mahasiswi","diam","khawatir",-.30,2.2),g("kakek","diam","khawatir",.34,2.5,.9))
+ramai(25,g("ibu","diam","senang",-.66,1.6,.9),g("anak_perempuan","diam","senang",.62,1.5,.68))
+ramai(28,g("santri","listen_to","netral",-.16,1.3,.88),g("mahasiswa","listen_to","netral",.17,1.6,.88))
+ramai(30,g("wanita_modern","diam","tersenyum",-.70,1.8),g("barista","diam","tersenyum",.05,2.2))
+ramai(37,g("ibu","diam","tersenyum",-.70,2.6),g("ojol","diam","tersenyum",.18,3.0))
+ramai(41,g("nenek","diam","senang",.02,1.7,.85),g("anak_perempuan","diam","senang",.62,1.5,.66))
+ramai(43,g("pria_modern","scroll_phone","netral",-.82,2.4),g("wanita_modern","scroll_phone","netral",.02,2.8))
+ramai(45,g("ibu","diam","tersenyum",-.20,1.2),g("mahasiswa","diam","tersenyum",.22,1.3),g("nenek","diam","tersenyum",-.72,1.7,.9),g("pria_modern","diam","tersenyum",.74,1.7))
+ramai(46,g("mahasiswa","listen_to","netral",.0,1.6,.9),g("mahasiswi","listen_to","netral",-.62,1.9,.9))
+ramai(50,g("mahasiswa","walk","tersenyum",-.55,1.5,t_offset=.3),g("ustadz","walk","tersenyum",-.02,1.8,t_offset=.55),g("pendeta","walk","tersenyum",.40,1.4,t_offset=.15))
+# jarak & sudut kamera bervariasi
+for i,kv in {5:dict(pitch=4.5,camz=1.2),1:dict(dist=2.0,camz=1.5,pitch=1),19:dict(dist=1.55,camz=1.62,pitch=2),23:dict(dist=3.6,camz=.85,pitch=6),42:dict(camz=1.0,pitch=3),44:dict(camz=1.9,pitch=-9),49:dict(dist=3.4,camz=.9,pitch=5),39:dict(dist=2.15,camz=1.5,pitch=0),41:dict(dist=2.3),40:dict(camz=1.0,pitch=2),46:dict(dist=2.6,camz=1.5)}.items(): S[i-1][4]["world"].update(kv)
+AMB={2:"kota",5:"ramai",7:"kota",19:"malam",23:"kota",28:"room",30:"ramai",31:"kota",37:"kota",40:"kota",41:"ramai",43:"malam",44:"malam",45:"kota",46:"room",50:"kota"}
+for i,a in AMB.items(): S[i-1][4]["ambience"]=a
+S[49][4]["sfx"]=S[49][4].get("sfx",[])+[fx("step",at=.2+.5*k,g=.4) for k in range(5)]
+# "Jiwa mereka. Harta mereka. Rumah dan gereja mereka." -> tiga gambar nyata
+b16=S[15]; h16=b16[4]
+S[15:16]=[(1,b16[1],"Jiwa mereka.","Satu keluarga Kristen, dari kakek sampai cucu",WS(dict(hdr="bellapais_abbey_cloister",yaw=4,ev=-1.2,tint=HANGAT,wall=12,dist=2.9,crowd=[g("anak_kuno","diam","senang",.02,-.3,.66)]),[g("warga_kuno_b","diam","tersenyum",-.30),g("ibu_kuno","diam","tersenyum",.32),g("kakek_kuno","diam","tersenyum",.02,.8,.92)],"fade","push_in",.06,ambience="kota",sfx=[fx("boom",at=.05,g=.5)])),
+(1,b16[1],"Harta mereka.","Peti berisi koin",sky("fade",overlay=[{**kl("harta"),"start":1.22}],sfx=[fx("coins",at=.15,g=.9)])),
+(1,b16[1],"Rumah dan gereja mereka.","Gereja batu yang tetap berdiri, jemaatnya di halaman",WS(dict(hdr="small_cathedral_02",yaw=344,ev=-.9,tint=HANGAT,wall=22,dist=4.6,camz=.9,pitch=6),[g("pendeta","menyapa","tersenyum",-.42),g("ibu_kuno","diam","tersenyum",.38,.5),g("anak_kuno","diam","senang",.62,.2,.72)],"fade","rise",.07,ambience="kota",sfx=[fx("shimmer",at=.2,g=.4)]))]
 assert sum(x[0] for x in S)==len(ch)==80,(sum(x[0] for x in S),len(ch))
 segs=[];wout=[];pi=0;wi=0
 for k,(n,beat,t,m,sh) in enumerate(S,1):

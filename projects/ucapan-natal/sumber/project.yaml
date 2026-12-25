@@ -72,6 +72,9 @@ segments:
       ceil: 3.2
       wall: 4.6
       sat: 0.95
+      dist: 2.0
+      camz: 1.5
+      pitch: 1
 - id: s02
   beat: hook
   text: 'yang bisa membuat sesama Muslim saling menghakimi:'
@@ -113,6 +116,24 @@ segments:
       - 0.82
       wall: 9
       con: 1.05
+      crowd:
+      - char: mahasiswa
+        action: diam
+        expression: khawatir
+        stage: center
+        gestures: none
+        dx: -0.17
+        depth: 3.2
+        scale: 0.95
+      - char: nenek
+        action: diam
+        expression: khawatir
+        stage: center
+        gestures: none
+        dx: 0.13
+        depth: 2.6
+        scale: 0.9
+    ambience: kota
 - id: s03
   beat: hook
   text: Selamat Natal!
@@ -200,6 +221,26 @@ segments:
       ceil: 4.2
       wall: 7
       gloss: 0.16
+      crowd:
+      - char: mahasiswi
+        action: scroll_phone
+        expression: kesal
+        stage: center
+        gestures: none
+        dx: -0.58
+        depth: 2.3
+        scale: 0.95
+      - char: pria_modern
+        action: scroll_phone
+        expression: kesal
+        stage: center
+        gestures: none
+        dx: 0.6
+        depth: 2.1
+        scale: 0.95
+      pitch: 4.5
+      camz: 1.2
+    ambience: ramai
 - id: s06
   beat: konteks
   text: Ada yang mengatakan boleh. Ada yang mengatakan haram.
@@ -213,6 +254,9 @@ segments:
     overlay:
     - type: clip
       path: klip/papan
+      covers:
+      - boleh
+      - haram
     sfx:
     - type: chain
       gain: 0.45
@@ -274,56 +318,212 @@ segments:
       wall: 9
       dist: 3.25
       con: 1.05
+      crowd:
+      - char: mahasiswi
+        action: diam
+        expression: khawatir
+        stage: center
+        gestures: none
+        dx: -0.3
+        depth: 2.2
+        scale: 0.95
+      - char: kakek
+        action: diam
+        expression: khawatir
+        stage: center
+        gestures: none
+        dx: 0.34
+        depth: 2.5
+        scale: 0.9
+    ambience: kota
 - id: s08
   beat: konteks
   text: dan melihat bagaimana Islam memperlakukan manusia yang berbeda keyakinan?
-  meaning: Lilin berbeda bentuk, cahaya yang sama
+  meaning: Tuan rumah Muslim membagi makanan kepada tetangga berbeda keyakinan
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: ustadz
+      action: give_item
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.27
+      depth: 0
+      scale: 0.95
+      partner: 1
+    - char: pendeta
+      action: receive_item
+      expression: senang
+      stage: center
+      gestures: none
+      dx: 0.27
+      depth: 0
+      scale: 0.95
+      partner: 0
+    world:
+      hdr: palermo_square
+      yaw: 196
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 26
+      dist: 3.3
+      crowd:
+      - char: biksu
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.62
+        depth: 1.0
+        scale: 0.95
+      - char: nenek
+        action: tepuk_tangan
+        expression: senang
+        stage: center
+        gestures: none
+        dx: -0.66
+        depth: 1.1
+        scale: 0.88
+      - char: anak_perempuan
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: 0.3
+        depth: 1.5
+        scale: 0.7
+      - char: pria_modern
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.3
+        depth: 1.7
+        scale: 0.95
+    camera:
+      move: orbit_right
+      amount: 0.07
     transition: fade
-    overlay:
-    - type: clip
-      path: klip/lilin
+    ambience: ramai
     sfx:
-    - type: shimmer
-      gain: 0.4
-      at: 0.2
-    - type: shimmer
+    - type: step
       gain: 0.5
-      at: 2.0
+      at: 0.1
 - id: s09
   beat: misteri
   text: Mari kembali ke masa Rasulullah.
-  meaning: Permukiman bata lumpur saat fajar
+  meaning: Kafilah melintasi gurun saat fajar. Tanpa figur suci
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: pedagang_kafilah
+      action: walk
+      expression: netral
+      stage: center
+      gestures: none
+      dx: -0.62
+      depth: 0
+      scale: 0.95
+    - char: warga_kuno_c
+      action: walk
+      expression: netral
+      stage: center
+      gestures: none
+      dx: -0.05
+      depth: 0.5
+      scale: 0.95
+      t_offset: 0.5
+    world:
+      hdr: goegap
+      yaw: 158
+      ev: -1.0
+      tint:
+      - 1.1
+      - 0.95
+      - 0.8
+      wall: 30
+      dist: 5.6
+      camz: 1.1
+      pitch: 1.0
+      haze: 0.03
+      crowd:
+      - char: pedagang_kafilah
+        action: walk
+        expression: netral
+        stage: center
+        gestures: none
+        dx: -1.25
+        depth: 0.9
+        scale: 0.95
+        t_offset: 0.3
+    camera:
+      move: pan_right
+      amount: 0.05
     transition: dip
+    ambience: gurun
     overlay:
-    - type: clip
-      path: klip/madinah
+    - type: caption
+      text: MADINAH, ABAD KE-7
+      at: 0.1
     sfx:
     - type: wind
       gain: 0.8
       at: 0
+    - type: step
+      gain: 0.4
+      at: 0.4
+    - type: step
+      gain: 0.4
+      at: 0.9
 - id: s10
   beat: misteri
   text: Seorang anak Yahudi yang biasa melayani beliau,
-  meaning: Kendi dan mangkuk di atas meja
+  meaning: Seorang anak membawa kotak bekal di lorong rumah batu
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: anak_kuno
+      action: carry_box
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.12
+      depth: 0
+      scale: 0.8
+    world:
+      hdr: bellapais_abbey_cloister
+      yaw: 92
+      ev: -1.2
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 11
+      dist: 3.1
+      camz: 1.0
+      pitch: -1
+    camera:
+      move: orbit_left
+      amount: 0.06
     transition: fade
-    overlay:
-    - type: clip
-      path: klip/kendi
+    ambience: kota
+    sfx:
+    - type: step
+      gain: 0.6
+      at: 0.2
+    - type: step
+      gain: 0.6
+      at: 0.75
+    - type: step
+      gain: 0.6
+      at: 1.3
 - id: s11
   beat: misteri
   text: jatuh sakit. Rasulullah datang menjenguk. Duduk di dekatnya.
@@ -347,51 +547,224 @@ segments:
 - id: s12
   beat: misteri
   text: Di hari lain, jenazah seorang Yahudi melintas. Rasulullah berdiri.
-  meaning: Iringan jenazah saat senja. Tanpa figur suci
+  meaning: Iringan orang memikul usungan jenazah saat senja. Tanpa figur suci
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
-    transition: dip
-    overlay:
-    - type: clip
-      path: klip/iringan
+    cast:
+    - char: warga_kuno_a
+      action: walk
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: -1.13
+      depth: 0.0
+      scale: 0.95
+      t_offset: 0.0
+      params:
+        in_place: true
+      travel: 0.13
+    - char: warga_kuno_b
+      action: walk
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: 0.03
+      depth: 0.0
+      scale: 0.95
+      t_offset: 0.45
+      params:
+        in_place: true
+      travel: 0.13
+    - char: warga_kuno_c
+      action: walk
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: -1.03
+      depth: 0.4
+      scale: 0.95
+      t_offset: 0.25
+      params:
+        in_place: true
+      travel: 0.13
+    - char: pedagang_kafilah
+      action: walk
+      expression: sedih
+      stage: center
+      gestures: none
+      dx: 0.13
+      depth: 0.4
+      scale: 0.95
+      t_offset: 0.65
+      params:
+        in_place: true
+      travel: 0.13
+    world:
+      hdr: kourion_stadium
+      yaw: 34
+      ev: -1.15
+      tint:
+      - 1.14
+      - 0.97
+      - 0.8
+      sat: 1.35
+      con: 1.28
+      wall: 30
+      dist: 5.0
+      camz: 1.15
+      pitch: 0.5
+      haze: 0.03
+      props:
+      - path: foto/usungan.png
+        wm: 3.41
+        anchor: 0.5
+        z: 1.42
+        dx: -0.55
+        depth: 0.18
+        travel: 0.13
+      crowd:
+      - char: kakek_kuno
+        action: walk
+        expression: sedih
+        stage: center
+        gestures: none
+        dx: -1.55
+        depth: 0.1
+        scale: 0.95
+        travel: 0.13
+        t_offset: 0.2
+        params:
+          in_place: true
+      - char: ibu_kuno
+        action: walk
+        expression: sedih
+        stage: center
+        gestures: none
+        dx: -1.95
+        depth: 0.5
+        scale: 0.92
+        t_offset: 0.6
+        params:
+          in_place: true
+        travel: 0.13
+      - char: warga_kuno_b
+        action: walk
+        expression: sedih
+        stage: center
+        gestures: none
+        dx: -2.35
+        depth: 0.1
+        scale: 0.95
+        t_offset: 0.1
+        params:
+          in_place: true
+        travel: 0.13
+    camera:
+      move: rise
+      amount: 0.05
+    transition: fade
+    ambience: gurun
     sfx:
-    - type: wind
-      gain: 0.8
-      at: 0.1
     - type: step
-      gain: 0.6
-      at: 0.6
+      gain: 0.45
+      at: 0.3
     - type: step
-      gain: 0.6
-      at: 1.15
+      gain: 0.45
+      at: 0.8500000000000001
     - type: step
-      gain: 0.6
-      at: 1.7
+      gain: 0.45
+      at: 1.4000000000000001
     - type: step
-      gain: 0.6
-      at: 2.25
+      gain: 0.45
+      at: 1.9500000000000002
     - type: step
-      gain: 0.6
-      at: 2.8
-    - type: boom
-      gain: 0.6
-      at_word: berdiri
+      gain: 0.45
+      at: 2.5
+    - type: step
+      gain: 0.45
+      at: 3.05
+    - type: step
+      gain: 0.45
+      at: 3.6
 - id: s13
   beat: klimaks
   text: 'Ketika dipertanyakan, beliau menjawab: bukankah ia juga manusia?'
-  meaning: Sosok berbeda warna, bayangan manusia yang sama
+  meaning: Beragam manusia, berbeda pakaian dan keyakinan, muncul dari gelap ke cahaya
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
-    transition: dip
+    cast:
+    - char: kakek
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.46
+      depth: 0.1
+      scale: 0.92
+    - char: ibu
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: 0.02
+      depth: 0.35
+      scale: 0.95
+    - char: pendeta
+      action: diam
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: 0.46
+      depth: 0.1
+      scale: 0.95
+    world:
+      hdr: bellapais_abbey_ruins
+      yaw: 182
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 12
+      dist: 3.7
+      pitch: 1.0
+      terang:
+      - 2.6
+      - 3.6
+      - 0.22
+      crowd:
+      - char: anak_perempuan
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.21
+        depth: -0.35
+        scale: 0.66
+      - char: biksu
+        action: diam
+        expression: tenang
+        stage: center
+        gestures: none
+        dx: 0.72
+        depth: 0.9
+        scale: 0.95
+      - char: wanita_modern
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.74
+        depth: 0.9
+        scale: 0.95
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    ambience: kota
     overlay:
-    - type: clip
-      path: klip/patung
     - type: kinetic
       text: BUKANKAH IA JUGA MANUSIA?
       emphasis:
@@ -414,23 +787,85 @@ segments:
 - id: s14
   beat: eskalasi
   text: Lalu, lihat Umar bin Khattab. Ketika Yerusalem berada di bawah kepemimpinannya,
-  meaning: Gerbang Yerusalem terbuka. Tanpa figur sahabat
+  meaning: Penduduk kota batu tua berjalan di antara reruntuhan. Tanpa figur sahabat
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: pedagang_kafilah
+      action: walk
+      expression: netral
+      stage: center
+      gestures: none
+      dx: -0.75
+      depth: 0
+      scale: 0.95
+    - char: pendeta
+      action: listen_to
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: 0.24
+      depth: 0.5
+      scale: 0.95
+      partner: 2
+    - char: warga_kuno_c
+      action: talk_to
+      expression: netral
+      stage: center
+      gestures: none
+      dx: 0.62
+      depth: 0.4
+      scale: 0.95
+      partner: 1
+    world:
+      hdr: bellapais_abbey_ruins
+      yaw: 48
+      ev: -0.9
+      tint:
+      - 1.12
+      - 0.96
+      - 0.8
+      wall: 13
+      dist: 4.8
+      camz: 1.2
+      pitch: 2.5
+      crowd:
+      - char: ibu_kuno
+        action: diam
+        expression: netral
+        stage: center
+        gestures: none
+        dx: 0.7
+        depth: 1.6
+        scale: 0.9
+      - char: anak_kuno
+        action: walk
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.95
+        depth: 1.2
+        scale: 0.72
+    camera:
+      move: orbit_right
+      amount: 0.08
     transition: dip
+    ambience: kota
     overlay:
-    - type: clip
-      path: klip/yerusalem
+    - type: caption
+      text: YERUSALEM, ABAD KE-7
+      at: 0.1
     sfx:
-    - type: creak
-      gain: 0.95
-      at: 1.6
-    - type: wind
-      gain: 0.5
-      at: 0.2
+    - type: boom
+      gain: 0.6
+      at: 0.05
+    - type: step
+      gain: 0.4
+      at: 0.5
+    - type: step
+      gain: 0.4
+      at: 1.05
 - id: s15
   beat: bukti
   text: riwayat mencatat, Umar menjamin keselamatan penduduk Kristennya.
@@ -456,57 +891,238 @@ segments:
       at: 2.95
 - id: s16
   beat: bukti
-  text: Jiwa mereka. Harta mereka. Rumah dan gereja mereka.
-  meaning: Tiga hal yang dijamin, disorot satu per satu
+  text: Jiwa mereka.
+  meaning: Satu keluarga Kristen, dari kakek sampai cucu
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast:
+    - char: warga_kuno_b
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.3
+      depth: 0
+      scale: 0.95
+    - char: ibu_kuno
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: 0.32
+      depth: 0
+      scale: 0.95
+    - char: kakek_kuno
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: 0.02
+      depth: 0.8
+      scale: 0.92
+    world:
+      hdr: bellapais_abbey_cloister
+      yaw: 4
+      ev: -1.2
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 12
+      dist: 2.9
+      crowd:
+      - char: anak_kuno
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: 0.02
+        depth: -0.3
+        scale: 0.66
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    ambience: kota
+    sfx:
+    - type: boom
+      gain: 0.5
+      at: 0.05
+- id: s17
+  beat: bukti
+  text: Harta mereka.
+  meaning: Peti berisi koin
   shot:
     env: desert_night_camp
     shot: wide
     cast: []
     ambience: none
-    transition: dip
+    transition: fade
     overlay:
     - type: clip
       path: klip/harta
+      start: 1.22
     sfx:
-    - type: boom
-      gain: 0.35
-      at: 0.05
     - type: coins
-      gain: 0.8
-      at: 1.2
+      gain: 0.9
+      at: 0.15
+- id: s18
+  beat: bukti
+  text: Rumah dan gereja mereka.
+  meaning: Gereja batu yang tetap berdiri, jemaatnya di halaman
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast:
+    - char: pendeta
+      action: menyapa
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.42
+      depth: 0
+      scale: 0.95
+    - char: ibu_kuno
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: 0.38
+      depth: 0.5
+      scale: 0.95
+    - char: anak_kuno
+      action: diam
+      expression: senang
+      stage: center
+      gestures: none
+      dx: 0.62
+      depth: 0.2
+      scale: 0.72
+    world:
+      hdr: small_cathedral_02
+      yaw: 344
+      ev: -0.9
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 22
+      dist: 4.6
+      camz: 0.9
+      pitch: 6
+    camera:
+      move: rise
+      amount: 0.07
+    transition: fade
+    ambience: kota
+    sfx:
     - type: shimmer
-      gain: 0.6
-      at: 2.4
-- id: s17
+      gain: 0.4
+      at: 0.2
+- id: s19
   beat: eskalasi
   text: Dikisahkan, Umar dipersilakan salat di dalam Gereja Makam Kudus.
-  meaning: Pintu gereja dibuka lebar
+  meaning: 'Dari sudut pandang tamu: para pemuka gereja mempersilakan masuk. Umar tidak digambarkan'
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: pendeta
+      action: invite
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.3
+      depth: 0
+      scale: 0.95
+    - char: pendeta
+      action: diam
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: 0.36
+      depth: 0.7
+      scale: 0.92
+    world:
+      hdr: small_cathedral
+      yaw: 312
+      ev: -1.2
+      tint:
+      - 1.04
+      - 0.97
+      - 0.88
+      wall: 9
+      ceil: 9
+      dist: 3.0
+      gloss: 0.1
+      crowd:
+      - char: ibu_kuno
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.72
+        depth: 1.7
+        scale: 0.9
+      - char: kakek_kuno
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.72
+        depth: 1.6
+        scale: 0.9
+    camera:
+      move: push_in
+      amount: 0.09
     transition: dip
-    overlay:
-    - type: clip
-      path: klip/undang
+    ambience: room
     sfx:
     - type: creak
-      gain: 1.0
-      at: 0.55
-- id: s18
+      gain: 0.8
+      at: 0
+    - type: step
+      gain: 0.4
+      at: 1.2
+    - type: step
+      gain: 0.4
+      at: 1.75
+- id: s20
   beat: klimaks
   text: Tapi ia menolak.
-  meaning: Sajadah tergelar di luar, di depan tangga gereja
+  meaning: Sajadah tergelar di luar gereja
   shot:
     env: desert_night_camp
     shot: wide
     cast: []
-    ambience: none
+    world:
+      hdr: small_cathedral_02
+      yaw: 352
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 20
+      dist: 3.4
+      camz: 1.55
+      pitch: -12
+      decal:
+      - path: foto/sajadah.png
+        x: -0.05
+        y: 3.05
+        w: 1.05
+        l: 1.8
+        rot: -5
+        unroll:
+        - 0.15
+        - 1.0
+    camera:
+      move: push_in
+      amount: 0.05
     transition: cut
-    overlay:
-    - type: clip
-      path: klip/sajadah
+    ambience: kota
     sfx:
     - type: paper
       gain: 0.9
@@ -514,7 +1130,7 @@ segments:
     - type: boom
       gain: 0.7
       at_word: menolak
-- id: s19
+- id: s21
   beat: klimaks
   text: Mengapa?
   meaning: Sang Don bertanya-tanya
@@ -545,42 +1161,111 @@ segments:
       - 1.12
       wall: 9
       gloss: 0.1
-- id: s20
+      dist: 1.55
+      camz: 1.62
+      pitch: 2
+    ambience: malam
+- id: s22
   beat: eskalasi
   text: Karena ia khawatir, generasi Muslim setelahnya menjadikan itu alasan,
-  meaning: Bayang-bayang massa merayapi dinding gereja
+  meaning: Generasi berikutnya berdatangan dan menunjuk gereja itu
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: warga_kuno_a
+      action: walk
+      expression: serius
+      stage: center
+      gestures: none
+      dx: -1.05
+      depth: 0
+      scale: 0.95
+      travel: -0.02
+    - char: pedagang_kafilah
+      action: point_at
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.02
+      depth: 0.7
+      scale: 0.95
+      partner: 2
+    - char: guru_bijak
+      action: listen_to
+      expression: serius
+      stage: center
+      gestures: none
+      dx: 0.42
+      depth: 0.3
+      scale: 0.95
+      partner: 1
+    world:
+      hdr: small_cathedral_02
+      yaw: 2
+      ev: -1.7
+      tint:
+      - 1.12
+      - 0.88
+      - 0.76
+      wall: 20
+      dist: 4.4
+      camz: 1.0
+      pitch: 3.5
+      con: 1.22
+      crowd:
+      - char: warga_kuno_c
+        action: walk
+        expression: serius
+        stage: center
+        gestures: none
+        dx: -1.3
+        depth: 0.9
+        scale: 0.95
+        t_offset: 0.3
+        travel: -0.04
+      - char: ilmuwan_klasik
+        action: diam
+        expression: serius
+        stage: center
+        gestures: none
+        dx: 0.3
+        depth: 1.7
+        scale: 0.95
+      - char: warga_kuno_b
+        action: talk_to
+        expression: serius
+        stage: center
+        gestures: none
+        dx: 0.72
+        depth: 1.0
+        scale: 0.95
+        partner: 1
+    camera:
+      move: push_in
+      amount: 0.06
     transition: dip
-    overlay:
-    - type: clip
-      path: klip/bayangan
+    ambience: ramai
     sfx:
-    - type: wind
-      gain: 0.5
-      at: 0
     - type: step
-      gain: 0.7
-      at: 1.5
+      gain: 0.4
+      at: 0.2
     - type: step
-      gain: 0.75
-      at: 1.9
+      gain: 0.4
+      at: 0.65
     - type: step
-      gain: 0.8
-      at: 2.3
+      gain: 0.4
+      at: 1.1
     - type: step
-      gain: 0.85
-      at: 2.7
+      gain: 0.4
+      at: 1.55
     - type: step
-      gain: 0.9
-      at: 3.1
-    - type: riser
-      gain: 0.5
-      at: 2.4
-- id: s21
+      gain: 0.4
+      at: 2.0
+    - type: step
+      gain: 0.4
+      at: 2.45
+- id: s23
   beat: eskalasi
   text: untuk mengambil alih gereja tersebut.
   meaning: Pintu dibanting, dirantai, digembok
@@ -603,7 +1288,7 @@ segments:
     - type: chain
       gain: 1.0
       at: 0.98
-- id: s22
+- id: s24
   beat: pembalikan
   text: Ia tidak ingin kekuasaannya menjadi alasan untuk merampas hak orang lain.
   meaning: Pedang kekuasaan diletakkan
@@ -623,7 +1308,7 @@ segments:
     - type: metal
       gain: 0.8
       at: 2.25
-- id: s23
+- id: s25
   beat: pelajaran
   text: Dari sini kita belajar satu hal.
   meaning: Sang Don menarik pelajaran
@@ -654,24 +1339,89 @@ segments:
       - 0.8
       sat: 1.25
       wall: 16
-- id: s24
+      dist: 3.6
+      camz: 0.85
+      pitch: 6
+    ambience: kota
+- id: s26
   beat: pelajaran
   text: Menjaga keyakinan, tidak harus dengan merendahkan keyakinan orang lain.
-  meaning: Masjid dan gereja berdampingan di bawah bulan
+  meaning: Ustaz dan pendeta berjalan dan berjabat tangan di alun-alun
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: ustadz
+      action: handshake
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.25
+      depth: 0
+      scale: 0.95
+      partner: 1
+    - char: pendeta
+      action: handshake
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: 0.25
+      depth: 0
+      scale: 0.95
+      partner: 0
+    world:
+      hdr: palermo_square
+      yaw: 152
+      ev: -1.1
+      tint:
+      - 1.14
+      - 0.97
+      - 0.8
+      wall: 28
+      dist: 2.9
+      crowd:
+      - char: ibu
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.72
+        depth: 1.8
+        scale: 0.95
+      - char: biksu
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.75
+        depth: 1.6
+        scale: 0.95
+      - char: anak_laki
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: -0.44
+        depth: 1.9
+        scale: 0.72
+      - char: mahasiswi
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.46
+        depth: 2.2
+        scale: 0.95
+    camera:
+      move: orbit_left
+      amount: 0.09
     transition: fade
-    overlay:
-    - type: clip
-      path: klip/bertetangga
+    ambience: kota
     sfx:
     - type: shimmer
-      gain: 0.7
-      at: 0.6
-- id: s25
+      gain: 0.4
+      at: 0.4
+- id: s27
   beat: konflik
   text: Lalu, bagaimana dengan ucapan Selamat Natal?
   meaning: Sang Don menyalami tetangganya
@@ -712,7 +1462,24 @@ segments:
       ceil: 3.6
       wall: 6
       gloss: 0.14
-- id: s26
+      crowd:
+      - char: ibu
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: -0.66
+        depth: 1.6
+        scale: 0.9
+      - char: anak_perempuan
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: 0.62
+        depth: 1.5
+        scale: 0.68
+- id: s28
   beat: konflik
   text: Apakah otomatis berarti kita mengakui keyakinan mereka?
   meaning: Domino UCAPAN jatuh beruntun, tetapi AKIDAH tetap tegak
@@ -756,7 +1523,7 @@ segments:
     - type: impact
       gain: 0.6
       at: 2.35
-- id: s27
+- id: s29
   beat: konflik
   text: Persoalannya tidak sesederhana itu.
   meaning: Tali yang bersimpul rumit
@@ -773,7 +1540,7 @@ segments:
     - type: swoosh
       gain: 0.6
       at: 0.1
-- id: s28
+- id: s30
   beat: bukti
   text: Para ulama berbeda pendapat.
   meaning: Dua ulama berdiskusi dengan tenang
@@ -815,7 +1582,25 @@ segments:
       wall: 8
       dist: 2.9
       gloss: 0.12
-- id: s29
+      crowd:
+      - char: santri
+        action: listen_to
+        expression: netral
+        stage: center
+        gestures: none
+        dx: -0.16
+        depth: 1.3
+        scale: 0.88
+      - char: mahasiswa
+        action: listen_to
+        expression: netral
+        stage: center
+        gestures: none
+        dx: 0.17
+        depth: 1.6
+        scale: 0.88
+    ambience: room
+- id: s31
   beat: bukti
   text: Ada yang melarang, karena mempertimbangkan konsekuensi teologis dari ucapan tersebut.
   meaning: Kitab dijaga di bawah sungkup kaca
@@ -835,7 +1620,7 @@ segments:
     - type: metal
       gain: 0.4
       at: 1.65
-- id: s30
+- id: s32
   beat: bukti
   text: Ada yang membolehkan, selama dimaksudkan sebagai penghormatan dan hubungan sosial,
   meaning: Berbagi hadiah dengan tetangga
@@ -878,7 +1663,25 @@ segments:
       ceil: 3.6
       wall: 5.5
       gloss: 0.08
-- id: s31
+      crowd:
+      - char: wanita_modern
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.7
+        depth: 1.8
+        scale: 0.95
+      - char: barista
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.05
+        depth: 2.2
+        scale: 0.95
+    ambience: ramai
+- id: s33
   beat: bukti
   text: bukan pembenaran terhadap akidah agama lain.
   meaning: Tetap beribadah menurut keyakinannya sendiri
@@ -935,7 +1738,8 @@ segments:
       ceil: 4.6
       dist: 3.4
       gloss: 0.12
-- id: s32
+    ambience: kota
+- id: s34
   beat: bukti
   text: 'Allah berfirman: Allah tidak melarang kamu berbuat baik dan berlaku adil,'
   meaning: Mushaf terbuka bermandi cahaya
@@ -955,7 +1759,7 @@ segments:
     - type: shimmer
       gain: 0.8
       at: 0.3
-- id: s33
+- id: s35
   beat: bukti
   text: terhadap orang-orang yang tidak memerangimu karena agama,
   meaning: Perisai tergeletak, bunga tumbuh di sisinya
@@ -971,27 +1775,64 @@ segments:
     - type: caption
       text: 'QS. AL-MUMTAHANAH: 8'
       at: 0.1
-- id: s34
+- id: s36
   beat: bukti
   text: dan tidak mengusir kamu dari negerimu.
-  meaning: Rumah yang pintunya tetap terbuka
+  meaning: Keluarga berkumpul aman di rumahnya sendiri, pintu terbuka
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: ayah
+      action: welcome_arms
+      expression: tersenyum
+      stage: center
+      gestures: none
+      dx: -0.34
+      depth: 0.1
+      scale: 0.95
+    - char: ibu
+      action: diam
+      expression: senang
+      stage: center
+      gestures: none
+      dx: 0.34
+      depth: 0.1
+      scale: 0.95
+    world:
+      hdr: small_empty_house
+      yaw: 4
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 4.6
+      ceil: 2.7
+      dist: 2.75
+      crowd:
+      - char: anak_laki
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: -0.05
+        depth: -0.25
+        scale: 0.66
+    camera:
+      move: push_in
+      amount: 0.06
     transition: fade
+    ambience: kota
     overlay:
-    - type: clip
-      path: klip/rumah
     - type: caption
       text: 'QS. AL-MUMTAHANAH: 8'
       at: 0.1
     sfx:
     - type: creak
       gain: 0.6
-      at: 0.35
-- id: s35
+      at: 0.2
+- id: s37
   beat: bukti
   text: Sesungguhnya Allah mencintai orang-orang yang berlaku adil.
   meaning: Timbangan menjadi seimbang
@@ -1014,7 +1855,7 @@ segments:
     - type: shimmer
       gain: 0.6
       at_word: adil
-- id: s36
+- id: s38
   beat: klimaks
   text: Menghormati bukan berarti meyakini.
   meaning: MENGHORMATI tidak sama dengan MEYAKINI, huruf logam
@@ -1038,7 +1879,7 @@ segments:
     - type: impact
       gain: 0.7
       at: 1.68
-- id: s37
+- id: s39
   beat: klimaks
   text: Berbuat baik bukan berarti mencampuradukkan ibadah.
   meaning: Membantu kakek tetangga
@@ -1077,7 +1918,25 @@ segments:
       - 0.93
       - 0.82
       wall: 12
-- id: s38
+      crowd:
+      - char: ibu
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.7
+        depth: 2.6
+        scale: 0.95
+      - char: ojol
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.18
+        depth: 3.0
+        scale: 0.95
+    ambience: kota
+- id: s40
   beat: klimaks
   text: Dan menjaga akidah, bukan berarti kehilangan kemanusiaan.
   meaning: Satu pelita menyala, lalu menerangi yang lain
@@ -1094,7 +1953,7 @@ segments:
     - type: shimmer
       gain: 0.7
       at: 1.6
-- id: s39
+- id: s41
   beat: pelajaran
   text: Jika kamu memilih tidak mengucapkannya, karena mengikuti ulama yang melarang,
   meaning: Menolak dengan santun
@@ -1134,7 +1993,10 @@ segments:
       sat: 0.8
       ceil: 3.0
       wall: 6
-- id: s40
+      dist: 2.15
+      camz: 1.5
+      pitch: 0
+- id: s42
   beat: pelajaran
   text: pilihan itu harus dihormati.
   meaning: Sang Don mengangkat topi tanda hormat
@@ -1173,7 +2035,10 @@ segments:
       - 0.82
       wall: 11
       dist: 3.0
-- id: s41
+      camz: 1.0
+      pitch: 2
+    ambience: kota
+- id: s43
   beat: pelajaran
   text: Jika saudaramu mengucapkannya, karena mengikuti ulama yang membolehkan,
   meaning: Bertukar salam hangat dengan tetangga
@@ -1212,7 +2077,26 @@ segments:
       ceil: 4.4
       wall: 7.5
       gloss: 0.14
-- id: s42
+      crowd:
+      - char: nenek
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: 0.02
+        depth: 1.7
+        scale: 0.85
+      - char: anak_perempuan
+        action: diam
+        expression: senang
+        stage: center
+        gestures: none
+        dx: 0.62
+        depth: 1.5
+        scale: 0.66
+      dist: 2.3
+    ambience: ramai
+- id: s44
   beat: pelajaran
   text: jangan buru-buru menuduhnya kehilangan iman.
   meaning: Sang Don menahan tuduhan
@@ -1267,7 +2151,9 @@ segments:
       wall: 16
       gloss: 0.12
       dist: 3.3
-- id: s43
+      camz: 1.0
+      pitch: 3
+- id: s45
   beat: klimaks
   text: Jangan sampai kita begitu sibuk menjaga identitas keagamaan,
   meaning: Sibuk berswafoto, kakek terabaikan
@@ -1314,7 +2200,25 @@ segments:
       wall: 15
       dist: 3.4
       gloss: 0.3
-- id: s44
+      crowd:
+      - char: pria_modern
+        action: scroll_phone
+        expression: netral
+        stage: center
+        gestures: none
+        dx: -0.82
+        depth: 2.4
+        scale: 0.95
+      - char: wanita_modern
+        action: scroll_phone
+        expression: netral
+        stage: center
+        gestures: none
+        dx: 0.02
+        depth: 2.8
+        scale: 0.95
+    ambience: malam
+- id: s46
   beat: klimaks
   text: sampai lupa menjaga akhlak.
   meaning: Kakek sendirian di gang gelap
@@ -1353,7 +2257,10 @@ segments:
       sat: 0.7
       wall: 14
       dist: 3.4
-- id: s45
+      camz: 1.9
+      pitch: -9
+    ambience: malam
+- id: s47
   beat: solusi
   text: Kita boleh berbeda keyakinan. Berbeda ibadah.
   meaning: Pemuka agama berbeda berdiri berdampingan
@@ -1400,7 +2307,41 @@ segments:
       - 0.84
       wall: 22
       dist: 3.4
-- id: s46
+      crowd:
+      - char: ibu
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.2
+        depth: 1.2
+        scale: 0.95
+      - char: mahasiswa
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.22
+        depth: 1.3
+        scale: 0.95
+      - char: nenek
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.72
+        depth: 1.7
+        scale: 0.9
+      - char: pria_modern
+        action: diam
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.74
+        depth: 1.7
+        scale: 0.95
+    ambience: kota
+- id: s48
   beat: solusi
   text: Bahkan berbeda memahami hukum agama.
   meaning: Dua cendekiawan bertukar pendapat
@@ -1440,8 +2381,27 @@ segments:
       - 0.86
       wall: 9
       gloss: 0.14
-      dist: 2.9
-- id: s47
+      dist: 2.6
+      crowd:
+      - char: mahasiswa
+        action: listen_to
+        expression: netral
+        stage: center
+        gestures: none
+        dx: 0.0
+        depth: 1.6
+        scale: 0.9
+      - char: mahasiswi
+        action: listen_to
+        expression: netral
+        stage: center
+        gestures: none
+        dx: -0.62
+        depth: 1.9
+        scale: 0.9
+      camz: 1.5
+    ambience: room
+- id: s49
   beat: solusi
   text: Tapi jangan biarkan perbedaan itu, menghilangkan rasa hormat dan keadilan.
   meaning: Mangkuk pecah disatukan kembali dengan emas
@@ -1467,7 +2427,7 @@ segments:
     - type: shimmer
       gain: 0.8
       at: 3.1
-- id: s48
+- id: s50
   beat: penutup
   text: Teguhlah dalam akidah, tapi jangan kehilangan akhlak.
   meaning: Neraca AKIDAH dan AKHLAK seimbang
@@ -1487,7 +2447,7 @@ segments:
     - type: shimmer
       gain: 0.7
       at_word: akhlak
-- id: s49
+- id: s51
   beat: penutup
   text: Karena menjadi Muslim yang taat,
   meaning: Bermunajat di antara kitab
@@ -1521,7 +2481,10 @@ segments:
       - 0.8
       wall: 8
       gloss: 0.16
-- id: s50
+      dist: 3.4
+      camz: 0.9
+      pitch: 5
+- id: s52
   beat: penutup
   text: bukan alasan untuk berhenti menjadi manusia yang beradab.
   meaning: Berjalan bersama warga di pagi hari
@@ -1571,6 +2534,21 @@ segments:
     - type: shimmer
       gain: 0.6
       at_word: beradab
+    - type: step
+      gain: 0.4
+      at: 0.2
+    - type: step
+      gain: 0.4
+      at: 0.7
+    - type: step
+      gain: 0.4
+      at: 1.2
+    - type: step
+      gain: 0.4
+      at: 1.7
+    - type: step
+      gain: 0.4
+      at: 2.2
     env_variant:
       waktu: pagi
     world:
@@ -1583,22 +2561,75 @@ segments:
       - 0.82
       wall: 13
       dist: 3.9
-- id: s51
+      crowd:
+      - char: mahasiswa
+        action: walk
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.55
+        depth: 1.5
+        scale: 0.95
+        t_offset: 0.3
+      - char: ustadz
+        action: walk
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: -0.02
+        depth: 1.8
+        scale: 0.95
+        t_offset: 0.55
+      - char: pendeta
+        action: walk
+        expression: tersenyum
+        stage: center
+        gestures: none
+        dx: 0.4
+        depth: 1.4
+        scale: 0.95
+        t_offset: 0.15
+    ambience: kota
+- id: s53
   beat: penutup
   text: Wallahu a'lam bish-shawab.
-  meaning: Fajar di atas danau
+  meaning: Sang Don menatap fajar di bukit
   shot:
     env: desert_night_camp
     shot: wide
-    cast: []
-    ambience: none
+    cast:
+    - char: rg-main
+      action: diam
+      expression: tenang
+      stage: center
+      gestures: none
+      dx: -0.36
+      depth: 0
+      scale: 0.95
+    world:
+      hdr: kourion_stadium
+      yaw: 50
+      ev: -1.25
+      tint:
+      - 1.14
+      - 0.97
+      - 0.8
+      sat: 1.45
+      con: 1.3
+      wall: 40
+      dist: 4.6
+      camz: 1.0
+      pitch: 5
+      haze: 0.03
+    camera:
+      move: rise
+      amount: 0.08
     transition: fade
-    overlay:
-    - type: photo
-      path: foto/danau_fajar.jpg
-    - type: birds
-      y: 0.25
+    ambience: kota
     sfx:
     - type: shimmer
       gain: 0.8
       at: 0.2
+    overlay:
+    - type: birds
+      y: 0.25

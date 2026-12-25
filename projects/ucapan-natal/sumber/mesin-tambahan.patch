@@ -1,3 +1,19 @@
+diff -ruN -x __pycache__ -x '*.pyc' -x assets a/references/characters.yaml b/references/characters.yaml
+--- a/references/characters.yaml	2026-12-23 11:33:41.072801659 +0000
++++ b/references/characters.yaml	2026-12-25 13:13:44.260244396 +0000
+@@ -382,6 +382,12 @@
+                 headwear: {type: blangkon, color: "#4a3018", motif: "#c9a03c"}}, signature_props: [keris, scroll]}
+   sultan:      {name: Sultan (Kesultanan), category: sejarah, outfit: {body: robe, color: "#1e2a4a", trim: gold, accessories: [sash],
+                 sash_color: "#c9a03c", headwear: {type: turban, color: "#efe8d6", jewel: true}}, signature_props: [scroll]}
++  anak_kuno: {name: "Anak (abad ke-7)", category: sejarah, outfit: {body: robe, color: '#a8845a', belt: brown, build: anak}, signature_props: []}
++  warga_kuno_a: {name: "Warga Kota Tua A", category: sejarah, outfit: {body: robe, color: '#7a5a3a', belt: brown, headwear: {type: hood, color: '#c9b68e'}, face: {beard: short, color: '#2a2a2a'}}, signature_props: []}
++  warga_kuno_b: {name: "Warga Kota Tua B", category: sejarah, outfit: {body: robe, color: '#4f5b52', belt: brown, headwear: {type: turban, color: '#c8a878'}}, signature_props: []}
++  warga_kuno_c: {name: "Warga Kota Tua C", category: sejarah, outfit: {body: robe, color: '#8a3f2c', trim: null, headwear: {type: turban, color: '#e0d6bc'}, face: {beard: long}}, signature_props: []}
++  ibu_kuno: {name: "Ibu (abad ke-7)", category: sejarah, outfit: {body: dress, color: '#5a4668', trim: null, headwear: {type: hijab, color: '#b9a27c'}, build: ramping}, signature_props: []}
++  kakek_kuno: {name: "Kakek (abad ke-7)", category: sejarah, outfit: {body: robe, color: '#6b6152', belt: brown, build: lansia, headwear: {type: hood, color: '#a89878'}, face: {beard: long}}, signature_props: []}
+   pedagang_kafilah: {name: Pedagang Kafilah, category: sejarah, outfit: {body: robe, color: "#b89a6a", trim: null,
+                 headwear: {type: turban, color: "#e8e0cc"}, belt: brown}, signature_props: [money_bag, map]}
+   ilmuwan_klasik: {name: Ilmuwan Klasik (Astronom), category: sejarah, outfit: {body: robe, color: "#1e2a44", trim: gold,
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/project.schema.json b/schemas/project.schema.json
 --- a/schemas/project.schema.json	2026-12-23 11:33:41.073035725 +0000
 +++ b/schemas/project.schema.json	2026-12-23 11:33:41.099214613 +0000
@@ -33,7 +49,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/project.schema.json b/sc
 \ No newline at end of file
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schemas/shot.schema.json
 --- a/schemas/shot.schema.json	2026-12-23 11:33:41.073158169 +0000
-+++ b/schemas/shot.schema.json	2026-12-25 10:22:51.137682218 +0000
++++ b/schemas/shot.schema.json	2026-12-25 13:10:51.239074797 +0000
 @@ -151,6 +151,14 @@
            "at_word": {
              "type": "string",
@@ -113,7 +129,16 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
              ]
            },
            "text": {
-@@ -651,6 +696,13 @@
+@@ -647,10 +692,21 @@
+         "none",
+         "room",
+         "rain",
+-        "storm"
++        "storm",
++        "gurun",
++        "kota",
++        "malam",
++        "ramai"
        ],
        "default": "auto",
        "description": "Suara latar shot (auto: dari cuaca env_variant, selain itu room tone halus)"
@@ -131,7 +156,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/schemas/shot.schema.json b/schem
 \ No newline at end of file
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/audio_sync.py b/scripts/audio_sync.py
 --- a/scripts/audio_sync.py	2026-12-23 11:33:41.073537315 +0000
-+++ b/scripts/audio_sync.py	2026-12-25 06:51:03.967127575 +0000
++++ b/scripts/audio_sync.py	2026-12-25 13:10:51.232070212 +0000
 @@ -209,6 +209,8 @@
          if not src.exists():
              raise FileNotFoundError(f"File voice-over tidak ada: {src}")
@@ -254,6 +279,43 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/audio_sync.py b/scripts/
      if kind == "boom":                        # dentum sinematik dalam (sub-bass + udara)
          n = int(2.2 * SR); t = np.arange(n) / SR
          x = np.sin(2 * np.pi * (48 - 18 * np.minimum(t, 1.5)) * t) * np.exp(-t * 1.8)
+@@ -474,6 +574,36 @@
+         drops = (rng.random(n) > (0.9993 if kind == "rain" else 0.998)).astype(np.float32)
+         x += _lowpass(drops * rng.standard_normal(n) * 8, 3)
+         lvl = 0.16 if kind == "rain" else 0.24
++    elif kind == "gurun":                                         # angin gurun naik-turun
++        g = 0.55 + 0.45 * np.sin(np.arange(n) / SR * 1.1 + 0.6) * np.sin(np.arange(n) / SR * 0.37)
++        x = (_bp(rng.standard_normal(n), 90, 24) * 0.8 + _lowpass(rng.standard_normal(n), 260) * 0.7) * g
++        lvl = 0.11
++    elif kind == "kota":                                          # luar ruang siang: udara + kicau burung jauh
++        x = _lowpass(rng.standard_normal(n), 160) * 0.5
++        x = x / (np.max(np.abs(x)) or 1) * 0.35
++        t = 0.3
++        while t < dur - 0.5:
++            f0 = rng.uniform(2600, 4200)
++            for j in range(int(rng.integers(2, 5))):
++                m = int(rng.uniform(0.05, 0.10) * SR); i0 = int((t + j * 0.13) * SR); m = min(m, n - i0)
++                if m > 50:
++                    k = np.arange(m) / SR
++                    x[i0:i0 + m] += (np.sin(2 * np.pi * (f0 * k + rng.uniform(-9000, 9000) * k * k)) * np.sin(np.pi * np.arange(m) / m) ** 2 * rng.uniform(.3, .8)).astype(np.float32)
++            t += rng.uniform(0.9, 2.2)
++        lvl = 0.075
++    elif kind == "malam":                                         # jangkrik malam
++        k = np.arange(n) / SR
++        x = np.sin(2 * np.pi * 4350 * k) * (np.sin(2 * np.pi * 27 * k) > 0) * (np.sin(2 * np.pi * 1.35 * k) > -0.1) * 0.7
++        x = _lowpass(x.astype(np.float32), 5) + _lowpass(rng.standard_normal(n), 200) * 0.6
++        lvl = 0.05
++    elif kind == "ramai":                                         # gumam orang banyak (tanpa kata)
++        x = np.zeros(n, np.float32)
++        for j in range(9):
++            f0 = rng.uniform(95, 210); k = np.arange(n) / SR
++            car = sum(np.sin(2 * np.pi * f0 * h * k + rng.uniform(0, 6)) / h for h in range(1, 9))
++            syl = np.clip(np.sin(2 * np.pi * rng.uniform(2.6, 4.4) * k + rng.uniform(0, 6)) + 0.35 * np.sin(2 * np.pi * rng.uniform(.4, .9) * k + rng.uniform(0, 6)), 0, 1)
++            x += _bp((car * syl).astype(np.float32), int(rng.integers(30, 60)), 9)
++        x = _lowpass(x, 14); lvl = 0.10
+     else:
+         return np.zeros(n, np.float32)
+     x = x / (np.max(np.abs(x)) or 1) * lvl
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/burden.py b/scripts/burden.py
 --- a/scripts/burden.py	2026-12-23 11:33:41.073254300 +0000
 +++ b/scripts/burden.py	2026-12-23 11:42:09.238865637 +0000
@@ -280,8 +342,8 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/character.py b/scripts/c
              hl, hr = hands["armL"], hands["armR"]
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dunia.py b/scripts/dunia.py
 --- a/scripts/dunia.py	1970-01-01 00:00:00.000000000 +0000
-+++ b/scripts/dunia.py	2026-12-25 10:24:44.403657152 +0000
-@@ -0,0 +1,279 @@
++++ b/scripts/dunia.py	2026-12-25 13:10:51.231000127 +0000
+@@ -0,0 +1,324 @@
 +"""RUANG GENESIS — dunia 3D dari pindaian HDR tempat nyata (Poly Haven, CC0).
 +
 +Panorama HDR diproyeksikan dari titik rekamnya ke geometri 3D (lantai, dinding, plafon), lalu difilmkan kamera
@@ -546,6 +608,44 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dunia.py b/scripts/dunia
 +    return np.clip(out, 0, 255).astype(np.uint8)
 +
 +
++def ground_decal(img, w, camst, dc, tl, W, H):
++    """Benda datar di lantai (mis. sajadah) dengan perspektif asli, tergelar dari ujung dekat ke jauh."""
++    im = _img(dc["path"]).astype(np.float32); h0, w0 = im.shape[:2]
++    a, b = dc.get("unroll", (0, .01)); u = np.clip((tl - a) / max(.01, b - a), 0, 1); u = float(u * u * (3 - 2 * u)); u = max(.07, u)
++    x, y, wd, ln, rot = dc["x"], dc["y"], dc["w"], dc["l"], math.radians(dc.get("rot", 0))
++    q = lambda s, l, z=0.: project((x + math.cos(rot) * s - math.sin(rot) * l, y + math.sin(rot) * s + math.cos(rot) * l, z), camst, w, W, H)[:2]
++    lit = cv2.GaussianBlur(img, (0, 0), 25).astype(np.float32).mean(-1, keepdims=True) / 150.0
++    n = max(2, int(h0 * u)); src = np.float32([[0, h0 - n], [w0, h0 - n], [w0, h0], [0, h0]])
++    dst = np.float32([q(-wd / 2, ln * u), q(wd / 2, ln * u), q(wd / 2, 0), q(-wd / 2, 0)])
++    sh = np.zeros((H, W), np.float32); cv2.fillConvexPoly(sh, dst.astype(np.int32) + np.int32([5, 9]), .55); sh = cv2.GaussianBlur(sh, (0, 0), 7)[..., None]
++    out = img.astype(np.float32) * (1 - sh)
++    M = cv2.getPerspectiveTransform(src, dst); L = cv2.warpPerspective(im, M, (W, H), flags=cv2.INTER_AREA, borderValue=(0, 0, 0, 0))
++    al = L[..., 3:] / 255; out = out * (1 - al) + L[..., :3] * np.clip(lit, .35, 1.25) * .92 * al
++    if u < .995:                                                  # bagian yang masih tergulung
++        r = .085 * math.sqrt(1 - u) + .012; k = 24
++        P0, P1 = q(-wd / 2, ln * u), q(wd / 2, ln * u); _, _, z, foc = project((x, y + ln * u, r), camst, w, W, H); R = r * foc / z
++        row = im[max(0, h0 - n - 40):max(41, h0 - n)][:40]; row = cv2.resize(row, (max(2, int(P1[0] - P0[0])), max(4, int(2 * R))))
++        g = np.sin(np.linspace(.12, 3.0, row.shape[0]))[:, None, None] ** .7
++        _paste(out, row[..., :3] * (.35 + .75 * g) * float(np.clip(lit[int(np.clip(P0[1], 0, H - 1)), int(np.clip(P0[0], 0, W - 1)), 0], .35, 1.25)), np.ones(row.shape[:2], np.float32), int(P0[0]), int(P0[1] - 2 * R))
++    return np.clip(out, 0, 255).astype(np.uint8)
++
++
++@lru_cache(maxsize=8)
++def _img(path):
++    p = Path(path); p = p if p.is_absolute() else Path(_PROJ or ".") / p
++    return np.asarray(Image.open(p).convert("RGBA"))
++
++
++_PROJ = None
++
++
++def prop_figure(pr, foc, z):
++    """Benda 3D ber-alpha (render Cycles) sebagai figur di koordinat dunia -> (gambar, titik pijak)."""
++    im = _img(pr["path"]); s = pr["wm"] / im.shape[1] * foc / z          # wm = lebar nyata gambar (meter)
++    q = cv2.resize(im, (max(2, int(im.shape[1] * s)), max(2, int(im.shape[0] * s))), interpolation=cv2.INTER_AREA if s < 1 else cv2.INTER_LINEAR)
++    return Image.fromarray(q), (q.shape[1] / 2, q.shape[0] * pr.get("anchor", 1.0) + pr.get("z", 0) * foc / z)
++
++
 +def _paste(dst, rgb, a, ox, oy):
 +    H, W = dst.shape[:2]; h, w = a.shape
 +    x0, y0, x1, y1 = max(0, ox), max(0, oy), min(W, ox + w), min(H, oy + h)
@@ -553,6 +653,13 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/dunia.py b/scripts/dunia
 +        return
 +    s = (slice(y0 - oy, y1 - oy), slice(x0 - ox, x1 - ox)); k = a[s][..., None]
 +    dst[y0:y1, x0:x1] = dst[y0:y1, x0:x1] * (1 - k) + rgb[s] * k
++
++
++def dawn(img, w, tl):
++    r = w.get("terang")
++    if not r: return img
++    u = float(np.clip((tl - r[0]) / max(.01, r[1] - r[0]), 0, 1)); u = u * u * (3 - 2 * u); g = r[2] + (1 - r[2]) * u
++    return np.clip(img.astype(np.float32) * (g + (1 - u) * np.array([-.06, -.02, .05]) * g), 0, 255).astype(np.uint8)
 +
 +
 +def finish(img, W, H):                                            # vinyet lensa halus
@@ -1151,7 +1258,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/overlays.py b/scripts/ov
          elif t in MOGRAPH:
 diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/scripts/render_video.py
 --- a/scripts/render_video.py	2026-12-23 11:33:41.077118962 +0000
-+++ b/scripts/render_video.py	2026-12-25 10:21:38.010618482 +0000
++++ b/scripts/render_video.py	2026-12-25 13:10:51.231758817 +0000
 @@ -30,6 +30,7 @@
  from animate import pose_at  # noqa: E402
  from common import (REPO_ROOT, clamp, color, ease_in_out, font, frame_size, load_yaml, render_cfg,  # noqa: E402
@@ -1214,7 +1321,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
              moving = float(np.ptp(x)) > 0.05 * h
              if moving or not (np.all(x >= lo) and np.all(x <= hi)):
                  o_lo, o_hi = float(np.max(lo - x)), float(np.min(hi - x))
-@@ -614,8 +631,43 @@
+@@ -614,8 +631,53 @@
      return out
  
  
@@ -1229,7 +1336,10 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
 +    foc = W / 2 / math.tan(math.radians(w["fov"]) / 2)
 +    hpx0 = foc * 1.8 / (w["dist"] - cs[0][1])                      # tinggi badan acuan di bidang panggung
 +    stages = {"center": dict(foot_px=[W / 2, H * .9], height_px=hpx0)}
-+    cast = [({**c, "stage": "center"}) for c in sh.get("cast") or []]
++    DU._PROJ = plan.get("project_dir")
++    cast = [({**c, "stage": "center"}) for c in list(sh.get("cast") or []) + list(w.get("crowd") or [])]
++    for dc in w.get("decal") or []:
++        img = DU.ground_decal(img, w, cs, dc, tl, W, H)
 +    items = []
 +    for c, prm in _cast_setup({**sh, "cast": cast}, plan, stages):
 +        sc = float(c.get("scale", 1.0)); prm = dict(prm)
@@ -1241,13 +1351,20 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
 +        y = w["dist"] + float(c.get("depth", 0.0))
 +        x = (float(c.get("dx", 0) or 0) + float(c.get("travel", 0)) * tl) * 1.8 + rd * _leg_scale(c["char"]) * 1.8 * sc / 89.0
 +        items.append((y, x, c, pose, sc))
++    for pr in w.get("props") or []:
++        items.append((w["dist"] + float(pr.get("depth", 0)), float(pr.get("dx", 0)) * 1.8 + float(pr.get("travel", 0)) * tl * 1.8, pr, None, 1.0))
 +    for y, x, c, pose, sc in sorted(items, key=lambda i: -i[0]):
 +        P = (x, y, 0.0)
 +        _, _, z, _ = DU.project(P, cs, w, W, H)
 +        h = foc * 1.8 * sc / z
++        if pose is None:
++            bob = .012 * math.sin(tl * 9.5) if c.get("travel") else 0
++            fig, foot = DU.prop_figure({**c, "z": float(c.get("z", 0)) + bob}, foc, z)
++            img = DU.place(img, w, cs, fig, foot, P, h, W, H)
++            continue
 +        fig, foot, _ = render_figure(pose, c["char"], h, "draft" if plan["preview"] else "high")
 +        img = DU.place(img, w, cs, fig, foot, P, h, W, H)
-+    out = FX.apply(DU.finish(img, W, H), sh, tl)
++    out = FX.apply(DU.finish(DU.dawn(img, w, tl), W, H), sh, tl)
 +    return draw_overlays(out, sh, tl, W, H, plan.get("project_dir"))
 +
 +
@@ -1258,7 +1375,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
      fmt, preview = plan["fmt"], plan["preview"]
      plate, front, stages, meta, amb = _plate(sh["env"], fmt, sh["shot"], preview, variant_of(sh))
      tl = t - sh["start"]
-@@ -627,6 +679,9 @@
+@@ -627,6 +689,9 @@
          guard = (sh.get("guard") or [])[gi] if gi is not None and gi < len(sh.get("guard") or []) else {}
          prm.update(guard.get("params", {}))
          pose = pose_at(c.get("action", "idle"), tl + float(c.get("t_offset", 0.0)), dur, prm)
@@ -1268,7 +1385,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
          h = st["height_px"] * float(c.get("scale", 1.0))
          # perpindahan badan (root_dx) dipindah dari kanvas figur ke penempatan di frame: kanvas figur berukuran tetap,
          # sehingga root_dx besar (berjalan > 2 dtk) dulu membuat badan terpotong/hilang dari kanvasnya sendiri
-@@ -639,10 +694,15 @@
+@@ -639,10 +704,15 @@
          fx = (st["foot_px"][0] + (float(c.get("dx", 0)) + float(c.get("travel", 0)) * tl) * st["height_px"]
                + rd * _leg_scale(c["char"]) * ppu + float(guard.get("offset_px", 0.0)))
          fy = st["foot_px"][1] + float(c.get("dy", 0)) * st["height_px"]
@@ -1284,7 +1401,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
      out = _crop(frame, cx, cy, cw, ch, W, H).convert("RGBA")
      if front is not None:      # lapisan depan bergerak lebih jauh (parallax) & sedikit lebih besar
          orbit = str((sh.get("camera") or {}).get("move", "")).startswith("orbit")
-@@ -655,6 +715,35 @@
+@@ -655,6 +725,35 @@
  
  
  # ---------------------------------------------------------------- overlay
@@ -1320,7 +1437,7 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
  def _subtitle(img, words, t, W, H, sh=None):
      """Subtitle kata-per-kata (maks N kata/baris), kata aktif emas, di atas zona UI platform. Kata yang sedang
      tampil sebagai teks grafis (sh['_cover']) tidak diulang di subtitle."""
-@@ -663,20 +752,18 @@
+@@ -663,20 +762,18 @@
      if not rc.get("enabled", True) or not words or mode == "off":
          return img
      if sh is not None and mode != "on" and sh.get("_cover"):
@@ -1347,13 +1464,13 @@ diff -ruN -x __pycache__ -x '*.pyc' -x assets a/scripts/render_video.py b/script
 +    for i, c in enumerate(chunks):                 # muncul tepat saat kata pertama, hilang saat kata terakhir selesai
 +        nxt = chunks[i + 1][0]["start"] if i + 1 < len(chunks) else 1e9
 +        end = nxt if nxt - c[-1]["end"] < 0.18 else c[-1]["end"] + 0.06
-+        if c[0]["start"] - 0.02 <= t < min(end, nxt - 0.02):
++        if c[0]["start"] - 0.05 <= t < min(end, nxt - 0.05):
 +            act = c
 +            break
      if not act:
          return img
      d = ImageDraw.Draw(img)
-@@ -873,7 +960,38 @@
+@@ -873,7 +970,38 @@
                  cues += [(at, "tick", 0.7), (at + 0.85, "boom", 0.3)]
              elif t == "swap":
                  cues.append((st + float(ov.get("swap_at", ov.get("at", 0.15) + 1.2)), "whoosh", 0.7))
