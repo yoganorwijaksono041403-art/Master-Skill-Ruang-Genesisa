@@ -58,6 +58,20 @@ segments:
     - type: riser
       gain: 0.45
       at: 0.1
+    particles:
+      type: dust
+      density: 0.5
+    world:
+      hdr: christmas_photo_studio_01
+      yaw: 30
+      ev: -1.3
+      tint:
+      - 1
+      - 0.94
+      - 0.86
+      ceil: 3.2
+      wall: 4.6
+      sat: 0.95
 - id: s02
   beat: hook
   text: 'yang bisa membuat sesama Muslim saling menghakimi:'
@@ -83,12 +97,22 @@ segments:
       scale: 0.84
       partner: 0
     camera:
-      move: push_in
-      amount: 0.08
+      move: orbit_right
+      amount: 0.06
       handheld: 0.8
     transition: whip
     env_variant:
       waktu: pagi
+    world:
+      hdr: stone_alley
+      yaw: 2
+      ev: -1.1
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 9
+      con: 1.05
 - id: s03
   beat: hook
   text: Selamat Natal!
@@ -164,6 +188,18 @@ segments:
       - text: Kamu kurang ilmu!
         at: 1.75
         from: kiri
+    world:
+      hdr: warm_restaurant_night
+      yaw: 272
+      ev: -1.7
+      tint:
+      - 0.82
+      - 0.95
+      - 1.35
+      sat: 0.85
+      ceil: 4.2
+      wall: 7
+      gloss: 0.16
 - id: s06
   beat: konteks
   text: Ada yang mengatakan boleh. Ada yang mengatakan haram.
@@ -227,6 +263,17 @@ segments:
       at_word: berhenti
     env_variant:
       waktu: pagi
+    world:
+      hdr: stone_alley
+      yaw: 186
+      ev: -1.1
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 9
+      dist: 3.25
+      con: 1.05
 - id: s08
   beat: konteks
   text: dan melihat bagaimana Islam memperlakukan manusia yang berbeda keyakinan?
@@ -480,11 +527,24 @@ segments:
       expression: bingung
       stage: center
       gestures: none
-      scale: 1.25
+      scale: 1.0
     camera:
-      move: push_in
-      amount: 0.08
+      move: orbit_left
+      amount: 0.07
     transition: dip
+    particles:
+      type: dust
+      density: 0.5
+    world:
+      hdr: rostock_arches
+      yaw: 270
+      ev: -1.9
+      tint:
+      - 0.86
+      - 0.94
+      - 1.12
+      wall: 9
+      gloss: 0.1
 - id: s20
   beat: eskalasi
   text: Karena ia khawatir, generasi Muslim setelahnya menjadikan itu alasan,
@@ -579,11 +639,21 @@ segments:
       scale: 0.95
       at_word: satu
     camera:
-      move: push_in
-      amount: 0.06
+      move: rise
+      amount: 0.07
     transition: dip
     env_variant:
       waktu: pagi
+    world:
+      hdr: sunset_jhbcentral
+      yaw: 272
+      ev: -0.9
+      tint:
+      - 1.18
+      - 0.97
+      - 0.8
+      sat: 1.25
+      wall: 16
 - id: s24
   beat: pelajaran
   text: Menjaga keyakinan, tidak harus dengan merendahkan keyakinan orang lain.
@@ -626,11 +696,22 @@ segments:
       scale: 0.8
       partner: 0
     camera:
-      move: push_in
+      move: orbit_right
       amount: 0.05
     transition: dip
     env_variant:
       waktu: siang
+    world:
+      hdr: reading_room
+      yaw: 45
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      ceil: 3.6
+      wall: 6
+      gloss: 0.14
 - id: s26
   beat: konflik
   text: Apakah otomatis berarti kita mengakui keyakinan mereka?
@@ -706,7 +787,7 @@ segments:
       stage: center
       gestures: none
       dx: -0.36
-      scale: 1.25
+      scale: 1.0
       partner: 1
     - char: ilmuwan_klasik
       action: listen_to
@@ -714,12 +795,26 @@ segments:
       stage: center
       gestures: none
       dx: 0.36
-      scale: 1.25
+      scale: 1.0
       partner: 0
     camera:
-      move: push_in
+      move: orbit_left
       amount: 0.05
     transition: fade
+    particles:
+      type: dust
+      density: 0.5
+    world:
+      hdr: old_hall
+      yaw: 358
+      ev: -1.2
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 8
+      dist: 2.9
+      gloss: 0.12
 - id: s29
   beat: bukti
   text: Ada yang melarang, karena mempertimbangkan konsekuensi teologis dari ucapan tersebut.
@@ -766,12 +861,23 @@ segments:
       partner: 0
     camera:
       move: push_in
-      amount: 0.07
+      amount: 0.06
     transition: dip
     sfx:
     - type: shimmer
       gain: 0.5
       at_word: penghormatan
+    world:
+      hdr: comfy_cafe
+      yaw: 45
+      ev: -1.0
+      tint:
+      - 1.06
+      - 0.98
+      - 0.86
+      ceil: 3.6
+      wall: 5.5
+      gloss: 0.08
 - id: s31
   beat: bukti
   text: bukan pembenaran terhadap akidah agama lain.
@@ -781,33 +887,54 @@ segments:
     shot: wide
     cast:
     - char: ustadz
-      action: berdoa_duduk
+      action: berdoa_terbuka
       expression: tenang
       stage: center
       gestures: none
-      dx: -0.85
-      scale: 1.35
+      dx: -0.42
+      scale: 0.95
       dy: -0.35
+      t_offset: 0.0
+      depth: 0.5
     - char: santri
-      action: berdoa_duduk
+      action: berdoa_terbuka
       expression: tenang
       stage: center
       gestures: none
-      dx: 0.85
-      scale: 1.35
+      dx: 0.42
+      scale: 0.95
       dy: -0.35
       t_offset: 0.4
+      depth: 0.5
     - char: rg-main-nohat
-      action: berdoa_duduk_terbuka
+      action: berdoa_terbuka
       expression: tenang
       stage: center
       gestures: none
-      scale: 1.7
+      scale: 0.95
       dy: -0.2
+      t_offset: 0.8
+      dx: 0
+      depth: 0
     camera:
-      move: push_in
+      move: rise
       amount: 0.06
     transition: fade
+    particles:
+      type: dust
+      density: 0.5
+    world:
+      hdr: old_room
+      yaw: 335
+      ev: -1.3
+      tint:
+      - 1.08
+      - 0.95
+      - 0.78
+      wall: 8
+      ceil: 4.6
+      dist: 3.4
+      gloss: 0.12
 - id: s32
   beat: bukti
   text: 'Allah berfirman: Allah tidak melarang kamu berbuat baik dan berlaku adil,'
@@ -936,11 +1063,20 @@ segments:
       scale: 0.8
       partner: 0
     camera:
-      move: push_in
-      amount: 0.05
+      move: pan_right
+      amount: 0.06
     transition: fade
     env_variant:
       waktu: pagi
+    world:
+      hdr: braustuble_alley
+      yaw: 200
+      ev: -0.9
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 12
 - id: s38
   beat: klimaks
   text: Dan menjaga akidah, bukan berarti kehilangan kemanusiaan.
@@ -983,10 +1119,21 @@ segments:
       scale: 0.84
     camera:
       move: push_in
-      amount: 0.06
+      amount: 0.05
     transition: dip
     env_variant:
       waktu: malam
+    world:
+      hdr: lythwood_lounge
+      yaw: 238
+      ev: -1.6
+      tint:
+      - 0.9
+      - 0.95
+      - 1.25
+      sat: 0.8
+      ceil: 3.0
+      wall: 6
 - id: s40
   beat: pelajaran
   text: pilihan itu harus dihormati.
@@ -1000,22 +1147,32 @@ segments:
       expression: tenang
       stage: center
       gestures: none
-      dx: 0.55
-      scale: 1.35
+      dx: 0.27
+      scale: 0.92
     - char: rg-main
       action: tip_hat
       expression: tenang
       stage: center
       gestures: none
-      dx: -0.45
-      scale: 1.5
+      dx: -0.27
+      scale: 0.92
       at_word: dihormati
     camera:
       move: push_in
-      amount: 0.05
+      amount: 0.06
     transition: fade
     env_variant:
       waktu: pagi
+    world:
+      hdr: stone_alley_03
+      yaw: 182
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 11
+      dist: 3.0
 - id: s41
   beat: pelajaran
   text: Jika saudaramu mengucapkannya, karena mengikuti ulama yang membolehkan,
@@ -1041,9 +1198,20 @@ segments:
       scale: 0.84
       partner: 0
     camera:
-      move: push_in
-      amount: 0.06
+      move: orbit_right
+      amount: 0.05
     transition: dip
+    world:
+      hdr: warm_restaurant
+      yaw: 95
+      ev: -1.2
+      tint:
+      - 1
+      - 0.97
+      - 0.92
+      ceil: 4.4
+      wall: 7.5
+      gloss: 0.14
 - id: s42
   beat: pelajaran
   text: jangan buru-buru menuduhnya kehilangan iman.
@@ -1057,15 +1225,15 @@ segments:
       expression: sedih
       stage: center
       gestures: none
-      dx: -0.8
-      scale: 0.92
+      dx: -0.4
+      scale: 0.95
     - char: manipulator
       action: wag_finger
       expression: kesal
       stage: center
       gestures: none
-      dx: 0.84
-      scale: 1.0
+      dx: 0.4
+      scale: 0.95
       expression_to: netral
       change_word: menuduhnya
     - char: rg-main
@@ -1074,11 +1242,11 @@ segments:
       stage: center
       gestures: none
       dx: 0
-      scale: 1.06
+      scale: 0.95
       at_word: jangan
     camera:
       move: push_in
-      amount: 0.07
+      amount: 0.06
     transition: whip
     sfx:
     - type: impact
@@ -1087,6 +1255,18 @@ segments:
     env_variant:
       waktu: malam
       cuaca: hujan
+    world:
+      hdr: street_lamp
+      yaw: 250
+      ev: -2.6
+      tint:
+      - 0.72
+      - 0.86
+      - 1.35
+      sat: 0.55
+      wall: 16
+      gloss: 0.12
+      dist: 3.3
 - id: s43
   beat: klimaks
   text: Jangan sampai kita begitu sibuk menjaga identitas keagamaan,
@@ -1100,17 +1280,17 @@ segments:
       expression: sedih
       stage: center
       gestures: none
-      dx: -0.8
-      scale: 1.35
+      dx: -0.3
+      scale: 1.0
     - char: influencer
       action: selfie
       expression: yakin
       stage: center
       gestures: none
-      dx: 0.38
-      scale: 1.7
+      dx: 0.26
+      scale: 1.0
     camera:
-      move: push_in
+      move: pan_left
       amount: 0.07
     transition: dip
     sfx:
@@ -1122,6 +1302,18 @@ segments:
       at: 2.3
     env_variant:
       waktu: malam
+    world:
+      hdr: vignaioli_night
+      yaw: 15
+      ev: -2.1
+      tint:
+      - 0.88
+      - 0.95
+      - 1.2
+      sat: 0.8
+      wall: 15
+      dist: 3.4
+      gloss: 0.3
 - id: s44
   beat: klimaks
   text: sampai lupa menjaga akhlak.
@@ -1150,6 +1342,17 @@ segments:
       at: 1.3
     env_variant:
       waktu: malam
+    world:
+      hdr: cobblestone_street_night
+      yaw: 228
+      ev: -2.3
+      tint:
+      - 0.78
+      - 0.9
+      - 1.3
+      sat: 0.7
+      wall: 14
+      dist: 3.4
 - id: s45
   beat: solusi
   text: Kita boleh berbeda keyakinan. Berbeda ibadah.
@@ -1164,14 +1367,14 @@ segments:
       stage: center
       gestures: none
       dx: -0.4
-      scale: 0.84
+      scale: 0.95
     - char: biksu
       action: nod
       expression: tenang
       stage: center
       gestures: none
       dx: 0.4
-      scale: 0.84
+      scale: 0.95
       t_offset: 0.5
     - char: pendeta
       action: berdiri_tegak
@@ -1179,7 +1382,7 @@ segments:
       stage: center
       gestures: none
       dx: 0
-      scale: 0.88
+      scale: 0.95
       t_offset: 0.9
     camera:
       move: rise
@@ -1187,6 +1390,16 @@ segments:
     transition: dip
     env_variant:
       waktu: pagi
+    world:
+      hdr: venice_dawn_1
+      yaw: 8
+      ev: -0.7
+      tint:
+      - 1.16
+      - 0.98
+      - 0.84
+      wall: 22
+      dist: 3.4
 - id: s46
   beat: solusi
   text: Bahkan berbeda memahami hukum agama.
@@ -1200,20 +1413,34 @@ segments:
       expression: serius
       stage: center
       gestures: none
-      dx: -0.36
-      scale: 1.2
+      dx: -0.3
+      scale: 1.0
     - char: ilmuwan_klasik
       action: listen_to
       expression: bijaksana
       stage: center
       gestures: none
-      dx: 0.36
-      scale: 1.2
+      dx: 0.3
+      scale: 1.0
       partner: 0
     camera:
-      move: push_in
+      move: orbit_right
       amount: 0.05
     transition: fade
+    particles:
+      type: dust
+      density: 0.5
+    world:
+      hdr: old_hall
+      yaw: 272
+      ev: -1.3
+      tint:
+      - 1.02
+      - 0.96
+      - 0.86
+      wall: 9
+      gloss: 0.14
+      dist: 2.9
 - id: s47
   beat: solusi
   text: Tapi jangan biarkan perbedaan itu, menghilangkan rasa hormat dan keadilan.
@@ -1273,7 +1500,7 @@ segments:
       expression: tenang
       stage: center
       gestures: none
-      scale: 1.35
+      scale: 1.0
     camera:
       move: push_in
       amount: 0.05
@@ -1281,6 +1508,19 @@ segments:
     light:
       type: sweep
       strength: 0.25
+    particles:
+      type: dust
+      density: 0.5
+    world:
+      hdr: old_hall
+      yaw: 92
+      ev: -1.7
+      tint:
+      - 1.08
+      - 0.95
+      - 0.8
+      wall: 8
+      gloss: 0.16
 - id: s50
   beat: penutup
   text: bukan alasan untuk berhenti menjadi manusia yang beradab.
@@ -1294,8 +1534,8 @@ segments:
       expression: bahagia
       stage: center
       gestures: none
-      dx: -0.95
-      scale: 1.2
+      dx: -0.72
+      scale: 0.95
       travel: 0.17
       params:
         in_place: true
@@ -1305,8 +1545,8 @@ segments:
       expression: bahagia
       stage: center
       gestures: none
-      dx: 0.45
-      scale: 1.2
+      dx: 0.1
+      scale: 0.95
       travel: 0.17
       t_offset: 0.3
       params:
@@ -1317,15 +1557,15 @@ segments:
       expression: tenang
       stage: center
       gestures: none
-      dx: -0.25
-      scale: 1.5
+      dx: -0.31
+      scale: 0.95
       travel: 0.17
       params:
         in_place: true
         free: true
     camera:
-      move: push_in
-      amount: 0.05
+      move: pan_right
+      amount: 0.07
     transition: fade
     sfx:
     - type: shimmer
@@ -1333,6 +1573,16 @@ segments:
       at_word: beradab
     env_variant:
       waktu: pagi
+    world:
+      hdr: stone_alley_03
+      yaw: 0
+      ev: -1.0
+      tint:
+      - 1.0
+      - 0.93
+      - 0.82
+      wall: 13
+      dist: 3.9
 - id: s51
   beat: penutup
   text: Wallahu a'lam bish-shawab.

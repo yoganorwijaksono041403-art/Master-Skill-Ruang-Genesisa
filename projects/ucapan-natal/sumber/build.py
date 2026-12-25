@@ -99,6 +99,44 @@ S=[
 (1,"penutup","bukan alasan untuk berhenti menjadi manusia yang beradab.","Berjalan bersama warga di pagi hari",E("kampung_gang","wide","pagi",cast=[c("kakek","walk","bahagia",dx=-.95,scale=1.2,travel=.17,params={"in_place":True,"free":True}),c("ibu","walk","bahagia",dx=.45,scale=1.2,travel=.17,t_offset=.3,params={"in_place":True,"free":True}),c(N,"walk_happy","tenang",dx=-.25,scale=1.5,travel=.17,params={"in_place":True,"free":True})],camera=cam("push_in",.05),transition="fade",sfx=[fx("shimmer","beradab",.6)])),
 (1,"penutup","Wallahu a'lam bish-shawab.","Fajar di atas danau",sky("fade",overlay=[ph("danau_fajar"),dict(type="birds",y=.25)],sfx=[fx("shimmer",at=.2,g=.8)])),
 ]
+def Wd(hdr,yaw,mv="push_in",amt=.06,cast=(),**k): return dict(hdr=hdr,yaw=yaw,**k),dict(move=mv,amount=amt),cast
+HANGAT=(1.0,.93,.82); MALAM=(.80,.90,1.18)
+# dunia 3D (pindaian HDR lokasi nyata) + gerak kamera untuk tiap adegan bertokoh
+WORLD={
+1:Wd("christmas_photo_studio_01",30,"push_in",.08,ev=-1.3,tint=(1,.94,.86),ceil=3.2,wall=4.6,sat=.95),
+2:Wd("stone_alley",2,"orbit_right",.06,ev=-1.1,tint=HANGAT,wall=9,con=1.05),
+5:Wd("warm_restaurant_night",272,"push_in",.05,ev=-1.7,tint=(.82,.95,1.35),sat=.85,ceil=4.2,wall=7,gloss=.16),
+7:Wd("stone_alley",186,"push_in",.07,ev=-1.1,tint=HANGAT,wall=9,dist=3.25,con=1.05),
+19:Wd("rostock_arches",270,"orbit_left",.07,ev=-1.9,tint=(.86,.94,1.12),wall=9,gloss=.10),
+23:Wd("sunset_jhbcentral",272,"rise",.07,ev=-.9,tint=(1.18,.97,.80),sat=1.25,wall=16),
+25:Wd("reading_room",45,"orbit_right",.05,ev=-1.0,tint=HANGAT,ceil=3.6,wall=6,gloss=.14),
+28:Wd("old_hall",358,"orbit_left",.05,ev=-1.2,tint=HANGAT,wall=8,dist=2.9,gloss=.12),
+30:Wd("comfy_cafe",45,"push_in",.06,ev=-1.0,tint=(1.06,.98,.86),ceil=3.6,wall=5.5,gloss=.08),
+31:Wd("old_room",335,"rise",.06,ev=-1.3,tint=(1.08,.95,.78),wall=8,ceil=4.6,dist=3.4,gloss=.12),
+37:Wd("braustuble_alley",200,"pan_right",.06,ev=-.9,tint=HANGAT,wall=12),
+39:Wd("lythwood_lounge",238,"push_in",.05,ev=-1.6,tint=(.90,.95,1.25),sat=.8,ceil=3.0,wall=6),
+40:Wd("stone_alley_03",182,"push_in",.06,ev=-1.0,tint=HANGAT,wall=11,dist=3.9),
+41:Wd("warm_restaurant",95,"orbit_right",.05,ev=-1.2,tint=(1,.97,.92),ceil=4.4,wall=7.5,gloss=.14),
+42:Wd("street_lamp",250,"push_in",.06,ev=-2.6,tint=(.72,.86,1.35),sat=.55,wall=16,gloss=.12),
+43:Wd("vignaioli_night",15,"pan_left",.07,ev=-2.1,tint=(.88,.95,1.2),sat=.8,wall=15,dist=4.4,gloss=.30),
+44:Wd("cobblestone_street_night",228,"pull_out",.08,ev=-2.3,tint=(.78,.90,1.3),sat=.7,wall=14,dist=4.2),
+45:Wd("venice_dawn_1",8,"rise",.07,ev=-.7,tint=(1.16,.98,.84),wall=22),
+46:Wd("old_hall",272,"orbit_right",.05,ev=-1.3,tint=(1.02,.96,.86),wall=9,gloss=.14),
+49:Wd("old_hall",92,"push_in",.05,ev=-1.7,tint=(1.08,.95,.80),wall=8,gloss=.16),
+50:Wd("stone_alley_03",0,"pull_out",.06,ev=-1.0,tint=HANGAT,wall=13,dist=4.4),
+}
+SK={28:1.0,19:1.0,31:.95,40:.92,42:.95,43:1.0,45:.95,46:1.0,49:1.0,50:.95}
+DX={40:(.27,-.27),42:(-.40,.40,0),43:(-.30,.26),45:(-.40,.40,0),46:(-.30,.30),50:(-.72,.10,-.31)}; DS={40:3.0,42:3.3,43:3.4,44:3.4,45:3.4,46:2.9,50:3.9}
+for i,d_ in DX.items():
+    for q,x_ in zip(S[i-1][4]["cast"],d_): q["dx"]=x_
+for i,d_ in DS.items(): WORLD[i][0]["dist"]=d_
+WORLD[50][1].update(move="pan_right",amount=.07)
+for i in (1,19,28,31,46,49): S[i-1][4].setdefault("particles",dict(type="dust",density=.5))
+for i,s_ in SK.items():
+    for q in S[i-1][4]["cast"]: q["scale"]=s_
+for j,q in enumerate(S[30][4]["cast"]): q.update(action="berdoa_terbuka",t_offset=.4*j,dx=(-.42,.42,0)[j],depth=(.5,.5,0)[j])
+for i,(wd,cm_,_) in WORLD.items():
+    sh=S[i-1][4]; hh=(sh.get("camera") or {}).get("handheld"); sh["world"]=wd; sh["camera"]={**cm_,**({"handheld":hh} if hh else {})}
 assert sum(x[0] for x in S)==len(ch)==80,(sum(x[0] for x in S),len(ch))
 segs=[];wout=[];pi=0;wi=0
 for k,(n,beat,t,m,sh) in enumerate(S,1):
