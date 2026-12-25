@@ -25,11 +25,18 @@ def desember(dur):
 def domino(dur):                                                  # UCAPAN roboh beruntun, AKIDAH tetap berdiri
     start(exposure=.2);studio(.45,70);K.plane('m',(0,0,0),(6,6),K.mat_pbr('meja','wood_table_worn',1.1));w=K.mat_pbr('dd','plastered_wall_02',.5,tint=(.28,.26,.26));K.plane('w',(0,2.6,1.5),(9,5),w,rot=(R(90),0,0),uv_scale=(2,1.4))
     iv=K.mat_pbr('gading','marble_01',1.6,tint=(1,.95,.86));dk=M('titik',(.03,.02,.02),.3);H,T,G=.40,.075,.175;n=9;x0=-.98
+    def sudut(i,t,tc=math.asin((G-T)/H)):                          # kontak nyata: sudut atas balok i bersandar di muka kiri balok i+1
+        k=min(n-1,int(max(0,t-.40)/.20));u=(t-.40-.20*k)/.20
+        if t<=.40:return 0
+        f=tc*(.55*u+.45*u*u) if k<n-1 else min(R(90),R(90)*min(1,u/2.1)**1.9)
+        if i>k:return 0
+        for _ in range(k-i):f=f+math.asin(max(-1,min(1,(G*math.cos(f)-T)/H)))
+        return f
     for i in range(n+1):
-        x=x0+i*G+(.30 if i==n else 0);m=iv if i<n else K.mat_pbr('hijau','marble_cliff_03',1.2,tint=(.35,.75,.55));p=empty((x+T/2,0,0));o=K.box('dom',(x,0,H/2),(T,.21,H),m,bevel=.012);parent(o,p)
-        for (a,c) in ((0,.30),(0,.10)) if i<n else ():s=K.sphere('t',(x,-.106,c),.016,dk,seg=16);s.scale=(1,.25,1);parent(s,p)
+        x=x0+i*G+(.30 if i==n else 0);m=iv if i<n else K.mat_pbr('hijau','marble_cliff_03',1.2,tint=(.35,.75,.55));p=empty((x+T/2,0,0));yo=(-.004,.004)[i%2];o=K.box('dom',(x,yo,H/2),(T,.21,H),m,bevel=.012);parent(o,p)
+        for (a,c) in ((0,.30),(0,.10)) if i<n else ():s=K.sphere('t',(x,yo-.106,c),.016,dk,seg=16);s.scale=(1,.25,1);parent(s,p)
         if i<n:
-            t0=.40+.20*i;end=R(63) if i<n-1 else R(90);key(p,'rotation_euler',[(0,0),(t0,0),(t0+.20,R(24)),(t0+.42,end),(dur,end)],1)
+            key(p,'rotation_euler',[(q/30,sudut(i,q/30)) for q in range(int(dur*30)+3)],1,interp='LINEAR')
         else:key(p,'rotation_euler',[(0,0),(2.42,0),(2.52,R(2.2)),(2.64,R(-1.2)),(2.8,0),(dur,0)],1)
     br=M('pelat',(.72,.47,.17),.3,1.);ht=M('ukir',(.02,.015,.01),.5)
     for x,s in((x0+.02,'UCAPAN'),(x0+n*G+.34,'AKIDAH')):
