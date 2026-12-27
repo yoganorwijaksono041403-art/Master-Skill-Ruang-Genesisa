@@ -1,0 +1,28 @@
+{"voices": {"GENESIS": "Ikhsan - Deep & Narrative Friendly (lyigJS4DAMlVLRK3RMtF)",
+            "RIKI": "Josan - Expressive, Clear, Casual (E2CzBnSgDl6hiBxUUlZu)",
+            "DIMAS": "Jay - Friendly, Jakarta 30-an (ydnFDIiu4e6rneP4I3EJ)",
+            "ANDRE": "Tom - Casual and Energetic (BxH8oMlxtmhtFrSd6Ni9)",
+            "PELAYAN": "Adam - Conversational (rvDCLNuPZ0Feu5abI1GR)",
+            "NARATOR": "Bambang - Grounded and authoritative (j7n5yC6BN3oA2ZIWImty)",
+            "model": "eleven_v4"},
+ "takes": {
+  "riki_s1s2": [
+    {"id": "s1_02_riki", "start": 0.0, "end": 5.92, "text": "HAHAHA! Akhirnya muncul juga. Kirain udah lupa jalan ke sini."},
+    {"id": "s1_06_riki", "start": 6.24, "end": 8.56, "text": "Wah, malam ini kita makan besar."},
+    {"id": "s2_02_riki", "start": 8.88, "end": 9.84, "text": "Mana aja lu, Dre?"},
+    {"id": "s2_06_riki", "start": 10.16, "end": 11.84, "text": "BMW siapa?"}],
+  "dimas_s1s2": [
+    {"id": "s1_04_dimas", "start": 0.0, "end": 1.8, "text": "Americano seperti biasa?"},
+    {"id": "s2_04_dimas", "start": 2.0, "end": 4.96, "text": "Networking atau cari bahan story Instagram?"}],
+  "andre_s2": [
+    {"id": "s2_01_andre", "start": 0.0, "end": 2.08, "text": "WOY! Pada ngumpul aja nih!"},
+    {"id": "s2_03_andre", "start": 2.32, "end": 8.5, "text": "Biasalah, Bro. Sibuk. Kemarin nongkrong sama orang-orang berduit. Networking sekarang."},
+    {"id": "s2_05_andre", "start": 8.52, "end": 16.64, "text": "HAHAHA! Sembarangan lu. Nih, lihat jam gua. Baru beli. Sepatu juga baru. Kemarin gua pakai BMW."},
+    {"id": "s2_07_andre", "start": 16.71, "end": 19.84, "text": "Mobil teman. Tapi sering gua pakai."},
+    {"id": "s2_09_andre", "start": 19.85, "end": 22.64, "text": "Ya jelas. Pergaulan itu penting, Bro!"},
+    {"id": "s2_11_andre", "start": 22.69, "end": 24.64, "text": "Anjir, lu!"}],
+  "genesis_s2": [
+    {"id": "s2_08_genesis", "start": 0.0, "end": 4.4, "text": "HAHAHA! Enak dong punya teman yang mobilnya bisa dipakai."},
+    {"id": "s2_10_genesis", "start": 4.8, "end": 10.32, "text": "Betul. Asalkan pergaulannya juga saling menguntungkan, bukan cuma saling meminjam."},
+    {"id": "s2_12_genesis", "start": 10.4, "end": 15.12, "text": "HAHAHA! Bercanda, Dre. Jangan serius-serius amat."}]
+ }}
