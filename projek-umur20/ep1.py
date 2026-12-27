@@ -10,7 +10,7 @@ def wav(k):
         if AU[k][0] is not None and AU[k][0].ndim > 1: AU[k] = (AU[k][0].mean(1), AU[k][1])
     return AU[k]
 # ---- urutan dialog: (tokoh, nomor kalimat, jeda sebelum)
-SEQ = [("G", 0, 7.1), ("R", 0, 6.7), ("G", 1, 1.75), ("R", 1, .55), ("G", 2, .5), ("R", 2, .75), ("G", 3, .45), ("R", 3, .4), ("G", 4, .45), ("R", 4, .7), ("R", 5, .30), ("R", 6, .55), ("R", 7, .55), ("G", 5, 1.35), ("R", 8, .65), ("R", 9, .45)]
+SEQ = [("G", 0, 7.1), ("R", 0, 6.7), ("G", 1, 1.75), ("R", 1, .55), ("G", 2, .5), ("R", 2, 1.15), ("G", 3, .45), ("R", 3, .4), ("G", 4, .45), ("R", 4, .7), ("R", 5, .30), ("R", 6, .55), ("R", 7, .85), ("G", 5, 1.35), ("R", 8, .65), ("R", 9, .70)]
 LN = {}; WD_ = []; t = 0
 for sp, i, gap in SEQ:
     q = J[sp][i]; a, b = q["seg"]; t += gap; LN[sp, i] = (t, t + b - a); WD_ += [(w, t + s, t + e, sp, i) for w, s, e in q["w"]]; t += b - a
@@ -123,11 +123,18 @@ def layar(T, u):
 def tempel(cx, img, c, a, w_, h_, k=.95):
     ca, sa = math.cos(a), math.sin(a); n = (0, -sa, ca); pts = [cx.P((c[0] + sx * w_ / 2, c[1] + sy * h_ / 2 * ca + n[1] * .0095, c[2] + sy * h_ / 2 * sa + n[2] * .0095))[:2] for sx, sy in ((-1, 1), (1, 1), (1, -1), (-1, -1))]; hh, ww = img.shape[:2]; M = cv2.getPerspectiveTransform(np.float32([(0, 0), (ww, 0), (ww, hh), (0, hh)]), np.float32(pts)); s = cv2.warpPerspective(img, M, (W, H), flags=cv2.INTER_AREA); m = cv2.warpPerspective(np.ones((hh, ww), np.float32), M, (W, H)); old = cx.d.mean(2); m = m * np.clip((old - .16) / .22, 0, 1); m = cv2.GaussianBlur(m, (0, 0), .8)[..., None]; cx.d[:] = cx.d * (1 - m) + s * k * m
 def judul(cx, T):
-    k = clamp((T - 1.0) / .3) * clamp((T_KAS - .5 - T) / .4)
+    k = clamp((T - 1.7) / .3) * clamp((T_KAS - .5 - T) / .4)
     if k <= 0: return
-    fl = 1 if T > 1.75 else (.25 + .75 * (int(T * 17) % 3 != 0)); S_ = 1.0; lay = Image.new("L", (W, H)); d = ImageDraw.Draw(lay); y = H * .765
+    fl = 1 if T > 2.4 else (.25 + .75 * (int(T * 17) % 3 != 0)); S_ = 1.0; lay = Image.new("L", (W, H)); d = ImageDraw.Draw(lay); y = H * .765
     d.text((W / 2, y), "UMUR 20-AN,", font=font("title", int(W * .088)), fill=255, anchor="mm"); d.text((W / 2, y + W * .098), "TUNTUTAN USIA 40", font=font("title", int(W * .072)), fill=255, anchor="mm"); d.line((W * .30, y + W * .158, W * .70, y + W * .158), fill=200, width=max(2, W // 400)); d.text((W / 2, y + W * .192), "EPISODE 1", font=font("body", int(W * .036)), fill=235, anchor="mm")
     m = np.asarray(lay, np.float32) / 255; sm = cv2.resize(m, (W // 4, H // 4)); g = cv2.resize(cv2.GaussianBlur(sm, (0, 0), W / 4 * .012) * .8 + cv2.GaussianBlur(sm, (0, 0), W / 4 * .04) * .9, (W, H)); cx.d += g[..., None] * np.array((1, .55, .18), np.float32) * .75 * k * fl; mm = m[..., None] * k; cx.d[:] = cx.d * (1 - mm) + np.array((1, .90, .68), np.float32) * (.55 + .45 * fl) * mm
+def mobil3(d, pl, cam, T):
+    """mobil 3D melintas dekat kamera (posisi sama dengan sumber suara di audio1.py)"""
+    j = json.load(open(P / "mobil/i.json")); x = -3.8 + T * 5.2
+    if not j["x0"] <= x <= j["x1"]: return
+    q = (x - j["x0"]) / (j["x1"] - j["x0"]) * (j["n"] - 1); i = int(round(q)); im = cv2.imread(str(P / f"mobil/{i:03d}.png"), -1); im = im.astype(np.float32) / (65535 if im.dtype == np.uint16 else 255); a = im[..., 3]; rgb = im[..., 2::-1]
+    c = pl[2]; k = c["w"] / im.shape[1]; xi = j["x0"] + (j["x1"] - j["x0"]) * i / (j["n"] - 1); p1 = world(pl, (x, -5.2, .6)); p0 = world(pl, (xi, -5.2, .6)); f = c["f"]; Z = float(p1[2]); src = (c["cx"] + f * p0[0] / p0[2], c["cy"] - f * p0[1] / p0[2]); dst = cam.out(*p1); m = f / float(p0[2]); sc = dst[2] / m
+    M = np.float32([[k * sc, 0, dst[0] - src[0] * sc], [0, k * sc, dst[1] - src[1] * sc]]); a = cv2.warpAffine(a, M, (W, H)); rgb = cv2.warpAffine(rgb, M, (W, H)); b = max(3, int(W * .055)) | 1; a = cv2.blur(a, (b, 1)); rgb = cv2.blur(rgb, (b, 1)); d[:] = d * (1 - a[..., None]) + (rgb * .45 + rgb.mean(2, keepdims=True) * .30)
 _T = []
 def tun(cam):
     if not _T:
@@ -155,7 +162,7 @@ def draw(n, T, t0, t1):
         actor(d, inv, pl, cam, dict(ch="fg_riki", pos=(.05, .55), act="diam", t0=-3, seed=3, ex="lelah", prm=dict(view="back", energy=0, direction=1)), t, 5, dict(key=(1, .82, .6), amb=(.16, .18, .25), rim=(1, .78, .5), refl=.25), .7); dust(d, T, 80, 5, (1, .86, .62), .9); return grade(d, T, fi=int(T * 30), con=1.08, sat=1.06, ev=1.1)
     pn = EPL.get(n, {"luar": "luar", "m_kantor": "kantor_siang", "m_baca": "kamar_dekat", "m_relasi": "taman", "ortu": "teras"}.get(n)); pl = plate(pn)
     push = lambda a, b, s=0., d_=None: a + (b - a) * ez(clamp((t - s) / (d_ or max(1, t1 - t0 - s))))
-    mv = dict(luar=dict(tz=.1 + 1.5 * e, tx=.25 - .3 * e), kasir=dict(tz=.15 + .10 * e, tx=-.12 + .16 * e), lebar=dict(tz=.60 + .28 * e, tx=.02 - .06 * e, ty=-.02, zoom=1.12), pov=dict(tz=.012 * e), cu_gen=dict(tz=.06), dua=dict(tz=.16), cu_riki=dict(tz=.10), m_kantor=dict(tz=.5 + .15 * e), m_baca=dict(tz=.1 + .1 * e), m_relasi=dict(tz=.5 + .15 * e), ortu=dict(tz=.4 + .35 * e), cg2=dict(), cr2=dict(), riki_hp=dict(tz=.10), tutup=dict(tz=push(0, .16, 0, 5)))[n]
+    mv = dict(luar=dict(tz=.1 + 1.5 * e, tx=.25 - .3 * e), kasir=dict(tz=.15 + .08 * e, tx=-.14 - .10 * e), lebar=dict(tz=.60 + .28 * e, tx=.02 - .06 * e, ty=-.02, zoom=1.12), pov=dict(tz=.012 * e), cu_gen=dict(tz=.06), dua=dict(tz=.16), cu_riki=dict(tz=.10), m_kantor=dict(tz=.5 + .15 * e), m_baca=dict(tz=.1 + .1 * e), m_relasi=dict(tz=.5 + .15 * e), ortu=dict(tz=.4 + .35 * e), cg2=dict(), cr2=dict(), riki_hp=dict(tz=.10), tutup=dict(tz=push(0, .16, 0, 5)))[n]
     if n == "cu_riki" and T > L0("R", 7) - .3: mv = dict(tz=push(.10, .42))                                     # satu-satunya push-in emosional
     cam = Cam(pl[2], **mv); d, inv = warp1(n, pl, cam); cx.d, cx.inv, cx.pl, cx.cam = d, inv, pl, cam; cx.P = lambda p: (lambda q: cam.out(*q))(world(pl, p)); L = WARMK
     def put(cs, L_, sb=.55):
@@ -164,7 +171,7 @@ def draw(n, T, t0, t1):
         LL = dict(key=(1.0, .72, .44), amb=(.20, .22, .30), rim=(1.0, .66, .34), dir=(-.1, .7, -.4), refl=.35); mist(d, T, .05); put([dict(ch="fg_genesis", pos=(-2.6, -1.1), act="walk", t0=-2, ex="g_tenang", seed=3, prm=dict(direction=1), path=[(-.5, -3.3, -1.05), (T_KAS + .3, 1.55, -.62)]), dict(ch="ll_karyawati", pos=(2.4, -2.3), act="umbrella", ex="tenang", seed=5, prm=dict(direction=-1), dim=.75), dict(ch="ll_teman1", pos=(-2.2, 1.55), act="diam", ex="tenang", seed=8, prm=dict(energy=0), dim=.7)], LL)
         for v, off, col in ((5.2, 1.0, (1, .9, .7)), (-4.4, 9.5, (1, .22, .14))):
             x = -9 + ((T + off) * abs(v)) % 26; x = x if v > 0 else -x; [glow(d, cx.P((x + q, -5.2, .05))[0], cx.P((x + q, -5.2, .05))[1], W * .10, col, .28) for q in (-.6, .6)]
-        rain(d, T, 260, .8); judul(cx, T); return grade(d, T, fi=int(T * 30), con=1.10, sat=1.06, ev=1.22)
+        mobil3(d, pl, cam, T); rain(d, T, 260, .8); judul(cx, T); return grade(d, T, fi=int(T * 30), con=1.10, sat=1.06, ev=1.22)
     if n == "kasir":
         a = L0("G", 0); g = main_(dict(lean=1, head_tilt=1, look=.5, look_y=0.), [(w("G", 0, "langsung") - .3, .7, 1.5, .9, dict(hand_R=(15, -11)))], T); mv_ = 1.75
         def pg(p, tt):
@@ -186,7 +193,6 @@ def draw(n, T, t0, t1):
         if n in ("cg2", "cu_gen"): cast[0].update(focus=9, dim=.6)
         if n in ("cr2", "tutup"): cast.pop(1)
         if n == "cg2": cast.pop(0)
-        if alone: cast[0]["L"] = dict(L, key=(1.0, .9, .85), amb=(.34, .34, .40))
         if n == "lebar": cast[1]["t0"] = .0 if t < 1.1 else -20                                                   # Genesis menarik kursi lalu duduk
         put(cast, L); steam(cx, (-.33, 1.72, .86), 2, .9)
         if n == "lebar": steam(cx, (3.35, 2.2, 1.5), 3, 1.6)
