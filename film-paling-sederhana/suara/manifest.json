@@ -522,9 +522,39 @@
     "end": 56.8,
     "text": "Dia memilih bertumbuh tanpa harus merendahkan orang lain. Memilih berbagi tanpa harus mengumumkannya. Dan memilih menjadi dirinya sendiri tanpa membutuhkan validasi."
    }
+  ],
+  "genesis_vo_s7": [
+   {
+    "id": "s7_vo_genesis_a",
+    "start": 0.0,
+    "end": 4.44,
+    "text": "Gua percaya, setiap orang punya perjalanan hidup masing-masing."
+   },
+   {
+    "id": "s7_vo_genesis_b",
+    "start": 4.72,
+    "end": 8.96,
+    "text": "Jangan pernah merasa lebih tinggi hanya karena hari ini kita punya lebih banyak."
+   },
+   {
+    "id": "s7_vo_genesis_c",
+    "start": 9.2,
+    "end": 17.64,
+    "text": "Kalau kita punya ilmu, bagikan. Kalau punya rezeki lebih, berbagi. Kalau punya kemampuan, gunakan untuk sesuatu yang bermanfaat."
+   },
+   {
+    "id": "s7_vo_genesis_d",
+    "start": 17.84,
+    "end": 23.2,
+    "text": "Karena buat gua, keberhasilan yang sesungguhnya bukan cuma tentang seberapa jauh kita melangkah."
+   },
+   {
+    "id": "s7_vo_genesis_e",
+    "start": 23.44,
+    "end": 31.28,
+    "text": "Tapi juga tentang apakah kita masih punya hati untuk menghargai orang lain ketika kita sudah sampai di tempat yang lebih tinggi."
+   }
   ]
  },
- "pending": [
-  "genesis_vo_s7 (Bambang)"
- ]
+ "pending": []
 }
