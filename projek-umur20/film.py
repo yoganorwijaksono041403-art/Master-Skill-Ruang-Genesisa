@@ -21,7 +21,7 @@ def eo(u): u = clamp(u); return 1 - (1 - u) ** 3
 def lin(img): return cv2.pow(img, 2.2)
 @lru_cache(maxsize=3)
 def plate(n):
-    d = P / 'plates' / n if (P / 'plates' / n / 'cam.json').exists() and (P / 'plates' / n / 'depth.npy').exists() else PLATES / n; im = cv2.imread(str(d / "plate.png"))[:, :, :3][:, :, ::-1].astype(np.float32) / 255
+    d = next(q for q in (P / 'plates' / n, P / 'plates_prev' / n, P / 'plates' / n.replace('e_', ''), PLATES / n) if (q / 'cam.json').exists() and (q / 'depth.npy').exists()); im = cv2.imread(str(d / "plate.png"))[:, :, :3][:, :, ::-1].astype(np.float32) / 255
     z = np.load(d / "depth.npy"); c = json.load(open(d / "cam.json")); iv = 1 / z
     k = max(3, int(c.get('wref', c['w']) / 1252 * 9) | 1); o_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 2, k * 2)); i0 = iv; iv = cv2.morphologyEx(iv, cv2.MORPH_OPEN, o_)
     iv = cv2.dilate(iv, np.ones((k, k), np.uint8)); iv = cv2.GaussianBlur(iv, (3, 3), 0)
@@ -74,6 +74,28 @@ def relight(rgb, a, key, amb, kdir, rim, vol=1.0):
 def legs(ch):
     from render_video import _leg_scale; return _leg_scale(ch)
 def light_of(L): k = np.array(L.get("key", (1, .92, .82)), np.float32); d = np.array(L.get("dir", (-.55, .55, .63)), np.float32); return k * L.get("k", 1), np.array(L.get("amb", (.42, .42, .46)), np.float32), d / np.linalg.norm(d), np.array(L.get("rim", (.5, .5, .55)), np.float32)
+from collections import OrderedDict
+from dataclasses import fields, replace as _rep
+_C1, _C2, _PK = OrderedDict(), OrderedDict(), {}
+def _q(v):
+    if isinstance(v, float): return round(v * 50) / 50
+    if isinstance(v, (tuple, list)): return tuple(_q(x) for x in v)
+    return v
+def _kunci(p): k = tuple(_q(getattr(p, f.name)) for f in fields(p)); _PK.clear() if len(_PK) > 200 else None; _PK[repr(k)] = p; return repr(k)
+def _tokoh(k, ch, ppu):
+    K_ = (k, ch, ppu)
+    if K_ in _C1: _C1.move_to_end(K_); return _C1[K_]
+    im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None
+    if bb: ar = np.asarray(im.crop(bb), np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
+    _C1[K_] = r
+    while len(_C1) > 9: _C1.popitem(False)
+    return r
+def _sinar(k, key, amb, kd, rim, vol, rgb, a):
+    K_ = (k, tuple(np.round(np.concatenate([np.ravel(key), np.ravel(amb), np.ravel(kd), np.ravel(rim)]), 2)), vol)
+    if K_ in _C2: _C2.move_to_end(K_); return _C2[K_]
+    r = relight(rgb, a, key, amb, kd, rim, vol); _C2[K_] = r
+    while len(_C2) > 9: _C2.popitem(False)
+    return r
 def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
     pos = c["pos"]
@@ -101,15 +123,14 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
         from dataclasses import replace; p = replace(p, fx=())
     if c.get("post"): p = c["post"](p, t)
     z0 = c.get("z", 0); X, Y, Z = world(pl, (pos[0], pos[1], z0)); d = Z - cam.tz
-    if d < .25: return
+    if d < 1.2: return              # tepat di samping kamera: di luar bingkai
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)
     hpx = float(hpx); ppu = hpx / BODY; rd = p.root_dx
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
-    im, (hx, hy) = draw_character(p, c["ch"], px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox()
-    if not bb: return
-    hx, hy = hx - bb[0], hy + foot_y(c["ch"]) * ppu - bb[1]
-    ar = np.asarray(im.crop(bb), np.float32) / 255; rgb, a = ar[..., :3], ar[..., 3]
-    key, amb, kd, rim = light_of({**L, **c.get("L", {})}); dm = c["dim"](t) if callable(c.get("dim")) else c.get("dim", 1); key, amb, rim = key * dm, amb * dm, rim * dm; rgb = relight(rgb, a, key, amb, kd, rim, c.get("vol", .9))
+    ppu = round(ppu * 40) / 40; r_ = _tokoh(_kunci(p), c["ch"], ppu)
+    if r_ is None: return
+    rgb, a, hx, hy = r_
+    key, amb, kd, rim = light_of({**L, **c.get("L", {})}); dm = c["dim"](t) if callable(c.get("dim")) else c.get("dim", 1); key, amb, rim = key * dm, amb * dm, rim * dm; rgb = _sinar((_kunci(p), c['ch'], ppu), key, amb, kd, rim, c.get('vol', .9), rgb, a)
     ox, oy = fx - hx, fy - hy; blur = 0
     if c.get("focus"): blur = c["focus"]
     # bayangan jatuh: siluet digeser & dipipihkan di lantai menjauhi cahaya

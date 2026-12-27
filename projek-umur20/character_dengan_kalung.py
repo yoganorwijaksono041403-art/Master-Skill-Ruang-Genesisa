@@ -384,6 +384,15 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     my = cy + 7.2
     mw = 0.6 if view == "side" else 1.0
     mo = pose.mouth_open
+    ms = getattr(pose, "mouth_shape", None)
+    if ms:                          # lip-sync per bunyi: bibir menutup di m/b/p, bulat di o/u, lebar di i/e
+        w_, h_ = ms; rx = 2.75 * w_ * mw; ry = 2.05 * h_
+        if ry < 0.26:
+            pen.line([(mx - rx * 0.8, my + 0.2), (mx, my + 0.32), (mx + rx * 0.8, my + 0.2)], MC, 0.5)
+        else:
+            pen.ellipse((mx, my + ry * 0.25), rx, ry + 0.22, fill=MC)
+            if ry > 0.5: pen.ellipse((mx, my + ry * 0.42), rx * 0.70, (ry + 0.1) * 0.62, fill=(26, 8, 10, 255))
+        return ex["extras"], col
     if mo > 0.04:                   # mulut bicara (lip-sync): bentuk mengikuti suasana ekspresi
         happy = m in ("smile", "grin", "grin_sly")
         rx = (2.4 + (0.8 if happy else 0) - 0.5 * mo) * mw
