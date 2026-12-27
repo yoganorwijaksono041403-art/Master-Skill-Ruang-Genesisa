@@ -464,11 +464,67 @@
     "end": 21.04,
     "text": "HAHAHA! Ada-ada aja lu."
    }
+  ],
+  "pelayan_s6": [
+   {
+    "id": "s6_pelayan_a",
+    "start": 0.0,
+    "end": 3.44,
+    "text": "Maaf, Mas. Tagihan untuk meja ini sudah dibayarkan."
+   },
+   {
+    "id": "s6_pelayan_b",
+    "start": 3.84,
+    "end": 7.04,
+    "text": "Teman Mas yang tadi pergi. Yang memakai blazer hitam."
+   }
+  ],
+  "narator_s7": [
+   {
+    "id": "s7_narator_a",
+    "start": 0.0,
+    "end": 11.44,
+    "text": "Pada akhirnya, kualitas manusia tidak selalu terlihat dari apa yang mereka kenakan, kendaraan yang mereka kendarai, atau seberapa sering mereka menceritakan pencapaiannya."
+   },
+   {
+    "id": "s7_narator_b",
+    "start": 11.76,
+    "end": 17.04,
+    "text": "Ada orang yang memiliki banyak hal, tetapi selalu merasa kekurangan pengakuan."
+   },
+   {
+    "id": "s7_narator_c",
+    "start": 17.6,
+    "end": 23.92,
+    "text": "Ada pula orang yang hidupnya sederhana, tetapi pikirannya dipenuhi gagasan besar tentang masa depan."
+   },
+   {
+    "id": "s7_narator_d",
+    "start": 24.4,
+    "end": 29.84,
+    "text": "Genesis memahami bahwa kesuksesan bukan alasan untuk merasa lebih tinggi dari orang lain."
+   },
+   {
+    "id": "s7_narator_e",
+    "start": 30.08,
+    "end": 37.36,
+    "text": "Dia tidak keberatan duduk bersama siapa saja. Tidak keberatan bercanda, tertawa, bahkan mendengarkan cerita orang lain."
+   },
+   {
+    "id": "s7_narator_f",
+    "start": 37.76,
+    "end": 44.24,
+    "text": "Namun, dia juga tahu bahwa waktu dan lingkungan memiliki pengaruh terhadap perjalanan hidup seseorang."
+   },
+   {
+    "id": "s7_narator_g",
+    "start": 44.64,
+    "end": 56.8,
+    "text": "Dia memilih bertumbuh tanpa harus merendahkan orang lain. Memilih berbagi tanpa harus mengumumkannya. Dan memilih menjadi dirinya sendiri tanpa membutuhkan validasi."
+   }
   ]
  },
  "pending": [
-  "pelayan_s6 (Putra)",
-  "narator_s7 (Zacky)",
   "genesis_vo_s7 (Bambang)"
  ]
 }
