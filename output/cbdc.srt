@@ -1,0 +1,191 @@
+1
+00:00:00,081 --> 00:00:01,760
+Bayangkan suatu hari nanti,
+
+2
+00:00:02,129 --> 00:00:04,400
+uangmu tidak lagi sepenuhnya berada dalam
+
+3
+00:00:04,320 --> 00:00:04,950
+kendalimu.
+
+4
+00:00:05,380 --> 00:00:06,629
+Saldomu masih ada.
+
+5
+00:00:07,000 --> 00:00:08,809
+Angkanya masih terlihat di layar.
+
+6
+00:00:09,200 --> 00:00:11,539
+Tapi aksesnya bisa dibatasi oleh sistem.
+
+7
+00:00:11,960 --> 00:00:13,229
+Terdengar seperti fiksi?
+
+8
+00:00:13,589 --> 00:00:16,149
+Inilah perdebatan besar di balik CBDC,
+
+9
+00:00:16,379 --> 00:00:18,561
+uang digital resmi yang diterbitkan bank
+
+10
+00:00:18,481 --> 00:00:19,059
+sentral.
+
+11
+00:00:19,300 --> 00:00:20,289
+Bukan Bitcoin.
+
+12
+00:00:20,429 --> 00:00:22,269
+Bukan pula sekadar saldo GoPay.
+
+13
+00:00:22,530 --> 00:00:23,759
+Keuntungannya nyata.
+
+14
+00:00:23,990 --> 00:00:25,149
+Transaksi lebih cepat,
+
+15
+00:00:25,230 --> 00:00:26,320
+lebih efisien,
+
+16
+00:00:26,321 --> 00:00:28,429
+dan bisa menjangkau lebih banyak orang.
+
+17
+00:00:28,710 --> 00:00:30,469
+Tapi dalam desain tertentu,
+
+18
+00:00:30,539 --> 00:00:32,269
+uang digital bisa diprogram.
+
+19
+00:00:32,439 --> 00:00:33,780
+Dibatasi tujuannya.
+
+20
+00:00:33,919 --> 00:00:35,229
+Diatur penerimanya.
+
+21
+00:00:35,500 --> 00:00:37,600
+Bagaimana jika fitur itu digunakan secara
+
+22
+00:00:37,521 --> 00:00:38,219
+berlebihan?
+
+23
+00:00:38,439 --> 00:00:40,960
+Bagaimana jika sistem itu menjadi satu-satunya
+
+24
+00:00:40,881 --> 00:00:42,159
+pintu menuju uangmu?
+
+25
+00:00:42,439 --> 00:00:45,000
+Bukan berarti semua CBDC pasti bisa
+
+26
+00:00:44,920 --> 00:00:47,720
+menghapus saldo atau membekukan uangmu sesuka
+
+27
+00:00:47,640 --> 00:00:47,960
+hati.
+
+28
+00:00:48,269 --> 00:00:48,881
+Namun,
+
+29
+00:00:49,040 --> 00:00:51,280
+semakin besar kekuasaan sebuah sistem,
+
+30
+00:00:51,409 --> 00:00:53,789
+semakin besar pula risiko penyalahgunaannya.
+
+31
+00:00:54,149 --> 00:00:56,360
+Uang kertas bisa kamu pakai tanpa
+
+32
+00:00:56,280 --> 00:00:56,570
+internet.
+
+33
+00:00:56,909 --> 00:00:57,950
+Tanpa aplikasi.
+
+34
+00:00:58,209 --> 00:00:59,420
+Tanpa izin sistem.
+
+35
+00:00:59,719 --> 00:01:02,400
+Banyak yang mengaitkan CBDC dengan Agenda
+
+36
+00:01:02,320 --> 00:01:04,900
+2030 dan penghapusan uang tunai.
+
+37
+00:01:05,219 --> 00:01:06,340
+Sampai hari ini,
+
+38
+00:01:06,410 --> 00:01:08,409
+klaim itu masih membutuhkan bukti.
+
+39
+00:01:08,710 --> 00:01:11,060
+Tapi satu pertanyaan tetap harus dijawab.
+
+40
+00:01:11,329 --> 00:01:13,129
+Siapa yang mengendalikan sistemnya?
+
+41
+00:01:13,299 --> 00:01:15,349
+Dan siapa yang mengawasi pengendalinya?
+
+42
+00:01:15,670 --> 00:01:18,109
+Teknologi seharusnya melayani manusia.
+
+43
+00:01:18,270 --> 00:01:20,609
+Bukan manusia yang tunduk kepada teknologi.
+
+44
+00:01:20,910 --> 00:01:21,599
+Jadi,
+
+45
+00:01:21,660 --> 00:01:24,001
+jangan hanya bertanya seberapa mudah uang
+
+46
+00:01:23,921 --> 00:01:24,760
+bisa digunakan.
+
+47
+00:01:25,020 --> 00:01:26,099
+Mulailah bertanya,
+
+48
+00:01:26,290 --> 00:01:28,569
+siapa yang memegang kendali atas uangmu?
