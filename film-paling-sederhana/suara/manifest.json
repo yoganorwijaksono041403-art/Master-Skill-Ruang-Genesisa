@@ -324,6 +324,94 @@
     "end": 56.8,
     "text": "HAHAHA! Tapi kalau semua orang berhenti pamer, siapa yang mau jualan casing HP?"
    }
+  ],
+  "riki_s4s6": [
+   {
+    "id": "s4_riki_a",
+    "start": 0.0,
+    "end": 1.48,
+    "text": "Masuk juga."
+   },
+   {
+    "id": "s5_riki_a",
+    "start": 1.6,
+    "end": 3.08,
+    "text": "Lah, cepat banget?"
+   },
+   {
+    "id": "s6_riki_a",
+    "start": 3.28,
+    "end": 4.88,
+    "text": "Mas, minta bill-nya sekalian."
+   },
+   {
+    "id": "s6_riki_b",
+    "start": 5.04,
+    "end": 6.36,
+    "text": "Hah? Sama siapa?"
+   },
+   {
+    "id": "s6_riki_c",
+    "start": 6.48,
+    "end": 7.6,
+    "text": "Dim, lu dengar?"
+   },
+   {
+    "id": "s6_riki_d",
+    "start": 7.76,
+    "end": 9.68,
+    "text": "Iya, Bro. Diam-diam lagi."
+   },
+   {
+    "id": "s6_riki_e",
+    "start": 9.84,
+    "end": 15.08,
+    "text": "Padahal dari tadi ada yang sibuk cerita tentang kekayaan, barang mahal, dan pencapaian."
+   },
+   {
+    "id": "s6_riki_f",
+    "start": 15.28,
+    "end": 23.44,
+    "text": "Kalau dipikir-pikir, Genesis memang sudah jauh lebih mapan dibandingkan kita. Tapi dia nggak pernah menggunakan itu untuk merasa lebih tinggi."
+   }
+  ],
+  "dimas_s5s6": [
+   {
+    "id": "s5_dimas_a",
+    "start": 0.0,
+    "end": 2.96,
+    "text": "Besok jangan lupa kabarin gua soal ide bisnis kemarin."
+   },
+   {
+    "id": "s6_dimas_a",
+    "start": 3.12,
+    "end": 7.0,
+    "text": "Wah, serius? Semua kopi sama makanan kita dibayarin Genesis?"
+   },
+   {
+    "id": "s6_dimas_b",
+    "start": 7.2,
+    "end": 8.48,
+    "text": "Nggak salah, Dre."
+   },
+   {
+    "id": "s6_dimas_c",
+    "start": 8.64,
+    "end": 12.12,
+    "text": "Yang bayar kopi dan makan kita itu Genesis, bukan lu."
+   },
+   {
+    "id": "s6_dimas_d",
+    "start": 12.32,
+    "end": 16.96,
+    "text": "Tapi justru orang yang paling sederhana dari tadi yang diam-diam membayar semuanya."
+   },
+   {
+    "id": "s6_dimas_e",
+    "start": 17.12,
+    "end": 26.16,
+    "text": "Orangnya baik, tulus, dan punya integritas. Dia bisa saja pamer apa yang dia punya. Tapi dia lebih memilih berbagi tanpa perlu diketahui orang."
+   }
   ]
  },
  "pending": [
