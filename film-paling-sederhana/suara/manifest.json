@@ -1,7 +1,7 @@
 {
  "voices": {
   "GENESIS": "Bambang - Grounded and authoritative (j7n5yC6BN3oA2ZIWImty)",
-  "RIKI": "Kholes - Clear, Natural Storyteller (WtUaHt3p3hyVWKW9eodO) — BELUM direkam ulang",
+  "RIKI": "Kholes - Clear, Natural Storyteller (WtUaHt3p3hyVWKW9eodO)",
   "DIMAS": "Fry - Firm Storyteller (EdRjgURk0bYsEI1FMHFI) — BELUM direkam ulang",
   "ANDRE": "Budi - Punchy and Assertive (YfJ5oZ4aBgYs5gWJva1W)",
   "PELAYAN": "Putra - Professional, Warm, Confident (fakrbqyrgJLJCTIcjRrI)",
@@ -92,10 +92,35 @@
     "end": 19.44,
     "text": "HAHAHA! Makan aja, Bro. Jangan sampai nongkrong cuma kuat bayar parkir."
    }
+  ],
+  "riki_s1s2": [
+   {
+    "id": "s1_02_riki",
+    "start": 0.0,
+    "end": 6.0,
+    "text": "HAHAHA! Akhirnya muncul juga. Kirain udah lupa jalan ke sini."
+   },
+   {
+    "id": "s1_06_riki",
+    "start": 6.4,
+    "end": 8.92,
+    "text": "Wah, malam ini kita makan besar."
+   },
+   {
+    "id": "s2_02_riki",
+    "start": 9.12,
+    "end": 10.12,
+    "text": "Mana aja lu, Dre?"
+   },
+   {
+    "id": "s2_06_riki",
+    "start": 10.32,
+    "end": 12.0,
+    "text": "BMW siapa?"
+   }
   ]
  },
  "pending": [
-  "riki_s1s2 (Kholes)",
   "dimas_s1s2 (Fry)",
   "scene 3-7"
  ]
