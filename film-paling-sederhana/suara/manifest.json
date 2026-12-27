@@ -2,7 +2,7 @@
  "voices": {
   "GENESIS": "Bambang - Grounded and authoritative (j7n5yC6BN3oA2ZIWImty)",
   "RIKI": "Kholes - Clear, Natural Storyteller (WtUaHt3p3hyVWKW9eodO)",
-  "DIMAS": "Fry - Firm Storyteller (EdRjgURk0bYsEI1FMHFI) — BELUM direkam ulang",
+  "DIMAS": "Fry - Firm Storyteller (EdRjgURk0bYsEI1FMHFI)",
   "ANDRE": "Budi - Punchy and Assertive (YfJ5oZ4aBgYs5gWJva1W)",
   "PELAYAN": "Putra - Professional, Warm, Confident (fakrbqyrgJLJCTIcjRrI)",
   "NARATOR": "Zacky - Documentary Voice (EnCLbDgELIxt71zlU1XS)",
@@ -118,10 +118,107 @@
     "end": 12.0,
     "text": "BMW siapa?"
    }
+  ],
+  "dimas_s1s2": [
+   {
+    "id": "s1_04_dimas",
+    "start": 0.0,
+    "end": 1.6,
+    "text": "Americano seperti biasa?"
+   },
+   {
+    "id": "s2_04_dimas",
+    "start": 1.84,
+    "end": 4.8,
+    "text": "Networking atau cari bahan story Instagram?"
+   }
+  ],
+  "andre_s3": [
+   {
+    "id": "s3_01_andre",
+    "start": 0.0,
+    "end": 7.2,
+    "text": "Bro, sekarang kalau cari cewek gampang. Modal tampang, gaya, sama sedikit uang. Beres!"
+   },
+   {
+    "id": "s3_03_andre",
+    "start": 7.36,
+    "end": 9.12,
+    "text": "Ya namanya juga laki-laki!"
+   },
+   {
+    "id": "s3_06_andre",
+    "start": 9.28,
+    "end": 13.48,
+    "text": "Terus mau bahas apa? Ekonomi dunia? Politik? Hahaha!"
+   },
+   {
+    "id": "s3_09_andre",
+    "start": 13.68,
+    "end": 16.72,
+    "text": "Ribet amat hidup lu, Gen. Santai aja."
+   }
+  ],
+  "riki_s3": [
+   {
+    "id": "s3_riki_a",
+    "start": 0.0,
+    "end": 2.96,
+    "text": "Lu ini kalau ngobrol isinya begitu terus."
+   },
+   {
+    "id": "s3_riki_b",
+    "start": 3.28,
+    "end": 7.44,
+    "text": "Nah, itu. Gua suka kalau obrolan mulai ke arah begitu."
+   }
+  ],
+  "genesis_s3": [
+   {
+    "id": "s3_genesis_a",
+    "start": 0.0,
+    "end": 6.72,
+    "text": "HAHAHA! Kita memang laki-laki, Dre. Tapi masa isi kepala kita nggak punya topik lain?"
+   },
+   {
+    "id": "s3_genesis_b",
+    "start": 7.2,
+    "end": 10.28,
+    "text": "Kenapa nggak? Banyak hal menarik di luar sana."
+   },
+   {
+    "id": "s3_genesis_c",
+    "start": 10.56,
+    "end": 23.24,
+    "text": "Bisnis, psikologi manusia, teknologi, sejarah, strategi, investasi. Bahkan bagaimana dunia berubah dan bagaimana kita mempersiapkan diri menghadapi perubahan itu."
+   },
+   {
+    "id": "s3_genesis_d",
+    "start": 23.44,
+    "end": 28.4,
+    "text": "HAHAHA! Gua juga santai, Bro. Makanya gua nongkrong."
+   },
+   {
+    "id": "s3_genesis_e",
+    "start": 28.8,
+    "end": 37.68,
+    "text": "Gua nggak bilang kita harus membicarakan hal serius setiap saat. Tapi menurut gua, hidup terlalu luas kalau setiap hari kita cuma membicarakan hal yang sama."
+   },
+   {
+    "id": "s3_genesis_f",
+    "start": 38.24,
+    "end": 44.16,
+    "text": "Sesekali, kita juga perlu ngobrol tentang sesuatu yang bisa membuat kita pulang membawa pemikiran baru."
+   },
+   {
+    "id": "s3_genesis_g",
+    "start": 44.32,
+    "end": 51.92,
+    "text": "HAHAHA! Tapi jangan sampai lupa makan. Nanti yang berkembang cuma wawasan, perutnya malah kosong."
+   }
   ]
  },
  "pending": [
-  "dimas_s1s2 (Fry)",
   "scene 3-7"
  ]
 }
