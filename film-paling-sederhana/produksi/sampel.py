@@ -185,7 +185,7 @@ def closing(S, t):
 # ---------------------------------------------------------------- satu frame
 def draw(S, view, t, ts):
     cx = Cx(); cx.T, cx.t = t, t - ts
-    if view == "mobil": return closing(S, t)
+    if view in ("mobil", "judul"): return closing(S, t)
     pl = plate(view); u = clamp((t - ts) / max(1, S["dur"] - ts)); e = ez(u) * .5 + u * .5
     mv = dict(lebar=dict(tz=.35 + .55 * e, tx=.02 - .2 * e, ty=-.02, zoom=1.12), dua=dict(tz=.12 + .12 * e), cu_riki=dict(tz=.10 + .06 * e), cu_gen=dict(tz=.05 + (.42 if S["name"] == "closeup" else .14) * ez(u), tx=.02),
               meja_dekat=dict(tz=.06 + .16 * ez(u), ty=-.01))[view]
@@ -244,14 +244,14 @@ def frame(fi):
     lk = clamp(min(t - .2, 2.6 - t) / .3)
     if lk > 0: d.text((W * .95, H * .045), f"SAMPEL {k + 1}/5 · {S['label']}", font=font("body", int(W * .024)), fill=(240, 236, 226, int(200 * lk)), anchor="ra")
     if e > 0:
-        q = clamp((t - 7.9) / .8)
+        q = clamp((t - 13.35) / .8)
         d.text((W / 2, H * .40), "RUANG GENESIS", font=font("title", int(W * .085)), fill=(226, 184, 92, int(255 * e)), anchor="mm")
         d.line((W * (.5 - .2 * e), H * .433, W * (.5 + .2 * e), H * .433), fill=(190, 150, 70, int(230 * e)), width=max(2, W // 400))
-        for n_, s in enumerate(("Jangan biarkan kesuksesan membuatmu", "merasa lebih tinggi dari orang lain.", "Sebab kekayaan bisa membangun status,", "tetapi kerendahan hati menunjukkan", "kualitas manusia.")):
+        for n_, s in enumerate(() if q <= 0 else ("Jangan biarkan kesuksesan membuatmu", "merasa lebih tinggi dari orang lain.", "Sebab kekayaan bisa membangun status,", "tetapi kerendahan hati menunjukkan", "kualitas manusia.")):
             d.text((W / 2, H * (.49 + .033 * n_)), s, font=font("body", int(W * .038)), fill=(242, 238, 228, int(235 * q)), anchor="mm")
-        d.text((W / 2, H * .70), "PSIKOLOGI • STRATEGI • KEKUASAAN • PENGARUH • FINANSIAL", font=font("body", int(W * .024)), fill=(214, 178, 98, int(220 * q)), anchor="mm")
-        d.text((W / 2, H * .73), "Membedah Sisi Tersembunyi Manusia & Dunia", font=font("body", int(W * .028)), fill=(240, 236, 226, int(200 * q)), anchor="mm")
-        if t < 12.9: img = subs(img, S, t)
+        if q > 0: d.text((W / 2, H * .70), "PSIKOLOGI • STRATEGI • KEKUASAAN • PENGARUH • FINANSIAL", font=font("body", int(W * .024)), fill=(214, 178, 98, int(220 * q)), anchor="mm")
+        if q > 0: d.text((W / 2, H * .73), "Membedah Sisi Tersembunyi Manusia & Dunia", font=font("body", int(W * .028)), fill=(240, 236, 226, int(200 * q)), anchor="mm")
+        if t < 13.3: img = subs(img, S, t)
     return img
 def _i(p):
     global W, H
@@ -271,7 +271,7 @@ if __name__ == "__main__":
         S_.save(P / "build/sheet.jpg", quality=93); print("sheet")
     else:
         F0 = int(a.dari * 30); N = int((a.sampai or TOTAL) * 30); ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{F.W}x{F.H}", "-r", "30", "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "16", "-pix_fmt", "yuv420p", a.out], stdin=subprocess.PIPE)
-        with Pool(a.j, _i, (a.prev,), maxtasksperchild=60) as p:
+        with Pool(a.j, _i, (a.prev,), maxtasksperchild=10) as p:
             for k, b in enumerate(p.imap(fb, range(F0, N), 2)):
                 ff.stdin.write(b)
                 if k % 90 == 0: print(k, N, flush=True)

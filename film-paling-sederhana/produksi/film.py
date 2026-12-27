@@ -105,7 +105,7 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)
     hpx = float(hpx); ppu = hpx / BODY; rd = p.root_dx
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
-    im, (hx, hy) = draw_character(p, c["ch"], px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox()
+    im, (hx, hy) = draw_character(p, c["ch"], px_per_unit=ppu, ss=1 if c.get("focus") else 2, quality=Q); bb = im.getchannel("A").getbbox()
     if not bb: return
     hx, hy = hx - bb[0], hy + foot_y(c["ch"]) * ppu - bb[1]
     ar = np.asarray(im.crop(bb), np.float32) / 255; rgb, a = ar[..., :3], ar[..., 3]
