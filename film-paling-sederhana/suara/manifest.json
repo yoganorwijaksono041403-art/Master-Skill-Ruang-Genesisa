@@ -216,9 +216,32 @@
     "end": 51.92,
     "text": "HAHAHA! Tapi jangan sampai lupa makan. Nanti yang berkembang cuma wawasan, perutnya malah kosong."
    }
+  ],
+  "dimas_s3s4": [
+   {
+    "id": "s3_dimas_a",
+    "start": 0.0,
+    "end": 2.48,
+    "text": "Waduh, mulai keluar."
+   },
+   {
+    "id": "s4_dimas_a",
+    "start": 2.72,
+    "end": 5.32,
+    "text": "Kalau hidup sederhana berarti nggak sukses?"
+   },
+   {
+    "id": "s4_dimas_b",
+    "start": 5.52,
+    "end": 11.04,
+    "text": "Kalau semua orang punya cara berpikir begitu, mungkin lebih sedikit orang yang sibuk pamer."
+   }
   ]
  },
  "pending": [
-  "scene 3-7"
+  "andre_s4",
+  "riki_s4",
+  "genesis_s4",
+  "scene 5-7"
  ]
 }
