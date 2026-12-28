@@ -21,11 +21,11 @@ def eo(u): u = clamp(u); return 1 - (1 - u) ** 3
 def lin(img): return cv2.pow(img, 2.2)
 @lru_cache(maxsize=3)
 def plate(n):
-    d = P / 'plates' / n if (P / 'plates' / n / 'cam.json').exists() and (P / 'plates' / n / 'depth.npy').exists() else PLATES / n; im = cv2.imread(str(d / "plate.png"))[:, :, :3][:, :, ::-1].astype(np.float32) / 255
+    d = next(q for q in (P / 'plates' / n, P / 'plates_prev' / n, P / 'plates' / n.replace('e_', ''), PLATES / n) if (q / 'cam.json').exists() and (q / 'depth.npy').exists()); im = cv2.imread(str(d / "plate.png"))[:, :, :3][:, :, ::-1].astype(np.float32) / 255
     z = np.load(d / "depth.npy"); c = json.load(open(d / "cam.json")); iv = 1 / z
-    k = max(3, int(c.get('wref', c['w']) / 1252 * 9) | 1); o_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 5, k * 5)); i0 = iv; iv = cv2.morphologyEx(iv, cv2.MORPH_OPEN, o_)
+    k = max(3, int(c.get('wref', c['w']) / 1252 * 9) | 1); o_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 2, k * 2)); i0 = iv; iv = cv2.morphologyEx(iv, cv2.MORPH_OPEN, o_)
     iv = cv2.dilate(iv, np.ones((k, k), np.uint8)); iv = cv2.GaussianBlur(iv, (3, 3), 0)
-    M = np.array(c["M"]); return im, iv, c, M, np.linalg.inv(M), z
+    M = np.array(c["M"]); iw_ = cv2.GaussianBlur(cv2.blur(iv, (k * 2 + 1, k * 2 + 1)), (0, 0), k * 1.3); return im, iv, c, M, np.linalg.inv(M), z, iw_
 class Cam:
     """kamera virtual: tx kanan, ty atas, tz maju (meter), zoom, roll, shake"""
     def __init__(s, c, tx=0, ty=0, tz=0, zoom=1.0, sx=0, sy=0):
@@ -34,12 +34,12 @@ class Cam:
     def out(s, x, y, z):          # titik ruang-kamera (x kanan, y atas, z depan) -> piksel keluaran
         d = max(.05, z - s.tz); return W / 2 + s.f * (x - s.tx) / d * s.s + s.sx, H / 2 - s.f * (y - s.ty) / d * s.s + s.sy, s.f / d * s.s
 def warp(pl, cam):
-    im, iv, c, *_ = pl; ih, iw = im.shape[:2]
+    im, iv, c = pl[:3]; iv2 = pl[6] if len(pl) > 6 else iv; ih, iw = im.shape[:2]
     def grid(w_, h_):
         X, Y = np.meshgrid((np.arange(w_, dtype=np.float32) + .5) * W / w_ - .5, (np.arange(h_, dtype=np.float32) + .5) * H / h_ - .5)
         return (X - W / 2 - cam.sx) / cam.s, (Y - H / 2 - cam.sy) / cam.s
     def step(qx, qy, px, py, d):       # titik-tetap teredam: stabil untuk lantai dekat saat kamera maju jauh
-        i = cv2.remap(iv, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); k = 1 - np.minimum(i * cam.tz, .85)
+        i = cv2.remap(iv2, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); k = 1 - np.minimum(i * cam.tz, .85)
         return px + d * (qx * k + cam.f * cam.tx * i + cam.cx - px), py + d * (qy * k - cam.f * cam.ty * i + cam.cy - py)
     qx, qy = grid(W // 3, H // 3); k0 = 1 - min(.5, max(0, cam.tz) / 8); px, py = qx * k0 + cam.cx, qy * k0 + cam.cy
     for n_ in range(16): px, py = step(qx, qy, px, py, .5)
@@ -74,6 +74,29 @@ def relight(rgb, a, key, amb, kdir, rim, vol=1.0):
 def legs(ch):
     from render_video import _leg_scale; return _leg_scale(ch)
 def light_of(L): k = np.array(L.get("key", (1, .92, .82)), np.float32); d = np.array(L.get("dir", (-.55, .55, .63)), np.float32); return k * L.get("k", 1), np.array(L.get("amb", (.42, .42, .46)), np.float32), d / np.linalg.norm(d), np.array(L.get("rim", (.5, .5, .55)), np.float32)
+from collections import OrderedDict
+from dataclasses import fields, replace as _rep
+_C1, _C2, _PK = OrderedDict(), OrderedDict(), {}
+def _q(v):
+    if isinstance(v, float): return round(v * 50) / 50
+    if isinstance(v, (tuple, list)): return tuple(_q(x) for x in v)
+    return v
+def _kunci(p): k = tuple(_q(getattr(p, f.name)) for f in fields(p)); _PK.clear() if len(_PK) > 200 else None; _PK[repr(k)] = p; return repr(k)
+def _tokoh(k, ch, ppu):
+    K_ = (k, ch, ppu)
+    if K_ in _C1: _C1.move_to_end(K_); return _C1[K_]
+    im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None
+    if bb: ar = np.asarray(im.crop(bb), np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
+    _C1[K_] = r
+    while len(_C1) > 9: _C1.popitem(False)
+    return r
+def _sinar(k, key, amb, kd, rim, vol, rgb, a):
+    K_ = (k, tuple(np.round(np.concatenate([np.ravel(key), np.ravel(amb), np.ravel(kd), np.ravel(rim)]), 2)), vol)
+    if K_ in _C2: _C2.move_to_end(K_); return _C2[K_]
+    r = relight(rgb, a, key, amb, kd, rim, vol); _C2[K_] = r
+    while len(_C2) > 9: _C2.popitem(False)
+    return r
+TENANG = {"talk", "explain", "diam", "menyilang", "berkacak", "nod", "laugh", "giggle", "skeptis", "listen_to", "talk_to", "think", "menunduk", "exhausted", "look_around", "hand_on_heart", "presentasi", "argue", "wag_finger", "shake_fist", "tertawa", "crying", "menangis"}
 def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
     pos = c["pos"]
@@ -90,6 +113,10 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
             cur = [e for e in ex if t >= e[0]] or [ex[0]]; prm["expression"] = cur[-1][1]
             if len(cur) > 1: prm.update(expression_from=cur[-2][1], expr_t0=cur[-1][0] - (t - tt))
     p = pose_at(act, max(tt, 0), dur, prm)
+    if c.get("tenang") and act in TENANG:    # redam goyangan berulang: 65% menuju pose rata-rata (gestur utama tetap ada)
+        from dataclasses import replace as _r; qs = [q for q in (pose_at(act, max(tt + k, 0), dur, prm) for k in (-.7, -.35, 0, .35, .7)) if q.view == p.view]
+        def rt(f): v = [getattr(q, f) for q in qs]; m = tuple(sum(x) / len(v) for x in zip(*v)) if isinstance(v[0], tuple) else sum(v) / len(v); n = getattr(p, f); return tuple(x + (y - x) * .35 for x, y in zip(m, n)) if isinstance(n, tuple) else m + (n - m) * .35
+        p = _r(p, **{f: rt(f) for f in ("lean", "head_tilt", "shrug_L", "shrug_R", "root_dy", "hand_L", "hand_R")})
     if c.get("acts"):                        # campur pose lama->baru 0,25 dtk agar tidak melompat
         ch_t = [a for a in c["acts"] if t >= a[0]]
         if ch_t and t - ch_t[-1][0] < .28:
@@ -103,13 +130,14 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     z0 = c.get("z", 0); X, Y, Z = world(pl, (pos[0], pos[1], z0)); d = Z - cam.tz
     if d < .25: return
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)
-    hpx = float(hpx); ppu = hpx / BODY; rd = p.root_dx
+    hpx = float(hpx)
+    if hpx > 3.4 * H: return            # tepat di samping kamera: di luar bingkai
+    ppu = hpx / BODY; rd = p.root_dx
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
-    im, (hx, hy) = draw_character(p, c["ch"], px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox()
-    if not bb: return
-    hx, hy = hx - bb[0], hy + foot_y(c["ch"]) * ppu - bb[1]
-    ar = np.asarray(im.crop(bb), np.float32) / 255; rgb, a = ar[..., :3], ar[..., 3]
-    key, amb, kd, rim = light_of({**L, **c.get("L", {})}); dm = c["dim"](t) if callable(c.get("dim")) else c.get("dim", 1); key, amb, rim = key * dm, amb * dm, rim * dm; rgb = relight(rgb, a, key, amb, kd, rim, c.get("vol", .9))
+    ppu = round(ppu * 40) / 40; r_ = _tokoh(_kunci(p), c["ch"], ppu)
+    if r_ is None: return
+    rgb, a, hx, hy = r_
+    key, amb, kd, rim = light_of({**L, **c.get("L", {})}); dm = c["dim"](t) if callable(c.get("dim")) else c.get("dim", 1); key, amb, rim = key * dm, amb * dm, rim * dm; rgb = _sinar((_kunci(p), c['ch'], ppu), key, amb, kd, rim, c.get('vol', .9), rgb, a)
     ox, oy = fx - hx, fy - hy; blur = 0
     if c.get("focus"): blur = c["focus"]
     # bayangan jatuh: siluet digeser & dipipihkan di lantai menjauhi cahaya

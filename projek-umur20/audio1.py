@@ -48,7 +48,7 @@ for sp, pan in (("G", -.35), ("R", .4)):
             q0, q1 = V.J[sp][i]["seg"]; y = x[int(q0 * SR):int(q1 * SR)] * g; ac = y[np.abs(y) > .015]; y = y * float(np.clip((10 ** (-16.5 / 20) / np.sqrt(np.mean(ac ** 2))) ** .7, .7, 1.8)); f = min(480, len(y) // 4); y[:f] *= np.linspace(0, 1, f); y[-f:] *= np.linspace(1, 0, f); put(D, room(y, pan), a, 1)
 env = np.convolve(np.abs(D[:, 0])[::48], np.ones(300) / 300, "same"); env = np.repeat(env, 48); env = np.pad(env, (0, max(0, N - len(env))))[:N]; duck = 1 - .60 * np.clip(env / .05, 0, 1)
 box = lambda a, b, s=.35: np.interp(t, [a - s, a, b - s, b], [0, 1, 1, 0]); sh = lambda n, k=0: ST[n][k]
-mg = np.maximum.reduce([box(*sh("garis")), box(*sh("tuntut")), box(*sh("fondasi")), box(*sh("jadi"))]); mon = np.maximum.reduce([box(sh("m_kantor")[0], sh("m_relasi")[1]), box(*sh("ortu"))]); out_ = box(-1, sh("kasir")[0], .25); kafe = np.clip(1 - mg - mon - out_, 0, 1)
+mg = np.maximum.reduce([box(*sh("garis")), box(*sh("tuntut")), box(*sh("fondasi")), box(*sh("jadi")), box(*sh("ortu"))]); mon = np.maximum.reduce([box(sh("m_kantor")[0], sh("m_relasi")[1])]); out_ = box(-1, sh("kasir")[0], .25); kafe = np.clip(1 - mg - mon - out_, 0, 1)
 n = np.random.default_rng(5); wn = lambda: n.standard_normal(N); st2 = lambda f: np.stack([f(), f()], 1)
 # --- suasana per lokasi
 rain = st2(lambda: lp(wn(), 1500) * .5 + bp(wn(), 2200, 7000) * .05); hujan_luar = st2(lambda: bp(wn(), 900, 6500) * .06 + lp(wn(), 700) * .12)
@@ -69,12 +69,12 @@ def burung(a, b, g, f=3400, k=2.2):
         for m_ in range(r.integers(2, 5)): q = T(.07); z = np.sin(2 * np.pi * (f + r.uniform(-500, 700) + 900 * np.sin(q * 60)) * q) * np.sin(np.pi * q / .07) * g; i0 = int((q0 + m_ * .11) * SR); y[i0:i0 + len(z)] += z[:, None] * [1 - p, p]
         q0 += r.uniform(.4, 1.6) / k * 2
     return y
-angin = st2(lambda: bp(wn(), 250, 1400) * (1 + .5 * np.sin(2 * np.pi * .3 * t))); A += angin * .020 * e_(np.maximum(rl, ot)) + burung(*sh("m_relasi"), .030) + burung(*sh("ortu"), .024, 2900)
+angin = st2(lambda: bp(wn(), 250, 1400) * (1 + .5 * np.sin(2 * np.pi * .3 * t))); A += angin * .020 * e_(rl) + burung(*sh("m_relasi"), .030)
 # --- efek
 X = np.zeros((N, 2)); cl = lambda f, k: verb(norm(modes((f, f * 2.32, f * 4.1), (k, k * 1.4, k * 2), (1, .5, .25), .5), .5), .5, .2)
 def hiss(d=1.5): q = T(d); return norm(hp(nz(d), 2600) * np.minimum(q / .12, 1) * np.exp(-q * 1.5), .3)
 def bell(): return verb(norm(modes((2640, 3960, 5930), (7, 9, 12), (1, .6, .3), .7), .5), .8, .3)
-def clunk(): d = .5; q = T(d); return verb(norm(modes((95, 210, 470), (14, 22, 40), (1, .6, .4), d) + bp(nz(d), 900, 3000) * np.exp(-q * 70) * .5, .6), 1.6, .35)
+def clunk(): d = .5; q = T(d); y = modes((95, 210, 470), (14, 22, 40), (1, .6, .4), d) + bp(nz(d), 700, 2400) * np.exp(-q * 70) * .35; y = y * np.minimum(q / .004, 1); return verb(norm(y, .5), 1.6, .35)
 def geser(): d = .55; q = T(d); return norm(bp(nz(d), 180, 900) * (.6 + .4 * np.sin(q * 190)) * np.sin(np.pi * q / d) ** .7, .4)
 def tuang(d=1.6): q = T(d); return norm(bp(nz(d), 500, 2400) * (.7 + .3 * lp(nz(d), 18) * 6).clip(0, 1.5) * np.minimum(q / .1, 1) * np.minimum((d - q) / .3, 1), .3)
 def beep(): q = T(.13); return np.sin(2 * np.pi * 1850 * q) * np.hanning(len(q)) * .3
@@ -109,7 +109,7 @@ mix = D + (M * (mus * duck)[:, None] + A * 1.5 * (.5 + .5 * duck[:, None]) + X *
 
 # --- cue sheet
 fm = lambda x: f"{int(x // 60):02d}:{x % 60:05.2f}"; B = [q[1] for q in V.SHOTS] + [V.TAIL]
-AM = dict(luar="Hujan di jalan + deru kota", m_kantor="AC dan dengung lampu kantor", m_baca="Kamar hening", m_relasi="Angin dan burung taman", ortu="Angin dan burung halaman", garis="Angin rendah, ruang kosong", tuntut="Angin rendah, ruang kosong", fondasi="Angin rendah, ruang kosong", jadi="Angin rendah, ruang kosong"); NM = dict(luar="Jalan depan kafe", kasir="Kasir", riki_hp="Riki sendirian", pov="POV ponsel", lebar="Kafe, wide", cg2="Close-up Genesis", cr2="Close-up Riki", dua="Two-shot", cu_gen="Medium Genesis", cu_riki="Medium Riki", garis="Garis waktu 20-40", tuntut="Tangga tuntutan", m_kantor="Montase: kantor", m_baca="Montase: belajar", m_relasi="Montase: relasi", ortu="Orang tua pacar Riki", fondasi="Fondasi usia 20", jadi="Rumah usia 40", tutup="Close-up akhir")
+AM = dict(luar="Hujan di jalan + deru kota", m_kantor="AC dan dengung lampu kantor", m_baca="Kamar hening", m_relasi="Angin dan burung taman", ortu="Angin rendah, ruang kosong", garis="Angin rendah, ruang kosong", tuntut="Angin rendah, ruang kosong", fondasi="Angin rendah, ruang kosong", jadi="Angin rendah, ruang kosong"); NM = dict(luar="Jalan depan kafe", kasir="Kasir", riki_hp="Riki sendirian", pov="POV ponsel", lebar="Kafe, wide", cg2="Close-up Genesis", low="Sudut rendah Genesis", ots_r="Lewat bahu Genesis", ots_g="Lewat bahu Riki", cr2="Close-up Riki", dua="Two-shot", cu_gen="Medium Genesis", cu_riki="Medium Riki", garis="Garis waktu 20-40", tuntut="Tangga tuntutan", m_kantor="Montase: kantor", m_baca="Montase: belajar", m_relasi="Montase: relasi", ortu="Orang tua di titik usia 40", fondasi="Fondasi usia 20", jadi="Rumah usia 40", tutup="Close-up akhir")
 o = ["# AUDIO CUE SHEET - UMUR 20-AN, EPISODE 1", "", "TIMESTAMP | VISUAL ACTION | SOUND EFFECT | AMBIENCE | MUSIC | MIXING NOTES", "---|---|---|---|---|---"]
 for k, (nm, a0) in enumerate(V.SHOTS):
     b0 = B[k + 1]; mu = "Jazz: Rhodes, bas, ride" if a0 < A_ - .6 else ("Strings gelap + kontrabas" if a0 < B_ - .1 else ("Piano" if a0 < C_ - .1 else "Piano + strings, emosional")); dlg = any(a0 < y and x < b0 for x, y in V.LN.values()); c = sorted(q for q in CUE if a0 - .3 <= q[0] < b0 - .3) or [(a0, NM[nm], "-", 0)]

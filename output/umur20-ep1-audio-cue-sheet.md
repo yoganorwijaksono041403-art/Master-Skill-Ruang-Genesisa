@@ -20,15 +20,16 @@ TIMESTAMP | VISUAL ACTION | SOUND EFFECT | AMBIENCE | MUSIC | MIXING NOTES
 00:22.27 | [Kafe, wide] Riki menaruh ponsel di meja | Ponsel diletakkan di meja kayu | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:22.57 | [Kafe, wide] Genesis menarik kursi | Kursi bergeser di lantai kayu | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:22.87 | [Kafe, wide] Genesis duduk | Gerak kain jas, kursi menahan beban | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
-00:27.36 | [Close-up Genesis] Close-up Genesis | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
+00:27.36 | [Sudut rendah Genesis] Sudut rendah Genesis | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:32.47 | [Two-shot] Two-shot | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:35.45 | [Close-up Riki] Close-up Riki | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:37.42 | [Close-up Genesis] Aktivitas pengunjung | Cangkir pengunjung, jauh | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:39.07 | [Close-up Riki] Close-up Riki | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
-00:40.92 | [Two-shot] Aktivitas bar | Desis mesin kopi, jauh | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
+00:40.92 | [Lewat bahu Riki] Aktivitas bar | Desis mesin kopi, jauh | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
+00:45.07 | [Two-shot] Two-shot | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:46.38 | [Close-up Riki] Close-up Riki | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:49.67 | [Medium Genesis] Medium Genesis | - | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
-00:53.43 | [Medium Riki] Riki mengangkat tangan menjelaskan | Gesekan lengan baju | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
+00:53.43 | [Lewat bahu Genesis] Riki mengangkat tangan menjelaskan | Gesekan lengan baju | Kafe: percakapan samar, hujan di kaca | Jazz: Rhodes, bas, ride | Musik dan suasana turun 60% saat dialog
 00:55.95 | [Garis waktu 20-40] Masuk ke garis waktu usia | Whoosh transisi | Angin rendah, ruang kosong | Strings gelap + kontrabas | Musik dan suasana turun 60% saat dialog
 00:56.23 | [Garis waktu 20-40] Garis waktu 20 ke 40 terbuka | Dentum sub rendah | Angin rendah, ruang kosong | Strings gelap + kontrabas | Musik dan suasana turun 60% saat dialog
 00:56.48 | [Garis waktu 20-40] Riki kecil berjalan di garis waktu | Langkah bergema, menjauh saat kamera menyusul | Angin rendah, ruang kosong | Strings gelap + kontrabas | Musik dan suasana turun 60% saat dialog
@@ -45,9 +46,9 @@ TIMESTAMP | VISUAL ACTION | SOUND EFFECT | AMBIENCE | MUSIC | MIXING NOTES
 01:11.63 | [Montase: belajar] Riki membuka buku | Halaman buku dibalik | Kamar hening | Piano | Musik dan suasana turun 60% saat dialog
 01:13.17 | [Montase: relasi] Riki berjabat tangan dengan relasi | Gesekan kain, jabat tangan | Angin dan burung taman | Piano | Musik dan suasana turun 60% saat dialog
 01:15.78 | [Medium Riki] Medium Riki | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
-01:20.17 | [Medium Genesis] Medium Genesis | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
-01:23.98 | [Close-up Riki] Close-up Riki | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
-01:25.53 | [Orang tua pacar Riki] Orang tua pacar Riki | - | Angin dan burung halaman | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
+01:19.92 | [Close-up Genesis] Close-up Genesis | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
+01:23.98 | [Lewat bahu Genesis] Lewat bahu Genesis | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
+01:25.53 | [Orang tua di titik usia 40] Orang tua di titik usia 40 | - | Angin rendah, ruang kosong | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
 01:28.88 | [Fondasi usia 20] Riki di depan fondasi, usia 20 | Dentum sub rendah | Angin rendah, ruang kosong | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
 01:31.14 | [Two-shot] Two-shot | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog
 01:33.94 | [Close-up Riki] Close-up Riki | - | Kafe: percakapan samar, hujan di kaca | Piano + strings, emosional | Musik dan suasana turun 60% saat dialog

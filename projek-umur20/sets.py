@@ -29,7 +29,7 @@ def s_kafe(buka=None):
     K.box("bar", (3.1, 2.35, .53), (2.6, .62, 1.06), K.mat_pbr("bar", "dark_wooden_planks", scale=1, tint=(.42, .34, .28)), .015); K.box("bart", (3.05, 2.33, 1.08), (2.8, .76, .05), K.mat_pbr("mar", "marble_01", scale=.8, tint=(.16, .15, .15), rough_mult=.4), .012); K.box("barg", (3.05, 1.945, 1.045), (2.8, .012, .02), GOLDM())
     st = K.mat_basic("ste", (.62, .62, .64), .2, 1); K.box("esp", (3.35, 2.4, 1.32), (.72, .42, .42), st, .03); K.box("espt", (3.35, 2.4, 1.56), (.76, .46, .05), GOLDM(), .01); K.box("espf", (3.35, 2.18, 1.3), (.6, .03, .16), bk, .01)
     for x in (3.18, 3.5): K.cylinder("grp", (x, 2.15, 1.27), .035, .08, st); K.cylinder("hnd", (x, 2.06, 1.24), .013, .16, bk, rot=(R(80), 0, 0))
-    fit("CashRegister_01", (2.25, 2.35, 1.1), rz=180, height=.32); cup(2.75, 2.15, 1.1); cup(2.92, 2.2, 1.1)
+    fit("CashRegister_01", (2.25, 2.42, 1.1), rz=180, height=.30); K.box("edc", (2.14, 2.06, 1.135), (.085, .17, .03), bk, .008, rot=(R(18), 0, 0)); K.box("edcs", (2.14, 2.085, 1.158), (.06, .06, .004), K.mat_emit("edce", (.45, .75, 1), 1.6), rot=(R(18), 0, 0)); cup(2.75, 2.15, 1.1); cup(2.92, 2.2, 1.1)
     for z in (1.62, 2.1):
         K.box("sf", (3.1, 4.18, z), (2.6, .26, .035), K.mat_pbr("sfw", "dark_wooden_planks", scale=1, tint=(.6, .45, .34)))
         for i in range(10): fit(("jug_01", "brass_pot_01", "ceramic_vase_02", "brass_vase_01", "ceramic_pot")[(i * 3 + int(z * 7)) % 5], (1.95 + i * .255, 4.17, z + .02), rz=i * 50, height=.16 + .05 * (i % 3))
@@ -42,7 +42,9 @@ def s_kafe(buka=None):
     for x in (2.45, 3.1, 3.75): pendant(x, 2.2, 2.25, 26)
     fit("potted_plant_04", (-4.05, 3.85, 0), height=1.3); fit("potted_plant_01", (1.0, 4.0, 0), height=.8)
     area((-1.8, -2.6, 2.6), (-.6, 1.6, 1.0), 1.4, 42, (1, .8, .6)); fog(.010, (1, .86, .7), (8.8, 9.4, 3.1), (0, cy, 1.6))
-def teks(t, loc, size, mat, rot=(90, 0, 0), ex=.02, font="Cinzel-Bold.ttf"):
+    for o in bpy.context.scene.objects:
+        if o.type == "LIGHT": o.visible_glossy = False
+def teks(t, loc, size, mat, rot=(90, 0, 0), ex=.02, font="Cinzel-Bold-Bersih.ttf"):
     c = bpy.data.curves.new("t", "FONT"); c.body = t; c.font = bpy.data.fonts.load(str(P.parents[1] / "assets/fonts" / font)); c.size = size; c.extrude = ex; c.bevel_depth = .006; c.align_x = "CENTER"; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); o.location = loc; o.rotation_euler = [R(a) for a in rot]; o.data.materials.append(mat); return o
 def s_luar():
     """tampak depan kafe dari jalan basah, 21.00"""
@@ -128,7 +130,7 @@ def _k(cup):
     return f
 import math
 V = {
- "luar": (s_luar, dict(loc=(2.5, -8.4, 1.45), tgt=(-.45, .1, 1.72), lens=30, dof=8.6, f=5.6, m=1.9), dict(exp=1.0, bloom=.45)),
+ "luar": (s_luar, dict(loc=(2.5, -8.2, 1.45), tgt=(-.45, .1, 1.62), lens=30, dof=8.6, f=5.6, m=1.9), dict(exp=1.0, bloom=.45)),
  "hp": (lambda: _k(False)() or s_hp_(), dict(loc=(-.30, .70, 1.42), tgt=(-.30, 1.36, .93), lens=40, dof=.82, f=2.0, m=1.6), dict(exp=.8, bloom=.25)),
  "lebar": (s_kafe, dict(loc=(1.45, -4.1, 1.5), tgt=(-.25, 2.4, 1.18), lens=30, dof=6.0, f=5.6, m=1.95), dict(exp=.95, bloom=.35)),
  "kasir": (s_kafe, dict(loc=(.9, -1.5, 1.45), tgt=(2.9, 2.4, 1.2), lens=32, dof=4.2, f=2.4, m=1.8), dict(exp=.9, bloom=.35)),
@@ -137,9 +139,13 @@ V = {
  "cu_riki": (s_kafe, dict(loc=(-1.75, -.55, 1.28), tgt=(.05, 1.6, 1.1), lens=34, dof=2.8, f=1.4, m=2.2), dict(exp=.85, bloom=.35)),
  "cu_gen": (s_kafe, dict(loc=(.45, -.6, 1.2), tgt=(-1.18, 1.6, 1.1), lens=34, dof=2.75, f=1.4, m=2.2), dict(exp=.85, bloom=.35)),
 }
+V["lebar"][1]["tgt"] = (-.55, 2.4, 1.14)
 for n_ in ("lebar", "dua", "cu_riki", "cu_gen", "kasir"): V["e_" + n_] = (_k(False), *V[n_][1:])
-V["e_cg2"] = (_k(False), dict(loc=(.25, .10, 1.28), tgt=(-1.12, 1.62, 1.30), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
-V["e_cr2"] = (_k(False), dict(loc=(-1.55, .10, 1.32), tgt=(-.02, 1.62, 1.30), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
+V["e_ots_r"] = (_k(False), dict(loc=(-2.05, .55, 1.46), tgt=(-.22, 1.60, 1.10), lens=34, dof=2.2, f=1.6, m=2.0), dict(exp=.85, bloom=.35))
+V["e_ots_g"] = (_k(False), dict(loc=(.90, .55, 1.46), tgt=(-.98, 1.60, 1.10), lens=34, dof=2.2, f=1.6, m=2.0), dict(exp=.85, bloom=.35))
+V["e_low"] = (_k(False), dict(loc=(-.10, .05, .84), tgt=(-1.12, 1.62, 1.16), lens=36, dof=1.95, f=1.6, m=2.0), dict(exp=.85, bloom=.35))
+V["e_cg2"] = (_k(False), dict(loc=(.25, .10, 1.24), tgt=(-1.08, 1.62, 1.08), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
+V["e_cr2"] = (_k(False), dict(loc=(-1.55, .10, 1.24), tgt=(-.12, 1.62, 1.08), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
 for k_ in range(6): V[f"tun{k_}"] = ((lambda k: lambda: s_tuntutan(k))(k_), dict(loc=(.25, -3.6, .95), tgt=(0, 5.2, 3.05), lens=24, dof=None, m=1.8), dict(exp=1.1, bloom=.35))
 S.V.clear(); S.V.update(V)
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ def plate(n):
     z = np.load(d / "depth.npy"); c = json.load(open(d / "cam.json")); iv = 1 / z
     k = max(3, int(c.get('wref', c['w']) / 1252 * 9) | 1); o_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 2, k * 2)); i0 = iv; iv = cv2.morphologyEx(iv, cv2.MORPH_OPEN, o_)
     iv = cv2.dilate(iv, np.ones((k, k), np.uint8)); iv = cv2.GaussianBlur(iv, (3, 3), 0)
-    M = np.array(c["M"]); return im, iv, c, M, np.linalg.inv(M), z
+    M = np.array(c["M"]); iw_ = cv2.GaussianBlur(cv2.blur(iv, (k * 2 + 1, k * 2 + 1)), (0, 0), k * 1.3); return im, iv, c, M, np.linalg.inv(M), z, iw_
 class Cam:
     """kamera virtual: tx kanan, ty atas, tz maju (meter), zoom, roll, shake"""
     def __init__(s, c, tx=0, ty=0, tz=0, zoom=1.0, sx=0, sy=0):
@@ -34,12 +34,12 @@ class Cam:
     def out(s, x, y, z):          # titik ruang-kamera (x kanan, y atas, z depan) -> piksel keluaran
         d = max(.05, z - s.tz); return W / 2 + s.f * (x - s.tx) / d * s.s + s.sx, H / 2 - s.f * (y - s.ty) / d * s.s + s.sy, s.f / d * s.s
 def warp(pl, cam):
-    im, iv, c, *_ = pl; ih, iw = im.shape[:2]
+    im, iv, c = pl[:3]; iv2 = pl[6] if len(pl) > 6 else iv; ih, iw = im.shape[:2]
     def grid(w_, h_):
         X, Y = np.meshgrid((np.arange(w_, dtype=np.float32) + .5) * W / w_ - .5, (np.arange(h_, dtype=np.float32) + .5) * H / h_ - .5)
         return (X - W / 2 - cam.sx) / cam.s, (Y - H / 2 - cam.sy) / cam.s
     def step(qx, qy, px, py, d):       # titik-tetap teredam: stabil untuk lantai dekat saat kamera maju jauh
-        i = cv2.remap(iv, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); k = 1 - np.minimum(i * cam.tz, .85)
+        i = cv2.remap(iv2, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); k = 1 - np.minimum(i * cam.tz, .85)
         return px + d * (qx * k + cam.f * cam.tx * i + cam.cx - px), py + d * (qy * k - cam.f * cam.ty * i + cam.cy - py)
     qx, qy = grid(W // 3, H // 3); k0 = 1 - min(.5, max(0, cam.tz) / 8); px, py = qx * k0 + cam.cx, qy * k0 + cam.cy
     for n_ in range(16): px, py = step(qx, qy, px, py, .5)
@@ -85,8 +85,11 @@ def _kunci(p): k = tuple(_q(getattr(p, f.name)) for f in fields(p)); _PK.clear()
 def _tokoh(k, ch, ppu):
     K_ = (k, ch, ppu)
     if K_ in _C1: _C1.move_to_end(K_); return _C1[K_]
-    im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None
-    if bb: ar = np.asarray(im.crop(bb), np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
+    kc = min(1.0, 17.0 / ppu); im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu * kc, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None      # close-up: kanvas dibatasi lalu diperbesar halus
+    if bb:
+        ic = im.crop(bb)
+        if kc < 1: ar = np.asarray(ic, np.float32) / 255; pa = ar[..., 3:]; z = lambda q: cv2.resize(q, (round(ic.width / kc), round(ic.height / kc)), interpolation=cv2.INTER_CUBIC); al = np.clip((z(pa) - .5) * 1.25 + .5, 0, 1); rg = np.clip(z(ar[..., :3] * pa) / np.maximum(z(pa), .02)[..., None], 0, 1); r = (rg, al, (hx - bb[0]) / kc, hy / kc + foot_y(ch) * ppu - bb[1] / kc)
+        else: ar = np.asarray(ic, np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
     _C1[K_] = r
     while len(_C1) > 9: _C1.popitem(False)
     return r
@@ -123,9 +126,11 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
         from dataclasses import replace; p = replace(p, fx=())
     if c.get("post"): p = c["post"](p, t)
     z0 = c.get("z", 0); X, Y, Z = world(pl, (pos[0], pos[1], z0)); d = Z - cam.tz
-    if d < 1.2: return              # tepat di samping kamera: di luar bingkai
+    if d < .25: return
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)
-    hpx = float(hpx); ppu = hpx / BODY; rd = p.root_dx
+    hpx = float(hpx)
+    if hpx > 3.4 * H: return            # tepat di samping kamera: di luar bingkai
+    ppu = hpx / BODY; rd = p.root_dx
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
     ppu = round(ppu * 40) / 40; r_ = _tokoh(_kunci(p), c["ch"], ppu)
     if r_ is None: return

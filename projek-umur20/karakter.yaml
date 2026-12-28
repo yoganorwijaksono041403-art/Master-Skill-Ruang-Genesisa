@@ -1,5 +1,0 @@
-  # ---- film "Umur 20-an"
-  fg_genesis: {name: GENESIS, category: utama, role: "Tokoh utama film RUANG GENESIS: tenang, tajam, minim gerak", motion_energy: 0.3, outfit: {body: suit, color: "#101014", sleeve: "#101014", pants: "#101014", shirt: "#f1efea", neck: {type: tee, color: "#c9ced8"}, shoes: "#080809", accessories: [gold_watch], rim: [120, 96, 44]}, signature_props: [coffee]}
-  fg_riki: {name: Riki, category: keluarga, role: sahabat yang gelisah, motion_energy: 0.65, outfit: {body: casual, color: "#5d7288", sleeve: "#5d7288", pants: "#2b2f3a", shoes: "#d9d4c8", neck: {type: none}}, signature_props: [phone]}
-  fg_dimas: {name: Dimas, category: keluarga, role: sahabat yang humoris, motion_energy: 0.7, outfit: {body: hoodie, color: "#7a3b22", sleeve: "#7a3b22", pants: "#22252c", shoes: "#1a1a1e", headwear: {type: cap, color: "#1d1d21"}}, signature_props: [coffee]}
-  fg_barista: {name: Barista, category: profesi, role: barista, motion_energy: 0.4, outfit: {body: vest, color: "#2c2018", shirt_color: "#1c1c20", sleeve: "#1c1c20", pants: "#17171b", neck: {type: bow_tie, color: "#a8812e"}, shoes: "#0c0a0a"}, signature_props: [coffee]}

@@ -388,7 +388,8 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     if ms:                          # lip-sync per bunyi: bibir menutup di m/b/p, bulat di o/u, lebar di i/e
         w_, h_ = ms; rx = 2.75 * w_ * mw; ry = 2.05 * h_
         if ry < 0.26:
-            pen.line([(mx - rx * 0.8, my + 0.2), (mx, my + 0.32), (mx + rx * 0.8, my + 0.2)], MC, 0.5)
+            k_ = 0.75 if m in ("smile", "grin", "grin_sly") else -0.45 if m in ("frown", "wavy", "pout") else 0.1      # bibir tertutup mengikuti emosi
+            pen.line([(mx + rx * 0.8 * q, my + 0.2 + k_ * (1 - q * q)) for q in (-1, -0.6, -0.2, 0.2, 0.6, 1)], MC, 0.5)
         else:
             pen.ellipse((mx, my + ry * 0.25), rx, ry + 0.22, fill=MC)
             if ry > 0.5: pen.ellipse((mx, my + ry * 0.42), rx * 0.70, (ry + 0.1) * 0.62, fill=(26, 8, 10, 255))
@@ -2985,7 +2986,7 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         if view == "side":
             draw_arm(pen, sk, back_arm, pose, o, shade(rim, 0.6))
         else:
-            draw_arm(pen, sk, back_arm, pose, o, rim)
+            if not getattr(pose, "arm_over", False): draw_arm(pen, sk, back_arm, pose, o, rim)
         draw_legs(pen, sk, pose, o, rim)
         draw_body(pen, sk, pose, o, rim)
         draw_pattern(pen, sk, pose, o)
@@ -3004,8 +3005,10 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
             pen.fx.flush(1.0)
         # properti dua tangan / tangan
         hands = {"armL": sk["armL"][2], "armR": sk["armR"][2]}
-        if pose.prop_L:
+        if pose.prop_L and f > 0:
             draw_prop(pen, pose.prop_L, hands["armL"], _fdir(sk, "armL"), f, rim)
+        if getattr(pose, "arm_over", False):
+            draw_arm(pen, sk, back_arm, pose, o, rim)
         draw_arm(pen, sk, front_arm, pose, o, rim)
         if pose.prop_both:
             hl, hr = hands["armL"], hands["armR"]
@@ -3015,6 +3018,8 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
             else:
                 mid = ((hl[0] + hr[0]) / 2, (hl[1] + hr[1]) / 2)
                 draw_prop(pen, pose.prop_both, mid, _fdir(sk, "armR"), f, rim)
+        if pose.prop_L and f <= 0:          # menghadap kiri: tangan depan = armL
+            draw_prop(pen, pose.prop_L, hands["armL"], _fdir(sk, "armL"), f, rim)
         if pose.prop_R:
             draw_prop(pen, pose.prop_R, hands["armR"], _fdir(sk, "armR"), f, rim)
         draw_coat_drape(pen, sk, pose, o, rim, "cap")

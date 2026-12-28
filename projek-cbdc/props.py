@@ -35,7 +35,7 @@ def gembok():
     def upd(i, u): e = min(1, i / 6) ** 2; o.location.z = .52 * (1 - e); 
     shoot("gembok", 9, upd)
 def cbdc():
-    start(1200, 520, cam=(0, -8, -.7), lens=66, s=24); text("CBDC", 1.75, .2, K.mat_gold("g", .22), bev=.03, ft="Cinzel-Bold.ttf"); l = K.light_area("sw", (-4, -3, .6), .7, 420, (1, .95, .85))
+    start(1200, 520, cam=(0, -8, -.7), lens=66, s=24); text("CBDC", 1.75, .2, K.mat_gold("g", .22), bev=.03, ft="Cinzel-Bold-Bersih.ttf"); l = K.light_area("sw", (-4, -3, .6), .7, 420, (1, .95, .85))
     def upd(i, u): l.location.x = -5 + 10 * u; K.look_at(l, (l.location.x * .4, 0, 0))
     shoot("cbdc", 22, upd)
 def _coin(col, face, rough=.2):

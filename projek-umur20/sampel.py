@@ -27,10 +27,12 @@ def mouth_at(who, T):
     i = t * 30; v = float(np.interp(i, np.arange(len(e)), e)) if 0 <= i < len(e) else 0.; return 0. if v < .14 else (v - .14) / .86
 # ---------------------------------------------------------------- akting duduk: kunci pose halus + napas + sakadik mata + kedip
 def smooth(u): return u * u * u * (u * (6 * u - 15) + 10)
+DLY = dict(look=-.10, look_y=-.10, head_tilt=.10, hand_R=.05, hand_L=.08, shrug_L=-.03, shrug_R=-.03)
 def acting(keys, T, seed, d):
+    T0 = T
     ks = sorted({k for _, q in keys for k in q}); out = {}
     for f in ks:
-        L = [(t, q[f]) for t, q in keys if f in q]
+        L = [(t, q[f]) for t, q in keys if f in q]; T = T0 - DLY.get(f, 0)      # mata mendahului, kepala & tangan menyusul badan
         if T <= L[0][0]: v = L[0][1]
         elif T >= L[-1][0]: v = L[-1][1]
         else:
@@ -39,7 +41,7 @@ def acting(keys, T, seed, d):
                     u = smooth(clamp((T - a) / max(.01, b - a))); v = tuple(i + (j - i) * u for i, j in zip(x, y)) if isinstance(x, tuple) else (x + (y - x) * u if not isinstance(x, str) else (x if u < .5 else y)); break
         out[f] = v
     n = lambda f, p: math.sin(T * f + seed * p) * .6 + math.sin(T * f * 1.73 + seed * p * 2.1) * .4
-    br = math.sin(T * 1.75 + seed); s = .20 * br; out["shrug_L"] = out.get("shrug_L", 0) - s; out["shrug_R"] = out.get("shrug_R", 0) - s
+    T = T0; br = math.sin(T * 1.75 + seed); s = .20 * br; out["shrug_L"] = out.get("shrug_L", 0) - s; out["shrug_R"] = out.get("shrug_R", 0) - s
     bl = (T + seed * 1.7) % (4.9 + .35 * (seed % 4)); out["eye_open"] = 1 - .95 * math.exp(-((bl - .12) / .055) ** 2)
     return out
 def seat(who, keys, d, seed, pos, exk, L, **kw):
@@ -50,12 +52,13 @@ def seat(who, keys, d, seed, pos, exk, L, **kw):
         if d < 0:
             for h in ("hand_L", "hand_R"):
                 if h in q: q[h] = (-q[h][0], q[h][1])
-            q["lean"] = -q.get("lean", 0); q["look"] = -q.get("look", 0); q["hand_L"], q["hand_R"] = q.get("hand_L", p.hand_L), q.get("hand_R", p.hand_R)
-        q['bend_L'] = q['bend_R'] = -d
+            q["hand_L"], q["hand_R"] = q.get("hand_R", p.hand_L), q.get("hand_L", p.hand_R); q["shrug_L"], q["shrug_R"] = q.get("shrug_R", 0), q.get("shrug_L", 0)
+            q["lean"] = -q.get("lean", 0); q["look"] = -q.get("look", 0)
+        q['bend_L'] = q['bend_R'] = -d; q['arm_over'] = True
         cur = [e for e in exk if T >= e[0]] or [exk[0]]; k = clamp((T - cur[-1][0]) / .75); frm = cur[-2][1] if len(cur) > 1 and k < 1 else None
         return replace(p, seat=None, fx=(), expression=cur[-1][1], expr_from=frm, expr_k=k if frm else 1.0, mouth_open=mouth_at(kw["m"], T) * (.55 if kw["m"] == "g" else .68) if kw.get("m") else 0, **q)
     return dict(ch=who, pos=pos, act="duduk", t0=-20, prm=dict(direction=d, energy=.0, secondary=False), post=post, L=L, vol=.95, seed=seed)
-TBL = -15.6
+TBL = -19.5; LAP = (5.5, -4.6)          # telapak di atas daun meja / di pangkuan
 G_IDLE = dict(lean=3, head_tilt=1, look=.55, hand_L=(13, TBL), hand_R=(17.5, TBL))
 def genesis(T, L, m=True):
     # satu tegukan di awal, satu condong pelan saat bertanya; selebihnya diam
@@ -89,8 +92,8 @@ def steam(cx, pos, seed, k=1.0):
     lay = cv2.GaussianBlur(lay, (0, 0), max(1.5, m * .010)) * .30 * k; cx.d += lay[..., None] * np.array((1, .93, .84), np.float32) * (1 - cx.d)
 def figuran(T):
     L = dict(WARMK, k=.8); mk = lambda c, x, y, d, s, ex, keys: dict(seat(c, keys, d, s, (x, y), [(0, ex)], L, T=T), focus=2.6)
-    a = lambda b, sip=None: [(0, dict(lean=5, head_tilt=3 + b, look=.4, hand_L=(12, TBL), hand_R=(16, TBL)))] + ([(sip, dict(hand_R=(16, TBL))), (sip + 1.1, dict(hand_R=(11.5, -25))), (sip + 1.8, dict(hand_R=(11.5, -25))), (sip + 3.0, dict(hand_R=(16, TBL)))] if sip is not None else [])
-    def bp_(p, t): y = 1.1 * math.sin(T * 1.5) ** 3; return replace(p, fx=(), prop_R=None, prop_L=None, prop_both=None, lean=2, head_tilt=9, look_y=.6, hand_L=(-5, -15), hand_R=(6 + y, -15.5), expression="g_tenang")
+    a = lambda b, sip=None: [(0, dict(lean=5, head_tilt=3 + b, look=.4, hand_L=LAP, hand_R=(16, TBL)))] + ([(sip, dict(hand_R=(16, TBL))), (sip + 1.1, dict(hand_R=(11.5, -27))), (sip + 1.8, dict(hand_R=(11.5, -27))), (sip + 3.0, dict(hand_R=(16, TBL)))] if sip is not None else [])
+    def bp_(p, t): y = 1.1 * math.sin(T * 1.5) ** 3; return replace(p, fx=(), prop_R=None, prop_L=None, prop_both=None, lean=2, head_tilt=9, look_y=.6, hand_L=(-5, -15), hand_R=(6 + y, -15.5), expression="b_ramah" if "b_ramah" in CH.EXPRESSIONS else "g_tenang")
     bar = dict(ch="fg_barista", pos=(3.0, 2.95), act="diam", prm=dict(energy=0, seed=4), seed=4, L=L, focus=2.2, post=bp_)
     return [mk("ll_karyawati", -3.72, 2.62, 1, 11, "tersenyum", a(0)), mk("ll_teman1", -2.70, 2.62, -1, 13, "tenang", a(2, 1.0)), mk("ll_teman4", .72, 3.12, 1, 17, "renung", a(8)), bar]
 class Cx: pass

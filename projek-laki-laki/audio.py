@@ -1,3 +1,4 @@
+import sys
 """Desain suara: VO + SFX prosedural orisinal (tanpa sampel pihak ketiga) + ambience per adegan. TANPA musik."""
 import numpy as np, soundfile as sf, sys
 from scipy.signal import butter, sosfilt, fftconvolve
@@ -86,10 +87,20 @@ def main():
         if s["tr"] == "whip": cues.append((s["t0"] - .24, "whoosh", .7))
         y = amb(s["amb"], s["t1"] - s["t0"]); i = int((s["t0"] - .3) * SR); a = max(0, i); y = y[a - i:]; n = min(len(y), N - a); A[a:a + n] += y[:n] * .058
     cues.append((edit.VO_END + .35, "boom", .4))
+    lk = 0                                              # langkah kaki untuk tokoh yang benar-benar berjalan di layar
+    for s in edit.SH:
+        jl = [c for c in s["cast"] if c["act"] in ("walk", "run", "march") and c.get("path") and not c.get("silent")]
+        for j, c in enumerate(jl[:3]):
+            dt = .30 if c["act"] == "run" else .54; g = max(.05, .20 - .035 * abs(c["pos"][1] + 1)) * (.8 ** j); o = .13 * j + .1
+            while s["t0"] + o < s["t1"] - .1: cues.append((s["t0"] + o, "langkahbasah" if "hujan" in s["pl"] else "langkah", g)); o += dt; lk += 1
+    print("langkah kaki:", lk)
     for q, k, g in cues:
         y = mk(k) * g * G.get(k, .5); i = int(max(0, q) * SR); n = min(len(y), N - i)
         if n > 0: X[i:i + n] += y[:n]
     fade = np.ones(N); fade[-int(.8 * SR):] = np.linspace(1, 0, int(.8 * SR)) ** 1.5
     m = V + (X * duck[:, None] * .8 + A * (.35 + .65 * duck[:, None])) * fade[:, None]; sf.write("build/mix.wav", (m * .85 / max(.85, np.abs(m).max())).astype(np.float32), SR, subtype="FLOAT")
+    sys.path.insert(0, ".."); import musik_film as MF; T0 = {x["n"]: x["t0"] for x in edit.SH}; mu = MF.buat([(T0[a], b) for a, b in [("s01", "gelap"), ("s02a", "tegang"), ("s03", "gelap"), ("s04", "tegang"), ("s13", "hangat"), ("s14", "gelap"), ("s15", "gelap"), ("s16", "hangat"), ("s17", "sedih"), ("s22", "sedih"), ("s24", "gelap"), ("s25", "sedih"), ("s29", "harap"), ("s30", "harap")]], edit.TAIL - 1.0, "build/musik"); mu = np.pad(mu, ((0, max(0, N - len(mu))), (0, 0)))[:N]
+    dk = 1 - .62 * np.clip(env / .05, 0, 1); mu = mu * (10 ** (-23 / 20) / np.sqrt((mu ** 2).mean())) * dk[:, None] * fade[:, None]; mm = m + mu; sf.write("build/mix_musik.wav", (mm * .85 / max(.85, np.abs(mm).max())).astype(np.float32), SR, subtype="FLOAT")
+    b_ = np.abs(V[:, 0]) > .02; print("dialog - musik saat bicara (dB):", round(20 * np.log10(np.sqrt((V[b_] ** 2).mean()) / np.sqrt((mu[b_] ** 2).mean())), 1))
     print(len(cues), "cue; puncak", round(float(np.abs(m).max()), 2), "| SFX rms rel VO dB", round(20 * np.log10(np.sqrt((X ** 2).mean()) / np.sqrt((V ** 2).mean())), 1), "| amb", round(20 * np.log10(np.sqrt((A ** 2).mean()) / np.sqrt((V ** 2).mean())), 1))
 main()

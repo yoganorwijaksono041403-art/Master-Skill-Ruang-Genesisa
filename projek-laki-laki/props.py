@@ -108,7 +108,7 @@ def hourglass():
         if u < .97: st.append(K.cylinder("str", (0, 0, (hb + .22) / 2), .013, abs(hb + .22), sd, 8))
     shoot("hourglass", 24, upd)
 def manusia():
-    start(1300, 420, cam=(0, -8, -.5), lens=66, s=24); text("MANUSIA", 1.1, .14, K.mat_gold("g", .24), bev=.025, ft="Cinzel-Bold.ttf"); l = K.light_area("sw", (-4, -3, .6), .7, 420, (1, .95, .85)); 
+    start(1300, 420, cam=(0, -8, -.5), lens=66, s=24); text("MANUSIA", 1.1, .14, K.mat_gold("g", .24), bev=.025, ft="Cinzel-Bold-Bersih.ttf"); l = K.light_area("sw", (-4, -3, .6), .7, 420, (1, .95, .85)); 
     def upd(i, u): l.location.x = -5 + 10 * u; K.look_at(l, (l.location.x * .4, 0, 0))
     shoot("manusia", 26, upd)
 def boulder():
@@ -117,7 +117,7 @@ def boulder():
 def compass():
     start(760, 760, cam=(0, -3.4, 5.2), lens=62, s=20); br = K.mat_gold("b", .3); K.cylinder("c", (0, 0, 0), 1.6, .36, br, 128, bevel=.05); K.cylinder("f", (0, 0, .06), 1.42, .3, K.mat_basic("f", (.86, .8, .66), .6), 128); bk = K.mat_basic("k", (.06, .04, .03), .5)
     for i in range(72): a = R(i * 5); L = .16 if i % 6 == 0 else .07; K.box("t", ((1.34 - L / 2) * math.cos(a), (1.34 - L / 2) * math.sin(a), .215), (L, .02, .01), bk, rot=(0, 0, a))
-    for s, x, y in (("U", 0, .98), ("S", 0, -.98), ("T", .98, 0), ("B", -.98, 0)): text(s, .36, .004, bk, (x, y, .215), 0, "Cinzel-Bold.ttf", 0)
+    for s, x, y in (("U", 0, .98), ("S", 0, -.98), ("T", .98, 0), ("B", -.98, 0)): text(s, .36, .004, bk, (x, y, .215), 0, "Cinzel-Bold-Bersih.ttf", 0)
     g = bpy.data.objects.new("g", None); bpy.context.scene.collection.objects.link(g); g.location.z = .3
     for s, m in ((1, K.mat_basic("r", (.65, .03, .04), .3, .4)), (-1, K.mat_basic("s", (.75, .75, .78), .25, 1))):
         import bmesh; bm = bmesh.new(); v = [bm.verts.new(q) for q in ((-.13, 0, 0), (.13, 0, 0), (0, s * 1.0, 0), (0, 0, .06))]; [bm.faces.new(f) for f in ((v[0], v[2], v[3]), (v[1], v[3], v[2]), (v[0], v[3], v[1]))]; me = bpy.data.meshes.new("n"); bm.to_mesh(me); me.materials.append(m); o = bpy.data.objects.new("n", me); bpy.context.scene.collection.objects.link(o); o.parent = g

@@ -8,6 +8,27 @@ WD = json.load(open(P / "build/words.json"))
 w = lambda i: WD[i][1]
 VO_END = 102.03; TAIL = 104.9
 SH = []
+import character as CH, re
+for v_ in CH.EXPRESSIONS.values():                     # tanpa ikon komik (urat marah, keringat, tanda seru); air mata tetap
+    if isinstance(v_, dict) and "extras" in v_: v_["extras"] = [x for x in v_["extras"] if x == "tears"]
+VIS = dict(a=(1.0, .92), i=(1.12, .30), e=(1.06, .52), o=(.70, .78), u=(.48, .46)); TRV = []
+for wd_, a_, b_ in WD:                                 # bentuk bibir per bunyi
+    vs = [(VIS[q], 1.7, 0) if q in VIS else ((.92, 0.), .95, 1) if q in "mbp" else ((.90, .10), .9, 0) if q in "fv" else ((.95, .20), .75, 0) for q in re.sub(r"[^a-z]", "", wd_.lower()).replace("ng", "9").replace("ny", "8")] or [((.95, .2), 1, 0)]; tt_ = sum(q[1] for q in vs); x_ = a_; b_ = max(b_, a_ + .09)
+    for sh_, d_, l_ in vs: y_ = x_ + (b_ - a_) * d_ / tt_; TRV.append((x_, y_, sh_, l_)); x_ = y_
+def _bibir(T):
+    e = mouth(); q = T * FPS; lv = float(np.interp(q, np.arange(len(e)), e)) if 0 <= q < len(e) else 0
+    if lv < .08: return None
+    ws = [(math.exp(-(((x + y) / 2 - T) / max(.034, (y - x) * .55)) ** 2), sh, l, x, y) for x, y, sh, l in TRV if x - .09 < T < y + .09]
+    if not ws: return (.95, .12 * lv)
+    for k, sh, l, x, y in ws:
+        if l and x - .012 <= T <= y + .012: return (.95, 0.)
+    n = sum(k[0] for k in ws); return (sum(k[0] * k[1][0] for k in ws) / n, sum(k[0] * k[1][1] for k in ws) / n * (.36 + .46 * min(1, lv)))
+def bibir(T):
+    L_ = [_bibir(T + k) for k in (-.012, 0, .012)]; K_ = [x for x in L_ if x]; return (sum(x[0] for x in K_) / len(K_), sum((x or (0, 0))[1] for x in L_) / 3) if K_ else None
+def rapi(c, T):
+    c = dict(c, tenang=True); p_ = dict(c.get("prm", {})); p_["energy"] = min(p_.get("energy", .45), .32); c["prm"] = p_
+    if c.get("speak"): o_ = c.get("post"); c["post"] = lambda p, t: replace(o_(p, t) if o_ else p, mouth_open=0., mouth_shape=bibir(T))
+    return c
 def shot(n, plate, i, cast=(), cam=None, L=None, sb=.5, post=None, pre=None, tr="cut", g=None, sfx=(), hide=(), t=None, amb="ruang"):
     SH.append(dict(n=n, pl=plate, t0=0.0 if i == 0 else (t if t is not None else w(i) - .12), cast=list(cast), cam=cam or (lambda u, t: {}), L=L or {}, sb=sb, pre=pre, post=post, tr=tr, g=g or {}, sfx=list(sfx), hide=set(hide), amb=amb))
 def P3(cx, pos): X, Y, Z = world(cx.pl, pos); return (*cx.cam.out(X, Y, Z), Z)
@@ -235,13 +256,13 @@ def mouth():
     return ENV
 class Cx: pass
 def draw(s, T):
-    t = T - s["t0"]; dur = s["t1"] - s["t0"]; u = clamp(t / dur); pl = plate(s["pl"]); kw = s["cam"](ez(u) * .6 + u * .4, t); kw["tx"] = kw.get("tx", 0) + .014 * math.sin(T * .9 + 1); kw["ty"] = kw.get("ty", 0) + .010 * math.sin(T * 1.13)
+    t = T - s["t0"]; dur = s["t1"] - s["t0"]; u = clamp(t / dur); pl = plate(s["pl"]); kw = s["cam"](ez(u) * .6 + u * .4, t); pass
     cam = Cam(pl[2], **kw); d, inv = warp(pl, cam); d = d.copy(); cx = Cx(); cx.d, cx.inv, cx.pl, cx.cam, cx.t, cx.T, cx.u, cx.s = d, inv, pl, cam, t, T, u, s
     if s["pre"]: s["pre"](cx)
     for c in sorted(s["cast"], key=lambda c: -c["pos"][1]):
         if c.get("speak"):
             c = dict(c, prm=dict(c["prm"])); f0 = int(round(s["t0"] * FPS)); c["prm"]["mouth_env"] = mouth()[f0:f0 + int((dur + 2) * FPS)]; c["prm"]["env_fps"] = FPS; c["prm"]["words"] = [dict(word=a, start=b - s["t0"], end=e - s["t0"]) for a, b, e in WD if s["t0"] - .3 <= b < s["t1"]]
-        actor(d, inv, pl, cam, c, t, dur, s["L"], s["sb"])
+        actor(d, inv, pl, cam, rapi(c, T), t, dur, s["L"], s["sb"])
     if s["post"]: s["post"](cx)
     return grade(cx.d, T, fi=int(T * FPS), **s["g"])
 TRD = dict(fade=.36, dip=.44, whip=.26)
@@ -282,7 +303,7 @@ if __name__ == "__main__":
     else:
         import subprocess, time; N = int(TAIL * FPS); r0, r1 = (int(float(x) * FPS) for x in a.range.split(":")) if a.range else (0, N); r1 = min(r1, N)
         ff = subprocess.Popen(["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{F.W}x{F.H}", "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", a.out], stdin=subprocess.PIPE); t0 = time.time()
-        with Pool(a.j, _i, (a.prev,), maxtasksperchild=60) as p:
+        with Pool(a.j, _i, (a.prev,), maxtasksperchild=90) as p:
             for k, b in enumerate(p.imap(fb, range(r0, r1), 2)):
                 ff.stdin.write(b)
                 if k % 60 == 0: print(k, r1 - r0, f"{time.time() - t0:.0f}s", flush=True)
