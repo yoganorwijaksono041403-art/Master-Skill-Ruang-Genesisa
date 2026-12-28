@@ -1,7 +1,7 @@
 """Tahap 3 — 5 sampel visual film 'Ternyata yang Paling Sederhana, Justru yang Paling Banyak Memberi'.
 1 OPENING (kafe 21.00, Genesis datang)  2 PERCAKAPAN Genesis–Riki  3 CLOSE-UP Genesis  4 STRUK (insert + grafis)  5 PENUTUP (mobil + judul)
 python sampel.py [--prev] [--at t1,t2..] [--out file.mp4] [-j 4]"""
-import json, math, sys
+import json, math, sys, re
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
@@ -48,10 +48,39 @@ T0 = np.cumsum([0] + [s["dur"] for s in SEG]); TOTAL = float(T0[-1])
 def where(T):
     k = int(np.searchsorted(T0, T, side="right") - 1); k = min(max(k, 0), len(SEG) - 1); return SEG[k], T - T0[k], k
 
-def mouth(S, who, t):
+V_SHAPE = dict(a=0.0, e=.55, i=.9, o=-.6, u=-.95)
+@lru_cache(maxsize=None)
+def visemes(i):
+    """lip-sync per vokal: suku kata (ejaan Indonesia nyaris fonemis) dibagikan ke bagian bersuara dari envelope;
+    vokal -> bentuk mulut (a terbuka, i/e melebar, o/u membulat); m/b/p -> bibir menutup di awal suku kata."""
+    e = env(i); op = np.where(e < .14, 0., (e - .14) / .86); sh = np.zeros_like(op)
+    txt = "".join(c for c in TXT[i].lower() if c.isalpha() or c == " "); syl, on = [], ""
+    k = 0
+    while k < len(txt):
+        c = txt[k]
+        if c in "aiueo":
+            v = c
+            if k + 1 < len(txt) and txt[k:k + 2] in ("ai", "au", "oi"): v = txt[k:k + 2]; k += 1
+            syl.append((on, v)); on = ""
+        elif c != " ": on += c
+        k += 1
+    vo = np.where(op > 0)[0]
+    if not syl or not len(vo): return op, sh
+    wts = np.array([len(o) * .6 + 1.4 for o, _ in syl]); cut = np.concatenate([[0], np.cumsum(wts) / wts.sum()]) * len(vo)
+    for j, (o, v) in enumerate(syl):
+        fr = vo[int(cut[j]):max(int(cut[j]) + 1, int(cut[j + 1]))]
+        if not len(fr): continue
+        a0, a1 = V_SHAPE[v[0]], V_SHAPE.get(v[-1], V_SHAPE[v[0]]) if len(v) > 1 else V_SHAPE[v[0]]
+        sh[fr] = np.linspace(a0, a1 if len(v) > 1 else a0, len(fr))
+        if o[-1:] in ("m", "b", "p"): n_ = max(1, int(len(fr) * .3)); op[fr[:n_]] *= .12
+        elif o[-1:] in ("w",): sh[fr[:max(1, len(fr) // 3)]] = -.7
+        elif o[-1:] in ("f", "v"): op[fr[:max(1, len(fr) // 3)]] *= .4
+    sh = np.convolve(sh, [.25, .5, .25], "same"); return op, sh
+def mouth(S, who, t, shape=False):
     for i, w, a, b in S["L"]:
         if w == who and a - .02 <= t <= b:
-            e = env(i); j = (t - a) * 30; v = float(np.interp(j, np.arange(len(e)), e)); return 0. if v < .14 else (v - .14) / .86
+            op, sh = visemes(i); j = (t - a) * 30; x = np.arange(len(op))
+            return float(np.interp(j, x, sh)) if shape else float(np.interp(j, x, op))
     return 0.
 def speaking(S, who, t): return any(w == who and a <= t <= b for _, w, a, b in S["L"])
 
@@ -80,23 +109,25 @@ def seat(ch, keys, d, seed, pos, exk, L, S, t, who, k=.6):
             q["lean"] = -q.get("lean", 0); q["look"] = -q.get("look", 0); q["hand_L"], q["hand_R"] = q.get("hand_L", p.hand_L), q.get("hand_R", p.hand_R)
         q['bend_L'] = q['bend_R'] = -d
         cur = [e for e in exk if t >= e[0]] or [exk[0]]; kk = clamp((t - cur[-1][0]) / .75); frm = cur[-2][1] if len(cur) > 1 and kk < 1 else None
-        return replace(p, seat=None, fx=(), expression=cur[-1][1], expr_from=frm, expr_k=kk if frm else 1.0, mouth_open=mouth(S, who, t) * k if who else 0, **q)
+        return replace(p, seat=None, fx=(), expression=cur[-1][1], expr_from=frm, expr_k=kk if frm else 1.0, mouth_open=mouth(S, who, t) * k if who else 0, mouth_shape=mouth(S, who, t, True) if who else 0, **q)
     return dict(ch=ch, pos=pos, act="duduk", t0=-20, prm=dict(direction=d, energy=.0, secondary=False), post=post, L=L, vol=.95, seed=seed)
 TBL = -15.6
 G0 = dict(lean=3, head_tilt=1, look=.55, hand_L=(13, TBL), hand_R=(17.5, TBL))
 R0 = dict(lean=7, head_tilt=6, look=.4, look_y=.3, hand_L=(11, TBL), hand_R=(16, TBL))
 WARMK = dict(key=(1.12, .84, .58), amb=(.34, .30, .29), rim=(1.0, .68, .36), dir=(.1, .82, .5))
-GPOS, RPOS = (-1.10, 1.52), (-.10, 1.52)
+GPOS, RPOS, DPOS = (-1.10, 1.52), (-.10, 1.52), (-.86, 2.28)
 
 def cast_opening(S, t, L):
     (_, _, ga, gb), (_, _, ra, rb) = S["L"]
     # Dimas & Riki sudah duduk; Genesis masuk dari kiri depan, berhenti di samping meja
     # Dimas & Riki sudah duduk; Genesis masuk dari kanan depan dan berhenti di sisi meja dekat Riki
-    D_ = dict(G0, look=.5); dim = seat("fg_dimas", [(0, D_), (ga + .3, D_), (ga + 1.2, dict(D_, look=.8, head_tilt=-2, lean=1))], 1, 5, GPOS, [(0, "tenang"), (ga + .8, "tersenyum")], L, S, t, None)
+    D_ = dict(G0, look=.5); dim = seat("fg_dimas", [(0, D_), (ga + .3, D_), (ga + 1.2, dict(D_, look=.8, head_tilt=-2, lean=1))], 1, 5, DPOS, [(0, "tenang"), (ga + .8, "tersenyum")], L, S, t, None)
     rik = seat("fg_riki", [(0, R0), (ga + .2, R0), (ga + .9, dict(R0, lean=-2, head_tilt=-4, look=-.7, look_y=0)), (ra + .3, dict(R0, lean=-3, head_tilt=-6, look=-.75, look_y=0, hand_R=(20, -20))), (rb, dict(R0, lean=-2, head_tilt=-3, look=-.7, look_y=0))], -1, 7, RPOS, [(0, "lelah"), (ga + .7, "r_kaget"), (ra, "tertawa"), (ra + 1.6, "tersenyum")], L, S, t, "r", .68)
     walk_end = ga + 2.6
     def gpost(p, _):
-        return replace(p, fx=(), expression="g_senyum" if t < ra else "g_tawa", mouth_open=mouth(S, "g", t) * .55)
+        q = {}
+        if t > walk_end: u = ez((t - walk_end) / .8); q = dict(lean=p.lean + 1.5 * u + .4 * math.sin(t * .9), head_tilt=p.head_tilt - 3 * u)
+        return replace(p, fx=(), expression="g_senyum" if t < ra else "g_tawa", mouth_open=mouth(S, "g", t) * .55, mouth_shape=mouth(S, "g", t, True), **q)
     gen = dict(ch="fg_genesis", pos=(1.9, .2), act="walk", t0=0, ex="g_senyum", seed=3, prm=dict(direction=-1, energy=.35),
                path=[(0, 2.1, .05), (ga - .4, 2.1, .05), (walk_end, .72, 1.2), (99, .72, 1.2)], acts=[(walk_end, "diam")], post=gpost, L=L, vol=.95)
     if t < ga - .4: gen = None
@@ -105,7 +136,8 @@ def cast_opening(S, t, L):
 def cast_seated(S, t, L, gk=None, gex=None, rk=None, rex=None):
     g = seat("fg_genesis", gk or [(0, G0)], 1, 3, GPOS, gex or [(0, "g_tenang")], L, S, t, "g", .55)
     r = seat("fg_riki", rk or [(0, R0)], -1, 7, RPOS, rex or [(0, "r_simak")], L, S, t, "r", .68)
-    return [g, r]
+    dm = seat("fg_dimas", [(0, dict(G0, lean=2, look=.45, head_tilt=2))], 1, 5, DPOS, [(0, "tenang")], L, S, t, None)
+    return [g, r, dm]
 def figuran(t):
     L = dict(WARMK, k=.8); TBX = TBL
     a = lambda b, sip=None: [(0, dict(lean=5, head_tilt=3 + b, look=.4, hand_L=(12, TBX), hand_R=(16, TBX)))] + ([(sip, dict(hand_R=(16, TBX))), (sip + 1.1, dict(hand_R=(11.5, -25))), (sip + 1.8, dict(hand_R=(11.5, -25))), (sip + 3.0, dict(hand_R=(16, TBX)))] if sip is not None else [])
@@ -177,7 +209,7 @@ def closing(S, t):
     if t < 7.6:
         n = len(list((P / "build/mobil30").glob("*.png"))); a = car_frame(int(min(t, 7.2) / 7.2 * (n - 1))).copy(); dust(a, t, 20, 9, (1, .75, .6), .35)
         a = grade(a, t, fi=int(t * 30), con=1.08, sat=1.04, warm=.01)
-    else: a = np.zeros((H, W, 3), np.float32)
+    else: a = np.zeros((H, W, 3), np.float32); dust(a, t, 46, 11, (1, .78, .42), .55, up=.002)
     e = ez((t - 6.9) / 1.0)
     if e > 0: a = cv2.GaussianBlur(a, (0, 0), 1 + 14 * e * W / 1080) * (1 - .9 * e)
     return a, e
@@ -202,6 +234,10 @@ def draw(S, view, t, ts):
         (_, _, a, b), (_, _, c, dd) = S["L"]
         gk = [(0, G0), (a + .4, dict(G0, lean=4.5, head_tilt=-1.5, look=.6)), (c, dict(G0, lean=5, head_tilt=-2, look=.6)), (dd, dict(G0, lean=5.5, head_tilt=-1, look=.6))]
         cast = cast_seated(S, t, L, gk, [(0, "g_tenang"), (a + .3, "g_fokus"), (dd - .1, "g_tenang")], [(0, dict(R0, lean=4, look_y=0))], [(0, "r_simak")])
+    elif S["name"] == "struk":
+        (_, _, pa, pb), _, (_, _, qa, qb) = S["L"]
+        def ppost(p, _): return replace(p, fx=(), expression="tenang", mouth_open=mouth(S, "p", t) * .6, mouth_shape=mouth(S, "p", t, True), lean=p.lean + 4 * (1 - ez(clamp((t - .2) / 1.0))), head_tilt=p.head_tilt + 6)
+        cast = [dict(ch="fg_pelayan", pos=(-.52, 2.78), act="diam", prm=dict(direction=-1, energy=0, seed=6), seed=6, L=dict(WARMK, k=.85), focus=2.6, post=ppost)]
     else: cast = []
     if view in ("lebar", "dua", "cu_riki", "cu_gen"): cast += figuran(t)
     if view == "cu_riki":
@@ -216,22 +252,47 @@ def draw(S, view, t, ts):
     if view == "lebar": steam(cx, (3.35, 2.2, 1.5), 3, 1.6)
     dust(d, t, 34, 6, (1, .86, .62), .55); return grade(d, t, fi=int(t * 30), con=1.10, sat=1.06, warm=.015, ev=1.28), 0
 
-def chunks(text, a, b, maxw=6):
-    ws = text.split(); out = []; cur = []
+def _wrap(ph, n=27):
+    """bungkus ke baris <= n karakter; dua baris dibuat seimbang (tidak ada satu kata menggantung)"""
+    if len(ph) <= n: return [ph]
+    L, cur = [], ""
+    for w in ph.split():
+        if cur and len(cur) + 1 + len(w) > n: L.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    L += [cur] if cur else []
+    if len(L) == 2:
+        ws = ph.split(); best = min(range(1, len(ws)), key=lambda k: abs(len(" ".join(ws[:k])) - len(" ".join(ws[k:]))))
+        a_, b_ = " ".join(ws[:best]), " ".join(ws[best:])
+        if max(len(a_), len(b_)) <= n + 3: return [a_, b_]
+    return L
+def _split_long(ph):
+    """frasa > 2 baris dibagi rata per kata, agar tidak tersisa satu kata menggantung"""
+    ws = ph.split(); k = -(-len(_wrap(ph)) // 2); tot = len(ph); out, cur = [], []
     for w in ws:
-        if cur and len(" ".join(cur + [w])) > 30: out.append(" ".join(cur)); cur = []
         cur.append(w)
-        if w[-1] in ".?!" and len(" ".join(cur)) >= 12: out.append(" ".join(cur)); cur = []
-    if cur: out.append(" ".join(cur))
+        if len(out) < k - 1 and len(" ".join(cur)) >= tot / k - 2: out.append(" ".join(cur)); cur = []
+    return out + ([" ".join(cur)] if cur else [])
+def chunks(text, a, b):
+    """potong per frasa (tanda baca), maks 2 baris x 27 karakter per tampilan"""
+    ph = []
+    for x in re.findall(r"[^.,?!]+[.,?!]*", text):
+        x = x.strip()
+        if x: ph += _split_long(x) if len(_wrap(x)) > 2 else [x]
+    out, cur = [], ""
+    for p_ in ph:
+        cand = (cur + " " + p_).strip()
+        if cur and (len(_wrap(cand)) > 2 or cur.endswith((".", "?", "!"))): out.append(cur); cur = p_
+        else: cur = cand
+    if cur: out.append(cur)
     n = sum(len(c) for c in out); t = a; res = []
-    for c in out: d_ = (b - a) * len(c) / n; res.append((c, t, t + d_)); t += d_
+    for c in out: d_ = (b - a) * len(c) / n; res.append(("\n".join(_wrap(c)), t, t + d_)); t += d_
     return res
 def subs(img, S, t):
     for i, w, a, b in S["L"]:
         for c, x0, x1 in chunks(TXT[i], a, b):
             if x0 - .05 <= t < x1 + .05:
                 d = ImageDraw.Draw(img, "RGBA"); f = font("subtitle", int(W * .056)); k = eo((t - x0 + .05) / .12)
-                d.text((W / 2, H * .80), c, font=f, fill=(246, 242, 234, int(255 * k)), anchor="mm", stroke_width=max(2, W // 330), stroke_fill=(0, 0, 0, int(215 * k))); return img
+                d.multiline_text((W / 2, H * .80), c, font=f, fill=(246, 242, 234, int(255 * k)), anchor="mm", align="center", spacing=int(W * .012), stroke_width=max(2, W // 330), stroke_fill=(0, 0, 0, int(215 * k))); return img
     return img
 def frame(fi):
     T = fi / 30; S, t, k = where(T); sh = S["shots"]; j = max(i for i in range(len(sh)) if sh[i][1] <= t)
@@ -251,6 +312,9 @@ def frame(fi):
             d.text((W / 2, H * (.49 + .033 * n_)), s, font=font("body", int(W * .038)), fill=(242, 238, 228, int(235 * q)), anchor="mm")
         if q > 0: d.text((W / 2, H * .70), "PSIKOLOGI • STRATEGI • KEKUASAAN • PENGARUH • FINANSIAL", font=font("body", int(W * .024)), fill=(214, 178, 98, int(220 * q)), anchor="mm")
         if q > 0: d.text((W / 2, H * .73), "Membedah Sisi Tersembunyi Manusia & Dunia", font=font("body", int(W * .028)), fill=(240, 236, 226, int(200 * q)), anchor="mm")
+        z = 1 + .045 * ez(clamp((t - 6.9) / 10.7))            # dorong pelan: kartu judul tidak beku
+        if z > 1.001:
+            w2, h2 = int(W * z), int(H * z); im2 = img.resize((w2, h2), Image.BICUBIC); img = im2.crop(((w2 - W) // 2, (h2 - H) // 2, (w2 - W) // 2 + W, (h2 - H) // 2 + H))
         if t < 13.3: img = subs(img, S, t)
     return img
 def _i(p):

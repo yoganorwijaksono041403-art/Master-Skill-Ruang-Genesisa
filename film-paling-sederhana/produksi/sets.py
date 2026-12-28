@@ -35,7 +35,7 @@ def s_kafe(buka=None):
         K.light_area("sfl", (3.1, 4.02, z + .4), .06, 9, (1, .7, .4), size_y=None)
     K.box("tvb", (1.95, 4.24, 2.72), (.98, .06, .58), bk, .012); K.plane("tv", (1.95, 4.2, 2.72), (.92, .52), K.mat_image_emit("tvm", IM / "tv.png", 1.4), rot=(R(90), 0, 0)); K.plane("menu", (4.42, .6, 1.8), (.9, 1.2), K.mat_image_emit("mn", IM / "menu.png", .35), rot=(R(90), 0, R(-90)))
     # meja utama & lainnya
-    meja(-.6, 1.6); kursi(-1.32, 1.72, 90); kursi(.12, 1.72, -90); cup(-.82, 1.46); cup(-.33, 1.72); pendant(-.6, 1.65, 2.12, 62)
+    meja(-.6, 1.6); kursi(-1.32, 1.72, 90); kursi(.12, 1.72, -90); kursi(-.86, 2.34, 12); kursi(-.30, 2.34, -12); cup(-.82, 1.46); cup(-.33, 1.72); cup(-.72, 1.88); cup(-.44, 1.9); pendant(-.6, 1.65, 2.12, 62)
     meja(-3.2, 2.7, .36); kursi(-3.85, 2.8, 90); kursi(-2.55, 2.8, -90); cup(-3.1, 2.6); pendant(-3.2, 2.7, 2.1, 34)
     meja(1.15, 3.2, .34); kursi(.6, 3.25, 90); cup(1.1, 3.1); pendant(1.15, 3.2, 2.12, 26); meja(2.6, -.6, .4); kursi(3.3, -.5, -90); pendant(2.6, -.6, 2.1, 34)
     for x in (2.45, 3.1, 3.75): pendant(x, 2.2, 2.25, 26)

@@ -25,20 +25,27 @@ def sedan(coll=None):
     plate = K.mat_basic("plate", (.03, .03, .035), .6)
     parts = []
     # badan bawah (panjang 4.9 m, lebar 1.86 m)
-    parts.append(K.box("body", (0, 0, .58), (1.86, 4.95, .56), paint, bevel=.17))
+    parts.append(K.box("body", (0, 0, .56), (1.86, 4.95, .5), paint, bevel=.2))
+    # kap mesin & bagasi meruncing ke ujung (siluet sedan, bukan kotak)
+    for nm, y0, sgn in (("hood", 1.55, 1), ("trunk", -1.75, -1)):
+        bpy.ops.mesh.primitive_cube_add(size=1, location=(0, y0, .86)); o = bpy.context.object; o.name = nm; o.scale = (1.78, 1.5 if sgn > 0 else 1.0, .1); bpy.ops.object.transform_apply(scale=True)
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        for v in bm.verts:
+            if v.co.y * sgn > 0 and v.co.z > 0: v.co.z -= .07
+        bm.to_mesh(o.data); bm.free(); o.data.materials.append(paint); m_ = o.modifiers.new("bv", "BEVEL"); m_.width = .05; m_.segments = 3; parts.append(o)
     # kap & bagasi sedikit lebih rendah tidak perlu; kabin: kotak yang atasnya dipersempit (greenhouse)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -.2, 1.07)); cab = bpy.context.object; cab.name = "cabin"
-    cab.scale = (1.66, 2.9, .42); bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -.25, 1.08)); cab = bpy.context.object; cab.name = "cabin"
+    cab.scale = (1.62, 2.75, .40); bpy.ops.object.transform_apply(scale=True)
     bm = bmesh.new(); bm.from_mesh(cab.data)
     for v in bm.verts:
         if v.co.z > 0:
-            v.co.x *= .84; v.co.y = v.co.y * .55 + (-.18 if v.co.y > 0 else .16)
+            v.co.x *= .86; v.co.y = v.co.y * .5 + (-.25 if v.co.y > 0 else .22)
     bm.to_mesh(cab.data); bm.free(); cab.data.materials.append(glass)
     m = cab.modifiers.new("bv", "BEVEL"); m.width = .07; m.segments = 4; parts.append(cab)
     bpy.ops.object.shade_smooth()
     # atap cat (menutup bagian atas kabin)
-    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -.22, 1.285)); roof = bpy.context.object; roof.name = "roof"
-    roof.scale = (1.36, 1.5, .03); bpy.ops.object.transform_apply(scale=True); roof.data.materials.append(paint)
+    bpy.ops.mesh.primitive_cube_add(size=1, location=(0, -.27, 1.29)); roof = bpy.context.object; roof.name = "roof"
+    roof.scale = (1.34, 1.3, .03); bpy.ops.object.transform_apply(scale=True); roof.data.materials.append(paint)
     m = roof.modifiers.new("bv", "BEVEL"); m.width = .05; m.segments = 3; parts.append(roof)
     # garis krom jendela
     parts.append(K.box("chrome", (0, -.2, .87), (1.7, 3.1, .025), trim))

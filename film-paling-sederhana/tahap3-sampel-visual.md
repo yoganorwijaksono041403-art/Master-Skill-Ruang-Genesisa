@@ -1,7 +1,7 @@
 # Tahap 3 — Lima sampel visual untuk persetujuan
 
 Film: **Ternyata yang Paling Sederhana, Justru yang Paling Banyak Memberi**
-Berkas video: `sampel-visual.mp4` (1080×1920, 30 fps, ±68 detik, audio stereo 48 kHz).
+Berkas video: `sampel-visual.mp4` (**v2 setelah audit total**, 1080×1920, 30 fps, ±68 detik, audio stereo 48 kHz, -14 LUFS). Rincian perbaikan: `audit-produksi.md`.
 Sesuai master prompt, produksi massal baru dimulai setelah sampel ini disetujui.
 
 ## Isi sampel
@@ -11,7 +11,7 @@ Sesuai master prompt, produksi massal baru dimulai setelah sampel ini disetujui.
 | 1 | Opening, kafe 21.00 | Scene 1: "WOOY! Apa kabar, manusia-manusia sibuk?" → Riki "HAHAHA! Akhirnya muncul juga…" | Establishing wide, dolly maju dan bergeser pelan | Riki dan Dimas sudah duduk. Genesis masuk dari kanan, berhenti di sisi meja. Lampu mobil lewat di balik kaca. Ada pengunjung lain dan barista. |
 | 2 | Percakapan Genesis–Riki | Scene 5: "Bro, gua duluan ya…" → "Lah, cepat banget?" → "HAHAHA! Kalau gua lanjut…" | Two-shot → close-up reaksi Riki → close-up Genesis tertawa | Genesis santai dan hangat. Riki kaget lalu ikut tertawa. |
 | 3 | Close-up Genesis | Scene 4: "Jangan sampai kita lebih sibuk membangun penampilan daripada membangun kehidupan." + "Karena terlihat kaya…" | Close-up, push-in lambat | Riki di latar belakang dibuat blur. Ambience kafe diredam agar fokus ke kalimat Genesis. |
-| 4 | Insert struk & grafis | Scene 6: Pelayan "Maaf, Mas. Tagihan… sudah dibayarkan." → Riki "Hah? Sama siapa?" → "Teman Mas yang tadi pergi…" | Insert dari atas meja, push-in pelan | Struk sebagai properti di permukaan meja 3D (mengikuti perspektif). Stempel **LUNAS** menekan tepat saat kalimat pelayan selesai. |
+| 4 | Insert struk & grafis | Scene 6: Pelayan "Maaf, Mas. Tagihan… sudah dibayarkan." → Riki "Hah? Sama siapa?" → "Teman Mas yang tadi pergi…" | Insert dari atas meja, push-in pelan | Struk sebagai properti di permukaan meja 3D (mengikuti perspektif). Pelayan terlihat berdiri di balik meja. Stempel **LUNAS** menekan tepat saat kalimat pelayan selesai. |
 | 5 | Penutup | Scene 7 narator: "Dia memilih bertumbuh…" + kartu PENUTUP | Kamera rendah di belakang mobil, ikut lalu berhenti | Sedan hitam tanpa logo melaju menjauh di jalan kota basah. Lampu belakang memantul di aspal. Lalu judul RUANG GENESIS dan kutipan penutup dari naskah. |
 
 Semua dialog memakai rekaman final (`suara/baris/`). Teksnya tidak diubah.
@@ -44,11 +44,11 @@ Genesis = Bambang · Riki = Kholes · Dimas = Fry · Andre = Budi · Pelayan = P
 
 ## Keterbatasan (jujur)
 
-- **Lip-sync** mengikuti amplitudo suara, belum per fonem.
-- **Lingkungan** dirender sebagai plate 3D (Cycles) dengan peta kedalaman. Kamera bergerak 2.5D dengan paralaks, bukan kamera 3D penuh. Saat push-in kuat, tepi meja terdekat bisa tampak bergerigi, jadi gerak kamera dibuat halus.
-- **Mobil** dimodelkan sendiri secara sederhana tanpa merek atau logo. Siluetnya dari belakang masih agak kotak; bisa diperhalus di produksi penuh.
-- **Kursi kafe**: meja utama di set ini masih untuk 2 orang. Produksi penuh perlu menambah 2 kursi agar keempat sahabat duduk bersama. Karena itu di sampel 2–3 hanya Genesis dan Riki yang terlihat.
-- **Musik** bukan rekaman orkestra sungguhan. Konektor ElevenLabs ini tidak bisa membuat musik, jadi musik disintesis dari MIDI orisinal.
+- **Lip-sync** kini per vokal (a/i/e/o/u) dengan bibir menutup pada m/b/p, diturunkan dari ejaan. Belum analisis fonem akustik penuh.
+- **Lingkungan** dirender sebagai plate 3D (Cycles) dengan peta kedalaman. Kamera bergerak 2.5D dengan paralaks. Tepi meja terjauh sedikit bergerigi saat push-in.
+- **Mobil** dimodelkan sendiri, sederhana, tanpa merek atau logo.
+- **Musik** disintesis dari MIDI orisinal (FluidSynth), bukan rekaman orkestra sungguhan.
+- Meja utama kini punya 4 kursi. Dimas terlihat di kursi seberang, dan satu kursi kosong disiapkan untuk Andre.
 
 ## Yang perlu Anda putuskan
 

@@ -1,4 +1,4 @@
-## Audio cue sheet (sampel)
+## Audio cue sheet (sampel v2)
 
 | TIMESTAMP | VISUAL ACTION | SOUND EFFECT | AMBIENCE | MUSIC | MIXING NOTES |
 |---|---|---|---|---|---|

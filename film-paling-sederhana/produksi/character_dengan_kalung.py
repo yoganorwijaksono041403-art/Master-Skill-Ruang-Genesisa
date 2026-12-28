@@ -386,8 +386,9 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     mo = pose.mouth_open
     if mo > 0.04:                   # mulut bicara (lip-sync): bentuk mengikuti suasana ekspresi
         happy = m in ("smile", "grin", "grin_sly")
-        rx = (2.4 + (0.8 if happy else 0) - 0.5 * mo) * mw
-        ry = 0.35 + 2.0 * mo
+        sh_ = max(-1.0, min(1.0, getattr(pose, "mouth_shape", 0.0)))   # viseme: o/u membulat, i/e melebar
+        rx = (2.4 + (0.8 if happy else 0) - 0.5 * mo) * mw * (1 + 0.28 * sh_ if sh_ > 0 else 1 + 0.45 * sh_)
+        ry = (0.35 + 2.0 * mo) * (1 - 0.32 * sh_ if sh_ > 0 else 1 - 0.12 * sh_)
         oy = -0.6 if happy else 0.0
         if happy:
             pen.chord((mx - rx, my - 1.2 - ry * 0.3 + oy), (mx + rx, my + ry + oy), 0, 180, fill=MC)
