@@ -1,4 +1,4 @@
-# Sahabat GENESIS — desain 2026-12-29. GENESIS sendiri TIDAK ada di sini: desainnya tetap `fg_genesis` di characters.yaml.
+# Sahabat GENESIS. Identitas (rambut, busana, warna) mengikuti desain v4 yang disetujui pengguna 29-12-2026. GENESIS tidak ada di sini: desainnya tetap fg_genesis.
 characters:
   sb_raka:
     name: Raka
@@ -7,14 +7,30 @@ characters:
     motion_energy: 0.65
     outfit:
       body: casual
-      color: "#2f2e30"
-      sleeve: "#2f2e30"
-      material: denim
-      pants: "#201f20"
-      shoes: "#e9e6de"
-      rim: [120, 84, 44]
-      gaya: {atasan: denim, dalaman: "#efece4", jahitan: "#b98a52", rambut: messy, mata: {w: 1.06, h: 1.14, slant: -0.35}, sepatu: sneaker, gelang: "#e8782a"}
-    signature_props: [phone]
+      color: '#c4591a'
+      sleeve: '#c4591a'
+      material: knit
+      pants: '#232327'
+      shoes: '#e9e6de'
+      rim:
+      - 120
+      - 84
+      - 44
+      gaya:
+        atasan: hoodie
+        dalaman: '#efece4'
+        aksen: '#f1e6d4'
+        rambut: messy
+        mata:
+          w: 1.06
+          h: 1.14
+          slant: -0.35
+        sepatu: sneaker
+      build:
+        SHOULDER_W: 0.93
+        ARM_W: 0.94
+    signature_props:
+    - phone
   sb_risky:
     name: Risky
     category: keluarga
@@ -22,16 +38,31 @@ characters:
     motion_energy: 0.6
     outfit:
       body: casual
-      color: "#1c1a19"
-      sleeve: "#1c1a19"
+      color: '#1c1a19'
+      sleeve: '#1c1a19'
       material: satin
-      pants: "#4a4a50"
+      pants: '#2f3036'
       pants_material: wool
-      shoes: "#16130f"
-      rim: [120, 92, 48]
-      build: {SHOULDER_W: 1.06, ARM_W: 1.06}
-      gaya: {atasan: kemeja, rambut: slick_back, mata: {w: 1.10, h: 0.84, slant: 0.55}, kalung: "#d4b266", jam: "#c9ccd4", sepatu: boots, sol: "#2a221a"}
-    signature_props: [car_key]
+      shoes: '#16130f'
+      rim:
+      - 120
+      - 92
+      - 48
+      build:
+        SHOULDER_W: 1.04
+        ARM_W: 1.04
+      gaya:
+        atasan: kemeja
+        rambut: slick_back
+        mata:
+          w: 1.1
+          h: 0.84
+          slant: 0.55
+        jam: '#dcb45a'
+        sepatu: boots
+        sol: '#2a221a'
+    signature_props:
+    - car_key
   sb_dimas:
     name: Dimas
     category: keluarga
@@ -39,16 +70,29 @@ characters:
     motion_energy: 0.4
     outfit:
       body: casual
-      color: "#2a2928"
-      sleeve: "#2a2928"
-      material: knit
-      pants: "#8d7f68"
+      color: '#1f8a80'
+      sleeve: '#1f8a80'
+      material: cotton
+      pants: '#26282e'
       pants_material: twill
-      shoes: "#262524"
-      rim: [104, 92, 60]
-      build: {SHOULDER_W: 0.94, ARM_W: 0.94, THIGH: 1.03, SHIN: 1.03}
-      gaya: {atasan: hoodie, dalaman: "#efece4", aksen: "#2fb3a6", rambut: comma, kacamata: {model: kotak, warna: "#c8ccd4"}, mata: {w: 0.94, h: 1.02, slant: -0.7}, jam: "#2c2c32", sepatu: sneaker}
-    signature_props: [coffee]
+      shoes: '#e9e6de'
+      rim:
+      - 104
+      - 92
+      - 60
+      gaya:
+        atasan: kaos
+        rambut: comma
+        kacamata:
+          model: kotak
+          warna: '#c8ccd4'
+        mata:
+          w: 0.94
+          h: 1.02
+          slant: -0.7
+        sepatu: sneaker
+    signature_props:
+    - coffee
   sb_riki:
     name: Riki
     category: keluarga
@@ -56,14 +100,26 @@ characters:
     motion_energy: 0.65
     outfit:
       body: casual
-      color: "#efece4"
-      sleeve: "#efece4"
+      color: '#ece9e1'
+      sleeve: '#ece9e1'
       material: cotton
-      pants: "#2a2a2c"
-      shoes: "#f0eee8"
-      rim: [112, 88, 50]
-      gaya: {atasan: kaos, rambut: two_block, mata: {w: 1.0, h: 1.2, slant: -0.1}, kalung: "#c9ced8", anting: true, sepatu: sneaker, gelang: "#1b1b20"}
-    signature_props: [phone]
+      pants: '#2c333f'
+      shoes: '#f0eee8'
+      rim:
+      - 112
+      - 88
+      - 50
+      gaya:
+        atasan: kaos
+        rambut: quiff
+        mata:
+          w: 1.0
+          h: 1.2
+          slant: -0.1
+        jam: '#c9ccd4'
+        sepatu: sneaker
+    signature_props:
+    - phone
   sb_andre:
     name: Andre
     category: keluarga
@@ -71,16 +127,33 @@ characters:
     motion_energy: 0.8
     outfit:
       body: casual
-      color: "#201e1d"
-      sleeve: "#201e1d"
-      material: cotton
-      pants: "#5a5f4a"
+      color: '#2b2c31'
+      sleeve: '#2b2c31'
+      material: denim
+      pants: '#1c1d20'
       pants_material: twill
-      shoes: "#e9e6de"
-      rim: [124, 92, 46]
-      build: {SHOULDER_W: 1.10, ARM_W: 1.14}
-      gaya: {atasan: kaos, rambut: undercut, kacamata: {model: hitam, warna: "#d0a850"}, mata: {w: 1.04, h: 0.95, slant: 0.4}, kalung: "#e0b850", jam: "#dcb45a", sepatu: sneaker}
-    signature_props: [phone]
+      shoes: '#e9e6de'
+      rim:
+      - 124
+      - 92
+      - 46
+      build:
+        SHOULDER_W: 1.1
+        ARM_W: 1.14
+      gaya:
+        atasan: denim
+        dalaman: '#efece4'
+        jahitan: '#7d7a78'
+        rambut: undercut
+        rambut_warna: '#4b4e58'
+        mata:
+          w: 1.04
+          h: 0.95
+          slant: 0.4
+        kalung: '#c9ced8'
+        sepatu: sneaker
+    signature_props:
+    - phone
   sb_barista:
     name: Barista
     category: profesi
@@ -88,16 +161,30 @@ characters:
     motion_energy: 0.4
     outfit:
       body: casual
-      color: "#1e1c1b"
-      sleeve: "#1e1c1b"
+      color: '#1e1c1b'
+      sleeve: '#1e1c1b'
       material: cotton
-      pants: "#1b1a19"
-      shoes: "#1a1714"
-      accessories: [apron]
-      apron_color: "#7a5432"
-      rim: [120, 88, 46]
-      gaya: {atasan: kemeja, rambut: quiff, mata: {w: 0.98, h: 1.08, slant: 0.1}, sepatu: boots, sol: "#2a221a"}
-    signature_props: [coffee]
+      pants: '#1b1a19'
+      shoes: '#1a1714'
+      accessories:
+      - apron
+      apron_color: '#7a5432'
+      rim:
+      - 120
+      - 88
+      - 46
+      gaya:
+        atasan: kemeja
+        rambut: comma
+        mata:
+          w: 0.98
+          h: 1.08
+          slant: 0.1
+        sepatu: boots
+        sol: '#2a221a'
+        rambut_warna: '#54453b'
+    signature_props:
+    - coffee
   sb_mentor:
     name: Mentor
     category: kantor
@@ -105,16 +192,36 @@ characters:
     motion_energy: 0.3
     outfit:
       body: casual
-      color: "#343a43"
-      sleeve: "#343a43"
+      color: '#343a43'
+      sleeve: '#343a43'
       material: wool
-      pants: "#1f2126"
+      pants: '#1f2126'
       pants_material: wool
-      shoes: "#17120e"
-      rim: [120, 104, 74]
-      build: {SHOULDER_W: 1.04, ARM_W: 1.02}
-      gaya: {atasan: kemeja, dalaman: "#e6e1d6", rambut: slick_back, rambut_warna: "#a9a8a6", kacamata: {model: bulat, warna: "#d0a850"}, mata: {w: 0.96, h: 0.96, slant: -0.2}, jam: "#dcb45a", sepatu: boots, sol: "#241a13"}
-    signature_props: [tablet]
+      shoes: '#17120e'
+      rim:
+      - 120
+      - 104
+      - 74
+      build:
+        SHOULDER_W: 1.04
+        ARM_W: 1.02
+      gaya:
+        atasan: kemeja
+        dalaman: '#e6e1d6'
+        rambut: slick_back
+        rambut_warna: '#a9a8a6'
+        kacamata:
+          model: bulat
+          warna: '#d0a850'
+        mata:
+          w: 0.96
+          h: 0.96
+          slant: -0.2
+        jam: '#dcb45a'
+        sepatu: boots
+        sol: '#241a13'
+    signature_props:
+    - tablet
   sb_relasi:
     name: Relasi
     category: kantor
@@ -122,43 +229,88 @@ characters:
     motion_energy: 0.3
     outfit:
       body: casual
-      color: "#22304a"
-      sleeve: "#22304a"
+      color: '#22304a'
+      sleeve: '#22304a'
       material: satin
-      pants: "#c4b79c"
+      pants: '#c4b79c'
       pants_material: twill
-      shoes: "#3b2416"
-      rim: [124, 96, 52]
-      gaya: {atasan: kemeja, rambut: quiff, rambut_warna: "#8a5a34", mata: {w: 1.02, h: 1.06, slant: 0.05}, jam: "#c9ccd4", sepatu: boots, sol: "#1c120b"}
-    signature_props: [phone]
-  sb_tamu1:
-    name: Pengunjung 1
-    category: kafe
-    role: Desainer lepas, topi terbalik
+      shoes: '#3b2416'
+      rim:
+      - 124
+      - 96
+      - 52
+      gaya:
+        atasan: kemeja
+        rambut: undercut
+        rambut_warna: '#6e4a30'
+        mata:
+          w: 1.02
+          h: 1.06
+          slant: 0.05
+        jam: '#c9ccd4'
+        sepatu: boots
+        sol: '#1c120b'
+    signature_props:
+    - phone
+  sb_temana:
+    name: Teman A
+    category: keluarga
+    role: Teman tongkrongan
     motion_energy: 0.3
     outfit:
       body: casual
-      color: "#5b2529"
-      sleeve: "#5b2529"
+      color: '#232428'
+      sleeve: '#232428'
       material: knit
-      pants: "#24262c"
-      shoes: "#e9e6de"
-      rim: [124, 84, 52]
-      gaya: {atasan: hoodie, dalaman: "#1b1a1a", aksen: "#e9e2d2", rambut: messy, topi: true, mata: {w: 1.0, h: 1.1, slant: -0.3}, sepatu: sneaker, gelang: "#1b1b20"}
-    signature_props: [laptop]
-  sb_tamu2:
-    name: Pengunjung 2
-    category: kafe
-    role: Mahasiswa, jaket denim biru
+      pants: '#2a303c'
+      shoes: '#e9e6de'
+      rim:
+      - 124
+      - 84
+      - 52
+      gaya:
+        atasan: hoodie
+        dalaman: '#1b1a1a'
+        aksen: '#b9bcc4'
+        rambut: two_block
+        kupluk: true
+        mata:
+          w: 1.0
+          h: 1.1
+          slant: -0.3
+        sepatu: sneaker
+    signature_props:
+    - laptop
+  sb_temanb:
+    name: Teman B
+    category: keluarga
+    role: Teman tongkrongan
     motion_energy: 0.3
     outfit:
       body: casual
-      color: "#35506f"
-      sleeve: "#35506f"
-      material: denim
-      pants: "#1d1c1e"
-      shoes: "#d9d4c8"
-      rim: [104, 100, 84]
-      build: {SHOULDER_W: 0.96, ARM_W: 0.96}
-      gaya: {atasan: denim, dalaman: "#1a1a1c", jahitan: "#c79a5c", rambut: undercut, rambut_warna: "#b39263", kacamata: {model: bulat, warna: "#c8ccd4"}, mata: {w: 0.98, h: 1.05, slant: -0.4}, anting: true, sepatu: sneaker}
-    signature_props: [book]
+      color: '#1d1d20'
+      sleeve: '#1d1d20'
+      material: cotton
+      pants: '#59636f'
+      shoes: '#d9d4c8'
+      rim:
+      - 104
+      - 100
+      - 84
+      build:
+        SHOULDER_W: 0.96
+        ARM_W: 0.96
+      gaya:
+        atasan: kaos
+        rambut: two_block
+        kacamata:
+          model: bulat
+          warna: '#c8ccd4'
+        mata:
+          w: 0.98
+          h: 1.05
+          slant: -0.4
+        sepatu: sneaker
+      pants_material: denim
+    signature_props:
+    - book

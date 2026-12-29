@@ -11,6 +11,12 @@ Paket sistem: `fluidsynth` + `FluidR3_GM.sf2`; pip: `opencv-python-headless scip
 ## Karakter (29 Desember 2026)
 
 - `gaya_pria.py`, `rambut.py`, `assets-rambut/`: rambut helai 3D (two block, quiff, comma, slick back, undercut, messy, versi topi), kacamata, busana. Asalnya dari sesi "Bertahun-Tahun Bersamamu"; di sini ditambah jari, pewarna rambut (`rambut_warna`), dan empat tokoh pendukung.
-- `karakter-sahabat.yaml`: Riki, Dimas, Raka, Risky, Andre, Barista, Mentor, Relasi, Pengunjung 1 dan 2. GENESIS tidak ada di sana karena desainnya tetap `fg_genesis`.
+- `karakter-sahabat.yaml`: Riki, Dimas, Raka, Risky, Andre, Barista, Mentor, Relasi, Teman A dan B (identitas mengikuti desain v4 yang disetujui). GENESIS tidak ada di sana karena desainnya tetap `fg_genesis`.
 - Salin `gaya_pria.py` dan `rambut.py` ke `scripts/`, `assets-rambut/` ke folder skill, yaml ke `references/`, lalu jalankan `pytest tests/test_gaya_pria.py`.
 - Preview: `python projek-umur20/preview_tokoh.py lembar|baris|video`.
+
+## Gerak natural (29 Desember 2026)
+
+- `projek-umur20/akting.py`: lengan IK 3D (`Pose.arm3_L/R`, siku tidak pernah membalik), tangan menempuh busur, toleh kepala mulus (`head_yaw`, `head_pitch`), tumpuan berat badan, jalan dengan telapak terkunci (`Jalan`). `gerak.py`: daftar akting dan sikap diam khas tiap tokoh.
+- `assets-rambut/v2/`: rambut tiap 18 derajat; sudut di antaranya diputar di permukaan bola lalu dicampur.
+- Tangan tetap bulat. Uji: `pytest tests/test_gaya_pria.py` (4 tes, termasuk kemulusan gerak) dan `python uji_gerak.py`.

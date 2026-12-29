@@ -76,6 +76,16 @@ class Pose:
     mouth_open: float = 0.0          # 0..1 bukaan mulut saat bicara (lip-sync dari amplitudo suara)
     fore_L: float = 0.0              # 0..1 lengan mengarah ke kamera (foreshortening): siku ditarik ke garis bahu-tangan
     fore_R: float = 0.0
+    arm3_L: tuple | None = None      # target tangan 3D (x keluar badan, y bawah, z depan) relatif pinggul -> IK 3D, siku tak pernah membalik
+    arm3_R: tuple | None = None      # (x positif = ke luar di sisi lengan itu sendiri)
+    pole_L: float = 0.0              # derajat siku terangkat ke samping (0 = menggantung)
+    pole_R: float = 0.0
+    pocket_L: float = 0.0            # >0,5 = tangan di dalam saku celana
+    pocket_R: float = 0.0
+    lutut_L: float = 1.0             # 0..1 besar tekukan lutut yang tampak (kaki penumpu lurus, kaki bebas santai)
+    lutut_R: float = 1.0
+    head_yaw: float | None = None    # derajat toleh kepala (mulus); None = ikut view
+    head_pitch: float = 0.0          # derajat menunduk (+)
 
 
 def mirror(p: Pose) -> Pose:
@@ -1325,6 +1335,26 @@ def ik2(S, T, l1, l2, bend):
     return (S[0] + l1 * ux, S[1] + l1 * uy), (S[0] + d * tx, S[1] + d * ty)
 
 
+YAW_BADAN = {"front": 0.0, "three_quarter": 32.0, "side": 68.0, "back": 180.0}
+
+
+def lengan3(p: Pose, sisi: int, sh, T, pole):
+    """IK 3D: bahu -> siku -> tangan. Kutub siku = bawah + sedikit belakang + keluar, sehingga siku selalu di sisi yang benar.
+    sh = bahu di layar. Hasil: titik siku & tangan di layar + kedalaman (positif = mendekati penonton)."""
+    S = (sisi * SHOULDER_W, -TORSO + 1.0, 0.0); H = (sisi * T[0], T[1], T[2])
+    d = [H[i] - S[i] for i in range(3)]; L = math.sqrt(sum(v * v for v in d)); m = clamp(L, abs(UPPER_ARM - FOREARM) + 1.0, UPPER_ARM + FOREARM - 0.12)
+    u = [v / max(L, 1e-6) for v in d]; H = [S[i] + u[i] * m for i in range(3)]
+    q = math.radians(pole); k = [sisi * (0.30 + 1.1 * math.sin(q)), 0.95 * math.cos(q), -0.55 * math.cos(q)]
+    dt = sum(k[i] * u[i] for i in range(3)); k = [k[i] - dt * u[i] for i in range(3)]; n = math.sqrt(sum(v * v for v in k)) or 1.0
+    a = (UPPER_ARM ** 2 + m * m - FOREARM ** 2) / (2 * m); h = math.sqrt(max(0.0, UPPER_ARM ** 2 - a * a))
+    E_ = [S[i] + u[i] * a + k[i] / n * h for i in range(3)]
+    y = math.radians(YAW_BADAN.get(p.view, 0.0)) * (p.facing if p.view != "back" else 1); c, s = math.cos(y), math.sin(y)
+    def proj(v):
+        w = [v[i] - S[i] for i in range(3)]; X = w[0] * c + w[2] * s; r = rot((X, w[1] + w[2] * 0.10), -p.lean); return (sh[0] + r[0], sh[1] + r[1]), v[2] * c - v[0] * s
+    (e2, ez), (h2, hz) = proj(E_), proj(H)
+    return e2, h2, ez, hz
+
+
 def skeleton(p: Pose) -> dict:
     kx = VIEWS.get(p.view, 1.0)
     hip = (p.root_dx, p.root_dy)
@@ -1360,6 +1390,9 @@ def skeleton(p: Pose) -> dict:
         kk = clamp(k) * 0.8
         return (el[0] + (pr[0] - el[0]) * kk, el[1] + (pr[1] - el[1]) * kk)
     eL, eR = fore(shL, eL, hL, p.fore_L), fore(shR, eR, hR, p.fore_R)
+    dalam = {}
+    if p.arm3_L is not None: eL, hL, z1, z2 = lengan3(p, -1, shL, p.arm3_L, p.pole_L); dalam["armL"] = (z1, z2)
+    if p.arm3_R is not None: eR, hR, z1, z2 = lengan3(p, 1, shR, p.arm3_R, p.pole_R); dalam["armR"] = (z1, z2)
     legs = {}
     for side, (ha, kb), off in (("L", p.leg_L, -3.6), ("R", p.leg_R, 3.6)):
         h0 = (hip[0] + off * kx, hip[1] + 1)
@@ -1367,7 +1400,7 @@ def skeleton(p: Pose) -> dict:
         if tgt is not None:      # IK: telapak menapak di target, lutut ke depan (atau keluar di tampak depan)
             bend = p.facing if p.view in ("side", "three_quarter") else (-1 if side == "L" else 1)
             knee, foot = ik2(h0, tgt, THIGH, SHIN, bend)
-            fs = {"front": 0.35, "back": 0.35, "three_quarter": 0.8}.get(p.view, 1.0)   # foreshortening lutut
+            fs = {"front": 0.35, "back": 0.35, "three_quarter": 0.8}.get(p.view, 1.0) * (p.lutut_L if side == "L" else p.lutut_R)   # foreshortening lutut
             if fs < 1:
                 vx, vy = foot[0] - h0[0], foot[1] - h0[1]
                 ln2 = vx * vx + vy * vy or 1
@@ -1381,7 +1414,7 @@ def skeleton(p: Pose) -> dict:
         fx, fy = _dir(ha + kb)
         legs[side] = (h0, knee, (knee[0] + SHIN * fx, knee[1] + SHIN * fy))
     return dict(hip=hip, sh_c=sh_c, shL=shL, shR=shR, neck=neck, head=head, kx=kx, body=body,
-                armL=(shL, eL, hL), armR=(shR, eR, hR), legL=legs["L"], legR=legs["R"])
+                armL=(shL, eL, hL), armR=(shR, eR, hR), legL=legs["L"], legR=legs["R"], dalam=dalam)
 
 
 def all_actions() -> list[str]:

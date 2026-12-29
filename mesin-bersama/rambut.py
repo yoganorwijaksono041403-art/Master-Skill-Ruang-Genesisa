@@ -8,7 +8,7 @@ import bpy
 from mathutils import Matrix
 
 WARNA = {   # melanin, kemerahan, kekasaran
-    "hitam": (.93, .35, .28), "cokelat_tua": (.80, .55, .30), "cokelat": (.66, .62, .32), "madu": (.53, .62, .34), "abu": (.72, .05, .30)}
+    "hitam": (.95, .08, .30), "cokelat_tua": (.86, .22, .30), "cokelat": (.76, .32, .32), "madu": (.53, .62, .34), "abu": (.72, .05, .30)}
 nz = lambda v: v / (np.linalg.norm(v, axis=-1, keepdims=True) + 1e-9)
 sm = lambda a, b, x: np.clip((x - a) / (b - a), 0, 1) ** 2 * (3 - 2 * np.clip((x - a) / (b - a), 0, 1))
 # sumbu: X kanan layar, Y ke atas, Z ke depan wajah
@@ -132,8 +132,26 @@ def topi_belakang(root):
     ob("lidah", v, f, kain, .035)
 
 
+def kupluk(root):
+    """kupluk rajut: lipatan bawah berusuk tebal, badan rajut menyempit ke atas, pompom kecil."""
+    m = bpy.data.materials.new("rajut"); m.use_nodes = True; nt = m.node_tree; b = nt.nodes["Principled BSDF"]; b.inputs["Base Color"].default_value = (.030, .032, .038, 1); b.inputs["Roughness"].default_value = .95; b.inputs["Sheen Weight"].default_value = .35; b.inputs["Specular IOR Level"].default_value = .1
+    w = nt.nodes.new("ShaderNodeTexNoise"); w.inputs["Scale"].default_value = 90; bp = nt.nodes.new("ShaderNodeBump"); bp.inputs["Strength"].default_value = .5; bp.inputs["Distance"].default_value = .012; nt.links.new(w.outputs[0], bp.inputs["Height"]); nt.links.new(bp.outputs[0], b.inputs["Normal"])
+    def putar(nm, prof, usuk, amp, N=720):
+        v, f = [], []; M = len(prof)
+        for j, (ph, r) in enumerate(prof):
+            for i in range(N):
+                a = 2 * math.pi * i / N; e = ph + (5 * math.cos(a) if ph < 60 else 5 * math.cos(a) * (90 - ph) / 30); q = r + amp * (abs(math.sin(a * usuk / 2)) - .5) * (1 if ph < 70 else (90 - ph) / 20) + (.004 * math.sin(j * 2.2 + a * usuk) if usuk > 60 else 0); p = math.radians(e); v.append((q * math.cos(p) * math.sin(a), -q * math.cos(p) * math.cos(a), q * math.sin(p) * (1.03 if ph > 50 else 1)))
+        for j in range(M - 1):
+            for i in range(N): f.append((j * N + i, j * N + (i + 1) % N, (j + 1) * N + (i + 1) % N, (j + 1) * N + i))
+        me = bpy.data.meshes.new(nm); me.from_pydata(v, [], f); me.materials.append(m); o = bpy.data.objects.new(nm, me); bpy.context.scene.collection.objects.link(o); o.parent = root
+        for p in me.polygons: p.use_smooth = True
+    putar("badan", [(ph, 1.10 + .10 * math.sin(math.radians((ph - 30) * 2.6)) if ph < 88 else 1.13) for ph in np.linspace(34, 89.6, 46)], 84, .022)
+    putar("lipat", [(27 + 1.2 * k if k < 15 else 27 + 1.2 * 15, 1.085 + .075 * math.sin(math.pi * min(1, (k + .6) / 15.2)) ** .5) for k in range(16)], 64, .034)
+    rng = np.random.default_rng(3); n = 5200; d = nz(rng.normal(size=(n, 3))); t = np.linspace(0, 1, 6)[None, :, None]; P = np.array([0, 1.25, 0]) + d[:, None] * t * .13 * rng.uniform(.8, 1.08, (n, 1, 1)); buat(P, m, .006).parent = root
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("warna"); ap.add_argument("out"); ap.add_argument("--topi", action="store_true"); ap.add_argument("--sudut", default="0,24,-24,58,-58,180"); ap.add_argument("--px", type=int, default=760); ap.add_argument("--sampel", type=int, default=48); ap.add_argument("--utas", type=int, default=2); ap.add_argument("--n", type=int, default=42000)
+    ap = argparse.ArgumentParser(); ap.add_argument("model"); ap.add_argument("warna"); ap.add_argument("out"); ap.add_argument("--topi", action="store_true"); ap.add_argument("--kupluk", action="store_true"); ap.add_argument("--sudut", default="0,24,-24,58,-58,180"); ap.add_argument("--px", type=int, default=760); ap.add_argument("--sampel", type=int, default=48); ap.add_argument("--utas", type=int, default=2); ap.add_argument("--n", type=int, default=42000)
     a = ap.parse_args(); bpy.ops.wm.read_factory_settings(use_empty=True); sc = bpy.context.scene; sc.render.engine = "CYCLES"; c = sc.cycles; c.samples = a.sampel; c.use_denoising = False; c.max_bounces = 8; c.transparent_max_bounces = 24
     sc.render.threads_mode = "FIXED"; sc.render.threads = a.utas; sc.render.film_transparent = True; sc.render.resolution_x = sc.render.resolution_y = a.px; sc.view_settings.view_transform = "Standard"; sc.render.image_settings.color_mode = "RGBA"
     root = bpy.data.objects.new("kepala", None); sc.collection.objects.link(root)
@@ -141,8 +159,9 @@ def main():
     m = bpy.data.materials.new("rambut"); m.use_nodes = True; nt = m.node_tree; nt.nodes.clear(); h = nt.nodes.new("ShaderNodeBsdfHairPrincipled"); h.parametrization = "MELANIN"; mel, red, rg = WARNA[a.warna]
     h.inputs["Melanin"].default_value = mel; h.inputs["Melanin Redness"].default_value = red; h.inputs["Roughness"].default_value = rg; h.inputs["Radial Roughness"].default_value = .42; h.inputs["Random Color"].default_value = .22; h.inputs["Random Roughness"].default_value = .2; h.inputs["Coat"].default_value = .15
     o = nt.nodes.new("ShaderNodeOutputMaterial"); nt.links.new(h.outputs[0], o.inputs[0])
-    P, top = tata(a.model, a.n, topi=a.topi); buat(P, m).parent = root
+    P, top = tata(a.model, a.n, topi=a.topi or a.kupluk); buat(P, m).parent = root
     if a.topi: topi_belakang(root)
+    if a.kupluk: kupluk(root)
     def lampu(nm, loc, e, col, sz):
         L = bpy.data.lights.new(nm, "AREA"); L.energy = e; L.color = col; L.size = sz; ob = bpy.data.objects.new(nm, L); ob.location = loc; sc.collection.objects.link(ob); from mathutils import Vector; ob.rotation_euler = (-Vector(loc)).to_track_quat("-Z", "Y").to_euler()
     lampu("key", (-3, -4.2, 4.2), 620, (1, .95, .88), 2.2); lampu("fill", (4, -4.5, 1.5), 170, (.85, .92, 1), 3); lampu("rimL", (-3.6, 3.2, 3.2), 460, (1, .90, .78), 1.6); lampu("rimR", (3.8, 3.0, 2.6), 330, (1, .92, .82), 1.6)
@@ -150,7 +169,7 @@ def main():
     cd = bpy.data.cameras.new("c"); cd.type = "ORTHO"; cd.ortho_scale = 3.6; co = bpy.data.objects.new("c", cd); sc.collection.objects.link(co); e = math.radians(7); co.location = (0, -8 * math.cos(e), 8 * math.sin(e)); co.rotation_euler = (math.pi / 2 - e, 0, 0); sc.camera = co
     Path(a.out).mkdir(parents=True, exist_ok=True)
     for s in [int(q) for q in a.sudut.split(",")]:
-        root.rotation_euler = (0, 0, math.radians(s)); sc.render.filepath = str(Path(a.out) / f"{a.model}{'_topi' if a.topi else ''}_{s}.png"); bpy.ops.render.render(write_still=True)
+        root.rotation_euler = (0, 0, math.radians(s)); sc.render.filepath = str(Path(a.out) / f"{a.model}{'_topi' if a.topi else '_kupluk' if a.kupluk else ''}_{s}.png"); bpy.ops.render.render(write_still=True)
 
 
 if __name__ == "__main__": main()

@@ -11,6 +11,7 @@ Karakter didefinisikan secara data di references/characters.yaml (Character Bibl
 from __future__ import annotations
 
 import math
+from dataclasses import replace as _dc_replace
 from dataclasses import replace
 from functools import lru_cache
 from pathlib import Path
@@ -344,7 +345,13 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     cy = hc[1] + pose.look_y * 1.6
     sides = [(-1, 1.0), (1, 1.0)]
     cx = hc[0]
-    if view == "three_quarter":
+    hy_ = getattr(pose, "head_yaw", None)
+    if hy_ is not None:                      # toleh kepala mulus: posisi & lebar mata mengikuti bola kepala
+        a_ = min(abs(hy_), 46.0); g_ = 1 if hy_ >= 0 else -1
+        cx += g_ * float(np.interp(a_, (0, 24, 46), (0, 2.4, 4.3))); far = float(np.interp(a_, (0, 24, 46), (1, .78, .50)))
+        cy += getattr(pose, "head_pitch", 0.0) * 0.21
+        sides = [(-1, far if g_ > 0 else 1.0), (1, 1.0 if g_ > 0 else far)]
+    elif view == "three_quarter":
         cx += facing * 2.4
         sides = [(-1, 0.78 if facing > 0 else 1.0), (1, 1.0 if facing > 0 else 0.78)]
     elif view == "side":
@@ -3047,6 +3054,10 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         draw_headwear(pen, hc, o, pose, rim, "front")
     else:
         back_arm, front_arm = ("armL", "armR") if f > 0 else ("armR", "armL")
+        dl = sk.get("dalam") or {}
+        if len(dl) == 2:                 # lengan 3D: yang terjauh di belakang; di depan badan bila tangan maju
+            back_arm, front_arm = sorted(dl, key=lambda a_: (dl[a_][0] + dl[a_][1] if view != "front" else dl[a_][1]))
+            if view == "front" or dl[back_arm][1] > 1.5: pose = _dc_replace(pose, arm_over=True)
         if view == "side":
             draw_arm(pen, sk, back_arm, pose, o, shade(rim, 0.6))
         else:
@@ -3129,6 +3140,12 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         if o.get("headwear", {}).get("type") not in CLOSED_HELMS:
             draw_eyewear(pen, hc, o, pose)
         draw_headwear(pen, hc, o, pose, rim, "front")
+        if o.get("gaya") or sk.get("dalam"):           # tangan menyentuh wajah/kacamata: selalu di depan
+            for arm in ("armL", "armR"):
+                hx, hy = sk[arm][2]
+                if math.hypot(hx - hc[0], hy - hc[1]) < HEAD_R * (1.45 if (pose.prop_L if arm == "armL" else pose.prop_R) else 1.05) and (sk.get("dalam") or {}).get(arm, (0, 0))[1] > 0:
+                    draw_arm(pen, sk, arm, pose, o, rim); pr_ = pose.prop_L if arm == "armL" else pose.prop_R
+                    if pr_: draw_prop(pen, pr_, sk[arm][2], _fdir(sk, arm), f, rim)
         if (o.get("headwear") or {}).get("type"):      # tangan menyentuh topi (angkat topi, garuk kepala) -> di depan topi
             for arm in ("armL", "armR"):
                 hx, hy = sk[arm][2]

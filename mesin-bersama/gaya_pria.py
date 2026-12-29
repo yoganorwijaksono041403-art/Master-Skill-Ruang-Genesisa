@@ -66,10 +66,41 @@ def _sprite(nama, px):
     return Image.fromarray(np.dstack([np.clip(b[..., :3], 0, 255), al]).astype(np.uint8), "RGBA")
 
 
+SUDUT = (-58, -36, -18, 0, 18, 36, 58)
+
+
+def yaw_kepala(pose):
+    y = getattr(pose, "head_yaw", None)
+    return y if y is not None else 180.0 if pose.view == "back" else YAW.get(pose.view, 0) * pose.facing
+
+
+@lru_cache(maxsize=48)
+def _rambut(nama, px, yaw, pitch, warna):
+    """sprite pada sudut mana pun: dua sudut render terdekat diputar di permukaan bola lalu dicampur -> toleh tanpa lompatan"""
+    import cv2
+    def ambil(a):
+        im = Image.open(RAMBUT / "v2" / f"{nama}_{a}.png").convert("RGBA"); q = np.asarray(im.resize((px, px), Image.LANCZOS), np.float32) / 255; q = q.copy(); q[..., :3] *= q[..., 3:]; return q
+    if abs(yaw) > 100: q = ambil(180)
+    else:
+        yaw = max(-58, min(58, yaw)); hi = min(a for a in SUDUT if a >= yaw - 1e-6); lo = max(a for a in SUDUT if a <= yaw + 1e-6); c = (px - 1) / 2; rr = px / 3.6 * 1.16; X, Y = np.meshgrid((np.arange(px) - c) / rr, (np.arange(px) - c) / rr)
+        def putar(a):
+            d, p = math.radians(yaw - a), math.radians(pitch)
+            if abs(d) < 1e-4 and abs(p) < 1e-4: return ambil(a)
+            Z = np.sqrt(np.clip(1 - X * X - Y * Y, 0, 1)); y1 = Y * math.cos(p) - Z * math.sin(p); z1 = Z * math.cos(p) + Y * math.sin(p); x0 = X * math.cos(d) - z1 * math.sin(d); w = np.clip((1.0 - np.hypot(X, Y)) * 5, 0, 1); w = w * w * (3 - 2 * w)
+            return cv2.remap(ambil(a), ((X + (x0 - X) * w) * rr + c).astype(np.float32), ((Y + (y1 - Y) * w) * rr + c).astype(np.float32), cv2.INTER_LINEAR)
+        if hi == lo: q = putar(lo)
+        else: k = min(1, max(0, ((yaw - lo) / (hi - lo) - .22) / .56)); k = k * k * (3 - 2 * k); q = putar(lo) * (1 - k) + putar(hi) * k
+    al = q[..., 3:]; rgb = q[..., :3] / np.maximum(al, .02)
+    if warna:
+        w = np.array(CH.C(warna)[:3], np.float32) / 255; m = al[..., 0] > .15; lu = rgb @ np.array([.3, .59, .11], np.float32); a, b = np.percentile(lu[m], (4, 97)); k = np.clip((lu - a) / max(.01, b - a), 0, 1.25)[..., None]; rgb = w * (.22 + 1.05 * k) + .18 * np.clip(k - .82, 0, 1)
+    al = np.clip(al * 1.12, 0, 1); return Image.fromarray((np.clip(np.dstack([rgb, al]), 0, 1) * 255).astype(np.uint8), "RGBA")
+
+
 def draw_hair(pen, hc, g, pose):
-    sd = 180 if pose.view == "back" else int(YAW.get(pose.view, 0)) * pose.facing
-    n = f"{g['rambut']}{'_topi' if g.get('topi') else ''}_{sd}"; px = max(8, int(round(3.6 * R * pen.s))); im = _sprite_warna(n, px, g['rambut_warna']) if g.get('rambut_warna') else _sprite(n, px); x, y = pen.P(hc); x, y = int(round(x - px / 2)), int(round(y - px / 2))
-    pen.img.alpha_composite(im, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
+    n = f"{g['rambut']}{'_kupluk' if g.get('kupluk') else ''}"; px = max(8, int(round(3.6 * R * pen.s))); im = _rambut(n, px, round(yaw_kepala(pose) * 2) / 2, round(getattr(pose, "head_pitch", 0) * 2) / 2, g.get("rambut_warna"))
+    t = -getattr(pose, "head_tilt", 0) * .6
+    if abs(t) > .2: im = im.rotate(-t, resample=Image.BICUBIC)
+    x, y = pen.P(hc); x, y = int(round(x - px / 2)), int(round(y - px / 2)); pen.img.alpha_composite(im, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
 
 
 def draw_ear(pen, hc, g, pose):
@@ -82,8 +113,10 @@ def draw_ear(pen, hc, g, pose):
 def draw_glasses(pen, hc, g, pose):
     k = g.get("kacamata")
     if not k or pose.view == "back": return
-    f = pose.facing; fr = CH.C(k.get("warna", "#c8ccd4")); x = hc[0] + pose.look * 2.0 + (f * 2.4 if pose.view == "three_quarter" else f * 4.2 if pose.view == "side" else 0); y = hc[1] + 1.4 + pose.look_y
-    sides = [(-1, .80 if f > 0 else 1), (1, 1 if f > 0 else .80)] if pose.view == "three_quarter" else [(f, .85)] if pose.view == "side" else [(-1, 1), (1, 1)]
+    y_ = yaw_kepala(pose); f = 1 if y_ >= 0 else -1; q = min(abs(y_), 46); fr = CH.C(k.get("warna", "#c8ccd4"))
+    x = hc[0] + pose.look * 2.0 * 0 + f * float(np.interp(q, (0, 24, 46), (0, 2.4, 4.3))); y = hc[1] + 1.4 + getattr(pose, "head_pitch", 0) * .21; far = float(np.interp(q, (0, 24, 46), (1, .80, .52))); sides = [(-1, far if f > 0 else 1), (1, 1 if f > 0 else far)]
+    samping = pose.view == "side" and getattr(pose, "head_yaw", None) is None
+    if samping: x = hc[0] + f * 4.2; sides = [(f, .85)]
     for sd, fs in sides:
         c = x + sd * 5.2 * fs; w, h = 4.35 * fs, 3.35; n = 5.0 if k["model"] == "kotak" else 2.0 if k["model"] == "bulat" else 3.2
         if k["model"] == "bulat": h = 3.9; w = 3.9 * fs
@@ -96,10 +129,11 @@ def draw_glasses(pen, hc, g, pose):
         pen.poly([(c - w * .72, y - h * .72), (c - w * .25, y - h * .72), (c - w * .62, y + h * .55), (c - w * .82, y + h * .55)], fill=(255, 255, 255, 34 if k["model"] != "hitam" else 60))
         pen._outline(pts, CH.shade(fr, .45), .95); pen._outline(pts, fr, .55)
         ex_ = hc[0] + sd * (R - .2)
-        if pose.view == "front" or sd == -f: pen.line([(c + sd * w, y - h * .45), (hc[0] + sd * math.sqrt(R * R - 1.2), y - 1.6)], fr, .5, caps=False)
-    if pose.view != "side":
+        if samping: pen.line([(x + f * 5.2 * .85 - f * 3.7, y - 1.4), (hc[0] - f * R * .35, y - 1.9)], fr, .5, caps=False)
+        elif q < 8 or sd == -f: pen.line([(c + sd * w, y - h * .45), (hc[0] + sd * math.sqrt(R * R - 1.2), y - 1.6)], fr, .5, caps=False)
+    if samping: pass
+    else:
         a = x - 5.2 * sides[0][1] + 4.35 * sides[0][1]; b = x + 5.2 * sides[1][1] - 4.35 * sides[1][1]; pen.line([(a, y - .9), ((a + b) / 2, y - 1.5), (b, y - .9)], fr, .55, caps=False)
-    else: pen.line([(x + f * 5.2 * .85 - f * 3.7, y - 1.4), (hc[0] - f * R * .35, y - 1.9)], fr, .5, caps=False)
 
 
 # ------------------------------------------------------------------ busana
@@ -137,7 +171,7 @@ def body_front(pen, sk, pose, o, rim):
     if at == "kaos":
         _tee_front(pen, sk, pose, main, sh, g.get("kalung"))
         for s_ in (-1, 1):
-            pen.fold([B(s_ * 7.0, -T + 6.5), B(s_ * 3.2, -T + 10.5)], .75, 80); pen.fold([B(s_ * 6.6, -3), B(s_ * 1.5, -7.5)], .8, 70); pen.fold([B(s_ * 6.4, 1), B(s_ * 2.0, -2.0)], .7, 70); pen.gleam([B(s_ * 5.6, -T + 9), B(s_ * 3.0, -T + 11.4)], .5, 36)
+            pen.fold([B(s_ * 7.0, -T + 6.5), B(s_ * 3.2, -T + 10.5)], .9, 42); pen.fold([B(s_ * 6.6, -3), B(s_ * 1.5, -7.5)], .95, 38); pen.fold([B(s_ * 6.4, 1), B(s_ * 2.0, -2.0)], .9, 34); pen.gleam([B(s_ * 5.6, -T + 9), B(s_ * 3.0, -T + 11.4)], .5, 36)
         pen.line([B(-6.9, 1.7), B(6.9, 1.7)], CH.shade(main, .72), .16, caps=False)
         if g.get("aksen"): pen.poly([B(3.0 + S, -T + 9), B(4.9 + S, -T + 9), B(4.9 + S, -T + 9.7), B(3.0 + S, -T + 9.7)], fill=CH.C(g["aksen"]))
     elif at == "hoodie":
@@ -189,11 +223,38 @@ def body_front(pen, sk, pose, o, rim):
     pen.fx.flush(.42)
 
 
+def taper(pen, pts, ws, col, rim, mat, rw=.42):
+    """anggota badan: garis tengah melengkung halus di sendi, lebar meruncing, tepi tipis"""
+    A, Bz, D = pts; r1, r2 = min(.42, 3.4 / max(3.4, math.dist(A, Bz))), min(.42, 3.4 / max(3.4, math.dist(Bz, D))); p, q = CH._at(A, Bz, 1 - r1), CH._at(Bz, D, r2); L = []
+    for i in range(12): L.append((*CH._at(A, p, i / 12), i / 12 * (1 - r1)))
+    for i in range(9): u = i / 8; e1, e2 = CH._at(p, Bz, u), CH._at(Bz, q, u); L.append((*CH._at(e1, e2, u), 1 - r1 + u * (r1 + r2)))
+    for i in range(1, 13): L.append((*CH._at(q, D, i / 12), 1 + r2 + i / 12 * (1 - r2)))
+    W = [float(np.interp(t, (0, .5, 1, 1.5, 2), ws)) / 2 for *_, t in L]
+    def gambar(d, P, tb, fill):
+        k = pen.s
+        for (x0, y0, _), (x1, y1, _), w0, w1 in zip(L, L[1:], W, W[1:]):
+            u = CH._unit((x0, y0), (x1, y1)); n = (-u[1], u[0]); w0, w1 = w0 + tb, w1 + tb; d.polygon([P((x0 + n[0] * w0, y0 + n[1] * w0)), P((x1 + n[0] * w1, y1 + n[1] * w1)), P((x1 - n[0] * w1, y1 - n[1] * w1)), P((x0 - n[0] * w0, y0 - n[1] * w0))], fill=fill)
+        for (x, y, _), w in zip(L, W): X, Y = P((x, y)); w = (w + tb) * k; d.ellipse([X - w, Y - w, X + w, Y + w], fill=fill)
+    gambar(pen.d, pen.P, rw, rim)
+    if pen.hq: CH.shaded_fill(pen, lambda d, P: gambar(d, P, 0, 255), [(x, y) for x, y, _ in L], max(W) + .5, col, mat)
+    else: gambar(pen.d, pen.P, 0, col)
+
+
+def badan(pen, sk, pose, o, rim):
+    """siluet badan: lereng bahu, dada, pinggang, ujung baju sedikit melengkung dan menutupi celana"""
+    B, T = sk["body"], CH.TORSO; at = G(o)["atasan"]; hem = {"kaos": 3.0, "kemeja": 3.4, "denim": 2.2, "hoodie": 2.6}[at]; lb = .5 if at in ("hoodie", "denim") else 0
+    def sisi(s, sr): return [B(s * 3.1, -T - 1.0), B(s * 5.6, -T - .3 + sr * .5), B(s * 8.0, -T + .9 + sr), B(s * 8.9, -T + 3.0 + sr), B(s * (8.2 + lb), -T + 8), B(s * (7.35 + lb), -9.5), B(s * (7.1 + lb), -3), B(s * (7.25 + lb), hem - .5)]
+    bw = [B(6.6 - 13.2 * k / 8, hem + .45 * math.sin(math.pi * k / 8)) for k in range(9)]; pts = sisi(-1, pose.shrug_L)[::-1] + sisi(1, pose.shrug_R) + bw; col = CH.C(o["color"]); m = CH.body_mat(o)
+    pen._outline(pts, rim, .9); pen.poly(pts, fill=col, mat=m); pen.fold([B(-6.6, hem - .2), B(6.6, hem - .2)], .5, 60)
+    kx = max(sk["kx"], .5)
+    for s in (-1, 1): pen.fold([B(s * 7.6, -T + 7), B(s * 6.3, -T + 11), B(s * 6.4, -6)], 1.1, 80)      # bayangan sisi dada -> pinggang
+
+
 def arm(pen, sk, a, pose, o, rim):
     g = G(o); at = g["atasan"]; main = CH.C(o["color"]); sh, el, hd = sk[a]; w = CH.ARM_W; mat = CH.body_mat(o); inkskin = (13, 13, 16, 255)
     short, roll = at == "kaos", at == "kemeja"
     if short or roll:
-        CH.limb(pen, sk[a], inkskin, rim, w * .80, mat="skin")
+        taper(pen, sk[a], (w * .92, w * .86, w * .78, w * .74, w * .60), inkskin, rim, "skin")
         if short:
             e = CH._at(sh, el, .72); u = CH._unit(sh, el); p = (-u[1], u[0]); W0, W1 = w * .62, w * .72
             q = [CH._add(sh, p, W0), CH._add(e, p, W1), CH._add(e, p, -W1), CH._add(sh, p, -W0)]
@@ -201,10 +262,10 @@ def arm(pen, sk, a, pose, o, rim):
             pen.line([CH._add(CH._at(sh, el, .64), p, W1 * .95), CH._add(CH._at(sh, el, .64), p, -W1 * .95)], CH.shade(main, .7), .16, caps=False); pen.fold([CH._add(CH._at(sh, el, .2), p, W0 * .8), CH._add(CH._at(sh, el, .5), p, -W1 * .3)], .6, 85)
             pen.fold([CH._add(e, p, W1), CH._add(e, p, -W1)], .5, 120)
         else:
-            c = CH._at(el, hd, .34); CH.limb(pen, (sh, el, c), main, rim, w, mat=mat); CH.band(pen, el, hd, .16, .40, w + .9, CH.shade(main, 1.35), mat=mat); pen.fold([el, CH._at(el, hd, .18)], .6, 90)
+            c = CH._at(el, hd, .34); taper(pen, (sh, el, c), (w * 1.14, w * 1.06, w * 1.0, w * .98, w * .96), main, rim, mat); CH.band(pen, el, hd, .16, .40, w + .9, CH.shade(main, 1.35), mat=mat); pen.fold([el, CH._at(el, hd, .18)], .6, 90)
             u1, u2 = CH._unit(sh, el), CH._unit(el, hd); p1 = (-u1[1], u1[0]); pen.fold([CH._add(CH._at(sh, el, .55), p1, -w * .4), CH._add(CH._at(sh, el, .75), p1, w * .3)], .5, 100); pen.gleam([CH._add(CH._at(sh, el, .2), p1, -w * .15), CH._add(CH._at(sh, el, .8), p1, -w * .2)], .6, 46)
     else:
-        CH.limb(pen, sk[a], main, rim, w + .5, mat=mat); u1, u2 = CH._unit(sh, el), CH._unit(el, hd); p1, p2 = (-u1[1], u1[0]), (-u2[1], u2[0])
+        taper(pen, sk[a], (w * 1.22, w * 1.14, w * 1.06, w * 1.02, w * .90), main, rim, mat); u1, u2 = CH._unit(sh, el), CH._unit(el, hd); p1, p2 = (-u1[1], u1[0]), (-u2[1], u2[0])
         for t, k in ((.5, 1), (.8, -1)): pen.fold([CH._add(CH._at(sh, el, t), p1, -w * .45 * k), CH._add(CH._at(sh, el, t + .16), p1, w * .3 * k)], .55, 95)
         for t, k in ((.12, 1), (.38, -1)): pen.fold([CH._add(CH._at(el, hd, t), p2, -w * .45 * k), CH._add(CH._at(el, hd, t + .13), p2, w * .35 * k)], .5, 95)
         CH.band(pen, el, hd, .60, .76, w * .98, CH.shade(main, 1.2 if at == "denim" else .95), mat=mat)
@@ -214,9 +275,10 @@ def arm(pen, sk, a, pose, o, rim):
             for i in range(6): x = (-.42 + .84 * i / 5) * w; pen.line([CH._add(CH._at(el, hd, .61), p2, x), CH._add(CH._at(el, hd, .75), p2, x)], CH.shade(main, .62), .12, caps=False)
     pen.fx.flush(.4)
     if g.get("jam") and a == "armL":
-        c = CH.C(g["jam"]); CH.band(pen, el, hd, .60, .69, w * .86, c, mat="metal" if sum(c[:3]) > 300 else "leather"); m = CH._at(el, hd, .645); pen.circle(m, 1.35, fill=(205, 208, 216, 255), outline=(80, 82, 90, 255), width=.2); pen.circle(m, .95, fill=(16, 20, 30, 255)); pen.line([m, CH._add(m, (.45, -.5))], (240, 240, 245, 255), .15, caps=False)
+        c = CH.C(g["jam"]); CH.band(pen, el, hd, .60, .69, w * .86, c, mat="metal" if sum(c[:3]) > 300 else "leather"); m = CH._at(el, hd, .645); pen.circle(m, 1.5, fill=CH.shade(c, .7)); pen.circle(m, 1.35, fill=c, outline=CH.shade(c, .45), width=.2); pen.circle(m, .95, fill=(16, 20, 30, 255)); pen.line([m, CH._add(m, (.45, -.5))], (240, 240, 245, 255), .15, caps=False)
     if g.get("gelang") and a == "armR": CH.band(pen, el, hd, .64, .69, w * .84, CH.C(g["gelang"]), mat="leather")
-    pen.circle(hd, CH.HAND_R, (12, 12, 15, 255), outline=rim, width=.35, mat="skin")
+    if getattr(pose, "pocket_L" if a == "armL" else "pocket_R", 0) > .5: return          # tangan di dalam saku
+    pen.circle(hd, CH.HAND_R, (12, 12, 15, 255), outline=rim, width=.3, mat="skin")
     fg = getattr(pose, "fingers_L" if a == "armL" else "fingers_R", None)          # medium/close-up: ibu jari + jari
     if fg: pen.fx.flush(.3); CH.draw_fingers(pen, hd, fg, pose.facing, (12, 12, 15, 255), rim)
 
@@ -238,6 +300,20 @@ def shoe(pen, foot, view, f, side, col, rim, kind, sol):
 
 
 # ------------------------------------------------------------------ pemasangan: hanya bercabang jika outfit.gaya ada
+def benda(pen, name, H, f, rim):
+    """benda genggam yang terbaca di layar kecil; digambar menutupi separuh tangan, ibu jari/jari cukup bola"""
+    x, y = H
+    if name == "gelas_kertas":
+        q = [(x - 2.5, y - 6.6), (x + 2.5, y - 6.6), (x + 1.9, y + 1.6), (x - 1.9, y + 1.6)]; pen.poly(q, fill=(236, 230, 220, 255), outline=(120, 108, 92, 255), width=.18, mat="cotton")
+        pen.poly([(x - 2.35, y - 4.3), (x + 2.35, y - 4.3), (x + 2.05, y - .6), (x - 2.05, y - .6)], fill=(126, 84, 50, 255), mat="cotton"); pen.poly([(x - 2.8, y - 7.5), (x + 2.8, y - 7.5), (x + 2.8, y - 6.4), (x - 2.8, y - 6.4)], fill=(38, 34, 32, 255), outline=(90, 80, 70, 255), width=.12, mat="plastic")
+        pen.ellipse((x + f * .4, y + 1.0), 2.3, 1.2, fill=(12, 12, 15, 255))
+    else:                                  # ponsel: punggung abu grafit, bingkai logam, dua lensa
+        a = .16 * f; R_ = lambda u, v: (x + u * math.cos(a) - v * math.sin(a), y - 2.2 + u * math.sin(a) + v * math.cos(a))
+        pen.poly([R_(-2.4, -4.6), R_(2.4, -4.6), R_(2.4, 4.4), R_(-2.4, 4.4)], fill=(66, 70, 80, 255), outline=(168, 172, 184, 255), width=.24, mat="metal")
+        for v in (-3.4, -2.0): pen.circle(R_(-1.3, v), .55, fill=(14, 14, 18, 255), outline=(150, 154, 166, 255), width=.12)
+        pen.ellipse((x, y + 1.2), 2.4, 1.2, fill=(12, 12, 15, 255))
+
+
 def install():
     if getattr(CH, "_gaya", False): return
     CH._gaya = True
@@ -267,15 +343,19 @@ def install():
 
     def body(pen, sk, pose, o, rim):
         if not G(o): return o_body(pen, sk, pose, o, rim)
-        return o_body(pen, sk, pose, dict(o, body="casual", material=CH.body_mat(o)), rim)
+        return badan(pen, sk, pose, dict(o, body="casual", material=CH.body_mat(o)), rim)
 
     def arm_(pen, sk, a, pose, o, rim): return arm(pen, sk, a, pose, o, rim) if G(o) else o_arm(pen, sk, a, pose, o, rim)
+
+    o_prop = CH.draw_prop
+    def prop(pen, name, H, ang, f, rim): return benda(pen, name, H, f, rim) if name in ("gelas_kertas", "ponsel") else o_prop(pen, name, H, ang, f, rim)
+    CH.draw_prop = prop
 
     def legs(pen, sk, pose, o, rim):
         g = G(o); CH._sepatu = (g.get("sepatu", "sneaker"), CH.C(g.get("sol", "#ecebe6"))) if g else None
         L0 = CH.limb
         def pendek(pn, pts, *a, **k):            # ujung celana berhenti di atas sol
-            u = CH._unit(pts[-2], pts[-1]); return L0(pn, tuple(pts[:-1]) + (CH._add(pts[-1], u, -2.3),), *a, **k)
+            q = tuple(pts[:-1]) + (CH._add(pts[-1], CH._unit(pts[-2], pts[-1]), -1.9),); return taper(pn, q, (6.5, 6.0, 5.3, 5.0, 4.7), a[0], a[1], k.get('mat')) if len(q) == 3 else L0(pn, q, *a, **k)
         if g: CH.limb = pendek
         try: return o_legs(pen, sk, pose, o, rim)
         finally: CH._sepatu = None; CH.limb = L0
