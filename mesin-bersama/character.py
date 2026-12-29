@@ -116,7 +116,14 @@ EXPRESSIONS = {
 # ================================================================ Character Bible
 @lru_cache(maxsize=1)
 def bible() -> dict:
-    return load_yaml(BIBLE_PATH)
+    return _bible_plus()
+
+
+def _bible_plus() -> dict:
+    b = load_yaml(BIBLE_PATH); extra = SKILL_DIR / "references" / "karakter-sahabat.yaml"
+    if extra.exists() and "sb_raka" not in b["characters"]:
+        b["characters"].update(load_yaml(extra)["characters"])
+    return b
 
 
 def resolve(char_id: str, outfit_override: dict | None = None) -> dict:
@@ -3086,10 +3093,8 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         draw_headwear(pen, hc, o, pose, rim, "back")
         pen.circle((hc[0] - 0.8, hc[1] - 0.8), HEAD_R + 0.55, C(o.get("head_rim") or (95, 80, 50)))
         pen.circle(hc, HEAD_R, INK)
-        x, y = pen.P((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7))
-        rr = 3.2 * s
-        if (o.get("headwear") or {}).get("type") not in ("hair_short", "hair_curly", "hair_swept"):
-            pen.d.ellipse([x - rr, y - rr * 0.6, x + rr, y + rr * 0.6], fill=(255, 255, 255, 22))
+        if (o.get("headwear") or {}).get("type") not in ("hair_short", "hair_curly", "hair_swept") and not o.get("gaya"):
+            pen.ellipse((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7), 3.2, 1.92, fill=(255, 255, 255, 22))       # kilau dahi: dicampur di atas kepala (dulu melubangi alpha)
         expr = pose.expression
         ex = EXPRESSIONS.get(expr, EXPRESSIONS["netral"])
         eyes = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -3158,3 +3163,10 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
 def ground_offset(px_per_unit: float) -> float:
     """Jarak piksel dari titik pinggul ke telapak kaki (berdiri)."""
     return FOOT_Y * px_per_unit
+
+
+# ------------------------------------------------------------- gaya rambut & busana teman-teman Genesis (gaya_pria.py)
+import sys as _sys  # noqa: E402
+_sys.modules.setdefault("character", _sys.modules[__name__])
+import gaya_pria as _gaya_pria  # noqa: E402
+_gaya_pria.install()
