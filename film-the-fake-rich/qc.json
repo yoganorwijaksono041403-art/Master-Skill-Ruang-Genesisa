@@ -1,0 +1,75 @@
+{
+ "frame": 11991,
+ "frame_diharapkan": 11991,
+ "flicker": [
+  5117,
+  5118
+ ],
+ "hitam": [],
+ "beku_1dtk": [
+  11605,
+  11914,
+  11975
+ ],
+ "lompatan": [
+  155,
+  165,
+  166,
+  167,
+  168,
+  169,
+  170,
+  171,
+  172,
+  173,
+  174,
+  175,
+  176,
+  183,
+  189,
+  190,
+  191,
+  192,
+  193,
+  194,
+  195,
+  196,
+  3229,
+  3230,
+  3231,
+  3232,
+  3233,
+  3234,
+  3235,
+  3236,
+  3237,
+  3238,
+  3268,
+  3502,
+  5118,
+  9940,
+  9941
+ ],
+ "bibir_geser_frame_median": 1.0,
+ "bibir_korelasi_median": 0.415,
+ "loudness": "Summary: Integrated loudness: I: -14.2 LUFS Threshold: -24.7 LUFS Loudness range: LRA: 8.0 LU Threshold: -34.8 LUFS LRA low: -19.2 LUFS LRA high: -11.2 LUFS True peak: Peak: -1.2 dBFS",
+ "probe": {
+  "programs": [],
+  "streams": [
+   {
+    "codec_name": "h264",
+    "width": 1080,
+    "height": 1920,
+    "pix_fmt": "yuv420p",
+    "r_frame_rate": "30/1",
+    "duration": "399.700000"
+   },
+   {
+    "codec_name": "aac",
+    "sample_rate": "48000",
+    "r_frame_rate": "0/0",
+    "duration": "399.680000"
+   }
+  ]
+ }
+}

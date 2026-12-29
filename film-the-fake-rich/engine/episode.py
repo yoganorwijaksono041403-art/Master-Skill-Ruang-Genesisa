@@ -525,7 +525,7 @@ def cari(t):
     return S[0]
 def frame(t):
     s=cari(t);a=gambar(s,t);im=Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8));return np.asarray(teks(im,s,t))
-SIAP={'j1':76,'j2':94,'j3':126,'catur':79}
+SIAP={'j1':76,'j2':62,'j3':126,'catur':79}
 def rshot(s,out):
     p=f'{out}/s{s["i"]:03d}.mp4'
     f0,f1=round(s['t0']*30),round(s['t1']*30);n=f1-f0

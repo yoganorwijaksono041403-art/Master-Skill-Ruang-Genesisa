@@ -30,6 +30,8 @@ else:
 tr={};dasar.setel(spp);S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.06;S.view_settings.exposure=.45 if n!='catur' else .25
 if n!='catur':S.render.use_motion_blur=False
 S.cycles.max_bounces=3
+if n=='j2':N=62
+if n=='j1':N=76
 for i in range(a-1,N,b):
     f=f'{out}/{i:04d}.png'
     if os.path.exists(f):continue
