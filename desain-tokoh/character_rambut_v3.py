@@ -2783,9 +2783,15 @@ def _hw_front(pen, t, hw, col, x, y, R, f, rim, edge, pose):
             pen.arc((x - 8 + i * 4, y - R + 3), 1.4, 1.4, 0, 360, C(hw.get("motif", (200, 160, 80))), 0.4)
         pen.line([(x - R - 0.6, y - 1.8), (x + R + 0.6, y - 1.8)], shade(col, 0.7), 1.2, caps=False)
     elif t == "beanie":
-        up = 2.8 if hw.get("_hair") else 0.0
-        pen.chord((x - R - 0.3, y - R - 1.2 - up * .4), (x + R + 0.3, y + 3 - up * 2), 180, 360, fill=col, mat="knit")
-        pen.line([(x - R + up * .25, y - 2.6 - up), (x + R - up * .25, y - 2.6 - up)], shade(col, 0.85), 2.2, mat="knit")
+        up = 2.4 if hw.get("_hair") else 0.0
+        pen.chord((x - R - 0.3, y - R - 1.6), (x + R + 0.3, y + 3 - up * 2), 180, 360, fill=col, mat="knit")
+        cy_ = (y - R - 1.6 + y + 3 - up * 2) / 2
+        rx_ = R + .5; sag = 1.6                                # manset melengkung mengikuti kepala
+        top_ = [(x + rx_ * math.cos(a), cy_ - 1.5 + sag * (1 - math.cos(a) ** 2) ** .5 * 0 + sag * math.sin(a) ** 2) for a in [math.pi - i * math.pi / 16 for i in range(17)]]
+        bot_ = [(px, py + 3.0) for px, py in top_[::-1]]
+        pen.poly(top_ + bot_, fill=shade(col, 0.82), outline=shade(col, 1.5), width=0.25, mat="knit")
+        for i in range(1, 16):
+            px, py = top_[i]; pen.line([(px, py + .3), (px, py + 2.7)], shade(col, 0.7), 0.22, caps=False)
         pen.circle((x, y - R - 2), 2.0, fill=shade(col, 1.2), mat="knit")
     elif t == "ojol_helmet":
         pen.chord((x - R - 2, y - R - 2.5), (x + R + 2, y + 4), 180, 360, fill=col, outline=edge, width=0.5, mat="plastic")
@@ -2857,6 +2863,7 @@ BUILDS = {
     "ramping": {"SHOULDER_W": 0.88, "ARM_W": 0.84, "LEG_W": 0.86},
     "wanita": {"SHOULDER_W": 0.82, "ARM_W": 0.8, "LEG_W": 0.84, "TORSO": 0.95, "THIGH": 0.98, "SHIN": 0.98,
                "UPPER_ARM": 0.96, "FOREARM": 0.96, "HAND_R": 0.9},
+    "atletis": {"SHOULDER_W": 1.09, "ARM_W": 1.14, "LEG_W": 1.07},
     "kekar": {"SHOULDER_W": 1.16, "ARM_W": 1.22, "LEG_W": 1.12, "TORSO": 1.03},
     "remaja": {"TORSO": 0.88, "THIGH": 0.87, "SHIN": 0.87, "UPPER_ARM": 0.88, "FOREARM": 0.88, "SHOULDER_W": 0.9,
                "ARM_W": 0.9, "LEG_W": 0.9},
@@ -3058,8 +3065,7 @@ def _hair_clumps(style, side=1):
             add((x * .55, -15.4), (x * 1.0, -10), (x * 1.0 + (.7 if x > 0 else -.7), -3.2), 5.8)
         for sg in (-1, 1): add((sg * .5, -15.4), (sg * 1.4, -9), (sg * .9, -4.8), 4.2)
     elif style == "slick_back":
-        for i, x in enumerate((-11, -7.5, -4, -.5, 3, 6.5, 10)):                                       # tersisir ke belakang, ujung tersembunyi di puncak
-            add((x * 1.0, -5.8 - .25 * abs(x) / 3), (x * 1.04, -11.8), (x * .74 + .5, -12.6), 5.4)
+        pass                                                                                            # digambar khusus: massa halus + alur sisir
     elif style == "undercut":
         for i, x in enumerate((-8, -5, -2, 1, 4)):                                                     # atas panjang menyapu ke satu sisi
             xx = x * s; add((xx - 1 * s, -15.3), (xx + 6.5 * s, -14), (xx + 9 * s, -7.4 - .45 * i), 6.0)
@@ -3078,7 +3084,7 @@ def _hair_clumps(style, side=1):
                 add((sg * (.4 + x * .25), -15.4), (sg * (x - .5), -10.5), (sg * (x + 1.6), -4.2 + i * 1.15), 6.0 - .3 * i)
     return C_
 
-_BASE_VOL = {"two_block": 2.3, "comma": 2.1, "curtain": 2.2, "messy": 1.8, "textured_quiff": 1.0, "slick_back": 2.0, "undercut": 1.9}
+_BASE_VOL = {"two_block": 2.3, "comma": 2.1, "curtain": 2.2, "messy": 1.8, "textured_quiff": 1.0, "slick_back": 1.9, "undercut": 1.9}
 
 def _hair_base_line(style):
     if style in ("slick_back", "textured_quiff"): return -5.6
@@ -3117,15 +3123,29 @@ def draw_hair(pen, hc, o, pose, rim):
     else:
         hw_ = R * (.97 if style != "undercut" else .62)
         inner = [T((hw_, yl + 1.2)), T((0, yl - .4)), T((-hw_, yl + 1.2))]
+        if style == "slick_back":     # dahi terbuka: garis rambut tinggi melengkung, pelipis sedikit masuk, puncak tengah
+            inner = [T((hw_, -3.2)), T((9.5, -5.2)), T((7, -8.0)), T((3.5, -9.0)), T((0, -8.1)), T((-3.5, -9.0)), T((-7, -8.0)), T((-9.5, -5.2)), T((-hw_, -3.2))]
         if k: inner = (inner if f > 0 else inner[::-1]) + [(x0 - f * R * .80, y0 + 5.0), (x0 - f * R * .99, y0 + 1)]
     if not (style == "undercut" and view == "front"):
-        d.polygon([P(p) for p in outer + inner], fill=dark)
+        d.polygon([P(p) for p in outer + inner], fill=dark if style != "slick_back" else tuple(int(dark[q] * .4 + mid[q] * .6) for q in range(3)) + (255,))
     else:
         top = [(x0 + math.cos(math.radians(a)) * (R + 2.2), y0 + math.sin(math.radians(a)) * (R + 2.2)) for a in range(215, 326, 5)]
         d.polygon([P(p) for p in top + [T((7, yl)), T((-7, yl))]], fill=dark)
+    if style == "slick_back" and view != "back":      # gradasi atas-bawah pada massa halus + alur sisir melengkung ke belakang
+        for j in range(10):
+            yy = y0 - R - 2.6 + j * 1.0; col = tuple(int(dark[q] + (mid[q] - dark[q]) * (1 - abs(j - 3.5) / 6.5)) for q in range(3)) + (255,)
+            band = [p for p in outer + inner if p[1] < yy + 1.0]
+        hwid = R * .97
+        rows = 7
+        for j in range(rows):
+            u = (j + .5) / rows * 2 - 1
+            a_ = T((u * hwid * .78, -8.4 + abs(u) * 3.2)); c_ = T((u * hwid * .9, -12.5)); b_ = T((u * hwid * .3, -R - 1.4))
+            pts = [_bez(a_, c_, b_, i / 12) for i in range(13)]
+            d.line([P((p[0] + .4, p[1])) for p in pts], fill=(*shade(dark, .85)[:3], 255), width=max(1, int(.22 * S)))
     # jumput
     clumps = _hair_clumps(style, side if not k else side)
-    if hat: clumps = [c for c in clumps if c[2][1] > -8]
+    if hat:   # di bawah topi: hanya poni & sisi, pangkal dipotong di bawah tepi topi
+        clumps = [((a[0] * .9, max(a[1], -8.5)), (c[0], max(c[1], -7.5)), b, w * .85) for a, c, b, w in clumps if b[1] > -8]
     if view == "back": clumps = [((a[0], a[1]), (c[0], c[1]), (b[0], min(b[1] + 3, 6)), w) for a, c, b, w in clumps]
     N = 14; hl_strokes = []
     for (a, c, b, w) in clumps:
