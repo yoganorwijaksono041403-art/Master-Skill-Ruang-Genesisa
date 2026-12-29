@@ -1,7 +1,7 @@
 """Set kafe malam (skala nyata, meter). Meja utama di (0,0). Kamera selalu di sisi selatan (y<0) garis Genesis-Dimas."""
 import bpy,math,random
 from mathutils import Vector as V
-from tokoh import *
+from geo import *
 from dasar import *
 import mobil
 TZ=.75;HR=0
@@ -40,7 +40,7 @@ def bokeh(y,seed=4,n=70,xr=(-16,16),zr=(.6,9)):
             for k in range(8):a=k*math.pi/4;vs.append(V((x+r*math.cos(a),yy,z+r*math.sin(a))))
             fs.append(tuple(range(b,b+8)))
         bm=mat(f'bk{i}',c,emit=e);bm.cycles.emission_sampling='NONE';o=mesh('bokeh',vs,fs,bm,smooth=False);o.visible_diffuse=False;o.visible_shadow=False
-def buat(parkir=True,tamu=True,kursi=('GENESIS','DIMAS','RAKA','ANDRE'),catur=True,hdr=.75):
+def buat(parkir=True,ramai=False,kursi=('GENESIS','DIMAS','RAKA','ANDRE'),catur=True,hdr=.75):
     S=bpy.context.scene;dunia_hdr('hansaplatz',hdr,HR)
     X0,X1,Y0,Y1,Z=-3.6,3.3,-3.6,2.9,3.15
     lantai=pbr('lantai','herringbone_parquet',.55,rough=1.05,darken=.75);bata=pbr('bata','dark_brick_wall',.45,darken=1.2);plas=pbr('plester','grey_plaster',.5,tint='#7d6a58');kayu=pbr('kayu','dark_wooden_planks',.7,darken=.9);besi=mat('besi','#17171a',.42,.8)
@@ -79,7 +79,7 @@ def buat(parkir=True,tamu=True,kursi=('GENESIS','DIMAS','RAKA','ANDRE'),catur=Tr
         aset('hanging_industrial_lamp',(x,y,1.98),0,.72) if 0 else None
         silinder('kabel',(x,y,2.72),.006,.86,besi,8);sd=loft('kap',[ring(h,r,r,0,40) for r,h in((.03,.20),(.05,.19),(.09,.15),(.17,.05),(.19,0),(.185,0),(.165,.045),(.085,.14))],besi,sub=1);sd.location=(x,y,2.12);mt=mat('kapdlm','#e8c48a',.5)
         bpy.ops.mesh.primitive_uv_sphere_add(radius=.045,location=(x,y,2.17),segments=20,ring_count=12);bo=mat('bohlam','#ffc070',emit=28);bo.cycles.emission_sampling='NONE';bpy.context.object.data.materials.append(bo)
-        lampu((x,y,2.10),(x,y,0),p,.16,(1,.70,.40),'SPOT',128)
+        lampu((x,y,2.10),(x,y,0),p,.16,(1,.70,.40),'SPOT',128).visible_glossy=False
     # meja utama
     oak=pbr('mejakayu','oak_veneer_01',1.6,rough=.6,darken=.55,tint='#e0b48a',coat=.25)
     silinder('meja',(0,.18,TZ-.018),.60,.036,oak,96,.008);silinder('kaki',(0,.18,.37),.035,.70,besi);silinder('alas',(0,.18,.012),.27,.024,besi,64,.006)
@@ -89,21 +89,25 @@ def buat(parkir=True,tamu=True,kursi=('GENESIS','DIMAS','RAKA','ANDRE'),catur=Tr
     for x,y in((-2.0,1.75),(1.95,1.85)):
         silinder('meja2',(x,y,TZ-.018),.40,.036,oak,64,.008);silinder('kaki2',(x,y,.37),.03,.70,besi);silinder('alas2',(x,y,.012),.22,.024,besi);cangkir((x-.1,y-.08,TZ),.5);aset('potted_plant_04',(x+.1,y+.12,TZ),0,.8)
         for sg in(1,-1):aset('dining_chair_02',(x+sg*.72,y,0),90*sg+0,.93)
-    if tamu:
-        a=Tokoh('TAMU1');a.pose(dict(loc=(-2.62,1.75,0),yaw=-90,sit=True,hy=-20,hp=-8));b=Tokoh('TAMU2');b.pose(dict(loc=(-1.36,1.75,0),yaw=90,sit=True,hy=12))
-        c=Tokoh('BARISTA');c.pose(dict(loc=(X0+.42,.62,0),yaw=-90,hp=-12,lh=(-.12,.34,1.12),rh=(.12,.34,1.12)))
     aset('pachira_aquatica_01',(9,9,-9),0,1) if 0 else None
     aset('potted_plant_01',(2.75,2.3,0),30,1.25);aset('potted_plant_02',(-.02,2.62,.50),0,.55);aset('standing_chalkboard_01',(2.75,-.05,0),-120,.85)
     aset('hanging_picture_frame_02',(3.28,.9,1.55),-90,.8);aset('wall_clock',(3.27,1.75,2.0),-90,1.0);aset('book_encyclopedia_set_01',(-3.2+.0,2.72,.50),0,.6)
     # cahaya pengisi / rim (tak terlihat kamera)
     lampu((-1.6,-3.0,2.5),(0,.2,1.1),70,1.6,(1,.80,.58));lampu((2.4,-2.6,2.2),(0,.2,1.1),46,1.2,(1,.72,.48))
     lampu((-2.2,2.6,2.5),(0,.1,1.15),46,.7,(.62,.76,1));lampu((2.4,2.6,2.5),(0,.1,1.15),46,.7,(.70,.80,1));lampu((X0+.6,-.8,2.9),(X0+.6,-.8,0),24,1.5,(1,.74,.46))
-    if parkir:luar_kafe()
+    if parkir:luar_kafe(ramai)
     else:bokeh(16)
-def luar_kafe():
+def luar_kafe(ramai=False):
     asp=pbr('aspal','asphalt_02',.35,rough=.38,darken=.45);kotak('aspal',(-18,3.09,-.32),(18,30,-.12),asp,0);kotak('trotoar',(-18,3.08,-.2),(18,4.3,-.02),pbr('trot','concrete_pavement',.5,darken=.5,rough=.6),0)
-    a=mobil.sedan();a.location=(-1.9,7.6,-.12);a.rotation_euler=(0,0,math.radians(18));b=mobil.mpv();b.location=(1.2,7.7,-.12);b.rotation_euler=(0,0,math.radians(18))
+    
+    for n,x,y,r in (('m3',-1.75,7.6,24),('innova',1.15,7.9,24))+((('agya',4.0,8.0,24),('avanza',-4.7,7.9,24)) if ramai else ()):a=mobil.buat(n,2.5);a.location=(x,y,-.12);a.rotation_euler=(0,0,math.radians(r))
+
     bokeh(24);lampu((-1,5.2,4.2),(-1,7.6,.5),260,.8,(1,.80,.55));lampu((4,8,5),(1.4,7.6,.4),240,.6,(.75,.85,1))
+def fasad():
+    d=mat('fasad','#1a1816',.7);kotak('fas',(-6.5,3.081,2.76),(6.2,3.2,4.6),pbr('fbata','dark_brick_wall',.45,darken=1.3),0);kotak('fasL',(-6.5,3.081,-.1),(-3.63,3.2,2.76),pbr('fbata','dark_brick_wall',.45),0);kotak('fasR',(3.45,3.081,-.1),(6.2,3.2,2.76),pbr('fbata','dark_brick_wall',.45),0)
+    kotak('kanopi',(-3.9,3.2,2.72),(3.6,4.15,2.80),d);m=mat('neon','#ffb54a',emit=9);teks('KOPI MALAM',(-.1,3.30,3.05),(math.pi/2,0,math.pi),.62,m,.02,W+'/rg/RG/assets/fonts/Cinzel-Bold.ttf')
+    for x in(-3,-1,1,3):lampu((x,3.9,2.7),(x,3.7,0),26,.1,(1,.72,.42),'SPOT',110)
+    aset('potted_plant_01',(-3.3,3.6,-.02),0,1.3);aset('planter_box_01',(3.2,3.6,-.02),0,1.2);aset('street_lamp_01',(-5.4,5.2,-.1),0,1.15);lampu((-5.4,5.2,4.2),(-3,7,0),420,.25,(1,.74,.42),'SPOT',150)
 def papan_catur(loc,rz):
     """papan + bidak dari Poly Haven, semua bidak bisa digerakkan satu per satu"""
     if 'chess_set_ok' in bpy.data.collections:return

@@ -123,3 +123,21 @@ def langkah(jarak,v0t,kecep,L_=.52,arah=1):
             o.append((y-.30*L_,z,pt))
         return o
     return f
+def turunan(p):
+    """tangan mengikuti benda yang dipegang (ponsel/gelas/bidak): kontak = posisi benda, jadi tak ada lompatan."""
+    p=dict(p)
+    def pakai(sd,h,g,k):
+        a='rh' if sd=='R' else 'lh';p[a]=lerp(p[a],tuple(h),k);p['rg' if sd=='R' else 'lg']=g;p['rgk' if sd=='R' else 'lgk']=k
+    if p.get('pp'):
+        sd=p.get('ps','R');s=1 if sd=='R' else -1;c=V(p['pp']);n=V(p['pn']).normalized();u=V(p['pu']);u=(u-n*u.dot(n)).normalized();x=u.cross(n);c2=c-u*.030
+        if p.get('pc'):h=c-n*.045+u*.0+x*0;g=dict(o=tuple(c2),ax=tuple(u),r=.036,fl=1,arc=1.9)     # di telinga
+        else:h=c-n*.047-u*.038;g=dict(o=tuple(c2-n*.004),ax=tuple(u),r=.036,fl=1,arc=2.15,tu=1.2)
+        pakai(sd,h,g,p.get('ph',1))
+    if p.get('gp') and p.get('gh',0)>0:
+        sd=p.get('gs','R');s=1 if sd=='R' else -1;c=V(p['gp']);r=p.get('gr',.034);ax=V((0,-math.sin(math.radians(p.get('gt',0))),math.cos(math.radians(p.get('gt',0)))));o=c+ax*.055;h=o+V((s*.62,-.78,0)).normalized()*(r+.040);pakai(sd,h,dict(o=tuple(o),ax=tuple(ax),r=r,fl=-s,arc=2.5),p['gh'])
+    if p.get('bp') and p.get('bh',0)>0:
+        sd=p.get('bs','R');c=V(p['bp'])+V((0,0,.040));pakai(sd,c+V((0,-.045,.052)),dict(o=tuple(c),ax=(0,0,1),r=.009,pinch=True),p['bh'])
+    return p
+def Rchar(p):return Matrix.Translation(V(p['loc']))@Matrix.Rotation(math.radians(p['yaw']),4,'Z')
+def Mponsel(p):
+    n=V(p['pn']).normalized();u=V(p['pu']);u=(u-n*u.dot(n)).normalized();x=u.cross(n);return Rchar(p)@Matrix(((x.x,u.x,n.x,p['pp'][0]),(x.y,u.y,n.y,p['pp'][1]),(x.z,u.z,n.z,p['pp'][2]),(0,0,0,1)))

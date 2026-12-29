@@ -77,7 +77,7 @@ LOOK={
  'TAMU1':dict(top='overshirt',c='#54616e',shirt='#cfc9bd',pants='#262a33',shoe='#222222',hair='short',hc='#6a4c33'),
  'TAMU2':dict(top='blouse',c='#8a5a4a',pants='#22202a',shoe='#222222',hair='bob',hc='#3a2620'),
 }
-REST=dict(loc=(0,0,0),yaw=0,hip=.0,sit=False,lean=0,side=0,twist=0,hy=0,hp=0,hr=0,lh=None,rh=None,lf=None,rf=None,lg=None,rg=None,le=None,re=None,shr=0)
+REST=dict(lgk=1,rgk=1,loc=(0,0,0),yaw=0,hip=.0,sit=False,lean=0,side=0,twist=0,hy=0,hp=0,hr=0,lh=None,rh=None,lf=None,rf=None,lg=None,rg=None,le=None,re=None,shr=0)
 class Tokoh:
     def __init__(s,nama):
         s.n=nama;L=LOOK[nama];s.L=L;s.obs=[];s.root=bpy.data.objects.new(nama,None);bpy.context.scene.collection.objects.link(s.root)
@@ -236,7 +236,7 @@ class Tokoh:
             e0,e1=k.lerp(wr,.86),k.lerp(wr,1.0);setp(cf,[e0,e0.lerp(e1,.5),e1],[.036]*3 if s.long else [.0001]*3)
             if sd=='L' and hasattr(s,'watch'):s.watch.location=k.lerp(wr,.80 if not s.long else .97);s.watch.rotation_euler=d.to_track_quat('Z','Y').to_euler()
             hd.location=b;hd.rotation_euler=d.to_track_quat('Y','Z').to_euler();hd.scale=(1,1,1)
-            s.grip(sd,b,d,grip,sg)
+            s.grip(sd,b,d,grip,sg,p.get('lgk' if sd=='L' else 'rgk',1))
             # kaki
             hj=hip+V((sg*.078,0,-.03));f=p['lf' if sd=='L' else 'rf']
             if f is None:f=(sg*.095,.40,.0,0,0) if p['sit'] else (sg*.095,.02,.0,0,0)
@@ -244,7 +244,15 @@ class Tokoh:
             wd=1.18 if s.L['top']!='blouse' else .92;setp(lg,limb(hj,kn,an2+V((0,0,-.005))),[.082*wd,.076*wd,.066*wd,.062*wd,.060*wd,.052*wd,.050*wd]);setp(ak,[an2,an2+V((0,0,-.02)),an2+V((0,.005,-.045))],[.028]*3)
             so.location=an2+V((0,0,-.075));so.rotation_euler=(math.radians(f[3]),0,math.radians(f[4] or -sg*8))
         return s
-    def grip(s,sd,b,d,g,sg):
+    def grip(s,sd,b,d,g,sg,gk=1):
+        if g and gk<.999:
+            if gk<.35:g=None
+        s._gk=max(0,min(1,(gk-.35)/.65)) if g else 0;s._b=b
+        s._grip(sd,b,d,g,sg)
+    def _grip(s,sd,b,d,g,sg):
+        k=s._gk
+        def setp(o,ps,rs):
+            globals()['setp'](o,[b.lerp(V(q),k) for q in ps],rs)
         """g=None: bola polos (tangan khas). g=dict(o=pusat benda lokal, ax=sumbu, r=jari-jari, pinch=bool): 4 jari + ibu jari melingkari sumbu benda."""
         F=s.fing[sd]
         if not g:

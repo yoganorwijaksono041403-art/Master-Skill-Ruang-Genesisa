@@ -2,7 +2,7 @@
 import bpy,math,os,time
 from mathutils import Vector as V,Matrix
 W=os.environ.get('RGW','/home/user/w');PH=W+'/ph'
-from tokoh import mat,mesh,tube,setp,loft,ring,col
+from geo import mat,mesh,tube,setp,loft,ring,col
 def link(o):bpy.context.scene.collection.objects.link(o);return o
 def dunia_hdr(n,st=1,rot=0,tint=None):
     S=bpy.context.scene;w=bpy.data.worlds.new('w');S.world=w;w.use_nodes=True;t=w.node_tree;e=t.nodes.new('ShaderNodeTexEnvironment');e.image=bpy.data.images.load(f'{PH}/hdri/{n}.hdr')
@@ -14,7 +14,7 @@ def lampu(loc,to,p,size=.5,c=(1,1,1),kind='AREA',cone=60,grup=None):
     if kind=='AREA':d.size=size
     else:d.shadow_soft_size=size
     if kind=='SPOT':d.spot_size=math.radians(cone);d.spot_blend=.6
-    o=link(bpy.data.objects.new('l',d));o.location=loc;o.rotation_euler=(V(to)-V(loc)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False
+    o=link(bpy.data.objects.new('l',d));o.location=loc;o.rotation_euler=(V(to)-V(loc)).to_track_quat('-Z','Y').to_euler();o.visible_camera=False;o.visible_glossy=kind!='AREA'
     if grup:o.lightgroup=grup
     return o
 def kamera(loc,to,lens,w=1080,h=1920,fstop=0,fokus=None,roll=0):
