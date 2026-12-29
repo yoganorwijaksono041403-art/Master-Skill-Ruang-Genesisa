@@ -16,7 +16,7 @@ _g=open(__file__.replace('akting.py','arsip_rig3d/gerak.py')).read();EK={}
 exec(_g[_g.index("EK={"):_g.index("DIAM={")]);exec(_g[_g.index("ALAMAT={"):_g.index("EK={")])
 DIAM={'genesis':'t_tenang','dimas':'t_gelisah','raka':'t_serius','andre':'t_simak','clara':'t_datar','teman':'t_senyum','w2':'t_senyum','tamu':'t_tenang','barista':'t_tenang'}
 LAWAN={'genesis':'dimas','dimas':'genesis','raka':'dimas','andre':'dimas','clara':'dimas'}
-def dasar(ch):return ch.replace('fr_','').replace('_d','')
+def dasar(ch):return ch.replace('fr_','').replace('pv_','').replace('_d','')
 def bicara(t):
     for b in B.values():
         if b['t']-.02<=t<=b['e']:return b

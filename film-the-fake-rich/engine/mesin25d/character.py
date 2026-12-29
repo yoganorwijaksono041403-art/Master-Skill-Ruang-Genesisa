@@ -351,6 +351,9 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
             opn *= sq
         if pose.mouth_open > 0.6:      # pipi naik sedikit saat bicara keras
             opn *= 1 - 0.08 * (pose.mouth_open - 0.6)
+        mc_ = face.get("mata_ciri")            # bentuk mata khas tiap tokoh (tanpa mengubah gaya mata putih RG)
+        if mc_ and spec.get("kind") == "almond":
+            spec = dict(spec, h=spec["h"] * mc_.get("h", 1), slant=spec["slant"] + mc_.get("slant", 0), w=spec.get("w", 1) * mc_.get("w", 1))
         kind, data = _eye_poly(spec, side, cx, cy, look, opn, fs)
         if face.get("lashes") and kind in ("poly", "arc_up", "arc_down", "line"):
             if kind == "poly":                    # sudut luar atas mata: titik terluar dari 13 titik atas
@@ -2036,6 +2039,43 @@ def draw_front_details(pen, sk, pose, o, rim):
                      fill=shade(main, 0.97), outline=shade(main, 0.78), width=0.2)
             pen.line([B(4.3, -TORSO + 8.2), B(4.3, -TORSO + 10.5)], (40, 70, 160, 255), 0.45, caps=False)
             pen.line([B(5.3, -TORSO + 8.6), B(5.3, -TORSO + 10.5)], (30, 30, 34, 255), 0.45, caps=False)
+    bs = o.get("busana")
+    if bs:
+        sf = nc[0] - B(0, -TORSO)[0]; tk = shade(main, 0.55); st = shade(main, 1.9)
+        if bs in ("tee", "tee_premium"):      # rib leher + jahitan + saku kecil
+            arc = [(nc[0] + 3.5 * math.cos(math.pi * i / 12), nc[1] + 1.0 + 2.3 * math.sin(math.pi * i / 12)) for i in range(13)]
+            pen.line(arc, shade(main, 0.80), 0.75, caps=False); pen.line([(a_, b_ + .55) for a_, b_ in arc], shade(main, 0.62), 0.16, caps=False)
+            pen.line([B(-6.7, 0.5), B(6.7, 0.5)], shade(main, 0.72), 0.16, caps=False)
+            if bs == "tee_premium":
+                pen.poly([B(2.2, -TORSO + 7.4), B(5.2, -TORSO + 7.4), B(5.2, -TORSO + 10.6), B(3.7, -TORSO + 11.4), B(2.2, -TORSO + 10.6)], fill=shade(main, 0.97), outline=shade(main, 0.74), width=0.16)
+        if bs == "denim":                     # jaket denim terbuka: kaus dalam, kerah, saku, jahitan, kancing logam
+            inn = C(o.get("inner", (226, 222, 212)))
+            pen.poly([B(-2.6, -TORSO - 0.2), B(2.6, -TORSO - 0.2), B(2.1, 1.0), B(-2.1, 1.0)], fill=inn, mat="cotton")
+            arc = [(nc[0] + 2.7 * math.cos(math.pi * i / 10), nc[1] + 1.0 + 2.2 * math.sin(math.pi * i / 10)) for i in range(11)]
+            pen.line(arc, shade(inn, 0.74), 0.5, caps=False)
+            for s in (-1, 1):
+                pen.line([B(s * 2.6, -TORSO + 1.0), B(s * 2.1, 1.0)], tk, 0.7, caps=False)
+                pen.line([B(s * 3.3, -TORSO + 3.4), B(s * 2.9, 0.8)], st, 0.16, caps=False)
+                pen.poly([B(s * 1.9, -TORSO - 0.6), B(s * 5.4, -TORSO - 1.5), B(s * 6.2, -TORSO + 2.2), B(s * 3.4, -TORSO + 4.3)], fill=shade(main, 1.22), outline=tk, width=0.28, mat="denim")
+                pen.poly([B(s * 3.5, -TORSO + 7.0), B(s * 6.4, -TORSO + 7.0), B(s * 6.3, -TORSO + 8.8), B(s * 4.95, -TORSO + 9.7), B(s * 3.6, -TORSO + 8.8)], fill=shade(main, 1.16), outline=st, width=0.15, mat="denim")
+                pen.circle(B(s * 4.95, -TORSO + 8.7), 0.36, fill=(196, 178, 140, 255))
+                pen.line([B(s * 4.6, -TORSO + 10.4), B(s * 4.1, 0.6)], st, 0.14, caps=False)
+                for yy in (-13, -8.5, -4):
+                    if s > 0: pen.circle(B(2.95, yy), 0.40, fill=(200, 184, 146, 255), outline=(70, 60, 46, 255), width=0.1)
+        if bs == "kemeja":                    # kemeja: kerah, plaket, kancing, saku
+            for s in (-1, 1):
+                pen.poly([(nc[0], nc[1] + 2.4), (nc[0] + s * 1.6, nc[1] - 0.8), (nc[0] + s * 4.6, nc[1] - 0.2), (nc[0] + s * 3.8, nc[1] + 3.8)], fill=shade(main, 1.45), outline=tk, width=0.24, mat="cotton")
+            pen.poly([(nc[0] - 1.5, nc[1] + 1.2), (nc[0] + 1.5, nc[1] + 1.2), (nc[0], nc[1] + 5.4)], fill=(10, 10, 12, 255))
+            pen.line([B(0.9, -TORSO + 6.0), B(0.9, 1.0)], shade(main, 0.6), 0.22, caps=False); pen.line([B(-0.9, -TORSO + 6.0), B(-0.9, 1.0)], shade(main, 1.5), 0.14, caps=False)
+            for i in range(5): pen.circle(B(0, -TORSO + 7.0 + i * 3.3), 0.34, fill=(188, 184, 176, 255), outline=(40, 38, 36, 255), width=0.1)
+            pen.poly([B(3.0, -TORSO + 7.6), B(6.0, -TORSO + 7.6), B(6.0, -TORSO + 11.2), B(3.0, -TORSO + 11.2)], outline=shade(main, 1.7), width=0.16)
+        if bs == "hoodie_zip":
+            pen.line([B(0, -TORSO + 2.4), B(0, 1.6)], (176, 178, 184, 255), 0.42, caps=False, mat="silver" if False else None); ac = C(o.get("accent", (31, 160, 148)))
+            for s in (-1, 1):
+                pen.line([B(s * 1.7, -TORSO + 1.6), B(s * 2.0, -TORSO + 9.0)], ac, 0.42); pen.circle(B(s * 2.0, -TORSO + 9.4), 0.42, fill=(200, 200, 206, 255))
+        if o.get("kalung"):
+            kc = C(o["kalung"]); ch_ = [(nc[0] + 3.0 * math.cos(math.pi * i / 16), nc[1] + 1.4 + 6.2 * math.sin(math.pi * i / 16)) for i in range(17)]
+            pen.line(ch_, shade(kc, 0.5), 0.60, caps=False); pen.line(ch_, kc, 0.34, caps=False); pen.poly([(nc[0], nc[1] + 6.9), (nc[0] + .75, nc[1] + 7.9), (nc[0], nc[1] + 9.0), (nc[0] - .75, nc[1] + 7.9)], fill=kc, outline=shade(kc, .5), width=.12)
     if body in ("casual", "hoodie") and o.get("print"):
         pen.text(B(0, -14), o["print"], 4.0, GOLD)
     neck = o.get("neck") or {}
@@ -2705,6 +2745,14 @@ def _hw_front(pen, t, hw, col, x, y, R, f, rim, edge, pose):
     elif t == "wizard_hat":
         pen.poly([(x - 15, y - R + 3), (x - 6, y - R + 1), (x + 3 * f, y - R - 20), (x + 6, y - R + 1), (x + 15, y - R + 3)],
                  fill=col, outline=GOLD, width=0.4, mat="felt")
+    elif t == "rambut_lukis":      # rambut helai halus (modul rambut.py)
+        import rambut as RB
+        d_ = f if pose.view != "front" else (1 if hw.get("part", "kanan") == "kanan" else -1)
+        h_ = RB.rambut_px(hw.get("style", "comma"), tuple(C(hw.get("color", (70, 54, 46)))[:3]), d_, max(4, int(round(R * pen.s))))
+        im_ = Image.fromarray((np.dstack([h_[..., :3] / np.maximum(h_[..., 3:], 1e-3), h_[..., 3]]).clip(0, 1) * 255).astype(np.uint8))
+        px_, py_ = pen.P((x + (0.9 * d_ if pose.view != "front" else 0), y)); pen.img.alpha_composite(im_, (max(0, int(px_ - im_.width / 2)), max(0, int(py_ - im_.height / 2))))
+        if hw.get("dahi"):          # bandana tipis (aksesori)
+            pen.line([(x - R * .96, y - 5.2), (x, y - 6.8), (x + R * .96, y - 5.2)], C(hw["dahi"]), 1.5, mat="cotton")
     elif t == "cap":               # topi bisbol: kubah + pita + lidah menyatu ke arah hadap
         k = R / 11.0; dome = [(x + math.cos(math.pi + math.pi * i / 24) * (R + 0.7), y - 3.4 * k + math.sin(math.pi + math.pi * i / 24) * (R - 1.6 * k)) for i in range(25)]
         pen.poly(dome, fill=col, outline=edge, width=0.35, mat="cotton")
@@ -2825,8 +2873,14 @@ def draw_eyewear(pen, hc, o, pose):
         return
     x = hc[0] + pose.look * 2.4 + (pose.facing * 2.4 if pose.view == "three_quarter" else 0)
     y = hc[1] + 1.2
-    frame = (215, 215, 222, 255)
-    if ew == "glasses":
+    frame = C((o.get("eyewear") or {}).get("color", (215, 215, 222)))
+    if ew == "kotak_tebal":      # kacamata kotak modern bersudut halus
+        for s in (-1, 1):
+            q_ = [(x + s * 5.1 + 3.7 * math.copysign(abs(math.cos(t_)) ** .45, math.cos(t_)), y + .1 + 2.75 * math.copysign(abs(math.sin(t_)) ** .45, math.sin(t_))) for t_ in [i_ * math.pi / 16 for i_ in range(33)]]
+            pen.line(q_, frame, 0.62)
+            pen.line([(x + s * 8.8, y - 1.0), (x + s * 10.6, y - 1.5)], frame, 0.5)
+        pen.line([(x - 1.5, y - 0.9), (x, y - 1.3), (x + 1.5, y - 0.9)], frame, 0.55)
+    elif ew == "glasses":
         for s in (-1, 1):
             pen.poly([(x + s * 1.6, y - 2.4), (x + s * 8.6, y - 2.4), (x + s * 8.6, y + 2.6), (x + s * 1.6, y + 2.6)],
                      outline=frame, width=0.45)

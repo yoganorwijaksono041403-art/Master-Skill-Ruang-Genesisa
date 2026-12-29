@@ -16,6 +16,7 @@ from animate import _shift_walk
 from waktu import B,T,TOTAL
 W_='/home/user/w';SQ=W_+'/seq'
 G,D,R,A,C='fr_genesis','fr_dimas','fr_raka','fr_andre','fr_clara_d'
+if os.environ.get('RGDESAIN')=='baru':D,R,A='pv_dimas','pv_raka','pv_andre'   # desain baru teman-teman (menunggu persetujuan pengguna)
 K={G:((-.93,-.02),1),D:((.93,-.02),-1),R:((-.42,.93),1),A:((.46,.93),-1)}
 WARM=dict(key=(1.10,.86,.64),amb=(.40,.36,.35),rim=(1.0,.70,.40),dir=(.15,.82,.5));NIGHT=dict(key=(.86,.90,1.05),amb=(.26,.28,.36),rim=(.95,.70,.45),dir=(-.35,.7,.55));DAY=dict(key=(1.12,1.04,.98),amb=(.56,.52,.52),rim=(.9,.85,.8),dir=(.6,.6,.5));REST=dict(key=(1.10,.88,.68),amb=(.44,.38,.38),rim=(1,.75,.5),dir=(-.1,.8,.5));DUSK=dict(key=(.92,.98,1.08),amb=(.42,.45,.52),rim=(.7,.75,.85),dir=(0,.75,.6))
 S=[]
@@ -474,6 +475,7 @@ def teks(im,s,t):
     if v!='hitam':d.text((56*k,92*k),'RUANG GENESIS',font=fo('c',30),fill=(214,176,96))
     for i,b in B.items():
         if not b['t']-.08<=t<=b['e']+.28 or v=='hitam':continue
+        if any(q is not b and b['t']<q['t']<=t+.08 for q in B.values()):continue      # hanya satu subtitle pada satu waktu
         if i in PESAN and (v.startswith('p_') or v=='m_pov'):continue
         P=potongan(i);g=[p for p in P if p[2]-.08<=t]
         if not g:continue
