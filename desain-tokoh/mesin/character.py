@@ -3099,7 +3099,9 @@ def draw_hair(pen, hc, o, pose, rim):
     x0, y0 = hc; R = HEAD_R; f = pose.facing or 1
     view = pose.view
     k = {"three_quarter": .5, "side": 1.0}.get(view, 0.0)
-    ox = _face_dx(pose); sq = 1 - .40 * k
+    flip = f < 0 and k > 0          # menghadap kiri: gambar versi menghadap kanan lalu cerminkan utuh (tanpa poligon bersilang)
+    if flip: f = 1
+    ox = abs(_face_dx(pose)) if k else _face_dx(pose); sq = 1 - .40 * k
     hat = (o.get("headwear") or {}).get("type") in ("cap", "beanie", "bandana")
     side = hr.get("side", 1)
     def T(p):                                  # koordinat kepala -> unit gambar, menurut sudut pandang
@@ -3109,7 +3111,8 @@ def draw_hair(pen, hc, o, pose, rim):
         rr = math.hypot(px, py); q = px * sq + ox * (1 - min(1, rr / 16)) * 1.0 + f * k * 1.2
         return (x0 + q, y0 + py)
     dark = shade(base, .55); mid = base; lite = shade(base, 1.9 if sum(base[:3]) < 160 else 1.25)
-    lay = Image.new("RGBA", pen.img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); P = pen.P; S = pen.s
+    lay = Image.new("RGBA", pen.img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); S = pen.s
+    P = (lambda p: pen.P((2 * x0 - p[0], p[1]))) if flip else pen.P
     # massa dasar: kulit kepala tertutup rambut (gelap, tanpa volume)
     yl = _hair_base_line(style); outer = []
     a0, a1 = (190 - 60 * k, 350) if f > 0 else (190, 350 + 60 * k)
@@ -3172,7 +3175,9 @@ def draw_hair(pen, hc, o, pose, rim):
         g.line([P((p[0] - .5, p[1] - .2)) for p in st], fill=(*lite[:3], 120), width=max(1, int(.55 * S)))
     if not hat and view != "back":
         cx = x0 + ox * .5
-        g.arc([*P((cx - R + 2.5, y0 - R + .2)), *P((cx + R - 2.5, y0 + R - 4))], 215, 300, fill=(255, 248, 236, 55), width=max(1, int(.7 * S)))
+        if flip: cx = 2 * x0 - cx
+        g.arc([*pen.P((cx - R + 2.5, y0 - R + .2)), *pen.P((cx + R - 2.5, y0 + R - 4))], 240 if flip else 215, 325 if flip else 300,
+              fill=(255, 248, 236, 55), width=max(1, int(.7 * S)))
     pen.img.alpha_composite(gl.filter(ImageFilter.GaussianBlur(.35 * S)))
     # bayangan rambut jatuh di dahi (memberi volume)
     if view != "back" and not hat:
