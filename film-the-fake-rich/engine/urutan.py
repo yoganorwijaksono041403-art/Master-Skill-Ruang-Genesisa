@@ -16,18 +16,18 @@ if n=='catur':
 else:
     r=L.jalan(72);m=mobil.buat('innova',7);sp={'j1':14.5,'j2':14.5,'j3':12.5}[n];N={'j1':78,'j2':96,'j3':128}[n];x0=-1.9 if 0 else 2.0
     # mobil melaju ke -Y; dunia tetap, mobil & kamera bergerak
-    m.location=(x0*-1,0,0);mobil.sorot(m,'innova',1.2);roda=[bpy.data.objects[k] for k in json.loads(m['roda'])];R=m['R'];cam=None
+    m.location=(x0*-1,0,0);mobil.sorot(m,'innova',.42);roda=[bpy.data.objects[k] for k in json.loads(m['roda'])];R=m['R'];cam=None
     lain=[mobil.buat('avanza',5),mobil.buat('agya',5)]
-    for o,k in zip(lain,('avanza','agya')):o.rotation_euler=(0,0,math.pi);mobil.sorot(o,k,.7)
+    for o,k in zip(lain,('avanza','agya')):o.rotation_euler=(0,0,math.pi);mobil.sorot(o,k,.35)
     def setf(i):
-        t=i/30;y=34-sp*t if n!='j3' else 18-sp*t-1.2*t*t;bob=.010*math.sin(t*9.1)+.006*math.sin(t*15.7);m.location=(-2.0,y,bob);m.rotation_euler=(.004*math.sin(t*7.3),.005*math.sin(t*5.1),0)
+        t=i/30;y=34-sp*t if n!='j3' else 18-sp*t-1.2*t*t;bob=.010*math.sin(t*9.1)+.006*math.sin(t*15.7);m.location=(2.0,y,bob);m.rotation_euler=(.004*math.sin(t*7.3),.005*math.sin(t*5.1),0)
         for q in roda:q.rotation_euler=(-(34-y)/R*-1 if 0 else (34-y)/R,0,0);q.location.z=R-bob
-        lain[0].location=(2.0,-30+12*t if n!='j3' else -40+11*t,0);lain[1].location=(2.0,-58+13*t if n!='j3' else -66+12*t,0)
-        if n=='j1':c=(-4.05+.5*t*.4,y-6.6+.75*t,.62+.05*t);g=(-1.9,y+.2,.78);l=31
-        elif n=='j2':c=(1.05,y+1.6-1.5*t,1.15);g=(-2.0,y-.35-.25*t,.80);l=30
-        else:c=(-.9,18+4.6-6.2*t*1.0,1.45+.18*t);g=(-1.9,y-1,.95);l=30
+        lain[0].location=(-2.0,-30+12*t if n!='j3' else -40+11*t,0);lain[1].location=(-2.0,-58+13*t if n!='j3' else -66+12*t,0)
+        if n=='j1':c=(4.05-.2*t,y-6.8+.75*t,.62+.05*t);g=(1.95,y+.2,.80);l=29
+        elif n=='j2':c=(-3.3,y-3.2+.9*t,1.10);g=(2.0,y-.2,.86);l=30;lain[0].location.y=lain[1].location.y=-300
+        else:c=(.8,18+4.6-6.2*t,1.45+.18*t);g=(1.8,y-1,.95);l=30
         k=dasar.kamera(c,g,l,w,w*16//9,3.5,(m.location.x,y-1.2,.8))
-dasar.setel(spp);S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.06;S.view_settings.exposure=.45 if n!='catur' else .25
+tr={};dasar.setel(spp);S.cycles.use_adaptive_sampling=True;S.cycles.adaptive_threshold=.06;S.view_settings.exposure=.45 if n!='catur' else .25
 if n!='catur':S.render.use_motion_blur=False
 S.cycles.max_bounces=3
 for i in range(a-1,N,b):
@@ -36,4 +36,8 @@ for i in range(a-1,N,b):
     setf(i);bpy.context.view_layer.update()
     if n=='catur' and i>0:
         S.render.use_border=True;S.render.use_crop_to_border=False;S.render.border_min_x,S.render.border_max_x,S.render.border_min_y,S.render.border_max_y=.05,.62,.36,.78
+    if n=='catur':
+        import shutil;ky=tuple(round(v,4) for v in PV.kuda(i/30))
+        if ky in tr:shutil.copy(tr[ky],f);continue
+        tr[ky]=f
     t=time.time();S.render.filepath=f;S.render.image_settings.file_format='PNG';bpy.ops.render.render(write_still=True);print('F',n,i,round(time.time()-t,1),flush=True)

@@ -3,7 +3,7 @@ import json,os,re
 from naskah import L
 W=os.environ.get('RGW','/home/user/w');M=json.load(open(W+'/voice/meta.json'))
 PRA={'1a':7.6,'2a':7.4,'3a':3.4,'4a':8.2,'5a':3.0,'6a':3.6,'7a':1.4,'8a':2.6,'9a':2.6,'9n':2.2}   # hening/aksi sebelum baris
-PASCA={'1j':4.2,'2a':.55,'2d':3.6,'2k':1.0,'3d':3.4,'4a':8.2,'4d':2.2,'6d':3.0,'7f':2.8,'7m':2.0,'8k':1.4,'9g':3.4,'9l':2.6,'9m':1.6,'9n':3.0}
+PASCA={'1d':1.9,'1j':4.2,'2a':.55,'2d':3.6,'2k':1.0,'3d':3.4,'4a':8.2,'4d':2.2,'6d':3.0,'7f':2.8,'7m':2.0,'8k':1.4,'9g':3.4,'9l':2.6,'9m':1.6,'9n':3.0}
 B={};t=0
 for id,who,show,say,spd,gap,fx in L:
     t+=PRA.get(id,0);d=M[id]['dur'];B[id]=dict(id=id,who=who,show=show,t=t,d=d,e=t+d,fx=fx,al=M[id]['al']);t+=d+PASCA.get(id,gap)

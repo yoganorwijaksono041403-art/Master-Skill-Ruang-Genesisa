@@ -3068,7 +3068,9 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         pen.circle(hc, HEAD_R, INK)
         x, y = pen.P((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7))
         rr = 3.2 * s
-        pen.d.ellipse([x - rr, y - rr * 0.6, x + rr, y + rr * 0.6], fill=(255, 255, 255, 22))
+        if not (o.get('headwear') or {}).get('type'):      # kilap dahi: warna pekat (alfa 22 dulu melubangi kepala)
+            for k_, g_ in ((1.0, 22), (0.8, 30), (0.55, 40)):
+                pen.d.ellipse([x - rr * k_, y - rr * 0.6 * k_, x + rr * k_, y + rr * 0.6 * k_], fill=(g_, g_, g_ + 3, 255))
         expr = pose.expression
         ex = EXPRESSIONS.get(expr, EXPRESSIONS["netral"])
         eyes = Image.new("RGBA", (W, H), (0, 0, 0, 0))

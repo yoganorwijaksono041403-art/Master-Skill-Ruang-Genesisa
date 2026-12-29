@@ -118,7 +118,7 @@ def suaraponsel(x,t,g,k,v):put(bp(x,400,6000),t,g,0,ket=k,vis=v)
 j=SH[0];lew=mp3(PJ+'mobil_menjauh.mp3')
 put(fade(ban(2.4)*np.interp(tt(2.4),[0,1.1,2.4],[.2,1.6,.3]).astype(np.float32),.2,.4),.1,1.3,ket='MPV melintas di aspal basah',vis='Innova lewat')
 put(napas(.55,True),T('1d')-1.35,.9,ket='tarik napas',vis='Dimas');put(napas(.95),T('1d')-.85,1.2,ket='hela napas panjang',vis='Dimas')
-for k in range(3):put(bp(np.sin(2*np.pi*425*tt(.55)).astype(np.float32),300,1200)*.10*np.minimum(1,np.minimum(tt(.55)/.02,(.55-tt(.55))/.02)).astype(np.float32),T('1f')-1.05+k*.62*1.0 if k<1 else 0-9,.8) if k<1 else None
+for k in range(3):put(bp(np.sin(2*np.pi*425*tt(.55)).astype(np.float32),300,1200)*.10*np.minimum(1,np.minimum(tt(.55)/.02,(.55-tt(.55))/.02)).astype(np.float32),T('1d$')+.45+k*.62*1.0 if k<1 else 0-9,.8) if k<1 else None
 put(tok(900,90,.3,.08),T('1j$')+.55,.12,ket='telepon ditutup',vis='ponsel Genesis')
 sj=[s for s in SH if s['view']=='j3'][0];put(lew*1.0,sj['t0'],.55,ket='mobil menjauh',vis='Innova menjauh')
 c=[s for s in SH if s['view']=='catur'][0]['t0'];put(gesek(),c+.62,.7,-.1,ket='bidak diangkat',vis='papan catur');put(tok(620,60,.5,.15),c+1.62,.42,-.1,ket='bidak kuda diletakkan',vis='papan catur')

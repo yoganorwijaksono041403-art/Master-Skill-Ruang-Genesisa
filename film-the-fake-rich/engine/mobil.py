@@ -40,7 +40,9 @@ def siapkan(n):
     p=Image.fromarray(im[:,:,::-1]);dr=ImageDraw.Draw(p);f='/home/user/w/rg/RG/assets/fonts/Oswald-Bold.ttf'
     if not os.path.exists(f):f=None
     for q in('pf','pr'):
-        x0,y0,x1,y1=s[q];dr.rounded_rectangle((x0,y0+3,x1,y1-3),3,fill=(222,222,216),outline=(20,20,20),width=2);dr.text(((x0+x1)/2,(y0+y1)/2),s['plat'],font=ImageFont.truetype(f,int((y1-y0)*.62)) if f else None,fill=(18,18,20),anchor='mm')
+        x0,y0,x1,y1=s[q];dr.rounded_rectangle((x0,y0+3,x1,y1-3),3,fill=(222,222,216),outline=(20,20,20),width=2);z=int((y1-y0)*.62)
+        while f and dr.textlength(s['plat'],font=ImageFont.truetype(f,z))>(x1-x0)*.84:z-=1
+        dr.text(((x0+x1)/2,(y0+y1)/2),s['plat'],font=ImageFont.truetype(f,z) if f else None,fill=(18,18,20),anchor='mm')
     p.save(d);a=np.asarray(p).astype(np.float32)/255;mx=a.max(2);mn=a.min(2);R=((a[...,0]>.45)&(a[...,0]-a[...,1]>.25)&(a[...,0]-a[...,2]>.22));Wt=(mn>.72)
     E=np.zeros_like(a);h,w=mx.shape
     def box(b,fr0,fr1):x0,x1,y0,y1=b;H=y1-y0;k=np.zeros((h,w),bool);k[int(y0+H*fr0):int(y0+H*fr1),int(x0):int(x1)]=True;return k
