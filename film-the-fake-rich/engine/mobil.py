@@ -64,7 +64,7 @@ def _bahan(n,lampu):
                 if acc:q=N.new('ShaderNodeVectorMath');l.new(acc,q.inputs[0]);l.new(v.outputs[0],q.inputs[1]);acc=q.outputs[0]
                 else:acc=v.outputs[0]
     g=N.new('ShaderNodeVectorMath');g.operation='SCALE';g.inputs['Scale'].default_value=.62;l.new(acc,g.inputs[0]);l.new(g.outputs[0],b.inputs['Base Color'])
-    b.inputs['Roughness'].default_value=.30;b.inputs['Specular IOR Level'].default_value=.45;b.inputs['Coat Weight'].default_value=1;b.inputs['Coat Roughness'].default_value=.035
+    b.inputs['Roughness'].default_value=.30;b.inputs['Specular IOR Level'].default_value=.45;b.inputs['Coat Weight'].default_value=.55;b.inputs['Coat Roughness'].default_value=.13
     l.new(ace,b.inputs['Emission Color']);b.inputs['Emission Strength'].default_value=lampu;m.cycles.emission_sampling='NONE';return m
 def buat(n,lampu=5.0):
     s=SPEK[n];a=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=f'{W}/cars/{s["mesh"]}_d.glb');o=[x for x in bpy.data.objects if x not in a and x.type=='MESH'][0]
@@ -88,6 +88,9 @@ def buat(n,lampu=5.0):
         if any((q.y-y)**2+(q.z-R)**2<(R*1.03)**2 for y in wy) and abs(q.x)>s['W']*.5-.30:dl.append(f)
     bmesh.ops.delete(bm,geom=dl,context='FACES');bmesh.ops.recalc_face_normals(bm,faces=bm.faces);bm.to_mesh(me);bm.free()
     for p in me.polygons:p.use_smooth=True
+    bm=bmesh.new();bm.from_mesh(me)
+    for _ in range(7):bmesh.ops.smooth_vert(bm,verts=[q for q in bm.verts if not q.is_boundary],factor=.5,use_axis_x=True,use_axis_y=True,use_axis_z=True)
+    bm.to_mesh(me);bm.free()
     me.materials.clear();me.materials.append(_bahan(n,lampu));bpy.context.view_layer.objects.active=o
     me.update();nl=len(me.loops);vi=np.empty(nl,int);me.loops.foreach_get('vertex_index',vi);nn=np.empty(nl*3);me.corner_normals.foreach_get('vector',nn);nn=nn.reshape(-1,3);co=np.empty(len(me.vertices)*3);me.vertices.foreach_get('co',co);co=co.reshape(-1,3)[vi]
     im=cv2.imread(f'{RD}/{s["img"]}.png');ih,iw=im.shape[:2]
@@ -103,6 +106,7 @@ def buat(n,lampu=5.0):
     t=s['top'] or (0,1,0,1);uv('atas',ins(t[0]+(co[:,1]/s['L']+.5)*(t[1]-t[0]),t[0]+4,t[1]-4),(t[2]+t[3])/2+np.clip(co[:,0]/s['W'],-.44,.44)*(t[3]-t[2]))
     yy=co[:,1];w=np.stack([np.abs(nn[:,0])**5,np.where(yy<0,np.clip(-nn[:,1],0,1),0)**3*2.2,np.where(yy>0,np.clip(nn[:,1],0,1),0)**3*2.2,np.clip(nn[:,2],0,1)**6*(1.0)],1)
     kaca=(yy>-s['L']*.26)&(yy<0);w[:,1]+=np.where(kaca,np.clip(-nn[:,1],0,1)*1.5,0)     # kaca depan dari tampak depan
+    w[:,2]*=np.clip((yy/s['L']-.27)/.06,0,1);w[:,1]*=np.where(kaca,1,np.clip((-yy/s['L']-.24)/.06,0,1));kos=w.sum(1)<.02;w[kos,0]=1
     w/=np.maximum(w.sum(1,keepdims=True),1e-4);ca=me.color_attributes.new('bobot','FLOAT_COLOR','CORNER');ca.data.foreach_set('color',w.ravel())
     r=link(bpy.data.objects.new(n,None));o.parent=r;o.name=n+'_bodi'
     dk=mat('kolong','#030303',.9);q=kotak('kolong',(-s['W']*.40,wy[0]-R*1.05,.20),(s['W']*.40,wy[1]+R*1.05,.62),dk,0);q.parent=r

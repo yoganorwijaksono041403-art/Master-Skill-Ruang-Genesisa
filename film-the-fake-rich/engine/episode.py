@@ -69,7 +69,7 @@ shot(('2j$',.25),'k_gen',[duduk(G,propR='phone',keys=[(('2j$',.2),dict(hand_R=(1
 shot(('2k:kayaknya',-.1),'k_duo',[duduk(G,propR='phone',keys=[(0,dict(hand_R=(15,-26),head_tilt=5),0),(('2k$',-.6),dict(hand_R=(17,-16),head_tilt=0),.5)]),duduk(D)]+TAMU,z=(1.05,1.10))
 # =================================================================== SCENE 3 — pasukan
 shot(('3a',-3.1),'l_parkir',[dict(ch=R,pos=(-1,11.2),d=-1,mode='jalan',seed=6,awal=T('3a',-3.1),jalur=[(('3a',-3.2),-.95,11.3),(('3a',-.7),1.35,11.0)],lihat=-.4),dict(ch=A,pos=(-2,11.5),d=-1,mode='jalan',seed=9,awal=T('3a',-3.3),jalur=[(('3a',-3.2),-1.85,11.4),(('3a',-.7),.45,11.1)],lihat=-.4,diam='t_jahil')],z=(1.0,1.07),judul=('BEBERAPA MENIT KEMUDIAN',.3,2.2))
-shot(('3a',-.75),'pintu2',[dict(ch=A,pos=(2.2,-.95),d=-1,mode='jalan',seed=9,awal=T('3a',-.8),jalur=[(('3a',-.8),3.5,-1.0),(('3a',1.0),1.75,-.95)],henti=('3a',1.0),lihat=-.5),dict(ch=R,pos=(3,-.75),d=-1,mode='jalan',seed=6,awal=T('3a',-.5),jalur=[(('3a',-.5),4.0,-.80),(('3a',1.5),2.15,-1.55)],henti=('3a',1.5),lihat=-.5)],z=(1.03,1.09))
+shot(('3a',-.75),'pintu2',[dict(ch=A,pos=(2.2,-.95),d=-1,mode='jalan',seed=9,awal=T('3a',-.8),jalur=[(('3a',-.8),3.5,-1.0),(('3a',1.0),1.75,-.95)],henti=('3a',1.0),lihat=-.5),dict(ch=R,pos=(3,-.75),d=-1,mode='jalan',seed=6,awal=T('3a',-.5),jalur=[(('3a',-.5),4.0,-.80),(('3a',1.5),2.15,-1.85)],henti=('3a',1.5),lihat=-.5)],z=(1.03,1.09))
 shot(('3b',-.12),'k_berdiri',[stand(R,1.25,-.30,-1,lihat=-.6),stand(A,.35,-.05,1,lihat=.6)],z=(1.05,1.10))
 shot(('3c',-.1),'k_berdiri',[stand(A,.75,-.30,1,lihat=.55,ges=True),stand(R,1.65,-.05,-1,lihat=-.6)],z=(1.14,1.20))
 shot(('3c$',.2),'k_wide',kafe(*EMP)+TAMU,z=(1.0,1.05))
@@ -220,6 +220,7 @@ for s in S:
 for s in S:   # close-up: geser tokoh ke tengah bingkai (kursi di luar bingkai)
     if s['view'] in('k_genc','k_dimc') and s['cast']:s['cast'][0]['pos']=(-.78,-.02) if s['view']=='k_genc' else (.80,-.02)
 S.sort(key=lambda s:s['t0'])
+for s in S:s['t0']=round(s['t0']*30)/30
 for i,s in enumerate(S):s['i']=i;s['t1']=S[i+1]['t0'] if i+1<len(S) else TOTAL
 # =================================================================== PENGGAMBAR
 POSISI={'genesis':(-.93,-.02),'dimas':(.93,-.02),'raka':(-.42,.93),'andre':(.46,.93),'clara':(-.93,0)}
@@ -318,7 +319,7 @@ def aktor(cx,c,cast,t,L,sb=.42):
     if dz<.2:return
     fx,fy,_=cx.cam.out(X,Y,Z);ux,uy,_=cx.cam.out(*world(cx.pl,(pos[0],pos[1],c.get('z',0)+1)));ppu=(fy-uy)*1.78*c.get('hgt',1)/BODY;pq=round(ppu*1.04*2)/2 or .5
     pq=min(max(pq,.6),12.5)
-    if mode=='jalan' and abs(p.root_dx)>1e-6:p=_shift_walk(p,p.root_dx)
+    if (mode=='jalan' or c.get('henti')) and abs(p.root_dx)>1e-6:p=_shift_walk(p,p.root_dx)
     pr,hx,hy=_spr(ch,bulat(p),pq,tuple(sorted(L.items())),.9);k=ppu/pq;fy_=foot_y(ch)*pq;blur=coc(cx,Z)
     if c.get('potong') is not None:   # duduk di jok: tubuh berakhir di dudukan
         yy=int(hy+(c['potong']+p.root_dy)*pq);pr=pr.copy();n=int(4*pq);pr[max(0,yy):]=0;q0=max(0,yy-n);pr[q0:yy]*=np.linspace(1,0,max(1,yy-q0),dtype=np.float32)[:,None,None]
@@ -446,7 +447,7 @@ def gambar(s,t):
     # peralihan kilas balik: kilau lembut
     i=s['i'];pr=S[i-1] if i else None
     if pr is not None and bool(pr['o'].get('kilas'))!=bool(kl) or (pr is not None and kl and pr['o'].get('L') is not o.get('L') and v not in('c_cermin','j_mewah','x_uang','r_lebar') ):
-        q=(t-s['t0'])/.55
+        q=(t-s['t0'])/min(.55,.28*(s['t1']-s['t0']))
         if q<1:d=cv2.GaussianBlur(d,(0,0),1+26*(1-q)**2*F.W/1080);d=d+(np.array([1,.95,.88],np.float32)-d)*(.62*(1-q)**2)
     return np.clip(d,0,1)
 # ---------------------------------------------------------------- teks
@@ -528,7 +529,10 @@ def rshot(s,out):
     f0,f1=round(s['t0']*30),round(s['t1']*30);n=f1-f0
     if n<=0:return p
     q=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{F.W}x{F.H}','-r','30','-i','-','-c:v','libx264','-preset','medium','-crf','15','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709',p+'.tmp.mp4'],stdin=subprocess.PIPE)
-    for f in range(f0,f1):q.stdin.write(frame(f/30).tobytes())
+    import gc
+    for f in range(f0,f1):
+        q.stdin.write(frame(f/30).tobytes())
+        if f%6==0:gc.collect()
     q.stdin.close();q.wait();os.replace(p+'.tmp.mp4',p);return p
 if __name__=='__main__':
     ap=argparse.ArgumentParser();ap.add_argument('--prev',action='store_true');ap.add_argument('--kontak',type=int);ap.add_argument('--shot');ap.add_argument('--at');ap.add_argument('--bagian');ap.add_argument('--out',default=W_+'/video');ap.add_argument('--daftar',action='store_true');ap.add_argument('--titik',type=float,default=.55);a=ap.parse_args();F.setup(a.prev)
@@ -551,4 +555,5 @@ if __name__=='__main__':
             p=f'{a.out}/s{s["i"]:03d}.mp4'
             if s['i']%n!=i-1 or os.path.exists(p):continue
             if s['view'] in SIAP and not os.path.exists(f"{SQ}/{s['view']}/{SIAP[s['view']]:04d}.png"):print('tunda',s['view']);continue
-            rshot(s,a.out);print('ok',s['i'],s['view'],round(s['t1']-s['t0'],2),flush=True)
+            rshot(s,a.out);print('ok',s['i'],s['view'],round(s['t1']-s['t0'],2),flush=True);jml=globals().get('jml',0)+1
+            if jml>=4:break
