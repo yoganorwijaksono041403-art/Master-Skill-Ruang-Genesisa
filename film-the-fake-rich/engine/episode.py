@@ -220,6 +220,10 @@ for s in S:
         if v_=='k_wide2' and w_ in('dimas','raka','andre'):c['pos']={'dimas':(1.0,-.10),'raka':(-.60,.95),'andre':(.10,.95)}[w_]
 for s in S:   # close-up: geser tokoh ke tengah bingkai (kursi di luar bingkai)
     if s['view'] in('k_genc','k_dimc') and s['cast']:s['cast'][0]['pos']=(-.78,-.02) if s['view']=='k_genc' else (.80,-.02)
+if os.environ.get('RGDESAIN')=='baru':
+    GANTI={'fr_clara_d':'pw_clara','fr_clara':'pw_clara_gaun','fr_teman':'pw_nadya','fr_teman_d':'pw_nadya','fr_w2':'pw_viola'}
+    for s in S:
+        for c in s['cast'] or []:c['ch']=GANTI.get(c['ch'],c['ch'])
 S.sort(key=lambda s:s['t0'])
 for s in S:s['t0']=round(s['t0']*30)/30
 for i,s in enumerate(S):s['i']=i;s['t1']=S[i+1]['t0'] if i+1<len(S) else TOTAL

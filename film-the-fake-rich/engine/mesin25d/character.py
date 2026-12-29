@@ -300,7 +300,8 @@ def _eye_poly(spec, side, cx, cy, look, openness, far_scale):
     slant = spec["slant"]
     inner, outer = ex - side * 3.4 * w, ex + side * 3.6 * w
     top_in, top_out = ey - 0.6 + slant * 0.5, ey - 0.6 - slant * 0.5
-    pts = [(lerp(inner, outer, i / 12), lerp(top_in, top_out, i / 12)) for i in range(13)]
+    arch = spec.get("arch", 0) * min(1.0, openness * 1.05)
+    pts = [(lerp(inner, outer, i / 12), lerp(top_in, top_out, i / 12) - arch * math.sin(math.pi * (i / 12) ** 0.86) ** 0.9) for i in range(13)]
     for i in range(13):
         u = 1 - i / 12
         pts.append((lerp(inner, outer, u), lerp(top_in, top_out, u) + max(0.25, h) * math.sin(math.pi * u) ** 0.8))
@@ -353,14 +354,20 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
             opn *= 1 - 0.08 * (pose.mouth_open - 0.6)
         mc_ = face.get("mata_ciri")            # bentuk mata khas tiap tokoh (tanpa mengubah gaya mata putih RG)
         if mc_ and spec.get("kind") == "almond":
-            spec = dict(spec, h=spec["h"] * mc_.get("h", 1), slant=spec["slant"] + mc_.get("slant", 0), w=spec.get("w", 1) * mc_.get("w", 1))
+            spec = dict(spec, h=spec["h"] * mc_.get("h", 1), slant=spec["slant"] + mc_.get("slant", 0), w=spec.get("w", 1) * mc_.get("w", 1), arch=mc_.get("lentik", 0) * min(1.15, max(.35, spec["h"] / 2.1)))
         kind, data = _eye_poly(spec, side, cx, cy, look, opn, fs)
         if face.get("lashes") and kind in ("poly", "arc_up", "arc_down", "line"):
             if kind == "poly":                    # sudut luar atas mata: titik terluar dari 13 titik atas
                 o_pt = data[12]
             else:
                 o_pt = max(data, key=lambda q: side * q[0])
-            for j, (dx, dy) in enumerate(((1.1, -1.2), (1.5, -0.4), (0.4, -1.5))):
+            if (face.get("mata_ciri") or {}).get("lentik") and kind == "poly":
+                for j_, (ix, dx, dy) in enumerate(((12, 1.75, -1.15), (11, 1.55, -1.75), (10, 1.15, -2.0), (8, 0.6, -1.7))):
+                    p_ = data[ix]; m_ = (p_[0] + side * dx * .45 * fs, p_[1] + dy * .30); e_ = (p_[0] + side * dx * fs, p_[1] + dy)
+                    eyes_pen.line([p_, m_, e_], col, 0.36 - .04 * j_)
+                eyes_pen.line(data[:13], col, 0.42)
+            else:
+              for j, (dx, dy) in enumerate(((1.1, -1.2), (1.5, -0.4), (0.4, -1.5))):
                 eyes_pen.line([(o_pt[0] - side * 0.2 * j, o_pt[1] + 0.1), (o_pt[0] + side * dx * fs, o_pt[1] + dy)], col, 0.42)
         if kind == "poly":
             eyes_pen.poly(data, fill=col)
@@ -381,6 +388,12 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
             x, y, r = data
             eyes_pen.line([(x - r * .7, y - r * .7), (x + r * .7, y + r * .7)], col, 0.9)
             eyes_pen.line([(x - r * .7, y + r * .7), (x + r * .7, y - r * .7)], col, 0.9)
+    if face.get("pipi"):
+        pc_ = C(face["pipi"])
+        for s_ in (-1, 1):
+            for r_, a_ in ((2.4, 16), (1.9, 22), (1.3, 28)):
+                lay_ = tuple(int(8 + (v_ - 8) * a_ / 110) for v_ in pc_[:3]) + (255,)
+                pen.ellipse((cx + look * 1.5 + s_ * 6.3, cy + 5.0), r_, r_ * .52, fill=lay_)
     # mulut
     m = ex["mouth"] if not (ex0 and k < 0.5) else ex0["mouth"]
     mx = cx + look * 1.5 + (facing * 2.5 if view == "side" else 0)
@@ -1407,6 +1420,9 @@ def draw_garment_back(pen, sk, pose, o, rim):
         pen.fx.flush(0.55)
     if pose.view != "back":
         draw_coat_drape(pen, sk, pose, o, rim, "back")
+    if o.get("headwear", {}).get("type") == "rambut_wanita":
+        hw_ = o["headwear"]; hc_ = sk["head"]
+        _tempel_rw(pen, hw_, hc_[0], hc_[1], HEAD_R, "b", pose.facing if pose.view != "front" else (1 if hw_.get("part", "kanan") == "kanan" else -1))
     if o.get("headwear", {}).get("type") == "hair_wavy":       # rambut panjang bergelombang jatuh di punggung
         hc = sk["head"]
         hw = o["headwear"]
@@ -1514,7 +1530,7 @@ def draw_legs(pen, sk, pose, o, rim):
     pen.fx.flush(0.5)
 
 
-LOWER_LEN = {"kilt": (0, 0.6), "skirt": (1, 0.15), "sarung": (1, 0.86), "hakama": (1, 0.9)}   # (segmen, fraksi)
+LOWER_LEN = {"plisket": (1, 0.58), "satin": (1, 0.80), "span": (1, 0.12), "kilt": (0, 0.6), "skirt": (1, 0.15), "sarung": (1, 0.86), "hakama": (1, 0.9)}   # (segmen, fraksi)
 
 
 def _along_leg(leg, seg, frac):
@@ -1534,13 +1550,34 @@ def draw_lower(pen, sk, pose, o, rim):
     if L[0][0] > R[0][0]:
         L, R = R, L
     hip = sk["hip"]
-    flare = {"kilt": 2.5, "skirt": 4.0, "sarung": 2.0, "hakama": 5.0}.get(t, 3.0)
+    flare = {"kilt": 2.5, "skirt": 4.0, "sarung": 2.0, "hakama": 5.0, "plisket": 3.4, "satin": 2.6, "span": 0.4}.get(t, 3.0)
     wpad = LEG_W / 2 + 1.6
     hl, hr = _along_leg(L, seg, fr), _along_leg(R, seg, fr)
     top_l, top_r = (hip[0] - 7.2, hip[1] - 2.5), (hip[0] + 7.2, hip[1] - 2.5)
     pts = [top_l, top_r, (hr[0] + wpad + flare, hr[1]), (hl[0] - wpad - flare, hl[1])]
-    pen.poly(pts, fill=col, outline=rim, width=0.4, mat="drape" if t != "hakama" else "twill")
+    if t in ("plisket", "satin", "span"):
+        top_l, top_r = (hip[0] - 6.0, hip[1] + 0.6), (hip[0] + 6.0, hip[1] + 0.6); pts[0], pts[1] = top_l, top_r
+    kn = max((sk["legL"][1], sk["legR"][1]), key=lambda k_: abs(k_[0] - hip[0]))
+    if abs(kn[1] - hip[1]) < 9 and abs(kn[0] - hip[0]) > 8:
+        g = 1 if kn[0] > hip[0] else -1; ft = max((sk["legL"], sk["legR"]), key=lambda l_: abs(l_[1][0] - hip[0]))[2]; bk = min((sk["legL"], sk["legR"]), key=lambda l_: abs(l_[1][0] - hip[0]))
+        fr2 = max(fr, .30); hx_ = kn[0] + (ft[0] - kn[0]) * fr2; hy_ = kn[1] + (ft[1] - kn[1]) * fr2; bx_ = bk[1][0] + (bk[2][0] - bk[1][0]) * fr2; w2 = LEG_W * .80
+        atas = [(hip[0] - g * 6.2, hip[1] - 3.0), (hip[0] + g * 4.5, hip[1] - 3.2), (kn[0] - g * 2.0, kn[1] - w2 * 1.05), (kn[0] + g * w2 * .75, kn[1] - w2 * .55), (kn[0] + g * w2 * 1.15, kn[1] + w2 * .5)]
+        bawah = [(hx_ + g * (w2 * 1.1 + flare * .6), hy_), (bx_ - g * (w2 * 1.0 + flare * .35), hy_ + .3), (bk[1][0] - g * w2 * 1.1, bk[1][1] + w2 * 1.0), (hip[0] - g * 6.6, hip[1] + 4.6)]
+        pen.poly(atas + bawah, fill=col, outline=rim, width=0.4, mat="cotton")
+        n_ = 9 if t == "plisket" else 5
+        for i_ in range(n_):
+            u = (i_ + .5) / n_; a = _at((hip[0] - g * 2.0, hip[1] - 2.6), (hip[0] + g * 3.0, hip[1] + 3.8), 1 - u); m_ = _at((bk[1][0] - g * w2 * .8, bk[1][1] + w2 * .8), (kn[0] + g * w2 * .8, kn[1] - w2 * .5), u); b = _at(bawah[1], bawah[0], u)
+            pen.line([a, _at(a, m_, .6), m_, (m_[0] + g * .3, m_[1] + 1.6), b], shade(col, 1.25), 0.18 if t == "plisket" else 0.36, caps=False); pen.line([(m_[0] + .5, m_[1] + 1.2), (b[0] + .5, b[1])], shade(col, 0.66), 0.22, caps=False)
+        pen.fx.flush(0.5)
+        return
+    pen.poly(pts, fill=col, outline=rim, width=0.4, mat="cotton" if t in ("plisket", "satin") else "drape" if t != "hakama" else "twill")
     # lipatan vertikal kain
+    if t in ("plisket", "satin"):
+        n_ = 13 if t == "plisket" else 6
+        for i_ in range(n_):
+            u = (i_ + .5) / n_; a = _at(top_l, top_r, u); b = _at(pts[3], pts[2], u); m_ = _at(a, b, .5); w_ = (pts[2][0] - pts[3][0]) / n_
+            pen.poly([a, _at(top_l, top_r, min(1, u + .5 / n_)), _at(pts[3], pts[2], min(1, u + .5 / n_))] + [b], fill=shade(col, 0.82 if t == "plisket" else 0.92), mat="cotton")
+            pen.line([a, (m_[0] - .2, m_[1]), (b[0] - w_ * .25, b[1])], shade(col, 1.28 if t == "plisket" else 1.40), 0.16 if t == "plisket" else 0.42, caps=False)
     for u in (0.25, 0.5, 0.75):
         a = _at(top_l, top_r, u)
         b = _at(pts[3], pts[2], u)
@@ -2069,6 +2106,33 @@ def draw_front_details(pen, sk, pose, o, rim):
             pen.line([B(0.9, -TORSO + 6.0), B(0.9, 1.0)], shade(main, 0.6), 0.22, caps=False); pen.line([B(-0.9, -TORSO + 6.0), B(-0.9, 1.0)], shade(main, 1.5), 0.14, caps=False)
             for i in range(5): pen.circle(B(0, -TORSO + 7.0 + i * 3.3), 0.34, fill=(188, 184, 176, 255), outline=(40, 38, 36, 255), width=0.1)
             pen.poly([B(3.0, -TORSO + 7.6), B(6.0, -TORSO + 7.6), B(6.0, -TORSO + 11.2), B(3.0, -TORSO + 11.2)], outline=shade(main, 1.7), width=0.16)
+        if bs == "blazer_w":                  # blazer oversized + atasan satin
+            inn = C(o.get("inner", (26, 24, 28)))
+            pen.poly([B(-3.4, -TORSO - 0.2), B(3.4, -TORSO - 0.2), B(1.5, -5.4), B(0, -3.6), B(-1.5, -5.4)], fill=inn, mat="satin")
+            pen.line([B(-2.0, -TORSO + 2.2), B(0, -TORSO + 4.6), B(2.0, -TORSO + 2.2)], shade(inn, 2.2), 0.24, caps=False); pen.line([B(-1.6, -TORSO + 4.4), B(0, -TORSO + 6.6), B(1.7, -TORSO + 4.4)], shade(inn, 1.8), 0.2, caps=False)
+            for s in (-1, 1):
+                pen.poly([B(s * 2.8, -TORSO - 0.8), B(s * 5.0, -TORSO + 2.6), B(s * 6.3, -TORSO + 4.6), B(s * 4.9, -TORSO + 5.4), B(s * 5.5, -TORSO + 6.8), B(s * 0.5, -3.9), B(s * 1.5, -8.0)], fill=shade(main, 1.10), outline=shade(main, 0.62), width=0.22, mat="wool")
+                pen.line([B(s * 3.0, -0.6), B(s * 5.9, -1.0)], shade(main, 0.62), 0.42, caps=False)
+            pen.circle(B(0.4, -3.2), 0.55, fill=GOLD, outline=(90, 66, 30, 255), width=0.12); pen.line([B(0.2, -2.6), B(0.6, 2.2)], shade(main, 0.66), 0.22, caps=False)
+        if bs == "satin":                     # atasan satin berkerah lipit
+            for i in range(4): pen.line([B(-4.4 + i * .5, -TORSO + 0.8 + i * .4), B(-1.6, -TORSO + 3.2 + i * 1.7), B(0.2, -TORSO + 4.0 + i * 1.8), B(1.9, -TORSO + 3.1 + i * 1.7), B(4.4 - i * .5, -TORSO + 0.8 + i * .4)], shade(main, 1.55 if i % 2 else 0.68), 0.34, caps=False)
+            for s in (-1, 1): pen.line([B(s * 5.0, -TORSO + 8), B(s * 3.6, -9), B(s * 4.6, -4)], shade(main, 1.5), 0.36, caps=False)
+            pen.line([B(-5.0, -7.6), B(5.0, -7.6)], C(o.get("belt_color", GOLD)), 1.15, caps=False, mat="gold"); pen.poly([B(-1.0, -8.5), B(1.0, -8.5), B(1.0, -6.7), B(-1.0, -6.7)], outline=(250, 226, 160, 255), width=0.3)
+        if bs == "rajut":                     # sweter rajut rib
+            for i in range(-5, 6): pen.line([B(i * 1.12, -TORSO + 2.4), B(i * .92, -8), B(i * 1.15, 1.6)], shade(main, 0.80 if i % 2 else 1.18), 0.20, caps=False)
+            pen.line([(nc[0] - 3.7, nc[1] + 1.0), (nc[0], nc[1] + 3.4), (nc[0] + 3.7, nc[1] + 1.0)], shade(main, 0.86), 1.1, mat="knit"); pen.line([B(-6.6, 1.6), B(6.6, 1.6)], shade(main, 0.84), 1.0, caps=False, mat="knit")
+        if bs == "kulit":                     # jaket kulit biker
+            inn = C(o.get("inner", (232, 228, 220)))
+            pen.poly([B(-2.5, -TORSO - 0.2), B(2.9, -TORSO - 0.2), B(1.6, 1.0), B(-0.8, 1.0)], fill=inn, mat="cotton")
+            for s in (-1, 1):
+                pen.poly([B(s * 2.2, -TORSO - 0.9), B(s * 5.6, -TORSO + 0.6), B(s * 5.9, -TORSO + 4.0), B(s * 2.4, -TORSO + 7.4)], fill=shade(main, 1.7), outline=shade(main, 2.8), width=0.16, mat="leather")
+                pen.line([B(s * 5.2, -TORSO + 8.5), B(s * 4.4, -9), B(s * 5.4, -3.4)], shade(main, 3.6), 0.34, caps=False)
+                pen.line([B(s * 3.4, -5.6), B(s * 5.8, -7.0)], (186, 188, 194, 255), 0.34, caps=False)
+            pen.line([B(2.4, -TORSO + 7.2), B(1.7, 1.0)], (196, 198, 204, 255), 0.42, caps=False)
+        if bs == "outer":                     # outer panjang + inner
+            inn = C(o.get("inner", (240, 236, 228)))
+            pen.poly([B(-2.4, -TORSO - 0.2), B(2.4, -TORSO - 0.2), B(2.2, 2.4), B(-2.2, 2.4)], fill=inn, mat="cotton")
+            for s in (-1, 1): pen.line([B(s * 2.5, -TORSO), B(s * 2.3, 2.4)], shade(main, 0.68), 0.6, caps=False); pen.line([B(s * 4.4, -TORSO + 6), B(s * 4.0, 2.0)], shade(main, 1.22), 0.18, caps=False)
         if bs == "hoodie_zip":
             pen.line([B(0, -TORSO + 2.4), B(0, 1.6)], (176, 178, 184, 255), 0.42, caps=False, mat="silver" if False else None); ac = C(o.get("accent", (31, 160, 148)))
             for s in (-1, 1):
@@ -2412,6 +2476,15 @@ def draw_headwear(pen, hc, o, pose, rim, phase):
     pen.fx.flush(0.4)
 
 
+def _tempel_rw(pen, hw, x, y, R, lapis, d_):
+    import rambut_wanita as RW
+    h_ = RW.px(hw.get("style", "gelombang"), tuple(C(hw.get("color", (90, 60, 46)))[:3]), lapis, d_, max(4, int(round(R * pen.s))))
+    im_ = Image.fromarray((np.dstack([h_[..., :3] / np.maximum(h_[..., 3:], 1e-3), h_[..., 3]]).clip(0, 1) * 255).astype(np.uint8))
+    px_, py_ = pen.P((x, y)); X0, Y0 = int(px_ - im_.width / 2), int(py_ - im_.height / 2)
+    cx_, cy_ = max(0, -X0), max(0, -Y0); im_ = im_.crop((cx_, cy_, im_.width, im_.height))
+    pen.img.alpha_composite(im_, (max(0, X0), max(0, Y0)))
+
+
 def _hw_back(pen, t, hw, col, x, y, R, rim):
     if True:
         if t in ("hood", "hoodie_hood"):
@@ -2745,6 +2818,16 @@ def _hw_front(pen, t, hw, col, x, y, R, f, rim, edge, pose):
     elif t == "wizard_hat":
         pen.poly([(x - 15, y - R + 3), (x - 6, y - R + 1), (x + 3 * f, y - R - 20), (x + 6, y - R + 1), (x + 15, y - R + 3)],
                  fill=col, outline=GOLD, width=0.4, mat="felt")
+    elif t == "rambut_wanita":
+        d_ = f if pose.view != "front" else (1 if hw.get("part", "kanan") == "kanan" else -1)
+        _tempel_rw(pen, hw, x + (0.7 * f if pose.view != "front" else 0), y, R, "d", d_)
+        if hw.get("anting"):
+            ac = C(hw["anting"])
+            for s in (-1, 1):
+                pen.circle((x + s * R * .93, y + R * .66), 0.42, fill=ac); pen.line([(x + s * R * .93 + 1.15 * math.cos(a_ * math.pi / 8), y + R * .66 + 1.5 + 1.35 * math.sin(a_ * math.pi / 8)) for a_ in range(17)], ac, 0.34)
+        if hw.get("jepit"):
+            jc = C(hw["jepit"])
+            for i in range(4): pen.circle((x - d_ * (R * .60 + i * .95), y - R * .74 + i * 1.05), 0.52, fill=jc, outline=shade(jc, .6), width=.1)
     elif t == "rambut_lukis":      # rambut helai halus (modul rambut.py)
         import rambut as RB
         d_ = f if pose.view != "front" else (1 if hw.get("part", "kanan") == "kanan" else -1)

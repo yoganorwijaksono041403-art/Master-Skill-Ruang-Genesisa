@@ -57,6 +57,7 @@ def pandang(h,yaw,pitch,fov,w,hh,ev=1.0):
     im=cv2.imread(f'{W_}/ph/hdri/{h}.hdr',-1);H,W=im.shape[:2];f=.5*w/math.tan(math.radians(fov)/2);X,Y=np.meshgrid(np.arange(w)-w/2,np.arange(hh)-hh/2);d=np.stack([X,-Y,np.full_like(X,f)],-1).astype(np.float32);d/=np.linalg.norm(d,axis=-1,keepdims=True);p=math.radians(pitch);y=d[...,1]*math.cos(p)+d[...,2]*math.sin(p);z=-d[...,1]*math.sin(p)+d[...,2]*math.cos(p);lo=np.arctan2(d[...,0],z)+math.radians(yaw);la=np.arcsin(np.clip(y,-1,1));u=((lo/(2*math.pi)+.5)%1*W).astype(np.float32);v=((.5-la/math.pi)*H).astype(np.float32);o=cv2.remap(im,u,v,cv2.INTER_LINEAR,borderMode=cv2.BORDER_WRAP);o=o*ev/max(1e-3,np.percentile(o,60))*.32;o=o/(1+o*.55);return (np.clip(o,0,1)**(1/2.2)*255).astype(np.uint8)[:,:,::-1]
 def tempel(bg,ch,x,y,k,**kw):
     import akting as AK;from character import draw_character,foot_y;mode=kw.pop('mode','depan');d=kw.pop('d',1);p=AK.pose(ch,d,mode,-50,kw.pop('keys',None),kw.pop('ex','t_angkuh'),kw.pop('look',.3),3,bicara_=False,ges=False,**kw);from dataclasses import replace;p=replace(p,eye_open=1);a,(hx,hy)=draw_character(p,ch,px_per_unit=k,ss=2,quality='high');sh=Image.new('RGBA',a.size,(0,0,0,0));bg.paste(a,(int(x-hx),int(y-hy-foot_y(ch)*k)),a);return bg
+KL='pw_clara_gaun' if os.environ.get('RGDESAIN')=='baru' else 'fr_clara'
 FOTO=['resto','mobil','tas','hotel','rumah','pantai','jet']
 @lru_cache(None)
 def foto(n):
@@ -65,10 +66,10 @@ def foto(n):
     s=(540,620);P_=W_+'/plates'
     def plat(v,x0,y0,w):
         i=Image.open(f'{P_}/{v}/plate.png').convert('RGB');W=i.width;h=int(w*W*s[1]/s[0]);return i.crop((int(x0*W),int(y0*i.height),int(x0*W+w*W),int(y0*i.height)+h)).resize(s,Image.LANCZOS)
-    if n=='resto':im=tempel(plat('r_lebar',.12,.30,.76),'fr_clara',270,790,7.4,keys=[(-99,dict(hand_R=(14,-22),hand_L=(-9,-4),head_tilt=-5),0)],propR='teacup')
-    elif n=='mobil':im=tempel(plat('j_mewah',.0,.30,1.0),'fr_clara',150,640,5.0,keys=[(-99,dict(hand_R=(8,-4),hand_L=(-15,-14),head_tilt=5),0)])
+    if n=='resto':im=tempel(plat('r_lebar',.12,.30,.76),KL,270,790,7.4,keys=[(-99,dict(hand_R=(14,-22),hand_L=(-9,-4),head_tilt=-5),0)],propR='teacup')
+    elif n=='mobil':im=tempel(plat('j_mewah',.0,.30,1.0),KL,150,640,5.0,keys=[(-99,dict(hand_R=(8,-4),hand_L=(-15,-14),head_tilt=5),0)])
     elif n=='tas':im=plat('c_cu',.30,.52,.70)
-    elif n=='hotel':im=tempel(Image.fromarray(pandang('hotel_room',20,-6,80,*s,1.1)),'fr_clara',330,700,6.0,keys=[(-99,dict(hand_R=(17,-31),hand_L=(-9,-4),head_tilt=6),0)],propR='phone')
+    elif n=='hotel':im=tempel(Image.fromarray(pandang('hotel_room',20,-6,80,*s,1.1)),KL,330,700,6.0,keys=[(-99,dict(hand_R=(17,-31),hand_L=(-9,-4),head_tilt=6),0)],propR='phone')
     elif n=='rumah':im=Image.fromarray(pandang('suburban_garden',172,1,58,*s,1.0))
     elif n=='pantai':im=Image.fromarray(pandang('umhlanga_sunrise',40,2,75,*s,1.0))
     else:im=Image.fromarray(pandang('ballroom',0,4,85,*s,1.0))
