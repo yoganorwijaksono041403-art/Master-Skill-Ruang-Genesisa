@@ -1,0 +1,4 @@
+# rampung.sh <folder> <nama> : gabung segmen, 2 versi audio, QC
+cd /home/user/RG/projects/$1; O=/home/user/Master-Skill-Ruang-Genesisa/output; ls $PWD/build/seg/[0-9]*.mp4 | sed "s#.*#file '&'#" > build/l.txt; python3 audio.py 2>&1 | grep -v "~~" | tail -2
+ffmpeg -v error -y -f concat -safe 0 -i build/l.txt -c:v libx264 -preset medium -crf 22 -maxrate 9M -bufsize 18M -pix_fmt yuv420p -an build/v2.mp4
+for k in "mix tanpa-musik" "mix_musik dengan-musik"; do set -- $1 $2 $k; ffmpeg -v error -y -i build/$3.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000" build/$3_n.wav; ffmpeg -v error -y -i build/v2.mp4 -i build/$3_n.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 192k -movflags +faststart -shortest $O/$2-v2-$4.mp4; ffmpeg -hide_banner -nostats -i $O/$2-v2-$4.mp4 -vn -af ebur128=peak=true:framelog=quiet -f null - 2>&1 | grep -E "I: |Peak:"; done; ls -lh $O/$2-v2*; ffprobe -v error -show_entries stream=nb_frames,duration -of compact $O/$2-v2-dengan-musik.mp4

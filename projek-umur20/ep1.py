@@ -11,7 +11,7 @@ def wav(k):
         if AU[k][0] is not None and AU[k][0].ndim > 1: AU[k] = (AU[k][0].mean(1), AU[k][1])
     return AU[k]
 # ---- urutan dialog: (tokoh, nomor kalimat, jeda sebelum)
-SEQ = [("G", 0, 7.1), ("R", 0, 6.7), ("G", 1, 1.75), ("R", 1, .55), ("G", 2, .5), ("R", 2, 1.15), ("G", 3, .45), ("R", 3, .4), ("G", 4, .45), ("R", 4, .7), ("R", 5, .30), ("R", 6, .55), ("R", 7, .85), ("G", 5, 1.35), ("R", 8, .65), ("R", 9, .70)]
+SEQ = [("G", 0, 7.1), ("R", 0, 7.25), ("G", 1, 1.75), ("R", 1, .55), ("G", 2, .5), ("R", 2, 1.15), ("G", 3, .45), ("R", 3, .4), ("G", 4, .45), ("R", 4, .7), ("R", 5, .30), ("R", 6, .55), ("R", 7, .85), ("G", 5, 1.35), ("R", 8, .65), ("R", 9, .70)]
 LN = {}; WD_ = []; t = 0
 for sp, i, gap in SEQ:
     q = J[sp][i]; a, b = q["seg"]; t += gap; LN[sp, i] = (t, t + b - a); WD_ += [(w, t + s, t + e, sp, i) for w, s, e in q["w"]]; t += b - a
@@ -27,8 +27,11 @@ def visem(word):
         if c in VIS: out.append((VIS[c], 1.7, 0))
         elif c in LIP: out.append(((.92, 0.), .95, 1))
         elif c in VF: out.append(((.90, .10), .9, 0))
-        elif c in "wr": out.append(((.72, .30), .8, 0))
-        else: out.append(((.95, .20), .75, 0))
+        elif c == "w": out.append(((.60, .30), .8, 0))
+        else: out.append(((.97, None), .62, 0))              # lidah saja: bibir mengikuti vokal di sekitarnya
+    vk = [i for i, o in enumerate(out) if o[0] in VIS.values()]
+    for i, o in enumerate(out):
+        if o[0][1] is None: nb = min(vk, key=lambda j: abs(j - i)) if vk else None; v_ = out[nb][0] if nb is not None else (1, .4); out[i] = ((.45 * .97 + .55 * v_[0], .20 + .52 * v_[1]), o[1], 0)
     return out
 import re
 TR = []
@@ -39,6 +42,7 @@ def _rms(k):
     x, sr = wav(k); h = sr // 60; n = len(x) // h; r = np.sqrt((x[:n * h].reshape(n, h) ** 2).mean(1)); r = np.clip(r / np.percentile(r[r > .01], 88), 0, 1.15); return np.convolve(r, [.2, .6, .2], "same")
 RM = {}
 def level(sp, T):
+    if sp == "x": return 0
     for (s, i), (a, b) in LN.items():
         if s == sp and a - .02 <= T <= b + .05:
             if wav(sp)[0] is None: return .8 if any(x[3] == sp and x[1] <= T <= x[2] for x in WD_) else 0
@@ -46,9 +50,9 @@ def level(sp, T):
             q = (T - a + J[sp][i]["seg"][0]) * 60; return float(np.interp(q, np.arange(len(RM[sp])), RM[sp]))
     return 0
 def mulut(sp, T):
-    L_ = [_mulut(sp, T + k) for k in (-.012, 0, .012)]; K = [x for x in L_ if x]
+    L_ = [_mulut(sp, T + k) for k in (-.030, -.015, 0, .015, .030)]; K = [x for x in L_ if x]
     if not K: return None
-    return (sum(x[0] for x in K) / len(K), sum((x or (0, 0))[1] for x in L_) / 3)
+    return (sum(x[0] for x in K) / len(K), 0. if any(x and x[1] == 0 for x in L_[1:4]) else sum((x or (0, 0))[1] for x in L_) / 5)
 def _mulut(sp, T):
     lv = level(sp, T)
     if lv < .07: return None
@@ -58,7 +62,12 @@ def _mulut(sp, T):
         if lip and x - .012 <= T <= y + .012: return (.95, 0.)
     n = sum(k for k, *_ in ws); W_ = sum(k * sh[0] for k, sh, *_ in ws) / n; H_ = sum(k * sh[1] for k, sh, *_ in ws) / n; amp = (.38 if sp == "G" else .46) + (.42 if sp == "G" else .50) * min(1, lv)
     return (W_, H_ * amp)
-CH.EXPRESSIONS['terkejut_h'] = CH.X(CH.E(-.9, 4.6, -.5), mouth='o'); CH.EXPRESSIONS['b_ramah'] = CH.X(CH.E(-.2, 2.7, .05), mouth='smile')
+CH.EXPRESSIONS['terkejut_h'] = CH.X(CH.E(-.9, 4.6, -.5), mouth='o'); CH.EXPRESSIONS['r_fokus'] = CH.X(CH.E(.35, 2.5, .1)); CH.EXPRESSIONS['b_ramah'] = CH.X(CH.E(-.2, 2.7, .05), mouth='smile')
+JR = CH.JARI
+def campur(a, b, k): return tuple(tuple(x + (y - x) * k for x, y in zip(p, q)) for p, q in zip(a, b))
+def jari(h, dasar="meja"):
+    """bentuk jari menurut posisi tangan: pangkuan -> meja/cangkir -> gestur terbuka (berubah halus)"""
+    y = h[1]; ss = lambda a, b: (lambda u: u * u * (3 - 2 * u))(clamp((y - a) / (b - a))); return campur(campur(JR["pangku"], JR[dasar], ss(-9, -14)), JR["buka"], ss(-20.8, -23.5))
 # ---- akting: pose dasar + daftar gestur (mulai, puncak-tahan, selesai, perubahan)
 def main_(base, G, T):
     ks = [(-9, base)]
@@ -73,7 +82,8 @@ RB = dict(lean=6.5, head_tilt=4, look=.45, look_y=.1, hand_L=V.LAP, hand_R=(12.5
 def dud(who, keys, d, seed, pos, exk, L, T, sp, prop=None):
     c = seat(who, keys, d, seed, pos, exk, L, T=T); p0 = c["post"]
     def post(p, t):
-        p = p0(p, t); p = replace(p, mouth_open=0., mouth_shape=mulut(sp, T))
+        p = p0(p, t); p = replace(p, mouth_open=0., mouth_shape=mulut(sp, T)); ds = "gelas" if who == "fg_riki" else "meja"
+        p = replace(p, fingers_L=JR["genggam"] if prop and d < 0 else jari(p.hand_L, ds), fingers_R=JR["genggam"] if prop and d > 0 else jari(p.hand_R, ds))
         if prop: p = replace(p, **({'prop_L': prop} if d < 0 else {'prop_R': prop}))
         return p
     c["post"] = post; return c
@@ -88,7 +98,7 @@ def RIK(T, L, hp=False):
     if hp:                                                                                              # sendirian memainkan ponsel, lalu menoleh
         up = L0("R", 0) - .55; b = dict(RB, lean=8.5, head_tilt=9, look=.3, look_y=.75, hand_R=(13, -25)); a = T_HP; hi = dict(b, look_y=-.15, look=.75, head_tilt=-1, lean=5)
         ks = [(-9, b), (a + .25, b), (a + 1.0, dict(b, shrug_L=-1.5, shrug_R=-1.5, lean=7)), (a + 1.9, dict(b, shrug_L=.6, shrug_R=.6, lean=9.5, head_tilt=10)), (a + 2.5, b), (up, b), (up + .5, hi), (L1("R", 0) - .6, hi), (L1("R", 0) + .15, dict(RB, look_y=-.1, look=.7, head_tilt=0, lean=5))]
-        return dud("fg_riki", ks, -1, 7, (-.10, 1.52), [(0, "lelah"), (up + .1, "terkejut_h"), (up + .95, "tersenyum")], L, T, "R", prop="phone" if T < L1("R", 0) + .12 else None)
+        return dud("fg_riki", ks, -1, 7, (-.10, 1.52), [(0, "lelah"), (up + .1, "terkejut_h"), (up + .95, "tersenyum")], L, T, "R", prop="phone")
     r3, r4, r5, r6, r7, r8, r9 = (L0("R", k) for k in range(3, 10))
     g = [(-1, .1, L0("G", 1) + 1.2, .9, dict(look_y=-.12, head_tilt=0, lean=5)),                        # menatap Genesis yang datang dan duduk
          (L0("R", 1), .45, 1.3, 1.0, dict(lean=2.5, head_tilt=-3, shrug_L=-1.2, shrug_R=-1.2)),        # tertawa dipaksakan: badan mundur sekali
@@ -104,15 +114,15 @@ def RIK(T, L, hp=False):
     return dud("fg_riki", main_(RB, g, T), -1, 7, (-.10, 1.52), ex, L, T, "R")
 # ---- shot
 c_ = lambda x: x - .10
-T_KAS = L0("G", 0) - 1.9; T_HP = L1("G", 0) + 1.0; T_POV = T_HP + 2.75
+T_KAS = L0("G", 0) - 1.9; T_HP = L1("G", 0) + 1.55; T_POV = T_HP + 2.75
 MU = w("R", 4, "umur"); SHOTS = [
- ("luar", 0), ("kasir", T_KAS), ("riki_hp", T_HP), ("pov", T_POV), ("riki_hp", L0("R", 0) - .75), ("lebar", L0("G", 1) - 1.45), ("low", w("G", 1, "lu") - .25), ("dua", L0("R", 1) - .2), ("cr2", w("R", 1, "cuma") - .25),
+ ("luar", 0), ("kasir", T_KAS), ("edc", w("G", 0, "saya") - .10), ("kasir", w("G", 0, "saya") + 1.28), ("riki_hp", T_HP), ("pov", T_POV), ("riki_hp", L0("R", 0) - .75), ("lebar", L0("G", 1) - 1.45), ("low", w("G", 1, "lu") - .25), ("dua", L0("R", 1) - .2), ("cr2", w("R", 1, "cuma") - .25),
  ("cg2", L0("G", 2) - .18), ("cr2", L0("R", 2) - .5), ("ots_g", L0("G", 3) - .2), ("dua", L0("R", 3) - .25), ("cr2", w("R", 3, "gua") - .3), ("cu_gen", L0("G", 4) - .2), ("ots_r", L0("R", 4) - .35), ("garis", MU - .1), ("tuntut", L0("R", 5) - .15),
  ("cr2", L0("R", 6) - .12), ("m_kantor", w("R", 6, "harusnya") - .15), ("m_baca", w("R", 6, "nambah") - .12), ("m_relasi", w("R", 6, "memperluas") - .12), ("cu_riki", L0("R", 7) - .2), ("cg2", L0("G", 5) - .85), ("ots_r", L0("R", 8) - .3),
  ("ortu", w("R", 8, "orang") - .15), ("fondasi", w("R", 8, "sedangkan") - .15), ("dua", w("R", 8, "ekspektasinya") - .2), ("cr2", L0("R", 9) - .2), ("jadi", w("R", 9, "mereka") - .12), ("tutup", w("R", 9, "sementara") - .15)]
 SF = {"m_kantor": .24, "ortu": .4, "garis": .4, "tuntut": .5, "fondasi": .4, "jadi": .4, "kasir": .5, "tutup": .3, "m_baca": .24, "m_relasi": .24}
 SF_OUT = {"m_relasi": .24, "tuntut": .4, "fondasi": .3}
-EPL = dict(lebar="e_lebar", dua="e_dua", cu_riki="e_cu_riki", cu_gen="e_cu_gen", riki_hp="e_cu_riki", cr2="e_cr2", cg2="e_cg2", ots_r="e_ots_r", ots_g="e_ots_g", low="e_low", tutup="e_cr2", kasir="e_kasir", pov="hp")
+EPL = dict(lebar="e_lebar", dua="e_dua", cu_riki="e_cu_riki", cu_gen="e_cu_gen", riki_hp="e_rhp", cr2="e_cr2", cg2="e_cg2", ots_r="e_ots_r", ots_g="e_ots_g", low="e_low", tutup="e_cr2", kasir="e_kasir", pov="hp")
 _W = {}
 def warp1(n, pl, cam):                      # kamera diam: simpan hasil warp
     k = (n, round(cam.tx, 4), round(cam.ty, 4), round(cam.tz, 4), round(cam.s, 5))
@@ -156,6 +166,10 @@ def antara(d, i, n):
     i = clamp(i, 0, n - 1); k = min(int(i), n - 2); u = i - k; a, ja = g3(d, k); b, jb = g3(d, k + 1); M = ((1 - u) * np.array(ja["M"]) + u * np.array(jb["M"])).tolist(); jj = dict(ja, M=M)
     if u < .02: return np.clip(a, 0, 1), jj
     f, r_ = alir(d, k); X, Y = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32)); A = cv2.remap(a, X - f[..., 0] * u, Y - f[..., 1] * u, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); B_ = cv2.remap(b, X - r_[..., 0] * (1 - u), Y - r_[..., 1] * (1 - u), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return np.clip(A * (1 - u) + B_ * u, 0, 1), jj
+def antara2(d, i, n):
+    k = min(int(i), n - 2); u = i - k; g = lambda q: cv2.resize(cv2.imread(str(P / f"{d}/{q:03d}.png"))[:, :, 2::-1].astype(np.float32) / 255, (W, H), interpolation=cv2.INTER_CUBIC); a, b = g(k), g(k + 1)
+    if u < .02: return np.clip(a, 0, 1)
+    c8 = lambda x: cv2.cvtColor((np.clip(cv2.resize(x, (W // 2, H // 2)), 0, 1) * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY); o = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM); f = cv2.resize(cv2.GaussianBlur(o.calc(c8(a), c8(b), None), (0, 0), 2), (W, H)) * 2; r_ = cv2.resize(cv2.GaussianBlur(o.calc(c8(b), c8(a), None), (0, 0), 2), (W, H)) * 2; X, Y = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32)); m = lambda im, fl, w_: cv2.remap(im, X - fl[..., 0] * w_, Y - fl[..., 1] * w_, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return np.clip(m(a, f, u) * (1 - u) + m(b, r_, 1 - u) * u, 0, 1)
 def kam3(j):
     M = np.array(j["M"]); f = j["f"] * W / j["w"]; c = type("C2", (), {})(); c.tz = c.tx = c.ty = 0; c.sx = c.sy = 0; c.f, c.s = f, 1.0; c.out = lambda x, y, z: (W / 2 + f * x / z, H / 2 - f * y / z, f / z); return (None, None, None, M, np.linalg.inv(M)), c
 def gr3(i, T, L, act):
@@ -169,17 +183,21 @@ def luar3(T):
     HM = cv2.getPerspectiveTransform(np.float32([(0, 0), (bw, 0), (bw, bh), (0, bh)]), np.float32(b_)); mk_ = cv2.warpPerspective(np.asarray(tx_, np.float32) / 255, HM, (W, H), flags=cv2.INTER_AREA); pn_ = cv2.GaussianBlur(cv2.warpPerspective(np.ones((bh, bw), np.float32), HM, (W, H)), (0, 0), W * .008)[..., None]; mk_ = mk_[..., None]
     d[:] = d * (1 - pn_ * .62) ; d[:] = d * (1 - mk_) + np.array((1, .90, .66), np.float32) * mk_; hl_ = cv2.GaussianBlur(mk_, (0, 0), W * .006)[..., None]; d += hl_ * np.array((1, .55, .18), np.float32) * .35          # neon terbaca: huruf tajam, papan digelapkan
     LL = dict(key=(1.25, .92, .60), amb=(.34, .36, .46), rim=(1.5, 1.0, .52), dir=(-.1, .7, -.4), refl=.35); P3 = lambda p: c.out(*world(pl, p))
-    for cc, dd, sd, xx, yy in (("ll_teman1", 1, 8, -1.32, 1.62), ("ll_wanita", -1, 12, -.10, 1.62)): actor(d, inv, pl, c, dict(seat(cc, [(0, dict(lean=4, head_tilt=3, look=.4, hand_L=V.LAP, hand_R=(15, TBL)))], dd, sd, (xx, yy), [(0, "b_ramah")], WARMK, T=T), dim=.85), T, 6, LL, .4)
+    for cc, dd, sd, xx, yy in (("fg_tamu1", 1, 8, -1.32, 1.62), ("ll_wanita", -1, 12, -.10, 1.62)): actor(d, inv, pl, c, dict(seat(cc, [(0, dict(lean=4, head_tilt=3, look=.4, hand_L=V.LAP, hand_R=(15, TBL)))], dd, sd, (xx, yy), [(0, "b_ramah")], WARMK, T=T), dim=.85), T, 6, LL, .4)
     mist(d, T, .04); actor(d, inv, pl, c, dict(ch="fg_genesis", pos=(-2.6, -1.1), act="walk", t0=-2, ex="g_tenang", seed=3, prm=dict(direction=1), path=[(-.5, -3.6, -1.0), (T_KAS + .3, 1.6, -.62)]), T, 6, LL, .6)
     m = P / f"mobil/m{int(round(T * 30)):03d}.png"
     if m.exists() and T < 2.2:
-        im = cv2.imread(str(m), -1); im = cv2.resize(im.astype(np.float32) / (65535 if im.dtype == np.uint16 else 255), (W, H)); b = max(3, int(W * .04)) | 1; im = cv2.blur(im, (b, 1)); d[:] = d * (1 - im[..., 3:]) + (im[..., 2::-1] * .42 + im[..., :3].mean(2, keepdims=True) * .34)
+        xc = -3.8 + 5.2 * T; sd = np.zeros((H, W), np.float32); qd = [P3((xc + a_, -5.0 + b_, -.07)) if world(pl, (xc + a_, -5.0 + b_, -.07))[2] > .4 else None for a_, b_ in ((-1.95, -.86), (1.95, -.86), (1.95, .86), (-1.95, .86))]
+        if all(qd): cv2.fillConvexPoly(sd, np.array([(int(np.clip(v[0], -4 * W, 5 * W)), int(np.clip(v[1], -H, 3 * H))) for v in qd]), 1.0); d *= (1 - .78 * cv2.GaussianBlur(sd, (0, 0), W * .018))[..., None]                     # bayangan kontak di aspal
+        im = cv2.imread(str(m), -1); im = cv2.resize(im.astype(np.float32) / (65535 if im.dtype == np.uint16 else 255), (W, H)); b = max(3, int(W * .022)) | 1; im = cv2.blur(im, (b, 1)); d[:] = d * (1 - im[..., 3:]) + (im[..., 2::-1] * .62 + im[..., :3].mean(2, keepdims=True) * .26)
     x = -9 + ((T + 9.5) * 4.4) % 26; g_ = P3((-x, -5.2, .05)); glow(d, g_[0], g_[1], W * .10, (1, .22, .14), .22) if world(pl, (-x, -5.2, 0))[2] > 1 else None
     cx = Cx(); cx.d = d; rain(d, T, 260, .8); judul(cx, T); return grade(d, T, fi=int(T * 30), con=1.10, sat=1.06, ev=1.22)
 def diam_(who, x, y, ex, d=1, act="diam", **k): return dict(ch=who, pos=(x, y), act=act, t0=-3, ex=ex, prm=dict(direction=d, energy=.0, secondary=False), **k)
 def draw(n, T, t0, t1):
     t = T - t0; u = clamp(t / (t1 - t0)); e = ez(u) * .5 + u * .5
     if n == "luar" and (P / "luar3d/047.png").exists(): return luar3(T)
+    if n == "edc":                                                                                            # sisipan 3D: ponsel menyentuh mesin EDC
+        q = clamp(t / 1.55, 0, 1) * 23; d = antara2("edc", q, 24); return grade(d, T, fi=int(T * 30), con=1.08, sat=1.05, ev=1.25)
     if n == "garis": return gr3(u * 83, T, t + .01, dict(ch="fg_riki", pos=(.15, 1.1), act="walk", t0=-2, ex="lelah", seed=3, prm=dict(direction=1, view="back"), path=[(0, .1, .3), (3.4, .1, 2.6)], hgt=.72))
     if n == "fondasi": return gr3(3 + 9 * e, T, t + .01, dict(ch="fg_riki", pos=(.35, 1.35), act="diam", t0=-3, ex="lelah", seed=3, prm=dict(direction=1, view="back", energy=0), hgt=.72))
     if n == "jadi": return gr3(22 + 61 * ez(u), T, t, None)
@@ -192,42 +210,43 @@ def draw(n, T, t0, t1):
             if o > 0: dt = T - w("R", 5, ("sukses", "rumah", "kendaraan", "penghasilan", "mapan")[k]); s = s + P_[k + 1] ** 2.2 * o * (1 + .7 * math.exp(-dt * 7))
         im = np.clip(1 - np.exp(-1.3 * s), 0, 1) ** (1 / 2.2); p0 = plate("tun0"); pl = (im.astype(np.float32), *p0[1:]); cam = Cam(pl[2], tz=-.15 + .75 * e, ty=.02 + .16 * e); d, inv = warp(pl, cam); d = d.copy()
         actor(d, inv, pl, cam, dict(ch="fg_riki", pos=(.05, .55), act="diam", t0=-3, seed=3, ex="lelah", prm=dict(view="back", energy=0, direction=1)), t, 5, dict(key=(1, .82, .6), amb=(.16, .18, .25), rim=(1, .78, .5), refl=.25), .7); dust(d, T, 80, 5, (1, .86, .62), .9); return grade(d, T, fi=int(T * 30), con=1.08, sat=1.08, ev=1.32)
-    pn = EPL.get(n, {"luar": "luar", "m_kantor": "kantor_siang", "m_baca": "kamar_dekat", "m_relasi": "taman", "ortu": "teras"}.get(n)); pl = plate(pn)
+    pn = EPL.get(n, {"luar": "luar", "m_kantor": "kantor_kerja", "m_baca": "belajar", "m_relasi": "taman", "ortu": "teras"}.get(n)); pl = plate(pn)
     push = lambda a, b, s=0., d_=None: a + (b - a) * ez(clamp((t - s) / (d_ or max(1, t1 - t0 - s))))
-    mv = dict(luar=dict(tz=.1 + 1.5 * e, tx=.25 - .3 * e), kasir=dict(zoom=1.08 + .05 * e, sx=.06), lebar=dict(zoom=1.22 + .07 * e, sy=-.02), pov=dict(tz=.012 * e), cu_gen=dict(zoom=1.02), dua=dict(zoom=1.05), cu_riki=dict(zoom=1.03), ots_r=dict(), ots_g=dict(), low=dict(zoom=1.0 + .05 * e), m_kantor=dict(zoom=1.18 + .05 * e, sy=-.05), m_baca=dict(zoom=1.03 + .04 * e), m_relasi=dict(zoom=1.22 + .05 * e, sy=-.06), ortu=dict(tz=.4 + .35 * e), cg2=dict(), cr2=dict(), riki_hp=dict(zoom=1.03), tutup=dict(zoom=push(1.0, 1.09, 0, 5)))[n]
+    mv = dict(luar=dict(tz=.1 + 1.5 * e, tx=.25 - .3 * e), kasir=dict(zoom=1.08 + .05 * e, sx=.06), lebar=dict(zoom=1.22 + .07 * e, sy=-.02), pov=dict(tz=.012 * e), cu_gen=dict(zoom=1.02), dua=dict(zoom=1.05), cu_riki=dict(zoom=1.03), ots_r=dict(), ots_g=dict(), low=dict(zoom=1.0 + .05 * e), m_kantor=dict(zoom=1.10 + .04 * e, sy=-.02), m_baca=dict(zoom=1.04 + .05 * e, sx=.05), m_relasi=dict(zoom=1.22 + .05 * e, sy=-.06), ortu=dict(tz=.4 + .35 * e), cg2=dict(), cr2=dict(), riki_hp=dict(zoom=1.03), tutup=dict(zoom=push(1.0, 1.09, 0, 5)))[n]
     if n == "cu_riki" and T > L0("R", 7) - .3: mv = dict(zoom=push(1.03, 1.24), sy=push(0, -.03))                                     # satu-satunya push-in emosional
     cam = Cam(pl[2], **mv); d, inv = warp1(n, pl, cam); cx.d, cx.inv, cx.pl, cx.cam = d, inv, pl, cam; cx.P = lambda p: (lambda q: cam.out(*q))(world(pl, p)); L = WARMK
     def put(cs, L_, sb=.55):
         for c in sorted(cs, key=lambda c: world(pl, (*(c["pos"] if not c.get("path") else c["path"][-1][1:]), 0))[2], reverse=True): actor(d, inv, pl, cam, c, t, 5, L_, sb)
     if n == "luar":
-        LL = dict(key=(1.25, .92, .60), amb=(.34, .36, .46), rim=(1.5, 1.0, .52), dir=(-.1, .7, -.4), refl=.35); mist(d, T, .05); put([dict(ch="fg_genesis", pos=(-2.6, -1.1), act="walk", t0=-2, ex="g_tenang", seed=3, prm=dict(direction=1), path=[(-.5, -3.3, -1.05), (T_KAS + .3, 1.55, -.62)]), dict(ch="ll_karyawati", pos=(2.4, -2.3), act="umbrella", ex="tenang", seed=5, prm=dict(direction=-1), dim=.75), *[dict(seat(cc, [(0, dict(lean=4, head_tilt=3, look=.4, hand_L=V.LAP, hand_R=(15, TBL)))], dd, sd, (xx, 1.55), [(0, "b_ramah")], WARMK, T=T), dim=.85) for cc, dd, sd, xx in (("ll_teman1", 1, 8, -1.32), ("ll_wanita", -1, 12, -.10))]], LL)
+        LL = dict(key=(1.25, .92, .60), amb=(.34, .36, .46), rim=(1.5, 1.0, .52), dir=(-.1, .7, -.4), refl=.35); mist(d, T, .05); put([dict(ch="fg_genesis", pos=(-2.6, -1.1), act="walk", t0=-2, ex="g_tenang", seed=3, prm=dict(direction=1), path=[(-.5, -3.3, -1.05), (T_KAS + .3, 1.55, -.62)]), dict(ch="ll_karyawati", pos=(2.4, -2.3), act="umbrella", ex="tenang", seed=5, prm=dict(direction=-1), dim=.75), *[dict(seat(cc, [(0, dict(lean=4, head_tilt=3, look=.4, hand_L=V.LAP, hand_R=(15, TBL)))], dd, sd, (xx, 1.55), [(0, "b_ramah")], WARMK, T=T), dim=.85) for cc, dd, sd, xx in (("fg_tamu1", 1, 8, -1.32), ("ll_wanita", -1, 12, -.10))]], LL)
         for v, off, col in ((5.2, 1.0, (1, .9, .7)), (-4.4, 9.5, (1, .22, .14))):
             x = -9 + ((T + off) * abs(v)) % 26; x = x if v > 0 else -x; [glow(d, cx.P((x + q, -5.2, .05))[0], cx.P((x + q, -5.2, .05))[1], W * .10, col, .28) for q in (-.6, .6)]
         mobil3(d, pl, cam, T); rain(d, T, 260, .8); judul(cx, T); return grade(d, T, fi=int(T * 30), con=1.10, sat=1.06, ev=1.22)
     if n == "kasir":
+        t = T - T_KAS
         a = L0("G", 0); tb = w("G", 0, "langsung"); mv_ = 1.75; g = main_(dict(lean=1.5, head_tilt=1, look=.7, look_y=0., hand_L=(-9.5, 1), hand_R=(10, 1)), [(tb - .55, .75, 1.35, .9, dict(hand_R=(17.5, -17), lean=5, look_y=.35, head_tilt=4))], T)
         def pg(p, tt):
-            if t < mv_: return replace(p, mouth_open=0., mouth_shape=None)
+            if t < mv_: return replace(p, mouth_open=0., mouth_shape=None, fingers_L=JR["gantung"], fingers_R=JR["gantung"])
             q = acting(g, T, 3, 1); k = ez(clamp((T - L1("G", 0) - .15) / .7)); q["look"] = q["look"] * (1 - k) - .9 * k; q["head_tilt"] = q["head_tilt"] - 2 * k; kb = ez(clamp((t - mv_) / .35))
             for h in ("hand_L", "hand_R"): q[h] = tuple(x + (y - x) * kb for x, y in zip(getattr(p, h), q[h]))
-            return replace(p, view="three_quarter" if k < .5 else "front", facing=1, mouth_open=0., mouth_shape=mulut("G", T), bend_R=-1 if tb - .6 < T < tb + 2.3 else p.bend_R, prop_R="phone" if tb - .35 < T < tb + 1.9 else None, fx=(), **q)
+            return replace(p, view="three_quarter" if k < .5 else "front", facing=1, fingers_L=JR["gantung"], fingers_R=JR["genggam"] if tb - .35 < T < tb + 1.9 else JR["gantung"], mouth_open=0., mouth_shape=mulut("G", T), bend_R=-1 if tb - .6 < T < tb + 2.3 else p.bend_R, prop_R="phone" if tb - .35 < T < tb + 1.9 else None, fx=(), **q)
         nd = math.sin(math.pi * clamp((T - L1("G", 0) - .05) / .8)); kz = ez(clamp((T - tb + .2) / .7))
-        def pb(p, tt): return replace(p, fx=(), prop_R=None, prop_L=None, prop_both=None, lean=-1.5 - 1.5 * nd, head_tilt=-1 - 6 * nd, look=-.6, look_y=.1 + .4 * kz, hand_L=(-6, -14), hand_R=(5, -14), expression="b_ramah", mouth_open=0., mouth_shape=None, eye_open=1 - .95 * math.exp(-(((T * .97) % 4.3 - .2) / .055) ** 2))
+        def pb(p, tt): return replace(p, fx=(), prop_R=None, prop_L=None, prop_both=None, lean=-1.5 - 1.5 * nd, head_tilt=-1 - 6 * nd, look=-.6, look_y=.1 + .4 * kz, hand_L=(-6, -14), hand_R=(5, -14), fingers_L=JR["meja"], fingers_R=JR["meja"], expression="b_ramah", mouth_open=0., mouth_shape=None, eye_open=1 - .95 * math.exp(-(((T * .97) % 4.3 - .2) / .055) ** 2))
         br = dict(ch="fg_barista", pos=(2.74, 2.95), act="diam", t0=-5, prm=dict(energy=0, seed=4, secondary=False), seed=4, L=L, post=pb)
         ge = dict(ch="fg_genesis", pos=(1.80, 1.62), act="walk", t0=-3, ex=[(0, "g_tenang")], seed=3, prm=dict(direction=1, energy=.0), path=[(0, .75, .55), (mv_, 1.80, 1.62)], acts=[(mv_, "diam")], post=pg); put([ge, br], L); steam(cx, (3.35, 2.2, 1.5), 3, 1.6)
     elif n == "pov": tempel(cx, layar(T, t), (-.30, 1.34, .93), math.radians(52), .138, .294)
     elif n in ("m_kantor", "m_baca", "m_relasi", "ortu"):
         D_ = dict(key=(1.05, 1, .95), amb=(.42, .44, .48), rim=(.8, .85, 1), dir=(-.3, .7, .6))
-        if n == "m_kantor": kt = ez(clamp((t - .35) / .6)); put([diam_("ll_guru", .46, 0, "b_ramah", -1, seed=4, post=lambda p, tt: replace(p, view="three_quarter", facing=-1, hand_L=(-9 - 5 * kt, -4 - 8 * kt), hand_R=(6, -13), prop_R="tablet", look=-.6, look_y=.1, lean=-2)), diam_("fg_riki", -.46, 0, "fokus", 1, seed=9, post=lambda p, tt: replace(p, view="three_quarter", facing=1, hand_R=(7, -14), hand_L=(-3, -13), prop_L="notepad", look=.6, look_y=.35, lean=2.5, head_tilt=4)), diam_("ll_karyawati", -1.7, 2.8, "tenang", 1, seed=5, focus=1.5)], D_)
-        elif n == "m_baca": put([dict(ch="fg_riki", pos=(-.22, 0), act="membaca", t0=-3, ex="fokus", seed=9, prm=dict(energy=0))], dict(D_, key=(1.1, .85, .6), amb=(.28, .32, .45)))
+        if n == "m_kantor": kt = ez(clamp((t - .35) / .6)); put([diam_("fg_mentor", .46, 0, "b_ramah", -1, seed=4, post=lambda p, tt: replace(p, view="three_quarter", facing=-1, hand_L=(-9 - 5 * kt, -4 - 8 * kt), hand_R=(6, -13), fingers_L=JR["buka"], fingers_R=JR["genggam"], prop_R="tablet", look=-.6, look_y=.1, lean=-2)), diam_("fg_riki", -.46, 0, "fokus", 1, seed=9, post=lambda p, tt: replace(p, view="three_quarter", facing=1, hand_R=(7, -14), hand_L=(-3, -13), fingers_R=JR["gelas"], fingers_L=JR["genggam"], prop_L="notepad", look=.6, look_y=.35, lean=2.5, head_tilt=4)), diam_("ll_karyawati", -1.7, 2.8, "tenang", 1, seed=5, focus=1.5)], D_)
+        elif n == "m_baca": put([dud("fg_riki", [(0, dict(lean=7, head_tilt=7, look=.75, look_y=.45, hand_L=(17, TBL - .2), hand_R=(20.5, TBL - .2)))], 1, 9, (-.42, 1.24), [(0, "r_fokus")], dict(WARMK), T, "x")], dict(key=(1.15, .92, .74), amb=(.26, .27, .33), rim=(.55, .72, 1.1), dir=(.45, .72, .4)), .6)
         elif n == "m_relasi": 
             kj = ez(clamp((t + .1) / .55)); gy = 1.5 * math.sin(max(0, t - .45) * 11) * math.exp(-max(0, t - .45) * 3.2) * (t > .45)                     # tangan bertemu, digoyang dua kali, ditahan
-            js = lambda f: (lambda p, tt: replace(p, view="three_quarter", facing=f, lean=f * (1 + 2.5 * kj), look=f * .7, **{("hand_R" if f > 0 else "hand_L"): (f * (9 + 9.6 * kj), 1 - 13 * kj + gy), ("bend_R" if f > 0 else "bend_L"): (-f if kj > .3 else (1 if f > 0 else -1))}))
-            put([diam_("ll_teman1", .37, .02, "b_ramah", -1, seed=4, post=js(-1)), diam_("fg_riki", -.37, 0, "b_ramah", 1, seed=9, post=js(1))], D_)
+            js = lambda f: (lambda p, tt: replace(p, view="three_quarter", facing=f, lean=f * (1 + 2.5 * kj), look=f * .7, fingers_L=campur(JR["gantung"], JR["jabat"], kj) if f < 0 else JR["gantung"], fingers_R=campur(JR["gantung"], JR["jabat"], kj) if f > 0 else JR["gantung"], **{("hand_R" if f > 0 else "hand_L"): (f * (9 + 9.6 * kj), 1 - 13 * kj + gy), ("bend_R" if f > 0 else "bend_L"): (-f if kj > .3 else (1 if f > 0 else -1))}))
+            put([diam_("fg_relasi", .37, .02, "b_ramah", -1, seed=4, post=js(-1)), diam_("fg_riki", -.37, 0, "b_ramah", 1, seed=9, post=js(1))], D_)
         else: put([diam_("ll_tua", -.36, .95, "tenang", 1, seed=4), diam_("ll_ibu", .36, .95, "tenang", -1, seed=6)], dict(D_, key=(1.15, 1.0, .82)), .6)
         dust(d, T, 34, 6, (1, .86, .62), .5); return grade(d, T, fi=int(T * 30), con=1.08, sat=.98, warm=.02, ev=1.08)
     else:
-        outside(cx, 1.0 if n == "lebar" else .85); alone = n == "riki_hp"; cast = [RIK(T, L, hp=alone)] + ([] if alone else [GEN(T, L)]) + [c for c in figuran(T) if c["ch"] not in dict(ots_r=("fg_barista",), ots_g=("ll_karyawati", "ll_teman1"), cg2=("ll_teman1",), low=("ll_karyawati", "ll_teman1")).get(n, ())]
+        outside(cx, 1.0 if n == "lebar" else .85); alone = n == "riki_hp"; cast = [RIK(T, L, hp=alone)] + ([] if alone else [GEN(T, L)]) + [c for c in figuran(T) if c["ch"] not in dict(ots_r=("fg_barista",), ots_g=("ll_karyawati", "fg_tamu1"), cg2=("fg_tamu1", "fg_tamu2"), cr2=("fg_tamu1", "fg_tamu2"), tutup=("fg_tamu1", "fg_tamu2"), low=("ll_karyawati", "fg_tamu1")).get(n, ())]
         if n in ("cu_riki",): cast[1].update(focus=9, dim=.6)
         if n in ("cu_gen",): cast[0].update(focus=9, dim=.6)
         if n in ("cr2", "tutup"): cast.pop(1)
@@ -235,7 +254,9 @@ def draw(n, T, t0, t1):
         if n == "low": q1 = cast[0]["post"]; cast[0]["post"] = lambda p, tt: (lambda z: replace(z, hand_R=(9, -6)))(q1(p, tt))      # sudut rendah: kedua tangan di pangkuan
         if n in ("ots_r", "ots_g"):                                                                               # lewat bahu: lawan bicara di latar depan, membelakangi kamera
             z = 1 if n == "ots_r" else 0; c0 = cast[z]; q0 = c0["post"]; c0["post"] = lambda p, tt: replace(q0(p, tt), view="back", mouth_shape=None); c0.update(focus=13, dim=.42)
-        if n == "lebar": cast[1]["t0"] = -.12 if t < 1.1 else -20                                                   # Genesis menarik kursi lalu duduk
+        if n == "lebar" and t < 2.0:                                                                             # tangan menggantung selagi turun, baru naik ke meja setelah duduk
+            q2 = cast[1]["post"]; kd = ez(clamp((t - .62) / .75)); cast[1]["post"] = lambda p, tt: (lambda z: replace(z, hand_R=tuple(x + (y - x) * kd for x, y in zip((9.5, -1.5), z.hand_R)), hand_L=tuple(x + (y - x) * kd for x, y in zip((-8.5, -1.0), z.hand_L)), arm_over=kd > .5, bend_L=-1, bend_R=1 if kd < .3 else -1))(q2(p, tt))
+        if n == "lebar": cast[1].update(t0=-.10, lambat=.50) if t < 2.0 else cast[1].update(t0=-20)                                                   # Genesis menarik kursi lalu duduk
         put(cast, L); steam(cx, (-.33, 1.72, .86), 2, .9)
         if n == "lebar": steam(cx, (3.35, 2.2, 1.5), 3, 1.6)
     dust(d, T, 34, 6, (1, .86, .62), .55); return grade(d, T, fi=int(T * 30), con=1.10, sat=1.06, warm=.015, ev=1.28)
@@ -247,7 +268,7 @@ for i, x in enumerate(WD_):
 V.WD = [(x[0], x[1], x[2]) for x in WD_]; V.CK = CKS
 def frame(fi):
     T = fi / 30; B = [s[1] for s in SHOTS] + [TAIL]; i = max(k for k in range(len(SHOTS)) if B[k] <= T); a = draw(SHOTS[i][0], T, B[i], B[i + 1])
-    xf = lambda k: SF.get(SHOTS[k][0], SF_OUT.get(SHOTS[k - 1][0], 0)) if 0 < k < len(SHOTS) else 0
+    xf = lambda k: 0 if 0 < k < len(SHOTS) and SHOTS[k - 1][0] == "edc" else SF.get(SHOTS[k][0], SF_OUT.get(SHOTS[k - 1][0], 0)) if 0 < k < len(SHOTS) else 0
     if xf(i) and T - B[i] < xf(i) / 2: u = ez(.5 + (T - B[i]) / xf(i)); a = draw(SHOTS[i - 1][0], T, B[i - 1], B[i]) * (1 - u) + a * u
     elif xf(i + 1) and B[i + 1] - T < xf(i + 1) / 2: u = ez(.5 - (B[i + 1] - T) / xf(i + 1)); a = a * (1 - u) + draw(SHOTS[i + 1][0], T, B[i + 1], B[i + 2]) * u
     if T < .4: a = a * (.62 + .38 * ez(T / .4))

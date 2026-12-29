@@ -85,8 +85,11 @@ def _kunci(p): k = tuple(_q(getattr(p, f.name)) for f in fields(p)); _PK.clear()
 def _tokoh(k, ch, ppu):
     K_ = (k, ch, ppu)
     if K_ in _C1: _C1.move_to_end(K_); return _C1[K_]
-    im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None
-    if bb: ar = np.asarray(im.crop(bb), np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
+    kc = min(1.0, 17.0 / ppu); im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu * kc, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None      # close-up: kanvas dibatasi lalu diperbesar halus
+    if bb:
+        ic = im.crop(bb)
+        if kc < 1: ar = np.asarray(ic, np.float32) / 255; pa = ar[..., 3:]; z = lambda q: cv2.resize(q, (round(ic.width / kc), round(ic.height / kc)), interpolation=cv2.INTER_CUBIC); al = np.clip((z(pa) - .5) * 1.25 + .5, 0, 1); rg = np.clip(z(ar[..., :3] * pa) / np.maximum(z(pa), .02)[..., None], 0, 1); r = (rg, al, (hx - bb[0]) / kc, hy / kc + foot_y(ch) * ppu - bb[1] / kc)
+        else: ar = np.asarray(ic, np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
     _C1[K_] = r
     while len(_C1) > 9: _C1.popitem(False)
     return r

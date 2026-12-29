@@ -22,12 +22,16 @@ if __name__ == "__main__":
         for i in range(N): pasang(TE * i / (N - 1)); d = OUT / "z"; d.mkdir(exist_ok=True); S.depth_pass(d); shutil.move(str(d / "depth.npy"), str(OUT / f"{i:03d}.npy"))
         print("[z] ok", flush=True)
     else:
-        sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"; K.world_color((.05, .06, .09), 1); n = SS.grup(SS.mobil, (0, -5.0, -.07), 1.75); e = n[0].parent
+        sc.render.film_transparent = True; sc.render.image_settings.color_mode = "RGBA"; K.world_color((.05, .06, .09), 1); n = SS.grup(lambda: SS.mobil((.016, .020, .030), 0, True), (0, -5.0, -.07), 1.75); e = n[0].parent
         while e.parent: e = e.parent
-        b = K._bsdf(bpy.data.materials["cr"]); b.inputs["Base Color"].default_value = (.020, .024, .034, 1); hl = K.mat_emit("hl", (1, .86, .62), 22); tl = K.mat_emit("tl", (1, .05, .03), 9)
-        for y in (-.31, .31): a = K.box("l", (1.092, y, .405), (.02, .15, .055), hl); a.parent = e; q = K.box("t", (-1.10, y, .43), (.02, .17, .05), tl); q.parent = e
+        VL = {}                                                     # velg berputar sesuai laju: sudut = jarak / jari-jari ban
+        for o in n:
+            if o.name.startswith("pl") and not o.name.startswith("plat"): VL[o.name] = (o, .69 if sum(v.co.x for v in o.data.vertices) > 0 else -.69)
         area((0, -.6, 3.2), (1, -5, .5), 4, 420, (1, .68, .38)); area((3, -9, 5), (1, -5, .4), 4, 120, (.5, .62, 1)); area((-4, -1.5, 4.3), (0, -5, .5), 1, 220, (1, .72, .42)); K.camera((0, -8, 1), (0, 1, 1), 50, None); sc.camera.data.sensor_fit = "HORIZONTAL"; sc.camera.data.lens = LENS; sc.view_settings.exposure = 1.3
         for o in sc.objects:
             if o.type == "LIGHT": o.visible_camera = False
-        for k in range(0, 66): T = k / 30; pasang(T); e.location.x = -3.8 + 5.2 * T; sc.render.filepath = str(P / f"mobil/m{k:03d}.png"); bpy.ops.render.render(write_still=True)
+        for k in ([24, 33] if t else range(0, 66)): 
+            T = k / 30; pasang(T); e.location.x = -3.8 + 5.2 * T; e.rotation_euler = (0, R(.25 * math.sin(T * 9)), 0); th = 5.2 * T / (.19 * 1.75)
+            for o, xc in VL.values(): o.rotation_euler = (0, th, 0); o.location = (xc - (xc * math.cos(th) + .19 * math.sin(th)), 0, .19 - (-xc * math.sin(th) + .19 * math.cos(th)))
+            sc.render.filepath = str(P / f"mobil/{'t' if t else 'm'}{k:03d}.png"); bpy.ops.render.render(write_still=True)
         print("[mobil] ok", flush=True)

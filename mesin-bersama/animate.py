@@ -69,6 +69,8 @@ class Pose:
     foot_R: tuple | None = None
     expr_from: str | None = None     # ekspresi asal untuk transisi halus (morph mata / kedip transisi)
     expr_k: float = 1.0              # 0 = masih ekspresi asal, 1 = ekspresi tujuan penuh
+    fingers_L: tuple = None          # jari sederhana (medium/close-up): 5x(sudut, panjang, tekuk); None = bola saja
+    fingers_R: tuple = None
     arm_over: bool = False           # lengan belakang digambar DI DEPAN badan (duduk: tangan di pangkuan)
     mouth_shape: tuple = None        # (lebar, tinggi) bentuk bibir per bunyi; None = pakai mouth_open
     mouth_open: float = 0.0          # 0..1 bukaan mulut saat bicara (lip-sync dari amplitudo suara)

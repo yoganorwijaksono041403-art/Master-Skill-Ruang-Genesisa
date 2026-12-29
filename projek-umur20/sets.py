@@ -41,6 +41,7 @@ def s_kafe(buka=None):
     meja(1.15, 3.2, .34); kursi(.6, 3.25, 90); cup(1.1, 3.1); pendant(1.15, 3.2, 2.12, 26); meja(2.6, -.6, .4); kursi(3.3, -.5, -90); pendant(2.6, -.6, 2.1, 34)
     for x in (2.45, 3.1, 3.75): pendant(x, 2.2, 2.25, 26)
     fit("potted_plant_04", (-4.05, 3.85, 0), height=1.3); fit("potted_plant_01", (1.0, 4.0, 0), height=.8)
+    detail_meja(); (ponsel_meja() if HP_MEJA else None)
     area((-1.8, -2.6, 2.6), (-.6, 1.6, 1.0), 1.4, 42, (1, .8, .6)); fog(.010, (1, .86, .7), (8.8, 9.4, 3.1), (0, cy, 1.6))
     for o in bpy.context.scene.objects:
         if o.type == "LIGHT": o.visible_glossy = False
@@ -90,13 +91,52 @@ def cincin(m):
 def prof(pts, w, m, bev=.05, seg=5):
     me = bpy.data.meshes.new("pf"); n = len(pts); v = [(x, -w / 2, z) for x, z in pts] + [(x, w / 2, z) for x, z in pts]; me.from_pydata(v, [], [tuple(range(n)), tuple(range(2 * n - 1, n - 1, -1))] + [(i, i + n, (i + 1) % n + n, (i + 1) % n) for i in range(n)]); me.update(); o = bpy.data.objects.new("pf", me); bpy.context.scene.collection.objects.link(o); o.data.materials.append(m)
     b = o.modifiers.new("b", "BEVEL"); b.width = bev; b.segments = seg; b.limit_method = "ANGLE"; b.angle_limit = R(24); o.modifiers.new("n", "WEIGHTED_NORMAL"); [setattr(p, "use_smooth", True) for p in me.polygons]; bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode="OBJECT"); o.select_set(False); return o
-def mobil():
-    pn = K.mat_basic("cr", (.30, .02, .025), .22, .55, coat=1); gs = K.mat_basic("cg", (.01, .012, .016), .05, .2, coat=1); tr = K.mat_basic("ct", (.015,) * 3, .7); rm = K.mat_basic("cm", (.6, .6, .62), .2, 1); lp = K.mat_basic("lp", (.95, .93, .85), .08, .2, coat=1)
-    prof([(-1.05, .17), (1.06, .17), (1.10, .34), (1.02, .47), (.55, .55), (-.92, .57), (-1.09, .50), (-1.11, .30)], .86, pn, .07); prof([(-.86, .54), (.52, .53), (.16, .83), (-.10, .87), (-.52, .85)], .72, gs, .06); prof([(-.55, .845), (.17, .815), (.12, .86), (-.10, .892), (-.50, .875)], .66, pn, .02)
-    for x in (-.68, .68):
-        for y in (-.40, .40): K.cylinder("wh", (x, y, .19), .19, .15, tr, 48, rot=(R(90), 0, 0), bevel=.02); K.cylinder("ri", (x, y * 1.185, .19), .125, .02, rm, 10, rot=(R(90), 0, 0), bevel=.004)
-    for y in (-.31, .31): K.box("hl", (1.045, y, .405), (.10, .17, .07), lp, .02)
-    K.box("gr", (1.085, 0, .33), (.05, .36, .09), tr, .01); K.box("bk_", (-.2, -.435, .40), (1.5, .012, .012), rm)
+def mobil(cat=(.30, .02, .025), putar=0.0, lampu=False):
+    """sedan tanpa merek: bodi loft + subdivisi, lengkung roda, kaca tembus, interior, velg 5 palang (putar = radian)"""
+    pn = K.mat_basic("cr", cat, .24, .45, coat=1); gs = K.mat_basic("cg", (.03, .035, .04), .03, .1, coat=1, alpha=.42); tr = K.mat_basic("ct", (.012,) * 3, .82); rm = K.mat_basic("cm", (.55, .56, .58), .25, 1); dk = K.mat_basic("cd", (.02,) * 3, .55); ch = K.mat_basic("cc", (.7, .7, .72), .12, 1)
+    ST = [(-1.12, .27, .47, .475, .33, .27), (-1.06, .20, .545, .56, .405, .35), (-.84, .17, .575, .595, .43, .36), (-.70, .17, .58, .62, .432, .355), (-.42, .17, .578, .845, .433, .295), (-.08, .17, .572, .885, .434, .30), (.20, .17, .565, .85, .433, .298), (.58, .17, .55, .575, .43, .35), (.86, .17, .515, .53, .422, .34), (1.03, .19, .45, .46, .395, .31), (1.11, .25, .37, .375, .33, .25)]
+    V_, F_, M_ = [], [], []
+    for x, zb, bl, rf, yb, yr in ST:
+        h = [(0, zb), (yb * .90, zb), (yb, zb + .33 * (bl - zb)), (yb * .985, bl - .035), (yb * .93, bl), (yr, max(bl + .004, rf - .028)), (yr * .62, max(bl + .008, rf)), (0, max(bl + .012, rf + .008))]; V_ += [(x, y, z) for y, z in h] + [(x, -y, z) for y, z in h[1:-1][::-1]]
+    n = 14
+    for a in range(len(ST) - 1):
+        for k in range(n):
+            F_.append((a * n + k, (a + 1) * n + k, (a + 1) * n + (k + 1) % n, a * n + (k + 1) % n)); side = k in (4, 9); top = k in (5, 6, 7, 8); M_.append(1 if (side and 3 <= a <= 6) or (top and a in (3, 6)) else 0)
+    F_ += [tuple(range(n)), tuple(range((len(ST) - 1) * n + n - 1, (len(ST) - 1) * n - 1, -1))]; M_ += [0, 0]
+    me = bpy.data.meshes.new("bodi"); me.from_pydata(V_, [], F_); me.update(); o = bpy.data.objects.new("bodi", me); bpy.context.scene.collection.objects.link(o); [o.data.materials.append(m) for m in (pn, gs, dk)]
+    for p, m in zip(me.polygons, M_): p.material_index = m; p.use_smooth = True
+    bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.normals_make_consistent(inside=False); bpy.ops.object.mode_set(mode="OBJECT"); sb = o.modifiers.new("s", "SUBSURF"); sb.levels = sb.render_levels = 3; bpy.ops.object.modifier_apply(modifier="s")
+    for x in (-.69, .69):
+        bpy.ops.mesh.primitive_cylinder_add(vertices=48, radius=.228, depth=1.2, location=(x, 0, .19), rotation=(R(90), 0, 0)); c = bpy.context.object; c.data.materials.append(dk); bpy.context.view_layer.objects.active = o; b = o.modifiers.new("b", "BOOLEAN"); b.object = c; b.operation = "DIFFERENCE"; b.solver = "EXACT"; bpy.ops.object.modifier_apply(modifier="b"); bpy.data.objects.remove(c, do_unlink=True)
+    o.select_set(False); K.box("lantai", (0, 0, .24), (1.9, .60, .10), dk, .02); K.box("jok", (-.35, 0, .50), (.16, .56, .34), dk, .04); K.box("jok2", (.05, 0, .50), (.12, .52, .34), dk, .04); K.box("dash", (.38, 0, .54), (.16, .60, .08), dk, .03)
+    for x in (-.69, .69):
+        for s_ in (-1, 1):
+            y = s_ * .375; K.cylinder("ban", (x, y, .19), .19, .125, tr, 64, rot=(R(90), 0, 0), bevel=.022); K.cylinder("vl", (x, y + s_ * .052, .19), .128, .03, dk, 48, rot=(R(90), 0, 0), bevel=.006); bpy.ops.mesh.primitive_torus_add(major_radius=.126, minor_radius=.009, major_segments=64, location=(x, y + s_ * .066, .19), rotation=(R(90), 0, 0)); bpy.context.object.data.materials.append(rm)
+            for q in range(5): a = q * 2 * math.pi / 5 + putar; K.box("pl", (x + math.cos(a) * .066, y + s_ * .066, .19 + math.sin(a) * .066), (.118, .016, .026), rm, .006, rot=(0, -a, 0))
+            K.cylinder("hb", (x, y + s_ * .072, .19), .024, .014, ch, 24, rot=(R(90), 0, 0))
+    hl = K.mat_emit("hl", (1, .90, .72), 26 if lampu else 1.2); tl = K.mat_emit("tl", (1, .04, .03), 8 if lampu else .5)
+    for s_ in (-1, 1):
+        K.box("hl", (1.055, s_ * .255, .395), (.07, .15, .045), hl, .018, rot=(0, R(12), s_ * R(-16))); K.box("tl", (-1.085, s_ * .27, .455), (.05, .17, .055), tl, .015, rot=(0, 0, s_ * R(14))); K.box("sp", (.42, s_ * .475, .60), (.09, .09, .055), pn, .02); K.box("gg", (-.02, s_ * .437, .495), (.10, .014, .016), ch, .005); K.box("gg2", (-.44, s_ * .437, .50), (.10, .014, .016), ch, .005); K.box("sl", (0, s_ * .425, .195), (1.0, .02, .05), dk, .008)
+        K.box("pB", (-.10, s_ * .355, .725), (.035, .02, .25), dk, .004, rot=(s_ * R(23), 0, 0))
+        for xs in (.33, -.12, -.52): K.box("cel", (xs, s_ * .4345, .385), (.005, .006, .33), dk)
+    K.box("gril", (1.10, 0, .315), (.03, .34, .055), dk, .01); K.box("bmp", (1.075, 0, .235), (.07, .62, .045), dk, .015); K.box("plat", (-1.115, 0, .365), (.012, .20, .06), K.mat_basic("plt", (.75, .75, .72), .5), .004); K.box("bmb", (-1.08, 0, .255), (.07, .62, .05), dk, .015)
+def jari3d(c, d, up, m, sc=1.0, tekuk=.9):
+    """satu jari: tiga ruas kapsul melengkung dari titik c ke arah d, menekuk ke arah up"""
+    p = Vector(c); d = Vector(d).normalized(); up = Vector(up).normalized()
+    for k, (ln, r) in enumerate(((.026, .0138), (.020, .0130), (.014, .0120))):
+        q = p + d * ln * sc; v = q - p; K.sphere("jr", p, r * sc, m, seg=20); o = K.cylinder("js", (p + q) / 2, r * sc, v.length, m, 20) or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = v.to_track_quat("Z", "Y"); K.sphere("jr", q, r * sc, m, seg=20); p = q; d = (d * math.cos(tekuk) + up * math.sin(tekuk)).normalized(); up = (up - d * up.dot(d)).normalized()
+def detail_meja():
+    """bekas kehidupan: serbet, tempat gula, menu kecil, remah, bercak kopi, mantel di gantungan"""
+    kr = K.mat_basic("krt", (.78, .75, .68), .85); kc = K.mat_basic("kcg", (.8, .82, .84), .04, 0, alpha=.25, coat=1); mt = K.mat_basic("mtl", (.6, .6, .62), .22, 1); rnd = random.Random(12)
+    for x, y in ((-.60, 1.93), (-3.2, 2.93), (1.2, 3.42)):
+        K.cylinder("gl", (x + .07, y, .80), .024, .075, kc, 32); K.cylinder("gi", (x + .07, y, .785), .021, .045, K.mat_basic("gula", (.85, .82, .76), .9), 24); K.cylinder("gt", (x + .07, y, .843), .025, .014, mt, 32); K.box("sb", (x - .05, y, .785), (.085, .05, .045), mt, .006); K.box("sk", (x - .05, y, .80), (.075, .038, .05), kr)
+    for q in range(14): K.box("rm", (rnd.uniform(-.75, -.30), rnd.uniform(1.42, 1.80), .7645), (rnd.uniform(.002, .005), rnd.uniform(.002, .004), .002), K.mat_basic("rmh", (.45, .30, .16), .9), rot=(0, 0, rnd.uniform(0, 3)))
+    K.plane("lp", (-.42, 1.80, .7635), (.13, .13), kr, rot=(0, 0, R(24)))
+    bpy.ops.mesh.primitive_torus_add(major_radius=.040, minor_radius=.0016, location=(-.50, 1.47, .7632)); bpy.context.object.data.materials.append(K.mat_basic("bck", (.10, .045, .018), .35)); bpy.context.object.scale = (1, 1, .25)
+    K.box("tip", (2.52, 2.12, 1.15), (.09, .09, .09), kc, .006); K.box("tipk", (2.52, 2.12, 1.125), (.06, .05, .03), K.mat_basic("uk", (.55, .22, .20), .8), rot=(0, 0, R(20))); K.box("cat", (2.72, 2.07, 1.145), (.11, .012, .08), K.mat_basic("ktl", (.03, .03, .03), .7), .003, rot=(R(-14), 0, R(-8)))
+    for k in range(3): K.cylinder("gk", (2.95 + k * .085, 2.02, 1.112 + .001 * k), .036, .008, K.mat_basic("cw", (.86, .84, .8), .22, coat=.5), 32)
+def ponsel_meja(): K.box("hpm", (-.47, 1.60, .768), (.072, .150, .0085), K.mat_basic("hpk", (.02, .02, .023), .12, .7, coat=1), .004, rot=(0, 0, R(28)))
+HP_MEJA = True
 def s_tuntutan(k):
     import garis as G; random.seed(3); K.world_color((.006, .007, .010), 1 if k == 0 else 0); g = K.mat_gold("g", .20)
     K.plane("fl", (0, 14, 0), (40, 60), K.mat_pbr("mb", "marble_01", scale=.4, tint=(.07, .07, .075), rough_mult=.35), uv_scale=(12, 18)); pd = K.mat_basic("pd", (.018, .018, .02), .22, .3, coat=.6)
@@ -121,17 +161,37 @@ def s_hp_():
     K.box("hp", c, (.150, .310, .016), bk, .007, rot=rt); n = Vector((0, -math.sin(a), math.cos(a))); K.plane("scr", c + n * .0085, (.138, .294), K.mat_emit("sc", (.62, .72, .9), .55), rot=rt)
     bl = K.mat_basic("hnd", (.012, .012, .013), .38, coat=.3); sl = K.mat_basic("slv", (.105, .165, .235), .85)
     for s in (-1, 1):
-        q = c + Vector((s * .088, -.03, -.055)); K.sphere("h", q, .046, bl); K.sphere("th", q + Vector((-s * .022, -.028, .046)), .017, bl); e = q + Vector((s * .12, -.33, -.07)); d = e - q; o = K.cylinder("arm", (q + e) / 2, .036, d.length, sl); o = o or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y")
+        q = c + Vector((s * .092, -.022, -.060)); K.sphere("h", q, .040, bl); fw = Vector((0, math.cos(a), math.sin(a)))
+        for k in range(4): jari3d(q + fw * (.004 + .021 * k) + Vector((-s * .012, .012, -.012)), Vector((-s * .30, .10, -.25)) + fw * .12, Vector((-s, 0, 0)), bl, .80, .75)       # empat jari di balik ponsel, ujungnya muncul di tepi
+        jari3d(q + Vector((-s * .010, -.004, .026)) + fw * .012, Vector((-s * .55, 0, .10)) + fw * .8, Vector((-s * .6, 0, 0)), bl, 1.12, .35); e = q + Vector((s * .12, -.33, -.07)); d = e - q; o = K.cylinder("arm", (q + e) / 2, .036, d.length, sl); o = o or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y")
     area((-.3, .7, 1.7), (-.3, 1.34, .9), .5, 6, (1, .8, .6))
-def _k(cup):
+def s_belajar():
+    """meja belajar malam: laptop, buku, lampu, catatan tempel, jendela kota"""
+    random.seed(8); K.world_color((.010, .013, .022), .8); wd = K.mat_pbr("tw", "european_walnut_veneer_04", scale=1.2, tint=(.55, .40, .28), rough_mult=.5); dk = K.mat_basic("dk", (.02, .02, .022), .35, .5); wl = K.mat_pbr("dw", "painted_plaster_wall", scale=.7, tint=(.13, .16, .20), bump=.5); kr = K.mat_basic("krt", (.80, .77, .69), .85)
+    K.box("fl", (0, 0, -.05), (6, 8, .1), K.mat_pbr("fl", "herringbone_parquet", scale=.9, tint=(.30, .23, .18), rough_mult=.8)); K.box("wb1", (-2.05, 2.9, 1.5), (2.2, .12, 3.0), wl); K.box("wb2", (2.35, 2.9, 1.5), (1.6, .12, 3.0), wl); K.box("wb3", (.30, 2.9, .45), (2.5, .12, .9), wl); K.box("wb4", (.30, 2.9, 2.75), (2.5, .12, .5), wl); K.box("wl", (-3.0, 0, 1.5), (.1, 8, 3), wl); K.box("wr", (3.0, 0, 1.5), (.1, 8, 3), wl); K.box("ce", (0, 0, 3.05), (6, 8, .1), dk)
+    for x in (-.95, .30, 1.55): K.box("mu", (x, 2.86, 1.7), (.05, .08, 1.65), dk)
+    for z in (.90, 2.50): K.box("mh", (.30, 2.86, z), (2.55, .10, .05), dk)
+    K.plane("ngt", (.3, 5.2, 2.0), (9, 3.4), K.mat_image_emit("nt", IM / "malam.png", .9), rot=(R(90), 0, 0)); K.box("glass", (.3, 2.9, 1.7), (2.5, .01, 1.6), K.mat_basic("gls", (.5, .6, .7), .02, 0, alpha=.07, coat=1))
+    K.box("mj", (.42, 1.35, .735), (1.45, .72, .035), wd, .008)
+    for x in (-.24, 1.08):
+        for y in (1.05, 1.65): K.box("kk", (x, y, .36), (.045, .045, .72), dk, .005)
+    kursi(-.62, 1.40, 90); al = K.mat_basic("al", (.52, .53, .55), .3, .9); K.box("lp1", (.10, 1.36, .762), (.24, .34, .014), al, .005); K.box("lp2", (.265, 1.36, .875), (.010, .34, .225), al, .004, rot=(0, R(14), 0)); K.plane("lp3", (.257, 1.36, .876), (.205, .315), K.mat_emit("lps", (.62, .80, 1), 3.2), rot=(0, R(-76), 0))
+    for r_ in range(4): K.box("ky", (.06 + r_ * .028, 1.36, .7705), (.020, .27, .003), dk)
+    fit("book_encyclopedia_set_01", (.84, 1.56, .753), rz=8, size=.26); fit("book_encyclopedia_set_01", (.90, 1.24, .753), rz=95, size=.24); fit("binder_notebook", (.55, 1.13, .755), rz=-14, size=.30); fit("desk_lamp_arm_01", (.60, 1.60, .753), rz=200, height=.46); cup(.42, 1.12, .753); K.box("ct", (.12, 1.10, .756), (.21, .15, .004), kr, rot=(0, 0, R(9))); K.cylinder("pn", (.16, 1.09, .764), .004, .13, K.mat_basic("pnm", (.55, .06, .05), .4), 12, rot=(R(90), 0, R(38)))
+    fit("wooden_bookshelf_worn", (-2.0, 2.55, 0), height=2.05); fit("potted_plant_01", (1.55, 2.45, 0), height=.75)
+    for k in range(7): K.box("nt", (1.75 + (k % 3) * .17, 2.825, 1.95 - (k // 3) * .17), (.12, .006, .12), K.mat_basic("nt%d" % (k % 3), ((.75, .62, .25), (.35, .55, .62), (.70, .40, .36))[k % 3], .9), rot=(0, R((k * 37) % 11 - 5), 0))
+    K.light_spot("lm", (.50, 1.52, 1.22), (.22, 1.28, .75), 55, (1, .74, .44), 100, .6, .06); K.light_point("lmp", (.52, 1.50, 1.18), 7, (1, .72, .42), .06); area((.24, 1.36, .90), (-.5, 1.40, 1.15), .28, 5, (.62, .78, 1)); area((-1.6, -2.2, 2.3), (-.4, 1.4, 1.0), 1.4, 30, (1, .80, .62)); area((.3, 2.75, 1.9), (0, 1, .9), 1.8, 16, (.45, .60, 1)); fog(.008, (1, .9, .78), (5.8, 7.6, 2.9), (0, 0, 1.5))
+    for o in bpy.context.scene.objects:
+        if o.type == "LIGHT": o.visible_glossy = False; o.visible_camera = False
+def _k(cup, hp=True):
     def f():
-        global CUP_G
-        CUP_G = cup; s_kafe()
+        global CUP_G, HP_MEJA
+        CUP_G = cup; HP_MEJA = hp; s_kafe()
     return f
 import math
 V = {
  "luar": (s_luar, dict(loc=(2.5, -8.2, 1.45), tgt=(-.45, .1, 1.62), lens=30, dof=8.6, f=5.6, m=1.9), dict(exp=1.0, bloom=.45)),
- "hp": (lambda: _k(False)() or s_hp_(), dict(loc=(-.30, .70, 1.42), tgt=(-.30, 1.36, .93), lens=40, dof=.82, f=2.0, m=1.6), dict(exp=.8, bloom=.25)),
+ "hp": (lambda: _k(False, False)() or s_hp_(), dict(loc=(-.30, .70, 1.42), tgt=(-.30, 1.36, .93), lens=40, dof=.82, f=2.0, m=1.6), dict(exp=.8, bloom=.25)),
  "lebar": (s_kafe, dict(loc=(1.45, -4.1, 1.5), tgt=(-.25, 2.4, 1.18), lens=30, dof=6.0, f=5.6, m=1.95), dict(exp=.95, bloom=.35)),
  "kasir": (s_kafe, dict(loc=(.9, -1.5, 1.45), tgt=(2.9, 2.4, 1.2), lens=32, dof=4.2, f=2.4, m=1.8), dict(exp=.9, bloom=.35)),
  "meja_dekat": (s_kafe, dict(loc=(-.55, .55, 1.32), tgt=(-.58, 1.62, .76), lens=34, dof=1.2, f=2.8, m=1.8), dict(exp=.8, bloom=.3)),
@@ -146,6 +206,9 @@ V["e_ots_g"] = (_k(False), dict(loc=(.90, .55, 1.46), tgt=(-.98, 1.60, 1.10), le
 V["e_low"] = (_k(False), dict(loc=(-.10, .05, .84), tgt=(-1.12, 1.62, 1.16), lens=36, dof=1.95, f=1.6, m=2.0), dict(exp=.85, bloom=.35))
 V["e_cg2"] = (_k(False), dict(loc=(.25, .10, 1.24), tgt=(-1.08, 1.62, 1.08), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
 V["e_cr2"] = (_k(False), dict(loc=(-1.55, .10, 1.24), tgt=(-.12, 1.62, 1.08), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
+V["belajar"] = (s_belajar, dict(loc=(-.35, -1.35, 1.32), tgt=(.02, 1.45, 1.10), lens=31, dof=2.85, f=2.2, m=1.9), dict(exp=1.45, bloom=.35))
+V["kantor_kerja"] = (S.s_kantor, dict(loc=(-1.5, -3.6, 1.45), tgt=(.75, 2.2, 1.12), lens=32, dof=4.0, f=2.4, m=1.9), dict(exp=.1, bloom=.3))
+V["e_rhp"] = (_k(False, False), *V["cu_riki"][1:])
 for k_ in range(6): V[f"tun{k_}"] = ((lambda k: lambda: s_tuntutan(k))(k_), dict(loc=(.25, -3.6, .95), tgt=(0, 5.2, 3.05), lens=24, dof=None, m=1.8), dict(exp=1.1, bloom=.35))
 S.V.clear(); S.V.update(V)
 if __name__ == "__main__":

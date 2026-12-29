@@ -95,7 +95,7 @@ def figuran(T):
     a = lambda b, sip=None: [(0, dict(lean=5, head_tilt=3 + b, look=.4, hand_L=LAP, hand_R=(16, TBL)))] + ([(sip, dict(hand_R=(16, TBL))), (sip + 1.1, dict(hand_R=(11.5, -27))), (sip + 1.8, dict(hand_R=(11.5, -27))), (sip + 3.0, dict(hand_R=(16, TBL)))] if sip is not None else [])
     def bp_(p, t): y = 1.1 * math.sin(T * 1.5) ** 3; return replace(p, fx=(), prop_R=None, prop_L=None, prop_both=None, lean=2, head_tilt=9, look_y=.6, hand_L=(-5, -15), hand_R=(6 + y, -15.5), expression="b_ramah" if "b_ramah" in CH.EXPRESSIONS else "g_tenang")
     bar = dict(ch="fg_barista", pos=(3.0, 2.95), act="diam", prm=dict(energy=0, seed=4), seed=4, L=L, focus=2.2, post=bp_)
-    return [mk("ll_karyawati", -3.72, 2.62, 1, 11, "tersenyum", a(0)), mk("ll_teman1", -2.70, 2.62, -1, 13, "tenang", a(2, 1.0)), mk("ll_teman4", .72, 3.12, 1, 17, "renung", a(8)), bar]
+    return [mk("ll_karyawati", -3.72, 2.62, 1, 11, "tersenyum", a(0)), mk("fg_tamu1", -2.70, 2.62, -1, 13, "tenang", a(2, 1.0)), mk("fg_tamu2", .72, 3.12, 1, 17, "renung", a(8)), bar]
 class Cx: pass
 @lru_cache(maxsize=4)
 def gimg(i): im = cv2.imread(str(P / f"garis/{i:03d}.png"))[:, :, ::-1].astype(np.float32) / 255; return cv2.resize(im, (W, H), interpolation=cv2.INTER_CUBIC), json.load(open(P / f"garis/{i:03d}.json"))

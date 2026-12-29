@@ -1,3 +1,4 @@
+import math
 """Mesin komposit film 'Laki-laki': plate 3D + peta kedalaman -> kamera 3D (dolly/truck dengan paralaks per piksel),
 tokoh stickman 2.5D diberi volume cahaya, bayangan jatuh, oklusi benda; prop 3D (sekuens Blender); subtitle; grade."""
 import sys, json, math, random
@@ -104,7 +105,7 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     pos = c["pos"]
     if c.get("path"):
         ts = [q[0] for q in c["path"]]; pos = (np.interp(t, ts, [q[1] for q in c["path"]]), np.interp(t, ts, [q[2] for q in c["path"]]))
-    tt = t - c.get("t0", 0); act = c["act"]
+    tt = (t - c.get("t0", 0)) * c.get("lambat", 1.0); act = c["act"]
     for (ta, ac) in c.get("acts", []):       # pergantian aksi di tengah shot
         if t >= ta: act, tt = ac, t - ta
     prm = dict(c.get("prm", {})); prm.setdefault("seed", c.get("seed", 3)); prm.setdefault("energy", .45); prm.setdefault("in_place", True)
@@ -114,6 +115,8 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
         else:
             cur = [e for e in ex if t >= e[0]] or [ex[0]]; prm["expression"] = cur[-1][1]
             if len(cur) > 1: prm.update(expression_from=cur[-2][1], expr_t0=cur[-1][0] - (t - tt))
+    if act == "walk" and c.get("path") and c.get("kunci", True):       # telapak terkunci: laju siklus = laju tempuh (0,72 m/dtk pada skala 1)
+        q0, q1 = c["path"][0], c["path"][-1]; v_ = math.hypot(q1[1] - q0[1], q1[2] - q0[2]) / max(.1, q1[0] - q0[0]); tt = (min(t, q1[0]) - q0[0]) * v_ / (.72 * c.get("hgt", 1.0)) + 3 if v_ > .05 else tt
     p = pose_at(act, max(tt, 0), dur, prm)
     if c.get("acts"):                        # campur pose lama->baru 0,25 dtk agar tidak melompat
         ch_t = [a for a in c["acts"] if t >= a[0]]
@@ -131,6 +134,8 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     hpx = float(hpx)
     if hpx > 3.4 * H: return            # tepat di samping kamera: di luar bingkai
     ppu = hpx / BODY; rd = p.root_dx
+    if (p.fingers_L or p.fingers_R) and ppu < 9.6:                     # wide shot: tangan tetap bola hitam
+        from dataclasses import replace; p = replace(p, fingers_L=None, fingers_R=None)
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
     ppu = round(ppu * 40) / 40; r_ = _tokoh(_kunci(p), c["ch"], ppu)
     if r_ is None: return

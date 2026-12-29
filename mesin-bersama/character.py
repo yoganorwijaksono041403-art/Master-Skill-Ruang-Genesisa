@@ -2287,6 +2287,45 @@ def draw_arm_kit(pen, sh, el, hd, o):
         band(pen, el, hd, 0.0, 0.8, ARM_W + 0.2, c, mat="metal")
 
 
+JARI = dict(  # (sudut derajat 0=depan, +=turun; panjang; tekuk) utk ibu jari lalu 4 jari
+    meja=((58, 1.7, -34), (24, 2.0, 10), (12, 2.6, 8), (1, 2.7, 10), (-10, 2.2, 16)),
+    pangku=((2, 1.5, 30), (72, 1.9, 20), (56, 2.4, 20), (40, 2.4, 18), (24, 2.0, 16)),
+    gelas=((-62, 2.0, 40), (34, 2.1, -26), (15, 2.7, -12), (-5, 2.8, 4), (-25, 2.4, 20)),
+    buka=((-112, 2.0, 20), (24, 2.2, -10), (-4, 2.8, -6), (-32, 2.9, -2), (-60, 2.5, 2)),
+    gantung=((48, 1.5, 40), (118, 1.8, 14), (101, 2.3, 10), (84, 2.3, 8), (67, 1.9, 6)),
+    genggam=((-66, .6, 0), (40, .5, 0), (18, .5, 0), (-6, .5, 0), (-28, .5, 0)),
+    jabat=((-50, 2.0, 34), (40, 1.8, 50), (18, 2.2, 46), (-4, 2.2, 42), (-26, 1.8, 40)))
+
+
+def draw_fingers(pen, hd, spec, f, ink, rim):
+    """Ibu jari + 4 jari dua ruas yang menyatu dengan telapak; f=+1 menghadap kanan."""
+    segs = []
+    for k in (4, 3, 2, 1, 0):
+        a, ln, cv = spec[k]; a, cv = math.radians(a), math.radians(cv); r0 = HAND_R * 0.58
+        p0 = (hd[0] + f * math.cos(a) * r0, hd[1] + math.sin(a) * r0)
+        p1 = (p0[0] + f * math.cos(a) * ln * 0.75, p0[1] + math.sin(a) * ln * 0.75)
+        p2 = (p1[0] + f * math.cos(a + cv) * ln * 0.55, p1[1] + math.sin(a + cv) * ln * 0.55)
+        segs.append(([p0, p1, p2], 2.15 if k == 0 else 1.95))
+    for grow, col in ((0.5, rim), (0.0, ink)):               # garis tepi dulu, lalu isi: siluet satu tangan
+        for pts, w in segs:
+            w2 = w + grow; pen.line(pts, col, w2)
+            for q in pts: pen.circle(q, w2 / 2, fill=col)
+        if grow == 0: pen.circle(hd, HAND_R - 0.25, ink)
+    g = shade(ink, 3.0)[:3] + (120,)
+    for (a, wa), (b, wb) in zip(segs[:3], segs[1:4]):         # celah antarjari yang halus
+        m = lambda q, r: ((q[0] + r[0]) / 2, (q[1] + r[1]) / 2); pen.line([m(a[1], b[1]), m(a[2], b[2])], g, 0.22)
+
+
+def draw_grip(pen, h, f, ink, rim):
+    """Jari yang melingkari benda di tangan: ujung jari di tepi jauh, ibu jari di tepi dekat."""
+    for grow, col in ((0.45, rim), (0.0, ink)):
+        for q in range(4):
+            y = h[1] - 2.9 + q * 1.32; pen.line([(h[0] + f * 2.25, y), (h[0] + f * 0.95, y + 0.1)], col, 1.25 + grow)
+            for x in (2.25, 0.95): pen.circle((h[0] + f * x, y + (0.1 if x < 1 else 0)), (1.25 + grow) / 2, fill=col)
+        t = [(h[0] - f * 2.3, h[1] + 1.5), (h[0] - f * 1.7, h[1] - 0.4), (h[0] - f * 0.55, h[1] - 1.5)]; pen.line(t, col, 1.7 + grow)
+        for x in t: pen.circle(x, (1.7 + grow) / 2, fill=col)
+
+
 def draw_arm(pen, sk, arm, pose, o, rim):
     body = o.get("body", "suit")
     sleeve = C(o.get("sleeve", o.get("color", (17, 17, 20))))
@@ -2334,6 +2373,10 @@ def draw_arm(pen, sk, arm, pose, o, rim):
     pen.fx.flush(0.4)
     glove = C(o.get("gloves", (12, 12, 15)))
     pen.circle(hd, HAND_R, glove, outline=rim, width=0.35, mat="leather" if o.get("gloves") else "skin")
+    fg = getattr(pose, "fingers_L" if arm == "armL" else "fingers_R", None)
+    if fg:
+        pen.fx.flush(0.3)
+        draw_fingers(pen, hd, fg, pose.facing, glove, rim)
     if o.get("gloves"):
         pen.gleam([_add(_add(hd, p2, -HAND_R * 0.5), u2, -HAND_R * 0.3), _add(_add(hd, p2, -HAND_R * 0.1), u2, -HAND_R * 0.7)],
                   0.35, 60)
@@ -2709,6 +2752,20 @@ def _hw_front(pen, t, hw, col, x, y, R, f, rim, edge, pose):
             draw_crown(pen, (x, y - R - 1), 5.0, GOLD)
     elif t == "pigtails":
         pen.chord((x - R - 0.4, y - R - 0.4), (x + R + 0.4, y + 1), 190, 350, fill=col, mat="satin")
+    elif t in ("hair_short", "hair_curly", "hair_swept"):      # rambut pria: volume di atas kepala + garis rambut + kilap helai
+        col = C(hw.get("color", (58, 38, 26))); f_ = pose.facing; pts = []
+        lift = {"hair_short": 1.5, "hair_curly": 2.4, "hair_swept": 2.9}[t]
+        for i_ in range(29):
+            u = i_ / 28; a_ = math.pi * (1.02 + 0.96 * u); r_ = R + 0.7 + lift * math.sin(math.pi * u) ** 0.6
+            if t == "hair_swept": r_ += 1.3 * math.exp(-((u - (0.68 if f_ > 0 else 0.32)) / 0.16) ** 2)
+            if t == "hair_curly": r_ += 0.75 * abs(math.sin(i_ * 1.32))
+            pts.append((x + math.cos(a_) * r_, y + math.sin(a_) * r_))
+        n_ = 13
+        for i_ in range(n_):                                   # garis rambut di dahi, belah samping
+            u = i_ / (n_ - 1); px = x + (R + 0.4) * (1 - 2 * u) * 0.985; base = -R * (0.36 + 0.26 * math.sin(math.pi * u) ** 0.8) - (1.5 * math.exp(-((u - (0.36 if f_ > 0 else 0.64)) / 0.12) ** 2)); pts.append((px, y + base + (0.55 if i_ % 2 else -0.35) * (1.5 if t == "hair_curly" else 1)))
+        pen.poly(pts, fill=col, outline=shade(col, 0.55), width=0.3, mat="satin")
+        for i_ in range(7):
+            u = (i_ + 1) / 8; a_ = math.pi * (1.10 + 0.80 * u); r0, r1 = R - 2.6, R + lift * 0.55; pen.line([(x + math.cos(a_ - 0.05 * f_) * r0, y + math.sin(a_ - 0.05 * f_) * r0), (x + math.cos(a_ + 0.07 * f_) * r1, y + math.sin(a_ + 0.07 * f_) * r1)], shade(col, 1.55)[:3] + (120,), 0.32)
     elif t == "hair_white":     # lansia: rambut putih tipis di sisi, puncak botak
         for s_ in (-1, 1):
             pen.chord((x + s_ * R - 3.2, y - 7), (x + s_ * R + 3.2, y + 4), 90 - s_ * 90, 270 - s_ * 90, fill=col, mat="satin")
@@ -3022,6 +3079,8 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
             draw_prop(pen, pose.prop_L, hands["armL"], _fdir(sk, "armL"), f, rim)
         if pose.prop_R:
             draw_prop(pen, pose.prop_R, hands["armR"], _fdir(sk, "armR"), f, rim)
+        for ar_, pr_, fg_ in (("armL", pose.prop_L, getattr(pose, "fingers_L", None)), ("armR", pose.prop_R, getattr(pose, "fingers_R", None))):
+            if pr_ in ("phone", "coffee", "teacup") and fg_: draw_grip(pen, hands[ar_], f, C(o.get("gloves", (12, 12, 15))), rim)
         draw_coat_drape(pen, sk, pose, o, rim, "cap")
         # kepala
         draw_headwear(pen, hc, o, pose, rim, "back")
@@ -3029,7 +3088,8 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         pen.circle(hc, HEAD_R, INK)
         x, y = pen.P((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7))
         rr = 3.2 * s
-        pen.d.ellipse([x - rr, y - rr * 0.6, x + rr, y + rr * 0.6], fill=(255, 255, 255, 22))
+        if (o.get("headwear") or {}).get("type") not in ("hair_short", "hair_curly", "hair_swept"):
+            pen.d.ellipse([x - rr, y - rr * 0.6, x + rr, y + rr * 0.6], fill=(255, 255, 255, 22))
         expr = pose.expression
         ex = EXPRESSIONS.get(expr, EXPRESSIONS["netral"])
         eyes = Image.new("RGBA", (W, H), (0, 0, 0, 0))
