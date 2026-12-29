@@ -1,0 +1,15 @@
+# Pemeran suara RUANG GENESIS (ElevenLabs, model eleven_v4). Direkam HANYA setelah animasi final.
+# Genesis ditentukan pengguna; Riki, Dimas, Narator sudah dipakai di Episode 1; sisanya dipilih dari deskripsi suara, belum diuji dengar.
+genesis:  {voice_id: j7n5yC6BN3oA2ZIWImty, nama: "Bambang - Grounded and authoritative", status: terkunci}
+narator:  {voice_id: c0T7DjFvwmlR60IoRXMa, nama: Raf, status: dipakai EP1}
+riki:     {voice_id: Om57ag5yxmqd8BMDQ4A0, nama: Faw, status: dipakai EP1}
+dimas:    {voice_id: E2CzBnSgDl6hiBxUUlZu, nama: Josan, status: dipakai EP1}
+raka:     {voice_id: DxHSoSfqjcPfPbzWJ8Va, nama: Vik, alasan: energik dan ekspresif, status: rencana}
+risky:    {voice_id: zmTMXWr9TzPTCLvo0Uqr, nama: Finn, alasan: persuasif dan jenaka (jual beli mobil), status: rencana}
+andre:    {voice_id: arwfiAiEfIHHZCwcYYx2, nama: Denas, alasan: cool dan karismatik (gemar pamer), status: rencana}
+teman_a:  {voice_id: q8qwd1jY2jS3AWOBeq25, nama: Pratama, alasan: santai, status: rencana}
+teman_b:  {voice_id: QC3gSHMyKh8m20lGyUNZ, nama: Jonathan Wiratama, alasan: jernih dan kalem, status: rencana}
+barista:  {voice_id: HMNyu7lRACFo8FL3ukjz, nama: Ezan, alasan: hangat dan ramah, status: rencana}
+mentor:   {voice_id: MCbAOnEVCtn6noXdBIo0, nama: Pramoedya Chandra, alasan: bariton matang, status: rencana}
+relasi:   {voice_id: eESTQeTcGUli0jYysKtx, nama: Senandika, alasan: muda dan percaya diri, status: rencana}
+# Mobil Genesis: knalpot enam silinder nuansa BMW = mesin-bersama/suara_mobil.py (cabang claude/kind-galileo-p8jcaq), bebas lisensi, mengikuti laju mobil.
