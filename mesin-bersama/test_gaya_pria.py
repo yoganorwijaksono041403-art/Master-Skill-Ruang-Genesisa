@@ -32,3 +32,18 @@ def test_sahabat_semua_sudut():
     for c in ("sb_raka", "sb_risky", "sb_dimas", "sb_riki", "sb_andre", "sb_barista"):
         for v in ("front", "three_quarter", "side", "back"):
             for f in (1, -1): assert draw_character(Pose(view=v, facing=f), c, 5)[0].getbbox()
+
+
+def test_kepala_tidak_berlubang():
+    """seluruh bidang kepala harus buram penuh: latar tidak boleh tembus lewat kilau dahi"""
+    sys.path.insert(0, str(S))
+    import numpy as np
+    from animate import HEAD_R, Pose, skeleton
+    from character import draw_character
+    for c in ("fg_genesis", "rg-main", "sb_raka", "sb_dimas", "ll_wanita"):
+        for v in ("front", "three_quarter", "side", "back"):
+            for f in (1, -1):
+                p = Pose(view=v, facing=f, expression="tenang"); im, (ax, ay) = draw_character(p, c, 8); a = np.asarray(im)[..., 3]
+                hx, hy = skeleton(p)["head"]; Y, X = np.mgrid[0:a.shape[0], 0:a.shape[1]]
+                m = np.hypot(X - ax - hx * 8, Y - ay - hy * 8) < (HEAD_R - 1.5) * 8
+                assert a[m].min() >= 250, (c, v, f, int(a[m].min()))

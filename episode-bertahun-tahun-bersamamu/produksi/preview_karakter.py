@@ -8,7 +8,7 @@ from character import draw_character, foot_y
 from animate import Pose, pose_at
 from common import font
 P = Path(__file__).resolve().parent; O = P / "hasil"; O.mkdir(exist_ok=True)
-INFO = {"sb_raka": ("RAKA", "Topi hitam dibalik · messy hair · jaket denim hitam · kaos putih", "Paling semangat, usaha makanan"), "sb_risky": ("RISKY", "Slick back · kemeja hitam digulung · jam & kalung", "Jual beli mobil, tukang celetuk"),
+INFO = {"sb_raka": ("RAKA", "Messy hair · jaket denim hitam · kaos putih", "Paling semangat, usaha makanan"), "sb_risky": ("RISKY", "Slick back · kemeja hitam digulung · jam & kalung", "Jual beli mobil, tukang celetuk"),
         "sb_dimas": ("DIMAS", "Comma hair · kacamata kotak · hoodie hitam, tali toska", "Kalem, kerja dengan sistem komputer"), "sb_riki": ("RIKI", "Two block · kaos putih premium · kalung & anting", "Cadangan · film sebelumnya"),
         "sb_andre": ("ANDRE", "Undercut · kaos hitam · kacamata & kalung emas", "Cadangan · film sebelumnya"), "sb_barista": ("BARISTA", "Textured quiff · kemeja hitam · celemek kulit", "Pegawai kafe")}
 EX = ["tenang", "senang", "tertawa", "terkejut", "berpikir", "sedih"]
@@ -27,10 +27,6 @@ def lembar():
             a, (ax, ay) = draw_character(Pose(view="three_quarter" if i % 2 else "front", expression=e), ch, 10.5, ss=2); c = a.crop((int(ax - 165), int(ay - 10.5 * 59), int(ax + 165), int(ay - 10.5 * 26))); x, y = 1440 + (i % 3) * 310, 40 + (i // 3) * 390; im.alpha_composite(c, (x - 20, y)); d.text((x + 145, y + 365), e.upper(), font=font("body", 24), fill=(200, 180, 130), anchor="mm")
         p = pose_at("duduk", 3, 6, dict(expression="senang", view="three_quarter", energy=0)) if "duduk" in F.pose_at.__globals__["ACTIONS"] else Pose()
         tempel(im, p, ch, 5.7, 1745, 1250); d.text((1745, 1290), "DUDUK", font=font("body", 26), fill=(200, 180, 130), anchor="mm")
-        if ch == "sb_raka":          # rambut messy tanpa topi
-            import copy
-            from character import resolve
-            c2 = copy.deepcopy(resolve(ch)); c2["outfit"]["gaya"].pop("topi"); a, (ax, ay) = draw_character(Pose(view="three_quarter", expression="senang"), c2, 10.5, ss=2); c = a.crop((int(ax - 165), int(ay - 10.5 * 61), int(ax + 165), int(ay - 10.5 * 26))); im.alpha_composite(c, (2030, 860)); d.text((2195, 1290), "TANPA TOPI: MESSY HAIR", font=font("body", 26), fill=(200, 180, 130), anchor="mm")
         im.convert("RGB").save(O / f"lembar_{ch[3:]}.png"); print(ch, flush=True)
 
 
@@ -66,4 +62,4 @@ if __name__ == "__main__":
     elif m == "jajar": Image.fromarray(jajar(float(sys.argv[2]) if len(sys.argv) > 2 else 4.5)).save(O / "barisan.png")
     elif m == "video":
         a, b = int(sys.argv[2]), int(sys.argv[3]); fd = O / "frame"; fd.mkdir(exist_ok=True)
-        for k in range(a, b): f = fd / f"{k:04d}.jpg"; f.exists() or Image.fromarray(jajar(k / 30)).save(f, quality=95)
+        for k in range(a, b): f = fd / f"{k:04d}.jpg"; Image.fromarray(jajar(k / 30)).save(f, quality=95)

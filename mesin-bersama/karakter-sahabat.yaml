@@ -13,7 +13,7 @@ characters:
       pants: "#201f20"
       shoes: "#e9e6de"
       rim: [120, 84, 44]
-      gaya: {atasan: denim, dalaman: "#efece4", jahitan: "#b98a52", rambut: messy, topi: true, mata: {w: 1.06, h: 1.14, slant: -0.35}, sepatu: sneaker, gelang: "#e8782a"}
+      gaya: {atasan: denim, dalaman: "#efece4", jahitan: "#b98a52", rambut: messy, mata: {w: 1.06, h: 1.14, slant: -0.35}, sepatu: sneaker, gelang: "#e8782a"}
     signature_props: [phone]
   sb_risky:
     name: Risky

@@ -3038,9 +3038,8 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         draw_headwear(pen, hc, o, pose, rim, "back")
         pen.circle((hc[0] - 0.8, hc[1] - 0.8), HEAD_R + 0.55, C(o.get("head_rim") or (95, 80, 50)))
         pen.circle(hc, HEAD_R, INK)
-        x, y = pen.P((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7))
-        rr = 3.2 * s
-        pen.d.ellipse([x - rr, y - rr * 0.6, x + rr, y + rr * 0.6], fill=(255, 255, 255, 22))
+        # kilau dahi: dicampur di atas kepala (dulu menimpa alpha sehingga kepala berlubang tembus latar)
+        pen.ellipse((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7), 3.2, 1.92, fill=(255, 255, 255, 22))
         expr = pose.expression
         ex = EXPRESSIONS.get(expr, EXPRESSIONS["netral"])
         eyes = Image.new("RGBA", (W, H), (0, 0, 0, 0))
