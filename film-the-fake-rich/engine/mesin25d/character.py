@@ -3276,3 +3276,21 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
 def ground_offset(px_per_unit: float) -> float:
     """Jarak piksel dari titik pinggul ke telapak kaki (berdiri)."""
     return FOOT_Y * px_per_unit
+
+
+# ---- desain teman-teman v4 (disetujui pengguna, terkunci): tokoh "rg_*" digambar mesin v4 apa adanya
+_draw_film, _foot_film = draw_character, foot_y
+
+
+def draw_character(pose, char="rg-main", *a, **k):
+    if isinstance(char, str) and char.startswith("rg_"):
+        import character_v4 as V4
+        return V4.draw_character(pose, char, *a, **k)
+    return _draw_film(pose, char, *a, **k)
+
+
+def foot_y(char, *a, **k):
+    if isinstance(char, str) and char.startswith("rg_"):
+        import character_v4 as V4
+        return V4.foot_y(char, *a, **k)
+    return _foot_film(char, *a, **k)

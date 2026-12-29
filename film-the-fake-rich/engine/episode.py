@@ -16,7 +16,7 @@ from animate import _shift_walk
 from waktu import B,T,TOTAL
 W_='/home/user/w';SQ=W_+'/seq'
 G,D,R,A,C='fr_genesis','fr_dimas','fr_raka','fr_andre','fr_clara_d'
-if os.environ.get('RGDESAIN')=='baru':D,R,A='pv_dimas','pv_raka','pv_andre'   # desain baru teman-teman (menunggu persetujuan pengguna)
+if os.environ.get('RGDESAIN')=='baru':D,R,A='rg_dimas','rg_raka','rg_andre'   # desain v4 (disetujui pengguna)
 K={G:((-.93,-.02),1),D:((.93,-.02),-1),R:((-.42,.93),1),A:((.46,.93),-1)}
 WARM=dict(key=(1.10,.86,.64),amb=(.40,.36,.35),rim=(1.0,.70,.40),dir=(.15,.82,.5));NIGHT=dict(key=(.86,.90,1.05),amb=(.26,.28,.36),rim=(.95,.70,.45),dir=(-.35,.7,.55));DAY=dict(key=(1.12,1.04,.98),amb=(.56,.52,.52),rim=(.9,.85,.8),dir=(.6,.6,.5));REST=dict(key=(1.10,.88,.68),amb=(.44,.38,.38),rim=(1,.75,.5),dir=(-.1,.8,.5));DUSK=dict(key=(.92,.98,1.08),amb=(.42,.45,.52),rim=(.7,.75,.85),dir=(0,.75,.6))
 S=[]
@@ -223,7 +223,8 @@ for s in S:   # close-up: geser tokoh ke tengah bingkai (kursi di luar bingkai)
 if os.environ.get('RGDESAIN')=='baru':
     GANTI={'fr_clara_d':'pw_clara','fr_clara':'pw_clara_gaun','fr_teman':'pw_nadya','fr_teman_d':'pw_nadya','fr_w2':'pw_viola'}
     for s in S:
-        for c in s['cast'] or []:c['ch']=GANTI.get(c['ch'],c['ch'])
+        tamu='pw_salma' if s['view'].startswith('k_') else 'pw_keisha' if s['view']=='r_lebar' and s['t0']<300 else 'pw_nadya'   # tamu kafe/restoran bukan teman Clara
+        for c in s['cast'] or []:c['ch']=tamu if c['ch'] in('fr_teman','fr_teman_d') else GANTI.get(c['ch'],c['ch'])
 S.sort(key=lambda s:s['t0'])
 for s in S:s['t0']=round(s['t0']*30)/30
 for i,s in enumerate(S):s['i']=i;s['t1']=S[i+1]['t0'] if i+1<len(S) else TOTAL
