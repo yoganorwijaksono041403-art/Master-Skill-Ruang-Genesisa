@@ -69,16 +69,16 @@ def foto(n):
     elif n=='mobil':im=tempel(plat('j_mewah',.0,.30,1.0),'fr_clara',150,640,5.0,keys=[(-99,dict(hand_R=(8,-4),hand_L=(-15,-14),head_tilt=5),0)])
     elif n=='tas':im=plat('c_cu',.30,.52,.70)
     elif n=='hotel':im=tempel(Image.fromarray(pandang('hotel_room',20,-6,80,*s,1.1)),'fr_clara',330,700,6.0,keys=[(-99,dict(hand_R=(17,-31),hand_L=(-9,-4),head_tilt=6),0)],propR='phone')
-    elif n=='rumah':im=Image.fromarray(pandang('suburban_garden',40,4,85,*s,1.0))
-    elif n=='pantai':im=Image.fromarray(pandang('spiaggia_di_mondello',0,-2,85,*s,1.0))
+    elif n=='rumah':im=Image.fromarray(pandang('suburban_garden',172,1,58,*s,1.0))
+    elif n=='pantai':im=Image.fromarray(pandang('umhlanga_sunrise',40,2,75,*s,1.0))
     else:im=Image.fromarray(pandang('ballroom',0,4,85,*s,1.0))
     im.save(p);return im
 def feed(t,t0,geser=(),cap=True,zoom=0):
     """profil media sosial generik (tanpa merek)"""
-    im,d=dasar((250,250,251),'23.58');im.paste((250,250,251),(0,0,SW,SH));d.text((38,20),'23.58',font=F('b',24),fill=(20,20,24));d.rounded_rectangle((SW/2-60,16,SW/2+60,46),15,fill=(0,0,0));off=sum(sm((t-a)/.55)*660 for a in geser)+0
+    im,d=dasar((250,250,251),'23.58');im.paste((250,250,251),(0,0,SW,SH));d.text((38,20),'23.58',font=F('b',24),fill=(20,20,24));d.rounded_rectangle((SW/2-60,16,SW/2+60,46),15,fill=(0,0,0));off=sum(sm((t-a)/.55)*870 for a in geser)+0
     y=70-off
     for i,n in enumerate(['resto','tas','hotel','mobil']):
-        yy=y+i*770+ (0)
+        yy=y+i*870+ (0)
         if yy>SH or yy<-800:continue
         avatar(im,54,yy+44,28,'clara');d=ImageDraw.Draw(im);d.text((94,yy+16),'clara.luxe',font=F('b',25),fill=(20,20,24));d.text((94,yy+46),['Skyline Dining','Private Collection','Grand Suite','Night Drive'][i],font=F('m',18),fill=(110,110,118));im.paste(foto(n),(0,int(yy+84)))
         yb=yy+84+620;q=sm((t-t0-.6-i*.9)/.2);hc=(225,48,70)
@@ -104,7 +104,7 @@ def story(t,t0):
     return im
 def bank(t,t0):
     im,d=dasar((12,32,60),'11.58');d.text((36,90),'Halo, Clara',font=F('m',28),fill=(190,206,230));d.rounded_rectangle((30,150,SW-30,430),30,fill=(28,72,132));d.text((60,184),'Saldo rekening',font=F('m',26),fill=(190,210,236));u=eo((t-t0)/.9);v=int(4700000*(1-u)+47000*u) if u<1 else 47000;d.text((60,232),'Rp'+f'{v:,}'.replace(',','.'),font=F('b',68),fill=(255,255,255) if u<1 else (255,120,110));d.text((60,350),'Tabungan  ••••  0417',font=F('m',23),fill=(170,196,230))
-    for i,(a,b) in enumerate((('Sewa gaun','-Rp650.000'),('Kafe rooftop','-Rp485.000'),('Taksi premium','-Rp212.000'),('Bayar minimum kartu','-Rp1.200.000'))):y=480+i*104;d.rounded_rectangle((30,y,SW-30,y+88),20,fill=(20,48,88));d.text((56,y+26),a,font=F('m',26),fill=(225,232,244));d.text((SW-56,y+26),b,font=F('b',26),fill=(255,150,140),anchor='ra')
+    for i,(a,b) in enumerate((('Sewa gaun','-Rp650.000'),('Kafe rooftop','-Rp485.000'),('Taksi premium','-Rp212.000'),('Cicilan kartu','-Rp1.200.000'))):y=480+i*104;d.rounded_rectangle((30,y,SW-30,y+88),20,fill=(20,48,88));d.text((56,y+26),a,font=F('m',26),fill=(225,232,244));d.text((SW-56,y+26),b,font=F('b',26),fill=(255,150,140),anchor='ra')
     return im
 def alarm(t,t0):
     im,d=dasar((10,10,14),'11.42');k=1+.04*math.sin(t*22);d.text((SW/2,330),'11.42',font=F('b',int(140*k)),fill=(255,255,255),anchor='mm');d.text((SW/2,440),'Alarm ke-7',font=F('m',32),fill=(200,200,210),anchor='mm');d.rounded_rectangle((90,820,SW-90,910),45,fill=(240,150,40));d.text((SW/2,865),'Tunda',font=F('b',34),fill=(20,14,8),anchor='mm');d.rounded_rectangle((90,940,SW-90,1030),45,fill=(48,48,58));d.text((SW/2,985),'Matikan',font=F('b',32),fill=(230,230,236),anchor='mm');return im
@@ -118,7 +118,7 @@ def impian(t):
     k=[('mobil',T('5c:mobil')),('rumah',T('5c:rumah')),('pantai',T('5c:sering'))];im,d=dasar((250,248,246),'20.14');n='mobil'
     for a,b in k:
         if t>=b-.12:n=a
-    q=foto(n);h=int(q.height*1.45);z=q.resize((int(q.width*1.45),h),Image.LANCZOS);im.paste(z.crop(((z.width-SW)//2,0,(z.width-SW)//2+SW,h)),(0,120));d.rectangle((0,0,SW,120),fill=(250,248,246));d.text((36,58),'Wishlist #calonsuami',font=F('b',32),fill=(30,24,28));l={'mobil':'Mobil bagus','rumah':'Rumah bagus','pantai':'Sering liburan'}[n];d.rounded_rectangle((30,1030,SW-30,1120),24,fill=(255,255,255));d.text((56,1050),'✓' if 0 else l,font=F('b',38),fill=(176,60,90));return im
+    q=foto(n);h=int(q.height*1.45);z=q.resize((int(q.width*1.45),h),Image.LANCZOS);im.paste(z.crop(((z.width-SW)//2,0,(z.width-SW)//2+SW,h)),(0,120));d.rectangle((0,0,SW,120),fill=(250,248,246));d.text((36,58),'Wishlist #calonsuami',font=F('b',32),fill=(30,24,28));l={'mobil':'Mobil bagus','rumah':'Rumah bagus','pantai':'Sering liburan'}[n];d.rounded_rectangle((30,150,SW-30,240),24,fill=(255,255,255));d.text((56,168),'✓' if 0 else l,font=F('b',38),fill=(176,60,90));return im
 def pinjam(t,t0):
     im,d=dasar((240,243,248),'21.05');d.rectangle((0,0,SW,150),fill=(26,94,170));d.text((36,78),'Pengajuan Pinjaman',font=F('b',36),fill=(255,255,255))
     for i,(a,b) in enumerate((('Nama peminjam','DIMAS'),('Penjamin','—'),('Digunakan oleh','Clara'),('Tenor','24 bulan'))):

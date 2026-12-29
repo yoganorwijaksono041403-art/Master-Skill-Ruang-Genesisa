@@ -79,7 +79,7 @@ shot(('3e',.42),'k_andre',[duduk(A,ex='t_kaget',keys=[(('3e',.4),dict(lean=9),.4
 shot(('3f',-.08),'k_dimc',[duduk(D)],z=(1.08,1.12))
 shot(('3g',-.08),'k_ra',[duduk(R),duduk(A)],z=(1.05,1.09))
 shot(('3h',-.2),'k_dimc',[duduk(D)],z=(1.14,1.22))
-shot(('3h$',.05),'k_andre',[duduk(A,propR='coffee',ges=False,ex='t_kaget',keys=[(0,dict(hand_R=(8,-29),head_tilt=-4),0),(('3h$',.3),dict(hand_R=(15,-20),lean=12,head_tilt=10),.16),(('3h$',.75),dict(lean=5,head_tilt=3),.4)])],z=(1.10,1.14),sembur=('3h$',.32))
+shot(('3h$',.05),'k_andre',[duduk(A,propR='coffee',ges=False,ex='t_melotot',keys=[(0,dict(hand_R=(13,-25.5),head_tilt=-4),0),(('3h$',.3),dict(hand_R=(15,-20),lean=12,head_tilt=10),.16),(('3h$',.75),dict(lean=5,head_tilt=3),.4)])],z=(1.10,1.14),sembur=('3h$',.32))
 shot(('3i',-.12),'k_raka',[duduk(R)],z=(1.10,1.14))
 shot(('3j',-.1),'k_dim',[duduk(D)],z=(1.06,1.10))
 shot(('3j:setelah',-.1),'p_kafe',layar=lambda t:LY.chat(t,[(T('3j:setelah')-.3,'Sayang, bantuin dulu ya'),(T('3j:setelah')+.35,'Tagihan aku jatuh tempo hari ini'),(T('3j:setelah')+1.2,'Rp3.450.000 aja kok')],'Clara','clara','21.17'),z=(1.12,1.22),tangan=1)
@@ -161,7 +161,7 @@ shot(('8a',-1.05),'k_wide2',kafe(*EMP,andre=dict(tunjuk=1))+TAMU,z=(1.05,1.08))
 shot(('8a',-.15),'k_andre',[duduk(A)],z=(1.10,1.13))
 shot(('8a$',.15),'p_meja',layar=lambda t:LY.panggilan(t,'Clara','clara',T('8b')-.35,True,True,'00.18'),z=(1.16,1.22),ketuk=('8b',-.45))
 shot(('8b',-.12),'k_dimc',[duduk(D)],z=(1.08,1.11))
-CN=dict(ch=C,pos=(-.52,.20),z=-.02,d=1,mode='duduk',seed=8,propR='phone',lihat=.45,ges=False,keys=[(0,dict(hand_L=(11,-6),hand_R=(13,-37),lean=2,head_tilt=2),0)])
+CN=dict(ch=C,pos=(-.52,.20),z=-.02,d=1,mode='duduk',seed=8,propR='phone',lihat=.45,ges=False,keys=[(0,dict(hand_L=(11,-6),hand_R=(17,-33),lean=2,head_tilt=2),0)])
 NL=dict(key=(1.0,.76,.66),amb=(.34,.30,.38),rim=(.7,.75,1.1),dir=(.5,.65,.5))
 shot(('8c',-.15),'n_cu',[CN],L=NL,z=(1.05,1.12))
 shot(('8d',-.12),'k_dim',[duduk(D,lihat=-.35,keys=[(0,dict(look_y=.4),0)])],z=(1.06,1.14))
@@ -169,7 +169,7 @@ shot(('8d:untuk',-.1),'k_genc',[duduk(G,lihat=.6)],z=(1.10,1.13))
 shot(('8e',-.12),'n_cu',[CN],L=NL,z=(1.12,1.18))
 shot(('8f',-.12),'k_dimc',[duduk(D,lihat=-.35)],z=(1.08,1.14))
 shot(('8f:bukan',-.1),'k_wide',kafe(*EMP)+TAMU,z=(1.08,1.12))
-shot(('8g',-.12),'n_cu',[dict(CN,keys=[(0,dict(hand_L=(16,-14),hand_R=(13,-37),lean=6,head_tilt=5),0)])],L=NL,z=(1.18,1.24))
+shot(('8g',-.12),'n_cu',[dict(CN,keys=[(0,dict(hand_L=(16,-14),hand_R=(17,-33),lean=6,head_tilt=5),0)])],L=NL,z=(1.18,1.24))
 shot(('8h',-.12),'k_dimc',[duduk(D,lihat=-.4)],z=(1.12,1.22))
 shot(('8h:gaya',-.1),'k_ra',[duduk(R,ex='t_serius'),duduk(A,ex='t_kaget')],z=(1.06,1.09))
 shot(('8h$',.1),'p_meja',layar=lambda t:LY.panggilan(t,'Clara','clara',T('8b')-.35,True,True,'00.19'),z=(1.22,1.30))
@@ -188,12 +188,12 @@ shot(('9b',-.12),'k_raka',[duduk(R)],z=(1.10,1.13))
 shot(('9b$',.1),'k_wide2',[duduk(G,propR='phone',keys=[(0,dict(hand_R=(16,-17)),0),(('9b$',.1),dict(hand_R=(23,-25)),.5)],lihat=.5),duduk(D,lihat=-.7),duduk(R,lihat=-.5),duduk(A,lihat=-.6)]+TAMU,z=(1.10,1.14))
 shot(('9c',-.1),'p_gen',layar=LY.anon,z=(1.16,1.24),tangan=1)
 W3=lambda x,y,ch,d,**k:dict(dict(ch=ch,pos=(x,y),d=d,mode='depan',seed=31,ges=False,ex='t_senyum'),**k)
-shot(('9c:tas',-.45),'c_cermin',[W3(-.85,-.55,'fr_teman',1,tas='R',lihat=.7,keys=[(0,dict(hand_R=(14,-8)),0),(('9c:tas',.0),dict(hand_R=(18,-13)),.35)]),W3(.10,-.55,'fr_clara',-1,lihat=-.7,keys=[(0,dict(hand_L=(-11,-3)),0),(('9c:tas',.0),dict(hand_L=(-15,-12)),.35)])],L=DAY,z=(1.05,1.08),kilas=1)
-shot(('9c:mobil',-.12),'j_mewah',[W3(-1.05,-3.1,'fr_teman',1,ex='t_manis',lihat=.4,propR='phone',keys=[(0,dict(hand_R=(10,-32)),0)]),W3(-.15,-3.4,'fr_clara',1,ex='t_angkuh',keys=[(0,dict(hand_R=(8,-4),hand_L=(-14,-13),head_tilt=5),0)]),W3(.75,-3.0,'fr_w2',-1,ex='t_manis',lihat=-.3,keys=[(0,dict(hand_L=(-12,-28)),0)])],L=WARM,z=(1.02,1.05),kilas=1,kilat=('9c:mobil',.45))
+shot(('9c:tas',-.45),'c_cermin',[W3(-1.0,-.45,'fr_teman',1,tas='R',lihat=.7,keys=[(0,dict(hand_R=(14,-8)),0),(('9c:tas',.0),dict(hand_R=(18,-13)),.35)]),W3(-.17,-.45,'fr_clara',-1,lihat=-.7,keys=[(0,dict(hand_L=(-11,-3)),0),(('9c:tas',.0),dict(hand_L=(-15,-12)),.35)])],L=DAY,z=(1.05,1.08),kilas=1)
+shot(('9c:mobil',-.12),'j_mewah',[W3(-.30,-3.1,'fr_teman',1,ex='t_manis',lihat=.4,propR='phone',keys=[(0,dict(hand_R=(17,-30)),0)]),W3(.42,-3.4,'fr_clara',1,ex='t_angkuh',keys=[(0,dict(hand_R=(8,-4),hand_L=(-14,-13),head_tilt=5),0)]),W3(1.08,-3.0,'fr_w2',-1,ex='t_manis',lihat=-.3,keys=[(0,dict(hand_L=(-12,-28)),0)])],L=WARM,z=(1.02,1.05),kilas=1,kilat=('9c:mobil',.45))
 shot(('9c:uang',-.12),'x_uang',L=WARM,z=(1.08,1.16),tangan=2,kilas=1)
-shot(('9c:bahkan',-.1),'r_lebar',[dict(RC,propR='phone',ges=False,ex='t_manis',keys=[(0,dict(hand_R=(15,-30),head_tilt=-6),0)]),dict(ch='fr_teman_d',pos=(.93,0),d=-1,mode='duduk',seed=33,ges=False,propR='phone',ex='t_manis',keys=[(0,dict(hand_R=(15,-30),head_tilt=-6),0)]),W3(0,.95,'fr_w2',1,ex='t_senyum',propR='phone',keys=[(0,dict(hand_R=(9,-33)),0)])],L=REST,z=(1.10,1.15),kilas=1,kilat=('9c:tempat',.2))
+shot(('9c:bahkan',-.1),'r_lebar',[dict(RC,propR='phone',ges=False,ex='t_manis',keys=[(0,dict(hand_R=(15,-30),head_tilt=-6),0)]),dict(ch='fr_teman_d',pos=(.93,0),d=-1,mode='duduk',seed=33,ges=False,propR='phone',ex='t_manis',keys=[(0,dict(hand_R=(15,-30),head_tilt=-6),0)]),W3(0,.95,'fr_w2',1,ex='t_senyum',propR='phone',keys=[(0,dict(hand_R=(16,-30)),0)])],L=REST,z=(1.10,1.15),kilas=1,kilat=('9c:tempat',.2))
 shot(('9c:mereka',4.0) if 0 else ('9c:terlihat',-.5),'p_gen',layar=lambda t:LY.chat(t,[(T('9a')-9,'Mereka saling pinjam tas, mobil, uang, bahkan tempat untuk membuat konten.'),(T('9c:terlihat')-.45,'Mereka terlihat kaya karena saling meminjam kehidupan.')],'+62 8•• •••• 0194','anon','00.26'),z=(1.18,1.30),tangan=1)
-shot(('9d',-.12),'k_andre',[duduk(A,ex='t_kaget')],z=(1.12,1.18))
+shot(('9d',-.12),'k_andre',[duduk(A,ex=[((0,),'t_curiga'),(('9d',-.05),'t_melotot'),(('9d:jadi',.0),'t_kaget')])],z=(1.12,1.18))
 shot(('9e',-.35),'p_gen',layar=LY.anon,z=(1.14,1.22),tangan=1)
 shot(('9e:ada',-.1),'k_wide',[duduk(G,propR='phone',keys=[(0,dict(hand_R=(18,-22),head_tilt=6),0)],lihat=.4),duduk(D,lihat=-.8),duduk(R,lihat=-.7,keys=[(('9e:ada',0),dict(lean=-2),.6)]),duduk(A,lihat=-.8)]+TAMU,z=(1.12,1.17))
 shot(('9f',-.12),'k_raka',[duduk(R,keys=[(('9f',0),dict(lean=8),.6)])],z=(1.12,1.18))
@@ -214,6 +214,9 @@ for s in S:
     for c in s['cast'] or []:
         if s['view']=='k_ra':c['pos']=(-.31,.93) if c['ch']==R else (.36,.93)
         if s['view']=='k_andre':c['pos']=(.37,.93)
+        w_=AK.dasar(c['ch']);v_=s['view']
+        if v_ in('k_wide','k_duo','r_lebar') and abs(c['pos'][0])>.9 and abs(c['pos'][0])<1 and c['pos'][1]<.5:c['pos']=((1 if c['pos'][0]>0 else -1)*{'k_wide':.80,'k_duo':.72,'r_lebar':.70}[v_],c['pos'][1])
+        if v_=='k_wide2' and w_ in('dimas','raka','andre'):c['pos']={'dimas':(1.0,-.10),'raka':(-.60,.95),'andre':(.10,.95)}[w_]
 for s in S:   # close-up: geser tokoh ke tengah bingkai (kursi di luar bingkai)
     if s['view'] in('k_genc','k_dimc') and s['cast']:s['cast'][0]['pos']=(-.78,-.02) if s['view']=='k_genc' else (.80,-.02)
 S.sort(key=lambda s:s['t0'])
@@ -251,16 +254,18 @@ _SP={}
 def _spr(ch,p,ppu,Lk,vol):
     k=(ch,repr(p),ppu,Lk)
     if k not in _SP:
-        if len(_SP)>60:_SP.pop(next(iter(_SP)))
+        while _SP and sum(v[0].nbytes for v in _SP.values())>2.2e8:_SP.pop(next(iter(_SP)))
         _SP[k]=_spr0(ch,p,ppu,Lk,vol)
     return _SP[k]
 def _spr0(ch,p,ppu,Lk,vol):
-    L=dict(Lk);im,(hx,hy)=draw_character(p,ch,px_per_unit=ppu,ss=2 if ppu<7.5 else 1,quality=F.Q);bb=im.getchannel('A').getbbox();ar=np.asarray(im.crop(bb),np.float32)/255;rgb,a=tutup_lubang(ar[...,:3],ar[...,3],ppu);key,amb,kd,rim=light_of(L);rgb=relight(rgb,a,key,amb,kd,rim,vol);pr=np.dstack([rgb*a[...,None],a]);return pr,hx-bb[0],hy-bb[1]
+    L=dict(Lk);im,(hx,hy)=draw_character(p,ch,px_per_unit=ppu,ss=2,quality=F.Q);bb=im.getchannel('A').getbbox();ar=np.asarray(im.crop(bb),np.float32)/255;rgb,a=tutup_lubang(ar[...,:3],ar[...,3],ppu);key,amb,kd,rim=light_of(L);rgb=relight(rgb,a,key,amb,kd,rim,vol);pr=np.dstack([rgb*a[...,None],a]);return pr,hx-bb[0],hy-bb[1]
 def bulat(p):
     from dataclasses import fields;kv={}
     for f in fields(p):
         v=getattr(p,f.name)
-        if isinstance(v,float):v=round(v,2)
+        if f.name in('mouth_open','mouth_shape','eye_open') and isinstance(v,float):v=round(round(v/.09)*.09,2) if f.name!='mouth_shape' else round(round(v/.2)*.2,1)
+        elif f.name in('look','look_y','expr_k') and isinstance(v,float):v=round(round(v/.04)*.04,2)
+        elif isinstance(v,float):v=round(v,1)
         elif isinstance(v,tuple) and v and isinstance(v[0],(int,float)):v=tuple(round(float(x),1) for x in v)
         kv[f.name]=v
     return type(p)(**kv)
@@ -295,7 +300,7 @@ def aktor(cx,c,cast,t,L,sb=.42):
         if c.get('henti') and t>T(*c['henti']):mode='depan'
         elif t<ts[0]:return
     if c.get('minum'):
-        a=T(*c['minum']);keys=[(0,dict(hand_R=(17,-18)),0),(a-.45,dict(hand_R=(15,-19.5)),.4),(a,dict(hand_R=(4.5,-31),head_tilt=-7),.55),(a+1.75,dict(hand_R=(15,-19.5),head_tilt=3),.55),(a+2.4,dict(hand_R=(16.5,-15.6)),.4)]
+        a=T(*c['minum']);keys=[(0,dict(hand_R=(17,-18)),0),(a-.45,dict(hand_R=(15,-19.5)),.4),(a,dict(hand_R=(5.5,-27.6),head_tilt=-7),.55),(a+1.75,dict(hand_R=(15,-19.5),head_tilt=3),.55),(a+2.4,dict(hand_R=(16.5,-15.6)),.4)]
     if c.get('berdiri'):
         a=T(*c['berdiri']);keys+=[(0,dict(root_dy=18,leg_L=(86,-88),leg_R=(80,-84)),0),(a,dict(lean=14,hand_L=(15,-13),hand_R=(20,-13)),.35),(a+.3,dict(root_dy=0,leg_L=(4,-2),leg_R=(-3,2),lean=0,hand_L=(3,0),hand_R=(7,1)),.65)]
     if c.get('tunjuk'):keys+=[(('8a',-.7),dict(hand_R=(24,-19),lean=8),.35)]
@@ -312,7 +317,7 @@ def aktor(cx,c,cast,t,L,sb=.42):
     X,Y,Z=world(cx.pl,(pos[0],pos[1],c.get('z',0)));dz=Z-cx.cam.tz;ZO=Z-(.42 if cx.v[:2]=='s_' or cx.v in('m_dpn','m_dpnc') else 0)
     if dz<.2:return
     fx,fy,_=cx.cam.out(X,Y,Z);ux,uy,_=cx.cam.out(*world(cx.pl,(pos[0],pos[1],c.get('z',0)+1)));ppu=(fy-uy)*1.78*c.get('hgt',1)/BODY;pq=round(ppu*1.04*2)/2 or .5
-    if pq<.6:pq=.6
+    pq=min(max(pq,.6),12.5)
     if mode=='jalan' and abs(p.root_dx)>1e-6:p=_shift_walk(p,p.root_dx)
     pr,hx,hy=_spr(ch,bulat(p),pq,tuple(sorted(L.items())),.9);k=ppu/pq;fy_=foot_y(ch)*pq;blur=coc(cx,Z)
     if c.get('potong') is not None:   # duduk di jok: tubuh berakhir di dudukan
@@ -517,6 +522,7 @@ def cari(t):
     return S[0]
 def frame(t):
     s=cari(t);a=gambar(s,t);im=Image.fromarray((np.clip(a,0,1)*255+.5).astype(np.uint8));return np.asarray(teks(im,s,t))
+SIAP={'j1':76,'j2':94,'j3':126,'catur':79}
 def rshot(s,out):
     p=f'{out}/s{s["i"]:03d}.mp4'
     f0,f1=round(s['t0']*30),round(s['t1']*30);n=f1-f0
@@ -544,4 +550,5 @@ if __name__=='__main__':
         for s in S:
             p=f'{a.out}/s{s["i"]:03d}.mp4'
             if s['i']%n!=i-1 or os.path.exists(p):continue
+            if s['view'] in SIAP and not os.path.exists(f"{SQ}/{s['view']}/{SIAP[s['view']]:04d}.png"):print('tunda',s['view']);continue
             rshot(s,a.out);print('ok',s['i'],s['view'],round(s['t1']-s['t0'],2),flush=True)

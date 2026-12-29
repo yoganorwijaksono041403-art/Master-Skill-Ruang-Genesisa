@@ -8,7 +8,7 @@ E,X=CH.E,CH.X
 for v in CH.EXPRESSIONS.values():
     if isinstance(v,dict):v['extras']=()
 CH.EXPRESSIONS.update({'t_tenang':X(E(1.2,2.2,.15)),'t_tajam':X(E(1.9,2.0,.1)),'t_panik':X(E(-1.8,3.4,-.1),mouth='wavy'),'t_gelisah':X(E(-1.1,2.6),mouth='flat'),'t_sedih':X(E(-2.0,2.0,.3),mouth='frown'),
- 't_kaget':X(E(.0,4.0,-.3),mouth='o'),'t_jahil':X(E(.6,2.3),mouth='smirk_small'),'t_senyum':X(E(.7,1.9,.2),mouth='smile'),'t_curiga':X(E(2.0,1.5,.1),mouth='flat'),'t_marah':X(E(3.0,2.4,.1),mouth='frown'),'t_bosan':X(E(.4,1.1,.3),mouth='flat'),
+ 't_kaget':X(E(.0,4.0,-.3),mouth='o'),'t_melotot':X(E(kind='round',h=2.7),mouth='o_big'),'t_jahil':X(E(.6,2.3),mouth='smirk_small'),'t_senyum':X(E(.7,1.9,.2),mouth='smile'),'t_curiga':X(E(2.0,1.5,.1),mouth='flat'),'t_marah':X(E(3.0,2.4,.1),mouth='frown'),'t_bosan':X(E(.4,1.1,.3),mouth='flat'),
  't_angkuh':X(E(1.2,1.4,.1),mouth='smirk'),'t_tawa':X(E(kind='arc_up',h=2.3),mouth='smile'),'t_lega':X(E(-.8,1.6,.3),mouth='smirk_small'),'t_serius':X(E(1.7,2.1)),'t_datar':X(E(.7,1.7,.1),mouth='flat'),'t_manis':X(E(.3,2.8),mouth='smile'),'t_simak':X(E(-.5,2.2,.1)),'t_pejam':X(E(kind='line',h=1.0),mouth='flat')})
 NAMA={'GENESIS':'genesis','DIMAS':'dimas','RAKA':'raka','ANDRE':'andre','CLARA':'clara','TEMAN':'teman'}
 import re

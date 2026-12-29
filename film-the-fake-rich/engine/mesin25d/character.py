@@ -3069,7 +3069,7 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         x, y = pen.P((hc[0] - 6.5 + (f * 2 if view != "front" else 0), hc[1] - 7))
         rr = 3.2 * s
         if not (o.get('headwear') or {}).get('type'):      # kilap dahi: warna pekat (alfa 22 dulu melubangi kepala)
-            for k_, g_ in ((1.0, 22), (0.8, 30), (0.55, 40)):
+            for k_, g_ in [(1 - i_ / 16, 9 + 2 * i_) for i_ in range(15)]:
                 pen.d.ellipse([x - rr * k_, y - rr * 0.6 * k_, x + rr * k_, y + rr * 0.6 * k_], fill=(g_, g_, g_ + 3, 255))
         expr = pose.expression
         ex = EXPRESSIONS.get(expr, EXPRESSIONS["netral"])
