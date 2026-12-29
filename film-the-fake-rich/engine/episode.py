@@ -12,6 +12,7 @@ from film import *
 import akting as AK,layar as LY
 from akting import sm,interp
 from character import draw_character,foot_y
+from animate import _shift_walk
 from waktu import B,T,TOTAL
 W_='/home/user/w';SQ=W_+'/seq'
 G,D,R,A,C='fr_genesis','fr_dimas','fr_raka','fr_andre','fr_clara_d'
@@ -67,8 +68,8 @@ shot(('2j',-.1),'k_genc',[duduk(G)],z=(1.10,1.15))
 shot(('2j$',.25),'k_gen',[duduk(G,propR='phone',keys=[(('2j$',.2),dict(hand_R=(15,-16)),.01),(('2j$',.4),dict(hand_R=(15,-26),head_tilt=6),.5)],lihat=.35)]+TAMU,z=(1.05,1.09))
 shot(('2k:kayaknya',-.1),'k_duo',[duduk(G,propR='phone',keys=[(0,dict(hand_R=(15,-26),head_tilt=5),0),(('2k$',-.6),dict(hand_R=(17,-16),head_tilt=0),.5)]),duduk(D)]+TAMU,z=(1.05,1.10))
 # =================================================================== SCENE 3 — pasukan
-shot(('3a',-3.1),'l_parkir',[dict(ch=R,pos=(-3,4.7),d=1,mode='jalan',seed=6,awal=T('3a',-3.1),jalur=[(('3a',-3.2),-3.0,5.0),(('3a',-.9),-.6,4.6)],lihat=.4),dict(ch=A,pos=(-4,4.9),d=1,mode='jalan',seed=9,awal=T('3a',-3.3),jalur=[(('3a',-3.2),-3.9,5.2),(('3a',-.9),-1.5,4.8)],lihat=.4,diam='t_jahil')],z=(1.0,1.07),judul=('BEBERAPA MENIT KEMUDIAN',.3,2.2))
-shot(('3a',-.75),'pintu2',[dict(ch=A,pos=(2.2,-.95),d=-1,mode='jalan',seed=9,awal=T('3a',-.8),jalur=[(('3a',-.8),3.5,-1.0),(('3a',1.0),1.75,-.95)],henti=('3a',1.0),lihat=-.5),dict(ch=R,pos=(3,-.75),d=-1,mode='jalan',seed=6,awal=T('3a',-.5),jalur=[(('3a',-.5),4.0,-.80),(('3a',1.5),2.35,-.55)],henti=('3a',1.5),lihat=-.5)],z=(1.03,1.09))
+shot(('3a',-3.1),'l_parkir',[dict(ch=R,pos=(-1,11.2),d=-1,mode='jalan',seed=6,awal=T('3a',-3.1),jalur=[(('3a',-3.2),-.95,11.3),(('3a',-.7),1.35,11.0)],lihat=-.4),dict(ch=A,pos=(-2,11.5),d=-1,mode='jalan',seed=9,awal=T('3a',-3.3),jalur=[(('3a',-3.2),-1.85,11.4),(('3a',-.7),.45,11.1)],lihat=-.4,diam='t_jahil')],z=(1.0,1.07),judul=('BEBERAPA MENIT KEMUDIAN',.3,2.2))
+shot(('3a',-.75),'pintu2',[dict(ch=A,pos=(2.2,-.95),d=-1,mode='jalan',seed=9,awal=T('3a',-.8),jalur=[(('3a',-.8),3.5,-1.0),(('3a',1.0),1.75,-.95)],henti=('3a',1.0),lihat=-.5),dict(ch=R,pos=(3,-.75),d=-1,mode='jalan',seed=6,awal=T('3a',-.5),jalur=[(('3a',-.5),4.0,-.80),(('3a',1.5),2.15,-1.55)],henti=('3a',1.5),lihat=-.5)],z=(1.03,1.09))
 shot(('3b',-.12),'k_berdiri',[stand(R,1.25,-.30,-1,lihat=-.6),stand(A,.35,-.05,1,lihat=.6)],z=(1.05,1.10))
 shot(('3c',-.1),'k_berdiri',[stand(A,.75,-.30,1,lihat=.55,ges=True),stand(R,1.65,-.05,-1,lihat=-.6)],z=(1.14,1.20))
 shot(('3c$',.2),'k_wide',kafe(*EMP)+TAMU,z=(1.0,1.05))
@@ -89,7 +90,7 @@ shot(('3l',-.12),'k_dimc',[duduk(D,ex=[(('3l',-.2),'t_sedih')],lihat=-.15,keys=[
 q0=('4a',-8.0)
 shot(q0,'c_lebar',[dict(ch=C,pos=(-.55,-.12),z=-.02,d=1,mode='duduk',seed=8,ex='t_pejam',lihat=0,ges=False,keys=[(0,dict(hand_L=(8,-8),hand_R=(12,-10),head_tilt=12,lean=8),0),(('4a',-7.6),dict(hand_L=(-9,-50),hand_R=(13,-52),head_tilt=-8,lean=-4),.8),(('4a',-6.4),dict(hand_L=(8,-8),hand_R=(12,-10),head_tilt=8,lean=6),.7)])],L=DAY,z=(1.0,1.06),judul=('FLASHBACK — 11.42 SIANG',.4,2.4),kilas=1)
 shot(('4a',-5.6),'p_kamar',layar=lambda t:LY.alarm(t,T('4a')-5.6),L=DAY,z=(1.12,1.20),tangan=0,kilas=1,getar=[('4a',-5.5),('4a',-5.0),('4a',-4.5)])
-shot(('4a',-4.2),'c_meja',L=DAY,z=(1.02,1.12),kilas=1)
+shot(('4a',-4.2),'c_meja',L=DAY,z=(1.24,1.36),sx=-.11,kilas=1)
 shot(('4a',-2.4),'c_kasur',[dict(ch=C,pos=(-.34,-.12),z=-.02,d=1,mode='duduk',seed=8,propR='phone',lihat=.4,keys=[(0,dict(hand_R=(14,-24),head_tilt=9,lean=6),0),(('4a',-1.2),dict(head_tilt=-2,lean=0),.6)],ex=[((0,),'t_bosan'),(('4a',-1.2),'t_manis')])],L=DAY,z=(1.05,1.12),kilas=1)
 CR=dict(ch='fr_clara',pos=(-.55,-.35),d=-1,mode='depan',seed=8,lihat=-.6,propR='phone',tas='L')
 shot(('4a',-.45),'c_cermin',[dict(CR,keys=[(0,dict(hand_R=(17,-31),hand_L=(-14,-3),head_tilt=-5),0)],ex=[(('4a',-.4),'t_curiga')])],L=DAY,z=(1.03,1.08),kilas=1)
@@ -100,7 +101,7 @@ shot(('4a$',4.15),'p_kamar',layar=lambda t:LY.bank(t,T('4a$')+4.15),L=DAY,z=(1.2
 shot(('4a$',6.5),'p_kamar',layar=lambda t:LY.notif(t,T('4a$')+6.7,T('4b')-.25),L=DAY,z=(1.12,1.22),tangan=1,kilas=1,getar=[('4a$',6.7)])
 shot(('4b',-.05),'c_kasur',[dict(ch=C,pos=(-.34,-.12),z=-.02,d=1,mode='duduk',seed=8,propR='phone',lihat=.4,keys=[(0,dict(hand_R=(14,-24),head_tilt=6,lean=5),0)])],L=DAY,z=(1.12,1.17),kilas=1)
 shot(('4c',-.65),'p_kamar',layar=lambda t:LY.panggilan(t,'Teman Clara','raka' if 0 else 'clara',T('4c')-.15,True,jam='12.03'),L=DAY,z=(1.14,1.20),tangan=1,kilas=1,getar=[('4c',-.6)])
-shot(('4c',.35),'c_cu',[dict(CR,pos=(-.45,-.05),lihat=.4,keys=[(0,dict(hand_R=(11.5,-37),hand_L=(-11,-2),head_tilt=5),0)],ex=[((0,),'t_bosan'),(('4d',-.1),'t_datar')])],L=DAY,z=(1.0,1.06),kilas=1)
+shot(('4c',.35),'c_cu',[dict(CR,pos=(-.45,-.05),lihat=.4,keys=[(0,dict(hand_R=(16,-35),hand_L=(-11,-2),head_tilt=5),0)],ex=[((0,),'t_bosan'),(('4d',-.1),'t_datar')])],L=DAY,z=(1.0,1.06),kilas=1)
 shot(('4d',-.12),'c_kasur',[dict(ch=C,pos=(-.34,-.12),z=-.02,d=1,mode='duduk',seed=8,propR='phone',lihat=.4,keys=[(0,dict(hand_R=(13,-37),head_tilt=3,lean=2),0)],ges=False)],L=DAY,z=(1.10,1.14),kilas=1)
 shot(('4d$',.2),'c_cermin',[dict(CR,keys=[(0,dict(hand_R=(13,-24),hand_L=(-14,-3),head_tilt=2),0),(('4d$',.3),dict(hand_R=(17,-31),head_tilt=-7),.6)],ex=[((0,),'t_datar'),(('4d$',.7),'t_manis')])],L=DAY,z=(1.06,1.12),kilas=1,kilat=('4d$',1.5))
 # =================================================================== SCENE 5 — kencan
@@ -199,16 +200,20 @@ shot(('9f',-.12),'k_raka',[duduk(R,keys=[(('9f',0),dict(lean=8),.6)])],z=(1.12,1
 shot(('9g',-.12),'k_dimc',[duduk(D,geleng=('9g',.0))],z=(1.10,1.17))
 shot(('9g$',.25),'k_wide2',[dict(duduk(G),berdiri=('9g$',.5)),duduk(D),duduk(R),duduk(A)]+TAMU,z=(1.06,1.10))
 shot(('9g$',1.75),'k_jendela',z=(1.02,1.12))
-shot(('9h',-.2),'k_jendg',[stand(G,-.85,2.15,1,lihat=.55,jaket=1)],z=(1.05,1.12))
+shot(('9h',-.2),'k_jendg',[stand(G,-.58,2.15,1,lihat=.55,jaket=1)],z=(1.05,1.12))
 shot(('9i',-.1),'k_andre',[duduk(A,lihat=-.6)],z=(1.08,1.12))
 shot(('9j',-.1),'k_raka',[duduk(R)],z=(1.10,1.13))
 shot(('9k',-.1),'k_ra',[duduk(R,lihat=.4),duduk(A,lihat=-.6)],z=(1.08,1.11))
-shot(('9l',-.55),'k_jendg',[stand(G,-.85,2.15,1,lihat=.6,jaket=1,ex=[(('9k$',.1),'t_senyum' if 0 else 't_lega'),(('9l',.6),'t_tajam')])],z=(1.10,1.22))
+shot(('9l',-.55),'k_jendg',[stand(G,-.58,2.15,1,lihat=.6,jaket=1,ex=[(('9k$',.1),'t_senyum' if 0 else 't_lega'),(('9l',.6),'t_tajam')])],z=(1.10,1.22))
 shot(('9l:besok',-.1),'k_jendela',[dict(ch=G,pos=(-.75,2.05),d=1,mode='depan',seed=4,punggung=1,jaket=1,lihat=.3)],z=(1.04,1.10))
-shot(('9l:siapa',-.1),'k_jendg',[stand(G,-.85,2.15,1,lihat=.35,jaket=1,ex='t_tajam')],z=(1.22,1.34))
+shot(('9l:siapa',-.1),'k_jendg',[stand(G,-.58,2.15,1,lihat=.35,jaket=1,ex='t_tajam')],z=(1.22,1.34))
 shot(('9l$',.15),'k_wide',[duduk(D,lihat=-.5),duduk(R),duduk(A)]+TAMU,z=(1.16,1.0))
 shot(('9m',-.55),'p_gen',layar=LY.anon,z=(1.14,1.42),tangan=1,getar=[('9m',-.5)])
 shot(('9m$',.55),'hitam')
+for s in S:
+    for c in s['cast'] or []:
+        if s['view']=='k_ra':c['pos']=(-.31,.93) if c['ch']==R else (.36,.93)
+        if s['view']=='k_andre':c['pos']=(.37,.93)
 for s in S:   # close-up: geser tokoh ke tengah bingkai (kursi di luar bingkai)
     if s['view'] in('k_genc','k_dimc') and s['cast']:s['cast'][0]['pos']=(-.78,-.02) if s['view']=='k_genc' else (.80,-.02)
 S.sort(key=lambda s:s['t0'])
@@ -304,7 +309,7 @@ def aktor(cx,c,cast,t,L,sb=.42):
     if c.get('bisik'):
         a=T(*c['bisik'][:2]);u=(t-a)/c['bisik'][2]
         if 0<u<1:p=replace(p,mouth_open=.30*abs(math.sin(u*13)),mouth_shape=.6*math.sin(u*9))
-    X,Y,Z=world(cx.pl,(pos[0],pos[1],c.get('z',0)));dz=Z-cx.cam.tz
+    X,Y,Z=world(cx.pl,(pos[0],pos[1],c.get('z',0)));dz=Z-cx.cam.tz;ZO=Z-(.42 if cx.v[:2]=='s_' or cx.v in('m_dpn','m_dpnc') else 0)
     if dz<.2:return
     fx,fy,_=cx.cam.out(X,Y,Z);ux,uy,_=cx.cam.out(*world(cx.pl,(pos[0],pos[1],c.get('z',0)+1)));ppu=(fy-uy)*1.78*c.get('hgt',1)/BODY;pq=round(ppu*1.04*2)/2 or .5
     if pq<.6:pq=.6
@@ -315,7 +320,7 @@ def aktor(cx,c,cast,t,L,sb=.42):
     # bayangan kontak
     ww=ppu*30;e=np.zeros((int(ppu*7)+8,int(ww)+8),np.float32);cv2.ellipse(e,(e.shape[1]//2,e.shape[0]//2),(int(ww*.36),int(ppu*1.5)+1),0,0,360,1,-1);e=cv2.GaussianBlur(e,(0,0),ppu*1.1+1)
     if c.get('z',0)>-.2:tempel(cx,np.dstack([np.zeros((*e.shape,3),np.float32),e]),e.shape[1]/2,e.shape[0]/2,fx,fy,1,Z,al=sb*1.3,soft=.5)
-    tempel(cx,pr,hx,hy+fy_,fx,fy,k,Z,blur)
+    tempel(cx,pr,hx,hy+fy_,fx,fy,k,ZO,blur)
     # titik tangan di layar
     hip=(fx,fy-foot_y(ch)*ppu+(p.root_dy*0))
     H_=lambda h:(hip[0]+h[0]*ppu,hip[1]+(h[1]+p.root_dy)*ppu)
@@ -384,7 +389,7 @@ def catur(u):
     """bidak kuda diangkat, dipindah, diletakkan (urutan 3D)"""
     return seqf('catur',u)
 def gambar(s,t):
-    o=s['o'];v=s['view'];u=(t-s['t0'])/max(.1,s['t1']-s['t0']);cx=Cx();cx.t=t;fi=int(round(t*30))
+    o=s['o'];v=s['view'];u=(t-s['t0'])/max(.1,s['t1']-s['t0']);cx=Cx();cx.t=t;cx.v=v;fi=int(round(t*30))
     if v=='hitam':
         d=np.zeros((F.H,F.W,3),np.float32);dust(d,t,46,11,(1,.78,.42),.5,up=.002);return d
     if v in('j1','j2','j3'):
@@ -394,12 +399,12 @@ def gambar(s,t):
         if v=='pintu':a=t-T('2a',-.35);view='k_pintu0' if a<.03 else 'k_pintu1' if a<.13 else 'k_pintu2'
         if v=='pintu2':view='k_pintu2' if t<T('3a',1.7) else 'k_pintu1' if t<T('3a',1.95) else 'k_pintu0'
         pv='k_catur' if v=='catur' else view
-        pl,cj=pelat(pv);from_=VW[pv];cx.cj=cj;cx.lens,cx.fs=from_[4],from_[5];z=o.get('z',(1.0,1.06));e=u*.55+sm(u)*.45;z=tuple(q*(1.42 if v[:2]=='p_' else 1.10 if v=='m_pov' else 1) for q in z);cx.zoom=z[0]+(z[1]-z[0])*e
-        tz=cj['fokus']*(1-1/cx.zoom)*.5;gt=0
+        pl,cj=pelat(pv);from_=VW[pv];cx.cj=cj;cx.lens,cx.fs=from_[4],from_[5];z=o.get('z',(1.0,1.06));e=u*.55+sm(u)*.45;z=tuple(q*(1.72 if v=='p_meja' else 1.42 if v[:2]=='p_' else 1.10 if v=='m_pov' else 1) for q in z);cx.zoom=z[0]+(z[1]-z[0])*e
+        tz=0 if v[:2] in('p_','x_') or v=='m_pov' else cj['fokus']*(1-1/cx.zoom)*.5;gt=0
         for g in o.get('getar',[]):
             q=t-T(*g)
             if 0<q<.42:gt+=math.sin(q*150)*.0016*(1-q/.42)
-        zz=cx.zoom*(1-tz/cj['fokus']);cam=Cam(pl[2],tz=float(tz),zoom=float(max(zz,.93)),sx=gt,ty=0);cx.cam=cam;cx.pl=pl
+        zz=cx.zoom*(1-tz/cj['fokus']);cam=Cam(pl[2],tz=float(tz),zoom=float(max(zz,.93)),sx=gt+o.get('sx',.13 if v=='m_pov' else 0),ty=0);cx.cam=cam;cx.pl=pl
         if v=='catur':   # urutan sudah berupa gambar penuh; kedalaman tetap
             im=catur(t-s['t0']);pl=(cv2.resize(im,(pl[0].shape[1],pl[0].shape[0])),)+pl[1:]
         d,inv=warp(pl,cam);cx.d,cx.inv=d.copy(),inv;cx.P=lambda p:cx.cam.out(*world(cx.pl,p))
@@ -411,7 +416,7 @@ def gambar(s,t):
             q=pasang_layar(cx,o['layar'](t),t);wd=np.linalg.norm(q[1]-q[0]);tg=o.get('tangan')
             if tg==1:
                 br=q[2];bl=q[3];sw=0
-                bola(cx,br[0]+wd*.20,br[1]-wd*.10,wd*.30);jempol(cx,br[0]+wd*.10,br[1]-wd*.22,br[0]-wd*.10,br[1]-wd*.52,wd*.085)
+                bola(cx,br[0]+wd*.17,br[1]-wd*.10,wd*.25);jempol(cx,br[0]+wd*.10,br[1]-wd*.22,br[0]-wd*.10,br[1]-wd*.52,wd*.085)
         if v=='catur':
             import plat_view as PV;q=cx.P(PV.tangan_kuda(t-s['t0']));bola(cx,q[0]-q[2]*.012,q[1],q[2]*.036)
         if o.get('tangan')==2:bola(cx,F.W*(.86-.10*sm(u*1.5)),F.H*(.60-.03*sm(u*1.5)),F.W*.105)
@@ -429,7 +434,7 @@ def gambar(s,t):
     if o.get('hujan'):rain(d,t,120,.34)
     if v[0] in 'kr' or v=='catur':dust(d,t,26,s['i'],(1,.84,.6),.32)
     kl=o.get('kilas')
-    d=grade(d,t,sat=.88 if kl else 1.06,warm=.025 if kl else .0,con=1.02 if kl else 1.07,lift=.018 if kl else 0,fi=fi,ev=1.14 if v[0] in 'km' else 1.05 if not kl else 1.0)
+    d=grade(d,t,sat=.88 if kl else 1.06,warm=.025 if kl else .0,con=1.02 if kl else 1.07,lift=.018 if kl else 0,fi=fi,ev=1.75 if v[:2]=='s_' else 1.35 if v=='p_mobil' else 1.32 if v[:2]=='l_' else 1.18 if v[0] in 'km' else 1.05 if not kl else 1.0)
     if o.get('kilat'):
         q=t-T(*o['kilat'])
         if 0<=q<.38:d=d+(1-d)*(math.exp(-q*11)*.92)

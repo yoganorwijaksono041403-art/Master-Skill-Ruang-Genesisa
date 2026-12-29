@@ -72,7 +72,7 @@ def interp(keys,t):
 MEJA=-15.6
 DUDUK={'genesis':dict(lean=2,head_tilt=1,hand_L=(12.5,MEJA),hand_R=(17,MEJA)),'dimas':dict(lean=6,head_tilt=3,hand_L=(11,MEJA),hand_R=(16.5,MEJA)),'raka':dict(lean=3,head_tilt=0,hand_L=(12,MEJA),hand_R=(16,MEJA)),'andre':dict(lean=5,head_tilt=2,hand_L=(10.5,MEJA),hand_R=(17,MEJA)),'clara':dict(lean=2,head_tilt=-2,hand_L=(11,MEJA),hand_R=(15.5,MEJA)),'teman':dict(lean=3,head_tilt=1,hand_L=(12,MEJA),hand_R=(16,MEJA)),'tamu':dict(lean=5,head_tilt=5,hand_L=(12,MEJA),hand_R=(16,MEJA))}
 # satu gestur terukur: baris -> (kata pemicu, tangan kanan tujuan, tahan)
-GES={'2g':('mana',(21,-27),1.5),'2e':('ternyata',(17,-23),1.4),'3a':('musibah',(18,-24),.9),'3c':('solidaritas',(4,-22),1.0),'3e':('ini',(20,-26),1.0),'3h':('pinjaman',(20,-21),.8),'3j':('minta',(18,-22),1.1),'5c':('mobil',(17,-23),2.2),'5f':('sama',(17,-21),1.3),'5d':('rencana',(17,-20),1.0),'7a':('minta',(16,-20),1.2),'7h':('nggak',(20,-28),.7),'7i':('otak',(9,-43),1.0),'7j':('berkorban',(17,-22),.8),'7k':('utang',(18,-20),1.0),'7m':('pengajuan',(20,-25),1.5),'8a':('angkat',(23,-20),.9),'8h':('berbeda',(16,-20),1.6),'9i':('sultan',(18,-26),.8),'9f':('lebih',(17,-20),.9),'5e':('perempuan',(9,-22),.9)}
+GES={'2g':('mana',(21,-27),1.5),'2e':('ternyata',(17,-23),1.4),'3a':('musibah',(18,-24),.9),'3c':('solidaritas',(4,-22),1.0),'3e':('ini',(20,-26),1.0),'3h':('pinjaman',(20,-21),.8),'3j':('minta',(18,-22),1.1),'5c':('mobil',(17,-23),2.2),'5f':('sama',(17,-21),1.3),'5d':('rencana',(17,-20),1.0),'7a':('minta',(16,-20),1.2),'7h':('nggak',(20,-28),.7),'7i':('otak',(20,-27),1.0),'7j':('berkorban',(17,-22),.8),'7k':('utang',(18,-20),1.0),'7m':('pengajuan',(20,-25),1.5),'8a':('angkat',(23,-20),.9),'8h':('berbeda',(16,-20),1.6),'9i':('sultan',(18,-26),.8),'9f':('lebih',(17,-20),.9),'5e':('perempuan',(9,-22),.9)}
 def pose(ch,d,mode,t,keys,ex,lihat,seed,propR=None,propL=None,both=None,diam=None,bicara_=True,ges=True,awal=0,energi=0):
     """d=+1 hadap kanan, -1 hadap kiri. lihat: -1..1 (kanan layar positif)"""
     w=dasar(ch)
@@ -91,7 +91,7 @@ def pose(ch,d,mode,t,keys,ex,lihat,seed,propR=None,propL=None,both=None,diam=Non
                 if NAMA.get(B[i]['who'])!=w or abs(t-B[i]['t'])>12:continue
                 a=T(i+':'+kt)-.30;u=sm((t-a)/.34)*(1-sm((t-a-.34-th)/.5))
                 if u>0:
-                    r=q['hand_R'];h=h if mode=='duduk' else (h[0]*.8,h[1]+0);q['hand_R']=(r[0]+(h[0]-r[0])*u,r[1]+(h[1]-r[1])*u+3*math.sin(math.pi*u)*0)
+                    r=q['hand_R'];h=h if mode=='duduk' else (h[0]*.8,h[1]*.74);q['hand_R']=(r[0]+(h[0]-r[0])*u,r[1]+(h[1]-r[1])*u+3*math.sin(math.pi*u)*0)
         q.update(k)
         if d<0 and mode=='duduk':
             for h in('hand_L','hand_R'):q[h]=(-q[h][0],q[h][1])

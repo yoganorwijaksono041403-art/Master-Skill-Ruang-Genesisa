@@ -65,10 +65,10 @@ def foto(n):
     s=(540,620);P_=W_+'/plates'
     def plat(v,x0,y0,w):
         i=Image.open(f'{P_}/{v}/plate.png').convert('RGB');W=i.width;h=int(w*W*s[1]/s[0]);return i.crop((int(x0*W),int(y0*i.height),int(x0*W+w*W),int(y0*i.height)+h)).resize(s,Image.LANCZOS)
-    if n=='resto':im=tempel(plat('r_lebar',.12,.30,.76),'fr_clara',270,790,7.4,keys=[(-99,dict(hand_R=(9,-30),hand_L=(-9,-4),head_tilt=-5),0)],propR='teacup')
+    if n=='resto':im=tempel(plat('r_lebar',.12,.30,.76),'fr_clara',270,790,7.4,keys=[(-99,dict(hand_R=(14,-22),hand_L=(-9,-4),head_tilt=-5),0)],propR='teacup')
     elif n=='mobil':im=tempel(plat('j_mewah',.0,.30,1.0),'fr_clara',150,640,5.0,keys=[(-99,dict(hand_R=(8,-4),hand_L=(-15,-14),head_tilt=5),0)])
     elif n=='tas':im=plat('c_cu',.30,.52,.70)
-    elif n=='hotel':im=tempel(Image.fromarray(pandang('hotel_room',20,-6,80,*s,1.1)),'fr_clara',330,700,6.0,keys=[(-99,dict(hand_R=(7,-35),hand_L=(-9,-4),head_tilt=6),0)],propR='phone')
+    elif n=='hotel':im=tempel(Image.fromarray(pandang('hotel_room',20,-6,80,*s,1.1)),'fr_clara',330,700,6.0,keys=[(-99,dict(hand_R=(17,-31),hand_L=(-9,-4),head_tilt=6),0)],propR='phone')
     elif n=='rumah':im=Image.fromarray(pandang('suburban_garden',40,4,85,*s,1.0))
     elif n=='pantai':im=Image.fromarray(pandang('spiaggia_di_mondello',0,-2,85,*s,1.0))
     else:im=Image.fromarray(pandang('ballroom',0,4,85,*s,1.0))
