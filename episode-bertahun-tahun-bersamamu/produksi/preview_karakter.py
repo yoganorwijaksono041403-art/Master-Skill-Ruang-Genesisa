@@ -55,7 +55,7 @@ def gaya():
     """frame gaya Scene 3: Genesis memandang gaun (plate vertikal)"""
     F.W, F.H = 1080, 1920; pl = F.plate("toko"); cam = F.Cam(pl[2], zoom=.90); im, inv = F.warp(pl, cam); im = im.copy()
     def post(p, t): return replace(p, view="back", prop_R=None, prop_L=None, leg_L=Pose().leg_L, leg_R=Pose().leg_R, foot_L=None, foot_R=None, root_dy=0, root_dx=0, hand_R=(7.5, -1), hand_L=(-10, 1), head_tilt=0)
-    F.actor(im, inv, pl, cam, dict(ch="fg_genesis", pos=(5.75, -2.9), z=-.07, act="diam", t0=-3, seed=3, ex="tenang", prm=dict(energy=0), post=post), 0, 4, dict(key=(.75, .64, .52), amb=(.34, .31, .30), rim=(2.0, 1.45, .85), dir=(.2, .6, -.5), back=True), .7)
+    F.actor(im, inv, pl, cam, dict(ch="fg_genesis", pos=(5.22, -2.75), z=-.07, act="diam", t0=-3, seed=3, ex="tenang", prm=dict(energy=0), post=post), 0, 4, dict(key=(.75, .64, .52), amb=(.34, .31, .30), rim=(2.0, 1.45, .85), dir=(.2, .6, -.5), back=True), .7)
     Image.fromarray((np.clip(im, 0, 1) * 255).astype("uint8")).save(O / "gaya_scene3.png")
 
 
