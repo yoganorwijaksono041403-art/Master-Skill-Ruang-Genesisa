@@ -3151,8 +3151,10 @@ def draw_hair(pen, hc, o, pose, rim):
         clumps = [((a[0] * .9, max(a[1], -8.5)), (c[0], max(c[1], -7.5)), b, w * .85) for a, c, b, w in clumps if b[1] > -8]
     if view == "back": clumps = [((a[0], a[1]), (c[0], c[1]), (b[0], min(b[1] + 3, 6)), w) for a, c, b, w in clumps]
     N = 14; hl_strokes = []
+    sw = getattr(pose, "hair_sway", 0.0)          # gerak sekunder: ujung jumput tertinggal dari pantulan kepala
     for (a, c, b, w) in clumps:
-        A, Cc, B = T(a), T(c), T(b)
+        ln_ = math.hypot(b[0] - a[0], b[1] - a[1]); amp = min(1.0, ln_ / 10.0) * 0.9
+        A, Cc, B = T(a), T((c[0], c[1] - sw * amp * .45)), T((b[0] + sw * amp * .25 * (1 if b[0] >= 0 else -1), b[1] - sw * amp))
         pts = [_bez(A, Cc, B, i / N) for i in range(N + 1)]
         L_, Rr = [], []
         for i, p in enumerate(pts):
