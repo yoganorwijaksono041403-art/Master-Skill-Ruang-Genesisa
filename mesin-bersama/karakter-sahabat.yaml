@@ -314,3 +314,41 @@ characters:
       pants_material: denim
     signature_props:
     - book
+  sb_mentor_muda:
+    name: Mentor muda
+    category: kantor
+    role: Mentor saat baru mulai bekerja
+    motion_energy: 0.3
+    outfit:
+      body: casual
+      color: '#8a8f98'
+      sleeve: '#8a8f98'
+      material: cotton
+      pants: '#2a2d33'
+      pants_material: wool
+      shoes: '#4a4038'
+      rim:
+      - 120
+      - 104
+      - 74
+      build:
+        SHOULDER_W: 1.04
+        ARM_W: 1.02
+      gaya:
+        atasan: kaos
+        rambut: slick_back
+        rambut_warna: '#2c2622'
+        kacamata:
+          model: bulat
+          warna: '#d0a850'
+        mata:
+          w: 0.96
+          h: 0.96
+          slant: -0.2
+        sepatu: sneaker
+        sol: '#241a13'
+      accessories:
+      - apron
+      apron_color: '#3d4a3a'
+    signature_props:
+    - tablet

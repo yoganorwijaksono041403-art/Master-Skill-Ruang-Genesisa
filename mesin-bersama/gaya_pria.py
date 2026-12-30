@@ -307,6 +307,9 @@ def benda(pen, name, H, f, rim):
         q = [(x - 2.5, y - 6.6), (x + 2.5, y - 6.6), (x + 1.9, y + 1.6), (x - 1.9, y + 1.6)]; pen.poly(q, fill=(236, 230, 220, 255), outline=(120, 108, 92, 255), width=.18, mat="cotton")
         pen.poly([(x - 2.35, y - 4.3), (x + 2.35, y - 4.3), (x + 2.05, y - .6), (x - 2.05, y - .6)], fill=(126, 84, 50, 255), mat="cotton"); pen.poly([(x - 2.8, y - 7.5), (x + 2.8, y - 7.5), (x + 2.8, y - 6.4), (x - 2.8, y - 6.4)], fill=(38, 34, 32, 255), outline=(90, 80, 70, 255), width=.12, mat="plastic")
         pen.ellipse((x + f * .4, y + 1.0), 2.3, 1.2, fill=(12, 12, 15, 255))
+    elif name == "cangkir":                # cangkir keramik putih bertelinga
+        pen.arc((x + f * 3.1, y - 1.6), 1.7, 1.9, 0, 360, (206, 200, 190, 255), .6); q = [(x - 3.0, y - 4.6), (x + 3.0, y - 4.6), (x + 2.6, y + .6), (x + 1.7, y + 1.8), (x - 1.7, y + 1.8), (x - 2.6, y + .6)]; pen.poly(q, fill=(238, 234, 226, 255), outline=(120, 112, 100, 255), width=.16, mat="cotton")
+        pen.ellipse((x, y - 4.6), 3.0, .75, fill=(230, 226, 218, 255), outline=(130, 122, 110, 255), width=.14); pen.ellipse((x, y - 4.55), 2.5, .5, fill=(46, 22, 10, 255)); pen.ellipse((x - f * 2.2, y + .5), 2.2, 1.9, fill=(12, 12, 15, 255))
     elif name == "keranjang":              # keranjang anyaman kosong, dipeluk dua tangan
         T_, Bw, y0, y1 = 9.2, 7.2, y - 4.2, y + 5.2; c = (168, 118, 66, 255); L_ = lambda v, s: x + s * (T_ + (Bw - T_) * v)
         pen.ellipse((x, y0), T_, 2.0, fill=(48, 30, 17, 255), outline=CH.shade(c, .7), width=.3); el = lambda v, r, a0, a1: [(x + (T_ + (Bw - T_) * v) * math.cos(math.radians(a)), y0 + (y1 - y0) * v + r * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 6)]
@@ -357,7 +360,7 @@ def install():
     def arm_(pen, sk, a, pose, o, rim): return arm(pen, sk, a, pose, o, rim) if G(o) else o_arm(pen, sk, a, pose, o, rim)
 
     o_prop = CH.draw_prop
-    def prop(pen, name, H, ang, f, rim): return benda(pen, name, H, f, rim) if name in ("gelas_kertas", "ponsel", "keranjang") else o_prop(pen, name, H, ang, f, rim)
+    def prop(pen, name, H, ang, f, rim): return benda(pen, name, H, f, rim) if name in ("gelas_kertas", "ponsel", "keranjang", "cangkir") else o_prop(pen, name, H, ang, f, rim)
     CH.draw_prop = prop
 
     def legs(pen, sk, pose, o, rim):

@@ -130,3 +130,15 @@ class Jalan:
         p = replace(p, root_dx=0.0, lean=p.lean * (1 - m) - self.f * 1.6 * m, arm3_L=ayun(p.arm3_L, -s), arm3_R=ayun(p.arm3_R, s), shrug_L=p.shrug_L + .35 * s * m * d, shrug_R=p.shrug_R - .35 * s * m * d)
         kn = (.38 + .62 * m) * min(1.0, .35 + .65 * abs(self.vx)); ax, bx = (lx - X), (rx - X)
         return replace(p, root_dy=float(np.interp(t, self.T, self.DY)) + .03, lutut_L=kn, lutut_R=kn, foot_L=(ax * self.vx + (1 - abs(self.vx)) * -2.6, GROUND - ly - ax * self.vy), foot_R=(bx * self.vx + (1 - abs(self.vx)) * 2.6, GROUND - ry - bx * self.vy - .15 * (1 - m)))
+
+
+def lari(p, fase, arah=1, a=13.6, s=.30, vx=1.0, lelah=0.0):
+    """siklus lari: fase = jumlah siklus (kiri+kanan). Telapak menapak bergerak mundur dengan laju tetap 2a/s per siklus (= laju tanah), lalu diayun ke depan dengan tumit terangkat."""
+    def kaki_(f):
+        u = f - math.floor(f)
+        if u < s: return a - 2 * a * u / s, 0.0
+        w = (u - s) / (1 - s); k = 2 * a * (1 - s) / s; h = (2 * w ** 3 - 3 * w ** 2 + 1) * -a + (w ** 3 - 2 * w ** 2 + w) * -k * .55 + (-2 * w ** 3 + 3 * w ** 2) * a + (w ** 3 - w ** 2) * -k * .55
+        return h, (15.0 - 3 * lelah) * math.sin(math.pi * w) ** 1.1 * (1 - .45 * w)
+    (lx, ly), (rx, ry) = kaki_(fase), kaki_(fase + .5); dy = 3.3 + .95 * math.cos(4 * math.pi * (fase - s / 2)); q = math.cos(2 * math.pi * (fase - .06))
+    dep, blk = np.array((5.2, -17.5, 13.0)), np.array((9.2, -8.5, -3.5)); T = lambda k: tuple(float(v) for v in blk + (dep - blk) * (.5 + .5 * k))
+    return replace(p, root_dx=0.0, root_dy=dy, lean=-arah * (6.5 + 2 * lelah), foot_L=(arah * lx * vx - 1.2, GROUND - ly), foot_R=(arah * rx * vx + 1.2, GROUND - ry), lutut_L=1.0, lutut_R=1.0, arm3_L=T(-q), arm3_R=T(q), pole_L=16.0, pole_R=16.0, shrug_L=-.5 * q, shrug_R=.5 * q, coat_wind=-arah * 2.0)

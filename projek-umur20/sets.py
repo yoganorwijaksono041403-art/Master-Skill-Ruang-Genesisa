@@ -169,6 +169,18 @@ def s_hp_():
             for nm, r_, h_, m_, of in (("tali", .0335, .020, bj, 0.), ("rumah", .021, .012, bj, .036), ("muka", .017, .013, K.mat_basic("mk", (.02, .025, .035), .15, coat=1), .0365)):
                 up = Vector((0, 0, 1)); up = (up - up.dot(d.normalized()) * d.normalized()).normalized(); o = K.cylinder(nm, w + up * of, r_, h_, m_) or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (d if nm == "tali" else up).to_track_quat("Z", "Y")
     area((-.3, .7, 1.7), (-.3, 1.34, .9), .5, 6, (1, .8, .6))
+def s_hp_b():
+    """POV ponsel, tangan BULAT tanpa jari (aturan pengguna): bola hitam menjepit tepi ponsel"""
+    a = R(52); bk = K.mat_basic("hpk", (.02, .02, .023), .18, .7, coat=1); c = Vector((-.30, 1.34, .93)); rt = (a, 0, 0)
+    K.box("hp", c, (.150, .310, .016), bk, .007, rot=rt); n = Vector((0, -math.sin(a), math.cos(a))); K.plane("scr", c + n * .0085, (.138, .294), K.mat_emit("sc", (.62, .72, .9), .55), rot=rt)
+    bl = K.mat_basic("hnd", (.012, .012, .013), .52, coat=.15); fw = Vector((0, math.cos(a), math.sin(a)))
+    for s in (-1, 1):
+        q = c + Vector((s * .102, 0, 0)) - fw * .055 - n * .004; K.sphere("h", q, .043, bl); e = q + Vector((s * .12, -.33, -.07)); d = e - q; o = K.cylinder("arm", (q + e) / 2, .027, d.length, bl) or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y")
+        if s < 0:
+            bj = K.mat_basic("jam", (.55, .57, .60), .25, 1.0); w = q + d.normalized() * .075
+            for nm, r_, h_, m_, of in (("tali", .0315, .020, bj, 0.), ("rumah", .021, .012, bj, .034), ("muka", .017, .013, K.mat_basic("mk", (.02, .025, .035), .15, coat=1), .0345)):
+                up = Vector((0, 0, 1)); up = (up - up.dot(d.normalized()) * d.normalized()).normalized(); o = K.cylinder(nm, w + up * of, r_, h_, m_) or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (d if nm == "tali" else up).to_track_quat("Z", "Y")
+    area((-.3, .7, 1.7), (-.3, 1.34, .9), .5, 6, (1, .8, .6))
 def s_belajar():
     """meja belajar malam: laptop, buku, lampu, catatan tempel, jendela kota"""
     random.seed(8); K.world_color((.010, .013, .022), .8); wd = K.mat_pbr("tw", "european_walnut_veneer_04", scale=1.2, tint=(.55, .40, .28), rough_mult=.5); dk = K.mat_basic("dk", (.02, .02, .022), .35, .5); wl = K.mat_pbr("dw", "painted_plaster_wall", scale=.7, tint=(.13, .16, .20), bump=.5); kr = K.mat_basic("krt", (.80, .77, .69), .85)
@@ -195,6 +207,7 @@ def _k(cup, hp=True):
 import math
 V = {
  "luar": (s_luar, dict(loc=(2.5, -8.2, 1.45), tgt=(-.45, .1, 1.62), lens=30, dof=8.6, f=5.6, m=1.9), dict(exp=1.0, bloom=.45)),
+ "hp_b": (lambda: _k(False, False)() or s_hp_b(), dict(loc=(-.30, .70, 1.42), tgt=(-.30, 1.36, .93), lens=40, dof=.82, f=2.0, m=1.6), dict(exp=.8, bloom=.25)),
  "hp": (lambda: _k(False, False)() or s_hp_(), dict(loc=(-.30, .70, 1.42), tgt=(-.30, 1.36, .93), lens=40, dof=.82, f=2.0, m=1.6), dict(exp=.8, bloom=.25)),
  "lebar": (s_kafe, dict(loc=(1.45, -4.1, 1.5), tgt=(-.25, 2.4, 1.18), lens=30, dof=6.0, f=5.6, m=1.95), dict(exp=.95, bloom=.35)),
  "kasir": (s_kafe, dict(loc=(.9, -1.5, 1.45), tgt=(2.9, 2.4, 1.2), lens=32, dof=4.2, f=2.4, m=1.8), dict(exp=.9, bloom=.35)),
