@@ -133,7 +133,7 @@ def khusus3(T, n):
 
 
 # ------------------------------------------------------------------ Scene 4 & 5: duduk berempat
-KUR = dict(R=(-1.18, 1.46, 1), K=(-.80, 2.34, 1), D=(-.14, 2.34, -1), G=(-.08, 1.50, -1)); MEJA = -19.5
+KUR = dict(R=(-1.18, 1.46, 1), K=(-.88, 2.34, 1), D=(-.40, 2.34, -1), G=(.14, 1.50, -1)); MEJA = -19.5
 def tokoh4(T, n):
     C = []
     for sd, s in enumerate("RKDG"):
@@ -178,11 +178,11 @@ def asap(im, T, pl, cam, nama=''):
     for a, b, c in r: u = (T * .16 + a) % 1; xx = x + s * (.05 * math.sin(u * 7 + b * 6 + T * .6) * (.3 + u) + .10 * u * (b - .3)); yy = y - s * (.05 + .85 * u); cv2.circle(lay, (int(xx / 2), int(yy / 2)), max(1, int(s * (.008 + .05 * u) / 2)), float(.16 * math.sin(math.pi * min(1, u * 1.1)) ** 1.2), -1, cv2.LINE_AA)
     lay = np.clip(cv2.GaussianBlur(lay, (0, 0), s * .012 + 1), 0, .5); im += cv2.resize(lay, (F.W, F.H))[..., None] * np.array((.62, .60, .58), np.float32)
 def gambar(T, fi=0):
-    k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pn = PLT.get(n, n); pl = F.plate(pn); z0 = {"s4_lebar": 1.14, "s4_dua": 1.06, "g_berdiri": 1.85, "kerja": 1.55, "kerja2": 1.75, "rumah": 1.55}.get(n, 1.0)
+    k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pn = PLT.get(n, n); pl = F.plate(pn); z0 = {"s4_lebar": 1.14, "s4_dua": 1.0, "g_berdiri": 1.85, "kerja": 1.55, "kerja2": 1.75, "rumah": 1.55}.get(n, 1.0)
     dz = DOL.get(n, .04); zm = z0 + dz * u
     if SC == "5" and n == "s4_lebar" and T > Z[5]: zm = 1.34 - .24 * ez(u)       # kamera menjauh perlahan dari meja
     if SC == "3" and T > PERGI + 2.3: zm = 1.0 + .14 * u
-    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
+    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
     if n in ("s2_papan", "s2_gaun", "s3_detail"): C = []
     if n in ("s2_gaun", "s3_detail"): l_ = im.max(2, keepdims=True); im = im * np.where(l_ > .30, (.30 + .62 * (1 - np.exp(-(l_ - .30) / .62))) / np.maximum(l_, 1e-4), 1)          # bahu sorot: detail renda gaun tidak hangus
     if SC == "3" and n == "s3_samping" and 6.2 < T < 7.9: g = .5 + .5 * math.sin(T * 31) * .3; ll = dict(ll, key=(1.9 + .5 * g, 1.25 + .3 * g, .62), dir=(-.75, -.1, .6))     # nyala korek menerangi wajah

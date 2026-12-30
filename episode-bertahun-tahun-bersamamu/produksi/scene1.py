@@ -95,15 +95,16 @@ def pose(s, T, sd):
     return f
 LT = dict(key=(1.10, .88, .64), amb=(.36, .34, .36), rim=(1.45, .98, .55), dir=(-.35, .70, .62), refl=.16)
 def orang(T, n):
+    pos_ = dict(POS, K=(-.50, -4.52)) if n == "s1_empat" else POS          # berempat: Risky merapat supaya utuh di bingkai
     C = []
     for sd, s in enumerate("RKDG"):
         if s == "G" and T < T_PINTU: continue
-        c = dict(ch=N[s], pos=POS[s], z=-.07, act="diam", t0=-3, seed=sd + 3, ex=ekspresi(s, T), prm=dict(energy=0), post=pose(s, T, sd))
+        c = dict(ch=N[s], pos=pos_[s], z=-.07, act="diam", t0=-3, seed=sd + 3, ex=ekspresi(s, T), prm=dict(energy=0), post=pose(s, T, sd))
         if s == "G" and n == "turun":      # bangkit dari kursi di balik pintu yang terbuka
             u = ez(clamp((T - T_PINTU - .62) / .75)); c.update(pos=(-5.98 + .10 * u, -5.50 - .06 * u), z=-.07 - .62 * (1 - u)); c["hide"] = T - T_PINTU < .55
         if T >= T_JALAN: # berjalan ke kafe, menghadap arah jalan
             tt = T - T_JALAN - dict(D=0, R=.18, K=.30, G=.45)[s]
-            if tt > 0: x, y = POS[s]; c.update(act="walk", t0=T_JALAN + dict(D=0, R=.18, K=.30, G=.45)[s], prm=dict(direction=1, energy=.35), path=[(0, x, y), (T_JALAN + dict(D=0, R=.18, K=.30, G=.45)[s], x, y), (END + 1, x + 1.12 * (END + 1 - T_JALAN), y + .1)]); c["post"] = lambda p, t, q=s: replace(p, prop_L="coffee" if q == "D" else None, hand_L=(9, -14) if q == "D" else p.hand_L, mouth_open=0, mouth_shape=None)
+            if tt > 0: x, y = pos_[s]; c.update(act="walk", t0=T_JALAN + dict(D=0, R=.18, K=.30, G=.45)[s], prm=dict(direction=1, energy=.35), path=[(0, x, y), (T_JALAN + dict(D=0, R=.18, K=.30, G=.45)[s], x, y), (END + 1, x + 1.12 * (END + 1 - T_JALAN), y + .1)]); c["post"] = lambda p, t, q=s: replace(p, prop_L="coffee" if q == "D" else None, hand_L=(9, -14) if q == "D" else p.hand_L, mouth_open=0, mouth_shape=None)
         C.append(c)
     return C
 @lru_cache(maxsize=6)
