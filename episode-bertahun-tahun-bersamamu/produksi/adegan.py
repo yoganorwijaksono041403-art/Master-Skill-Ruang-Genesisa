@@ -184,6 +184,7 @@ def gambar(T, fi=0):
     if SC == "3" and T > PERGI + 2.3: zm = 1.0 + .14 * u
     cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
     if n in ("s2_papan", "s2_gaun", "s3_detail"): C = []
+    if n in ("s2_gaun", "s3_detail"): l_ = im.max(2, keepdims=True); im = im * np.where(l_ > .30, (.30 + .62 * (1 - np.exp(-(l_ - .30) / .62))) / np.maximum(l_, 1e-4), 1)          # bahu sorot: detail renda gaun tidak hangus
     if SC == "3" and n == "s3_samping" and 6.2 < T < 7.9: g = .5 + .5 * math.sin(T * 31) * .3; ll = dict(ll, key=(1.9 + .5 * g, 1.25 + .3 * g, .62), dir=(-.75, -.1, .6))     # nyala korek menerangi wajah
     for c in sorted(C, key=lambda c: -c["pos"][1]):
         s = next((x for x, y in NM.items() if y == c["ch"]), "L")
@@ -193,6 +194,7 @@ def gambar(T, fi=0):
         F.actor(im, inv, pl, cam, c, T, END, ll, .6)
     asap(im, T, pl, cam, n); F.dust(im, T, 30, 5, (1, .84, .60), .4); lama = n in ("kerja", "kerja2", "rumah"); im = F.grade(im, T, sat=.62 if lama else 1.06, warm=.03 if lama else .012, con=1.05, fi=fi); g = min(1, T / .7) * min(1, max(0, (END - T) / (2.2 if SC == "5" else .7)))
     if lama: g *= min(1, (T - a) / .35, (b - T) / .35 + .02)
+    if n == "s3_detail": m = np.clip((np.arange(F.H, dtype=np.float32) / F.H - .66) / .17, 0, 1); im = im * (1 - .55 * m * m * (3 - 2 * m))[:, None, None]          # gradasi tetap sepanjang shot: subtitel terbaca, tidak berkedip
     im = (np.clip(im * g, 0, 1) * 255).astype(np.uint8); im = Q.subtitel(im, T); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); d.text((F.W * .05, F.H * .045), "RUANG GENESIS", font=font("title", int(F.W * .028)), fill=(226, 190, 104, 165))
     if SC == "5" and T > Z[-1] + 2.9: e = ez(clamp((T - Z[-1] - 2.9) / 1.0)); al = int(255 * e); d.rectangle((0, 0, F.W, F.H), fill=(6, 5, 5, al)); d.text((F.W / 2, F.H * .47), "RUANG GENESIS", font=font("title", int(F.W * .085)), fill=(226, 184, 92, al), anchor="mm"); d.line((F.W * (.5 - .2 * e), F.H * .502, F.W * (.5 + .2 * e), F.H * .502), fill=(190, 150, 70, al), width=4)
     return np.asarray(p)

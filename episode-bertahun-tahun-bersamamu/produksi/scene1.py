@@ -114,7 +114,7 @@ def plat(n, k):
     if not f.exists(): f = min(d.glob("[0-9][0-9][0-9].png"), key=lambda q: abs(int(q.stem) - k))
     im = cv2.imread(str(f))[:, :, ::-1].astype(np.float32) / 255; z = P / "urut" / n / f"z{int(f.stem):03d}.npy"
     if not z.exists(): return (im,) + b[1:]
-    iv = 1 / np.load(z).astype(np.float32); iv = cv2.dilate(iv, np.ones((5, 5), np.uint8)); return (im, iv) + b[2:6] + (cv2.GaussianBlur(iv, (0, 0), 9),)
+    iv = 1 / np.load(z).astype(np.float32); iv = cv2.dilate(cv2.morphologyEx(iv, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))), np.ones((3, 3), np.uint8)); return (im, iv) + b[2:6] + (cv2.GaussianBlur(iv, (0, 0), 9),)
 KM = dict(s1_lebar=dict(zoom=1.0, dz=.05), s1_trio=dict(zoom=1.0, sx=.13), s1_empat=dict(zoom=.97, sx=-.055), trio_k=dict(zoom=1.0, sx=-.10), s1_raka=dict(zoom=1.0), s1_risky=dict(zoom=1.0), s1_dimas=dict(zoom=1.0), s1_gen=dict(zoom=1.0, sx=.13), datang=dict(zoom=1.08, dz=.02), turun=dict(zoom=1.0))
 FOK = dict(s1_raka="R", s1_risky="K", s1_dimas="D", s1_gen="G")
 def subtitel(im, T):
