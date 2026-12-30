@@ -1,0 +1,333 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/satu-momen/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/satu-momen/project.yaml
+project:
+  id: satu-momen
+  title: Satu Momen Terburuk
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Seseorang bisa terlihat jahat hanya karena satu momen ketika dia kehilangan kendali.
+  meaning: 'hook: [ilustrasi: orang] suara bersemangat, Seseorang bisa terlihat jahat hanya karena satu momen ketika
+    dia kehil'
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: pembalikan
+  text: Padahal, tidak ada yang tahu berapa banyak hal yang selama ini dia tahan.
+  meaning: 'pembalikan: [campuran: name:Padahal] suara khidmat, Padahal, tidak ada yang tahu berapa banyak hal yang
+    selama ini dia tah'
+  shot:
+    env: kafe_kencan
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: menunjuk
+      speaking: true
+      expression: tajam
+      gestures: none
+      dx: -0.35
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+      dx: 0.35
+    camera:
+      move: drift
+      amount: 0.09
+    transition: zoom
+    particles:
+      type: dust
+      density: 0.8
+    sfx: impact
+- id: s3
+  beat: dampak
+  text: Berapa kali dia memilih diam, menahan amarah, memaafkan, dan berusaha memahami keadaan meskipun dirinya
+    sendiri sedang terluka.
+  meaning: 'dampak: [ilustrasi: name:Padahal] suara tenang, Berapa kali dia memilih diam, menahan amarah, memaafkan,
+    dan berusaha '
+  shot:
+    env: kafe_kencan
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+    camera:
+      move: lower
+      amount: 0.05
+    transition: cut
+    overlay:
+    - type: list
+      position: top
+      at_word: diam
+      items:
+      - text: Diam
+        at_word: diam
+      - text: Menahan amarah
+        at_word: menahan
+      - text: Memaafkan
+        at_word: memaafkan
+- id: s4
+  beat: misteri
+  text: Sayangnya, semua perjuangan itu sering kali tidak terlihat.
+  meaning: 'misteri: suara khidmat, Sayangnya, semua perjuangan itu sering kali tidak terlihat.'
+  shot:
+    env: kafe_kencan
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: berbicara
+      speaking: true
+      expression: misterius
+      gestures: none
+      dx: 0.35
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: cut
+    light:
+      type: pulse
+      strength: 0.25
+- id: s5
+  beat: konteks
+  text: Orang-orang lebih mudah mengingat satu kesalahan daripada menghargai seribu kebaikan yang pernah dilakukan.
+  meaning: 'konteks: [ilustrasi: orang×3] suara netral, Orang-orang lebih mudah mengingat satu kesalahan daripada
+    menghargai s'
+  shot:
+    env: kamar_tidur
+    shot: wide
+    cast:
+    - char: wanita_modern
+      stage: center
+      action: diam
+      speaking: false
+      expression: serius
+      dx: -0.45
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+      dx: 0.0
+    - char: wanita_modern
+      stage: center
+      action: diam
+      speaking: false
+      expression: serius
+      dx: 0.45
+      t_offset: 0.35
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s6
+  beat: pembalikan
+  text: Padahal, seseorang tidak seharusnya dinilai hanya dari satu momen terburuk dalam hidupnya.
+  meaning: 'pembalikan: [ilustrasi: name:Padahal] suara netral, Padahal, seseorang tidak seharusnya dinilai hanya
+    dari satu momen terb'
+  shot:
+    env: kamar_tidur
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    sfx: impact
+- id: s7
+  beat: konteks
+  text: Karena kita semua manusia.
+  meaning: 'konteks: [campuran: orang×3] suara khidmat, Karena kita semua manusia.'
+  shot:
+    env: kamar_tidur
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: merenung
+      speaking: true
+      expression: renung
+      gestures: none
+      dx: -0.35
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+      dx: 0.35
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+- id: s8
+  beat: eskalasi
+  text: Ada batas kesabaran, ada rasa lelah, dan ada saat ketika kita tidak mampu lagi mengendalikan semuanya.
+  meaning: 'eskalasi: [campuran: orang] suara netral, Ada batas kesabaran, ada rasa lelah, dan ada saat ketika kita
+    tidak ma'
+  shot:
+    env: teras_rumah
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: berkacak
+      speaking: true
+      expression: licik
+      dx: -0.35
+    - char: pria_modern
+      stage: center
+      action: exhausted
+      speaking: false
+      expression: lelah
+      dx: 0.35
+      at_word: lelah
+    camera:
+      move: orbit_right
+      amount: 0.06
+    transition: whip
+    particles:
+      type: dust
+      density: 0.8
+- id: s9
+  beat: solusi
+  text: Jadi, sebelum menghakimi seseorang karena satu kesalahannya, cobalah melihat lebih jauh.
+  meaning: 'solusi: suara netral, Jadi, sebelum menghakimi seseorang karena satu kesalahannya, cobalah m'
+  shot:
+    env: teras_rumah
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: explain
+      speaking: true
+      expression: yakin
+    camera:
+      move: rise
+      amount: 0.05
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: Cobalah Melihat Lebih Jauh
+      position: top
+      at_word: cobalah
+      emphasis:
+      - jauh
+- id: s10
+  beat: konteks
+  text: Mungkin ada begitu banyak perjuangan yang tidak pernah kamu ketahui.
+  meaning: 'konteks: suara netral, Mungkin ada begitu banyak perjuangan yang tidak pernah kamu ketahui.'
+  shot:
+    env: teras_rumah
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+      dx: 0.35
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+- id: s11
+  beat: konteks
+  text: Jangan terlalu cepat menghakimi seseorang dari satu momen terburuknya.
+  meaning: 'konteks: [ilustrasi: orang] suara tegas, Jangan terlalu cepat menghakimi seseorang dari satu momen terburuknya.'
+  shot:
+    env: taman_kota
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+    camera:
+      move: drift
+      amount: 0.04
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s12
+  beat: penutup
+  text: Sebab, kamu mungkin hanya melihat kesalahannya, tetapi tidak pernah melihat berapa banyak luka, kesabaran,
+    dan perjuangan yang harus dia lalui sebelum akhirnya kehilangan kendali.
+  meaning: 'penutup: [campuran: orang] suara netral, Sebab, kamu mungkin hanya melihat kesalahannya, tetapi tidak
+    pernah me'
+  shot:
+    env: ruang_keluarga
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+      dx: -0.35
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+      dx: 0.35
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

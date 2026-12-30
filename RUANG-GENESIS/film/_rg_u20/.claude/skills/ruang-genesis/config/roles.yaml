@@ -1,0 +1,869 @@
+# RUANG GENESIS — Character Recognition & Mapping (dipakai scripts/cast_director.py)
+# =====================================================================
+# Sutradara pemeran membaca SETIAP kalimat naskah dan memutuskan siapa yang tampil:
+#   - tokoh yang DISEBUT (keywords: profesi, jabatan, peran sosial; bentuk jamak, reduplikasi, gender),
+#   - tokoh yang DISIRATKAN makna kalimat (cues: "memeriksa pasien" -> dokter, "mengecor" -> tukang),
+#   - rujukan kata ganti (ia/dia/beliau/mereka -> tokoh kalimat sebelumnya dalam adegan yang sama),
+#   - negasi & kiasan diabaikan ("bukan dokter", "seperti raja"),
+# lalu menyusun adegan: narator (analisis), ilustrasi (tokoh beraksi), atau campuran; interaksi 2 tokoh;
+# kelompok & kerumunan. Tambah peran/kata baru di sini tanpa mengubah kode.
+#
+# Kunci per peran:
+#   keywords  : kata/frasa yang menyebut peran (huruf kecil; akhiran -nya/-ku/-mu/-lah/-pun dikenali otomatis)
+#   cues      : frasa makna yang menyiratkan peran meski tidak disebut (bobot lebih rendah)
+#   chars     : karakter Character Bible, urutan = prioritas; dipakai yang pertama yang ada (fallback terdekat)
+#   female    : karakter bila ada petunjuk perempuan ("dokter perempuan", "polwan", "-wati")
+#   genre_chars: karakter khusus genre (mis. pedagang di sejarah Islam -> pedagang_kafilah)
+#   group     : true bila kata itu sendiri bermakna kelompok (direksi, warga, massa)
+#   activities: aksi bawaan saat kalimat tidak menyebut kegiatan spesifik
+#   group_size: jumlah anggota bila kata itu kolektif (default 3) · varied: anggota kelompok berbeda karakter
+#   expression: ekspresi bawaan
+
+roles:
+  # ------------------------------------------------------------ korporat & bisnis
+  ceo:
+    keywords: [ceo, chief executive, presiden direktur, presdir, pimpinan perusahaan, pemimpin perusahaan, bos besar,
+               pemilik perusahaan, founder, pendiri perusahaan, konglomerat]
+    cues: [memimpin perusahaan, membangun perusahaan, mengakuisisi]
+    chars: [ceo, pengusaha]
+    activities: [presentasi, tablet, think]
+    expression: percaya_diri
+  direktur:
+    keywords: [direktur, direksi, dewan direksi, manajer, manajemen, eksekutif, komisaris, atasan, bos, pimpinan,
+               kepala divisi, kepala bagian]
+    group_words: [direksi, dewan direksi, manajemen, komisaris]
+    cues: [rapat direksi, memimpin rapat]
+    chars: [direktur, pengusaha]
+    varied: true          # anggota kelompok memakai karakter berbeda dari rantai
+    activities: [presentasi, check_watch, rub_chin]
+    expression: serius
+  pengusaha:
+    keywords: [pengusaha, pebisnis, wirausaha, wiraswasta, juragan, saudagar, pemilik usaha, pemilik toko, bos usaha,
+               umkm, pelaku usaha]
+    cues: [membuka usaha, merintis usaha, menjalankan bisnis]
+    chars: [pengusaha]
+    genre_chars: {islamic_history: [pedagang_kafilah], world_history: [pedagang_kafilah]}
+    activities: [count_money, tablet, check_watch]
+    expression: percaya_diri
+  investor:
+    keywords: [investor, pemodal, penanam modal, pemegang saham, venture capital]
+    cues: [berinvestasi, menanamkan modal, membeli saham]
+    chars: [investor, pengusaha]
+    activities: [tablet, rub_chin]
+    expression: menilai
+  trader:
+    keywords: [trader, pialang, pedagang saham]
+    cues: [membaca grafik saham]
+    chars: [trader, investor]
+    activities: [laptop, scroll_phone]
+    expression: fokus
+  karyawan:
+    keywords: [karyawan, pegawai, staf, staff, pekerja kantoran, rekan kerja, bawahan, tim kerja, admin, sekretaris,
+               akuntan, pns, aparatur]
+    female_words: [karyawati, sekretaris]
+    cues: [lembur, bekerja di kantor, menyelesaikan laporan, mengetik laporan]
+    chars: [pegawai_kantoran]
+    female: [karyawati, ibu_pekerja]
+    activities: [laptop, menulis, checklist]
+    expression: fokus
+  sales:
+    keywords: [sales, salesman, tenaga penjual, marketing, pemasar, tenaga pemasaran]
+    cues: [menawarkan produk, menjual produk, closing]
+    chars: [salesman, marketer]
+    activities: [presentasi, welcome_arms]
+    expression: tersenyum
+  konsumen:
+    keywords: [konsumen, pelanggan, pembeli, customer, nasabah, klien]
+    cues: [membeli produk, berbelanja]
+    chars: [konsumen, pria_modern]
+    female: [wanita_modern]
+    activities: [scroll_phone, pay_card]
+    expression: penuh_harap
+  pemimpin:
+    keywords: [pemimpin, leader, pemimpin tim, pemimpin yang]
+    chars: [direktur, pengusaha]
+    genre_chars: {politics: [pejabat], warfare_history: [jenderal], world_history: [penguasa],
+                  islamic_history: [sultan], civilization: [raja_jawa]}
+    activities: [presentasi, welcome_arms]
+    expression: tenang
+  # ------------------------------------------------------------ industri & konstruksi
+  buruh:
+    keywords: [buruh, pekerja, pekerja pabrik, kuli, karyawan pabrik, operator mesin, tenaga kerja, kaum buruh]
+    cues: [bekerja di pabrik, mengoperasikan mesin]
+    chars: [buruh]
+    activities: [carry_box, wipe_sweat, lift_heavy]
+    expression: lelah
+  tukang:
+    keywords: [tukang, tukang bangunan, kuli bangunan, pekerja bangunan, pekerja konstruksi, pekerja proyek]
+    cues: [mengecor, mengaduk semen, memasang bata, membangun gedung, membangun rumah, memasang rangka]
+    chars: [tukang_bangunan, buruh]
+    activities: [hammer, carry_box, wipe_sweat]
+    expression: fokus
+  mandor:
+    keywords: [mandor, pengawas proyek, pengawas lapangan, kepala tukang, site manager]
+    cues: [mengawasi pekerja, mengawasi proyek, memeriksa pekerjaan]
+    chars: [mandor, insinyur]
+    activities: [checklist, menunjuk, check_watch]
+    expression: serius
+  kontraktor:
+    keywords: [kontraktor, pemborong, developer, pengembang properti, kontraktor proyek]
+    cues: [memenangkan tender, mengerjakan proyek, menandatangani proyek]
+    chars: [kontraktor, insinyur]
+    activities: [tablet, presentasi, checklist]
+    expression: percaya_diri
+  insinyur:
+    keywords: [insinyur, engineer, teknisi, ahli teknik]
+    cues: [merancang mesin, menghitung struktur]
+    chars: [insinyur, mekanik]
+    activities: [checklist, tablet]
+    expression: fokus
+  arsitek:
+    keywords: [arsitek, perancang bangunan]
+    cues: [merancang gedung, menggambar denah]
+    chars: [arsitek]
+    activities: [read_map, menunjuk]
+    expression: fokus
+  mekanik:
+    keywords: [mekanik, montir, bengkel]
+    cues: [memperbaiki mesin, memperbaiki mobil]
+    chars: [mekanik]
+    activities: [hammer, wipe_sweat]
+    expression: fokus
+  nelayan:
+    keywords: [nelayan, pelaut, awak kapal, anak buah kapal, abk]
+    cues: [melaut, menjala ikan, menangkap ikan]
+    chars: [nelayan]
+    activities: [fish, carry_box]
+    expression: lelah
+  petani:
+    keywords: [petani, peladang, buruh tani, pekebun]
+    cues: [menanam padi, memanen, menggarap sawah, mencangkul]
+    chars: [petani]
+    activities: [dig, wipe_sweat]
+    expression: lelah
+  # ------------------------------------------------------------ pendidikan & profesi
+  mahasiswa:
+    keywords: [mahasiswa, mahasiswi, aktivis kampus, sarjana muda, wisudawan]
+    female_words: [mahasiswi]
+    cues: [menyusun skripsi, mengerjakan skripsi, berkuliah]
+    chars: [mahasiswa, anak_muda]
+    female: [mahasiswi]
+    activities: [laptop, membaca, menulis]
+    expression: penuh_harap
+  pelajar:
+    keywords: [pelajar, siswa, siswi, murid, anak sekolah]
+    cues: [belajar di kelas, mengerjakan pr, ujian sekolah]
+    chars: [pelajar, remaja_pria]
+    female: [remaja_putri]
+    activities: [membaca, menulis]
+    expression: fokus
+  guru:
+    keywords: [guru, pengajar, pendidik, wali kelas, kepala sekolah]
+    cues: [mengajar, mendidik murid]
+    chars: [guru]
+    female: [guru_perempuan]
+    activities: [explain, menunjuk]
+    expression: bijaksana
+  dosen:
+    keywords: [dosen, profesor, akademisi, peneliti, pakar, ahli, rektor, dekan]
+    cues: [meneliti, memberi kuliah]
+    chars: [akademisi, ilmuwan]
+    activities: [presentasi, explain]
+    expression: bijaksana
+  ilmuwan:
+    keywords: [ilmuwan, saintis, ahli kimia, ahli fisika, ahli biologi]
+    cues: [bereksperimen]
+    chars: [ilmuwan]
+    genre_chars: {islamic_history: [ilmuwan_klasik], world_history: [ilmuwan_klasik]}
+    activities: [lab_pour, checklist]
+    expression: fokus
+  psikolog:
+    keywords: [psikolog, psikiater, terapis, konselor]
+    cues: [sesi terapi, mendengarkan pasien]
+    chars: [psikolog]
+    activities: [menulis, nod]
+    expression: tenang
+  dokter:
+    keywords: [dokter, dokter bedah, tenaga medis, spesialis, dokter jaga]
+    female_words: [dokter perempuan, dokter wanita]
+    cues: [memeriksa pasien, mengoperasi, meresepkan, mendiagnosis]
+    chars: [dokter, dokter_bedah]
+    activities: [checklist, first_aid]
+    expression: fokus
+  perawat:
+    keywords: [perawat, suster, bidan]
+    cues: [merawat pasien, memasang infus]
+    chars: [perawat]
+    activities: [first_aid, checklist]
+    expression: tenang
+  pasien:
+    keywords: [pasien, orang sakit, penderita]
+    cues: [terbaring sakit, dirawat inap]
+    chars: [pria_modern]
+    female: [wanita_modern]
+    activities: [menunduk, sigh]
+    expression: lelah
+  jurnalis:
+    keywords: [jurnalis, wartawan, reporter, pewarta, media massa]
+    cues: [meliput, mewawancarai, menulis berita]
+    chars: [jurnalis]
+    activities: [mikrofon, menulis]
+    expression: fokus
+  programmer:
+    keywords: [programmer, developer aplikasi, pengembang aplikasi, software engineer, coder, ahli it]
+    cues: [menulis kode, membuat aplikasi]
+    chars: [programmer, ai_specialist]
+    activities: [laptop, type]
+    expression: fokus
+  kreator:
+    keywords: [konten kreator, content creator, youtuber, influencer, selebgram, streamer]
+    cues: [membuat konten, live streaming]
+    chars: [content_creator, youtuber, influencer]
+    activities: [selfie, mikrofon]
+    expression: tersenyum
+  koki:
+    keywords: [koki, chef, juru masak]
+    cues: [memasak di restoran]
+    chars: [koki]
+    activities: [cook]
+    expression: fokus
+  supir:
+    keywords: [supir, sopir, pengemudi, driver, ojol, ojek, kurir]
+    cues: [mengantar penumpang, mengantar paket]
+    chars: [ojol, supir]
+    activities: [check_watch, wipe_sweat]
+    expression: lelah
+  pedagang:
+    keywords: [pedagang, penjual, pedagang kaki lima, pkl, pedagang pasar, penjaja, bakul]
+    cues: [berjualan, berdagang, menjajakan, dagangan, lapak, menawar harga]
+    chars: [pedagang, pedagang_kaki_lima]
+    genre_chars: {islamic_history: [pedagang_kafilah], world_history: [pedagang_kafilah], civilization: [pedagang_kafilah]}
+    activities: [count_money, welcome_arms]
+    expression: penuh_harap
+  kasir:
+    keywords: [kasir, pramuniaga, pelayan toko, barista]
+    cues: [melayani pembeli]
+    chars: [kasir, barista]
+    activities: [pay_card, welcome_arms]
+    expression: tersenyum
+  satpam:
+    keywords: [satpam, security, penjaga keamanan]
+    cues: [berjaga di pintu]
+    chars: [satpam]
+    activities: [stop_hand, check_watch]
+    expression: serius
+  pemadam:
+    keywords: [pemadam kebakaran, petugas pemadam, damkar]
+    cues: [memadamkan api]
+    chars: [pemadam_kebakaran]
+    activities: [carry_box, wipe_sweat]
+    expression: determinasi
+  petugas_kebersihan:
+    keywords: [petugas kebersihan, tukang sapu, cleaning service]
+    cues: [menyapu jalan, membersihkan]
+    chars: [petugas_kebersihan]
+    activities: [sweep]
+    expression: lelah
+  # ------------------------------------------------------------ hukum, keamanan, pemerintahan
+  polisi:
+    keywords: [polisi, aparat, petugas kepolisian, polantas, penyidik, detektif]
+    female_words: [polwan, polisi wanita]
+    cues: [menangkap, menilang, berpatroli, menyelidiki, menginterogasi, memborgol]
+    chars: [polisi]
+    activities: [stop_hand, menunjuk, checklist]
+    expression: serius
+  hakim:
+    keywords: [hakim, majelis hakim, ketua majelis]
+    cues: [memvonis, menjatuhkan vonis, menjatuhkan hukuman, mengetuk palu, membacakan putusan, sidang putusan]
+    chars: [hakim]
+    activities: [membaca, menunjuk]
+    expression: serius
+  pengacara:
+    keywords: [pengacara, advokat, kuasa hukum, jaksa, penuntut umum, notaris]
+    cues: [membela terdakwa, menuntut terdakwa, membacakan tuntutan]
+    chars: [pengacara]
+    activities: [presentasi, menunjuk]
+    expression: tajam
+  terdakwa:
+    keywords: [terdakwa, tersangka, tahanan, narapidana, napi, pelaku kejahatan]
+    cues: [dipenjara, divonis]
+    chars: [tahanan]
+    activities: [menunduk, sigh]
+    expression: takut
+  politisi:
+    keywords: [politisi, politikus, anggota dewan, anggota dpr, wakil rakyat, legislator, caleg, kader partai,
+               calon legislatif, calon anggota dewan, kandidat, calon bupati, calon gubernur, calon presiden, kontestan]
+    cues: [berkampanye, mencalonkan diri]
+    chars: [politisi, anggota_dpr]
+    activities: [presentasi, welcome_arms]
+    expression: percaya_diri
+  pejabat:
+    keywords: [pejabat, birokrat, menteri, gubernur, bupati, walikota, kepala daerah, lurah, camat]
+    cues: [mengeluarkan kebijakan, menandatangani peraturan]
+    chars: [pejabat, menteri]
+    activities: [presentasi, checklist]
+    expression: serius
+  presiden:
+    keywords: [presiden, kepala negara, perdana menteri]
+    cues: [memimpin negara]
+    chars: [presiden]
+    activities: [presentasi, welcome_arms]
+    expression: yakin
+  koruptor:
+    keywords: [koruptor, pejabat korup, penggelap dana]
+    cues: [menggelapkan dana, menyuap, menerima suap]
+    chars: [koruptor]
+    activities: [count_money, look_around]
+    expression: licik
+  # ------------------------------------------------------------ militer (genre non-sejarah: tanpa senjata)
+  tentara:
+    keywords: [tentara, prajurit, serdadu, pasukan, militer, angkatan bersenjata, tni, marinir]
+    group_words: [pasukan]
+    cues: [bertempur, berperang, berbaris, bertugas di perbatasan]
+    chars: [prajurit]
+    genre_chars: {world_history: [legiun_romawi], islamic_history: [pejuang_kemerdekaan]}
+    activities: [salute, march]
+    expression: determinasi
+  komandan:
+    keywords: [komandan, jenderal, panglima, kapten, letnan, perwira]
+    cues: [memimpin pasukan, memberi komando]
+    chars: [jenderal, komandan]
+    activities: [menunjuk, salute]
+    expression: tajam
+  pejuang:
+    keywords: [pejuang, pahlawan, pejuang kemerdekaan, gerilyawan]
+    cues: [merebut kemerdekaan, melawan penjajah]
+    chars: [pejuang_kemerdekaan]
+    activities: [fist_up, march]
+    expression: determinasi
+  # ------------------------------------------------------------ kekuasaan, manipulasi, kriminal
+  manipulator:
+    keywords: [manipulator, pelaku manipulasi, orang manipulatif, penipu ulung, narsistik, narsis]
+    cues: [memanipulasi, mengendalikan pikiran, gaslighting, mencuci otak]
+    chars: [manipulator]
+    activities: [puppeteer, smirk]
+    expression: licik
+  korban:
+    keywords: [korban, pihak yang dirugikan]
+    cues: [ditipu, dimanipulasi, dikhianati, dirugikan]
+    chars: [pria_modern]
+    female: [wanita_modern]
+    activities: [menunduk, sigh]
+    expression: sedih
+  penipu:
+    keywords: [penipu, scammer, penipu online]
+    cues: [menipu, penipuan online]
+    chars: [penipu_online]
+    activities: [laptop, smirk]
+    expression: licik
+  pencuri:
+    keywords: [pencuri, maling, perampok, copet]
+    cues: [mencuri, merampok, mencopet]
+    chars: [pencuri]
+    activities: [sneak, look_around]
+    expression: was_was
+  preman:
+    keywords: [preman, penagih utang, debt collector, gangster]
+    cues: [memalak, memeras]
+    chars: [preman]
+    activities: [berkacak, glare]
+    expression: sangar
+  raja:
+    keywords: [raja, ratu, sultan, kaisar, penguasa, bangsawan, pangeran, putri raja]
+    female_words: [ratu, putri raja]
+    cues: [memerintah kerajaan, bertakhta, naik takhta]
+    chars: [penguasa, raja_jawa]
+    female: [ratu]
+    genre_chars: {islamic_history: [sultan], world_history: [raja_abad_pertengahan], civilization: [raja_jawa]}
+    activities: [menunjuk, welcome_arms]
+    expression: dominan
+  # ------------------------------------------------------------ keluarga & masyarakat
+  ayah:
+    keywords: [ayah, bapak, papa, abah]
+    cues: [mencari nafkah]
+    chars: [ayah]
+    activities: [check_watch, sigh]
+    expression: serius
+  ibu:
+    keywords: [ibu, ibunya, emak, mama, bunda]
+    cues: [mengurus rumah, menyiapkan sarapan]
+    chars: [ibu]
+    activities: [cook, comfort]
+    expression: penuh_harap
+  anak:
+    keywords: [anak, anak kecil, putra, putri, bocah]
+    female_words: [anak perempuan, putri]
+    chars: [anak_laki]
+    female: [anak_perempuan]
+    activities: [idle, look_up]
+    expression: penuh_harap
+  remaja:
+    keywords: [remaja, anak muda, pemuda, pemudi, generasi muda, gen z]
+    female_words: [pemudi, remaja putri]
+    chars: [anak_muda, remaja_pria]
+    female: [remaja_putri]
+    activities: [scroll_phone, selfie]
+    expression: santai
+  orang_tua:
+    keywords: [orang tua, ayah dan ibu, ayah ibu, bapak ibu]
+    chars: [ayah, ibu]
+    group_words: [orang tua, ayah dan ibu, ayah ibu, bapak ibu]
+    group_size: 2
+    varied: true
+    activities: [idle, check_watch]
+    expression: khawatir
+  lansia:
+    keywords: [kakek, nenek, lansia, orang tua renta]
+    female_words: [nenek]
+    chars: [kakek]
+    female: [nenek]
+    activities: [duduk, sigh]
+    expression: bijaksana
+  warga:
+    keywords: [warga, masyarakat, rakyat, penduduk, publik, massa, demonstran, kerumunan, khalayak]
+    group_words: [warga, masyarakat, rakyat, penduduk, publik, massa, demonstran, kerumunan, khalayak]
+    cues: [berdemonstrasi, berunjuk rasa, mengantre]
+    chars: [kerumunan, pria_modern]
+    varied: true          # anggota kelompok memakai karakter berbeda dari rantai
+    activities: [protest, look_around]
+    expression: cemas
+    crowd: true
+  ulama:
+    keywords: [ulama, ustadz, ustaz, kiai, kyai, imam masjid, mubaligh, dai]
+    cues: [berdakwah, mengajarkan agama]
+    chars: [ustadz, guru_bijak]
+    activities: [explain, membaca]
+    expression: bijaksana
+  santri:
+    keywords: [santri, penuntut ilmu, murid pesantren]
+    cues: [menghafal, mengaji]
+    chars: [santri]
+    activities: [membaca, nod]
+    expression: fokus
+  # ------------------------------------------------------------ orang umum (paling akhir: hanya bila tak ada peran lain)
+  pria:
+    keywords: [seorang pria, seorang laki-laki, lelaki, pria itu, laki-laki itu, seorang suami muda]
+    chars: [pria_modern]
+    activities: [idle, rub_chin]
+    expression: serius
+    generic: true
+  wanita:
+    keywords: [seorang wanita, seorang perempuan, gadis, wanita muda, perempuan muda]
+    chars: [wanita_modern]
+    activities: [idle, rub_chin]
+    expression: serius
+    generic: true
+  orang:
+    keywords: [seseorang, orang, banyak orang, kebanyakan orang, manusia, setiap orang, sebagian orang, individu]
+    group_words: [banyak orang, kebanyakan orang, sebagian orang]
+    chars: [pria_modern, wanita_modern]
+    varied: true          # anggota kelompok memakai karakter berbeda dari rantai
+    activities: [idle, think]
+    expression: serius
+    generic: true
+
+# Peran yang wajar hadir di suatu lingkungan: dipakai untuk kalimat NARATIF tanpa tokoh yang disebut
+# ("Proyek konstruksi itu terhenti." di construction_site -> tukang bekerja di latar, narator di depan).
+env_roles:
+  construction_site: tukang
+  factory_floor: buruh
+  shipyard: buruh
+  harbour_old: nelayan
+  pasar_tradisional: pedagang
+  warung_kopi: warga
+  hospital_ward: perawat
+  courtroom: hakim
+  classroom: pelajar
+  lecture_hall: mahasiswa
+  office_open: karyawan
+  trading_room: trader
+  meeting_room: direktur
+  ceo_office: ceo
+  science_lab: ilmuwan
+  village_ricefield: petani
+  parliament: politisi
+  media_room: jurnalis
+  podcast_studio: kreator
+  product_studio: sales
+  kampung_gang: warga
+  islamic_library: ulama
+
+# Aksi modern yang TIDAK dipakai tokoh sejarah/militer kuno (anakronisme) -> pengganti netral zaman
+modern_actions: {check_watch: look_around, laptop: menulis, tablet: membaca, scroll_phone: look_around, selfie: welcome_arms,
+                 telepon: talk, type: menulis, pay_card: count_money, mikrofon: explain}
+historical_categories: [sejarah, militer_abad_pertengahan, militer_yunani_kuno, militer_romawi, militer_persia, militer_mesir,
+                        militer_asyur, militer_makedonia, militer_viking, militer_mongol, militer_tiongkok_kuno,
+                        militer_india_kuno, militer_nusantara, fantasi]
+
+# Rujukan narator sebagai TOKOH dalam cerita (bukan pembawa narasi): "Sang Don duduk sendirian".
+narrator_refs: [sang don, don genesis]
+
+# Kata/frasa yang TIDAK BOLEH divisualkan sebagai karakter: shot hanya lingkungan, simbol, cahaya (cast: []).
+no_figure: [nabi, rasul, rasulullah, utusan allah, malaikat, jibril, sahabat nabi, para sahabat, khulafaur rasyidin,
+            abu bakar, umar bin khattab, utsman bin affan, ali bin abi thalib, khadijah, aisyah, fatimah az-zahra,
+            ahlul bait, istri nabi, keluarga nabi]
+
+# Frasa yang mengandung kata peran tetapi BUKAN tokoh (diabaikan sebelum pengenalan)
+ignore_phrases: [ibu kota, anak perusahaan, anak tangga, anak sungai, anak panah, bapak pembangunan, raja jalanan,
+                 bos besar dunia, rumah sakit jiwa, pasar saham, pasar modal, harga pasar, pangsa pasar,
+                 dunia kerja, lapangan kerja, hari buruh, uang rakyat, polisi tidur, ibu jari, kambing hitam, raja singa,
+                 anak emas, anak tiri, tangan kanan, kaki tangan, mata-mata, otak di balik]
+
+# Penanda jamak/kelompok (sebelum kata peran)
+plural_markers: [para, kaum, sekelompok, segerombolan, sekumpulan, beberapa, banyak, semua, seluruh, puluhan, ratusan,
+                 ribuan, jutaan, rombongan, tim, kawanan]
+crowd_markers: [ribuan, jutaan, ratusan, massa, kerumunan, lautan manusia, berbondong-bondong]
+negations: [bukan, tidak, tak, tanpa, belum, jangan, bukanlah]
+# Kata peran sebagai PEWATAS kata benda abstrak bukan tokoh: "ekonomi rakyat", "daya beli konsumen", "otak manusia".
+# Juga nominalisasi ke-an/pe-an ("kesejahteraan buruh", "pendapatan petani"), kecuali yang menandai peristiwa
+# kehadiran tokoh ("kedatangan presiden", "kemarahan direktur").
+abstract_heads: [ekonomi, daya, beli, otak, pikiran, hak, suara, nasib, kepentingan, kebutuhan, kepercayaan,
+                 perilaku, psikologi, mental, kesehatan, gaji, upah, kualitas, jumlah, data, angka, tingkat, harga,
+                 keinginan, emosi, sifat, karakter, cara, dunia, kehidupan, sistem, budaya, mentalitas, pola, rasa,
+                 hati, jiwa, sejarah, masa, nilai, status, peran, posisi, nama, citra, reputasi, ruang, jabatan,
+                 profesi, gelar, kursi, tugas, kewajiban, insting, naluri, sel, tubuh, dna, gen, populasi, sensus,
+                 survei, persentase, rata-rata, standar, kelas, generasi, perspektif, sudut, opini, pendapat,
+                 kesadaran, logika, ego, identitas, motivasi, minat, preferensi, loyalitas, kepuasan]
+event_heads: [kedatangan, kehadiran, kepulangan, kepergian, kunjungan, kemarahan, kesedihan, tangisan, senyuman,
+              kematian, kelahiran, penangkapan, pelantikan, pidato, perintah, keputusan, pertemuan, perkelahian,
+              percakapan, pertengkaran, wawancara]
+# Kiasan dengan kopula: subjek BUKAN orang + "adalah/merupakan/ibarat/menjadi" + peran -> bukan tokoh
+copulas: [adalah, merupakan, ialah, ibarat, menjadi, jadi, bagai]
+# Tokoh yang disebut sebagai yang hilang/dikenang tidak hadir di adegan
+absence_markers: [kehilangan, merindukan, mengenang, mengenangkan, kangen, meratapi, kabar, foto, makam, kuburan,
+                  kenangan, surat, pesan, mimpi, arwah, almarhum, almarhumah, mendiang]
+# Kata yang menandakan tokoh lain sedang BEKERJA (tokoh bukan-subjek melakukan kegiatan perannya, bukan diam)
+work_markers: [bekerja, pekerjaan, sibuk, menyelesaikan, lembur, bertugas, menggarap, mengerjakan]
+similes: [seperti, bagaikan, layaknya, bak, ibarat, seolah, seakan]
+female_hints: [perempuan, wanita, ibu-ibu, gadis, nyonya, putri]
+numbers: {dua: 2, tiga: 3, empat: 3, lima: 3, sepasang: 2, berdua: 2, bertiga: 3}
+
+# Kalimat ANALITIS (narator menjelaskan kepada penonton) vs NARATIF (kejadian yang divisualkan)
+analytic_markers: [kamu, anda, kita, kami, mari, ingat, ingatlah, artinya, inilah, itulah, sebenarnya, pada dasarnya,
+                   biasanya, selalu, sering, seringkali, mengapa, kenapa, bagaimana, apakah, pelajaran, kesimpulan,
+                   intinya, faktanya, menurut, penelitian, ternyata, justru, sebab, karena itu, maka, jadi,
+                   pasti, pada umumnya, umumnya, kebanyakan, setiap orang, tidak ada yang,
+                   coba, cobalah, rasakan, dapatkan, segera, pesan sekarang, beli sekarang, klik, kunjungi, ayo]
+narrative_markers: [pagi itu, malam itu, siang itu, sore itu, hari itu, suatu hari, suatu malam, suatu pagi, kemudian,
+                    lalu, sementara itu, setelah itu, keesokan, tiba-tiba, sedang, sudah, telah, masih, akhirnya,
+                    berkumpul, datang, pergi, masuk, keluar, menunggu, duduk, berdiri, berjalan]
+
+# Interaksi dua tokoh: kata kerja -> (aksi pelaku, aksi penerima). Bentuk pasif (di-) membalik pelaku & penerima.
+interactions:
+  - {verbs: [berdebat, bertengkar, beradu argumen, cekcok, berselisih, berseteru], a: argue, b: argue, expr_a: marah, expr_b: kesal, mutual: true}
+  - {verbs: [berjabat tangan, bersalaman, menyalami, bersepakat, menyepakati, kesepakatan, sepakat, menandatangani kontrak, menjalin kerja sama, bekerja sama], a: handshake, b: handshake, expr_a: percaya_diri, expr_b: senang, mutual: true}
+  - {verbs: [berpelukan, memeluk], passive: [dipeluk], a: hug, b: hug, expr_a: terharu, expr_b: terharu, mutual: true}
+  - {verbs: [memberikan, menyerahkan, memberi, mengulurkan, menyodorkan, membayar, menyuap], passive: [diberi, diberikan, diserahkan, dibayar, disuap], a: give_item, b: receive_item, expr_a: serius, expr_b: penuh_harap}
+  - {verbs: [berbisik, membisikkan], passive: [dibisiki], a: whisper, b: listen_whisper, expr_a: licik, expr_b: curiga}
+  - {verbs: [menghibur, menenangkan, menguatkan, merangkul], passive: [dihibur, ditenangkan], a: comfort, b: menunduk, expr_a: tenang, expr_b: sedih}
+  - {verbs: [menepuk bahu, menyemangati, memuji, mengapresiasi], passive: [dipuji, disemangati], a: pat_shoulder, b: nod, expr_a: tersenyum, expr_b: senang}
+  - {verbs: [memarahi, membentak, menegur, mengancam, mengintimidasi, menekan, menghardik, menuduh, menyalahkan], passive: [dimarahi, dibentak, ditegur, diancam, diintimidasi, ditekan, dituduh, disalahkan], a: point_at, b: menunduk, expr_a: marah, expr_b: takut}
+  - {verbs: [mendorong], passive: [didorong], a: push, b: pushed, expr_a: marah, expr_b: terkejut}
+  - {verbs: [membungkuk, menghormati, memberi hormat], passive: [dihormati], a: bow_to, b: nod, expr_a: tenang, expr_b: bijaksana}
+  - {verbs: [menangkap, memborgol], passive: [ditangkap, diborgol], a: point_at, b: menyerah, expr_a: tajam, expr_b: takut}
+  - {verbs: [menipu, memanipulasi, membohongi, memperdaya], passive: [ditipu, dimanipulasi, dibohongi], a: whisper, b: listen_whisper, expr_a: licik, expr_b: bingung}
+  - {verbs: [memeriksa pasien, memeriksa kondisi, merawat, mengobati], passive: [dirawat, diobati], a: first_aid, b: menunduk, expr_a: fokus, expr_b: lelah}
+  - {verbs: [menjelaskan, berbicara, berdiskusi, menasihati, bertanya, melapor, melaporkan, menawarkan, membujuk, meyakinkan, mewawancarai, bernegosiasi, berunding, bermusyawarah, rapat, berkumpul, memimpin rapat, memerintahkan, mengajak, meminta, mengajar], passive: [ditanya, dinasihati, diwawancarai, diperintah, diajak], a: talk_to, b: listen_to, expr_a: yakin, expr_b: fokus}
+
+# Kegiatan satu tokoh: kata kerja -> aksi (dicek berurutan; menang atas aktivitas bawaan peran)
+activities:
+  - {verbs: [menghitung uang, menghitung, menabung], action: count_money}
+  - {verbs: [membaca], action: membaca}
+  - {verbs: [menulis, mencatat, menandatangani], action: menulis}
+  - {verbs: [mengetik, laptop, komputer, menulis kode, bekerja di depan layar], action: laptop}
+  - {verbs: [menelepon, telepon, ditelepon], action: telepon}
+  - {verbs: [memeriksa, mengecek, mengawasi], action: checklist}
+  - {verbs: [mengangkat, memikul, mengangkut], action: lift_heavy}
+  - {verbs: [membawa kotak, memindahkan barang], action: carry_box}
+  - {verbs: [membangun, memalu, memperbaiki, mengecor, memasang], action: hammer}
+  - {verbs: [menyapu, membersihkan], action: sweep}
+  - {verbs: [memasak], action: cook}
+  - {verbs: [berbaris, baris-berbaris], action: march}
+  - {verbs: [berlari, mengejar, kabur], action: run}
+  - {verbs: [berjalan, melangkah, pulang, pergi, datang, masuk, berangkat], action: walk}
+  - {verbs: [menawar, tawar-menawar], action: pay_card}
+  - {verbs: [menunggu, menanti], action: check_watch}
+  - {verbs: [merenung, termenung, melamun], action: merenung}
+  - {verbs: [berpikir, memikirkan, mempertimbangkan, menimbang], action: think}
+  - {verbs: [menangis, terisak], action: cry}
+  - {verbs: [tertawa], action: laugh}
+  - {verbs: [menghela napas, mengeluh], action: sigh}
+  - {verbs: [terkejut, kaget, tersentak], action: gasp}
+  - {verbs: [duduk, terduduk], action: duduk}
+  - {verbs: [menggeleng, menolak], action: menggeleng}
+  - {verbs: [mengangguk, menyetujui, setuju], action: nod}
+  - {verbs: [bersorak, merayakan, berhasil, menang, juara, podium], action: celebrate}
+  - {verbs: [bertepuk tangan], action: clap}
+  - {verbs: [berdoa], action: kneel_pray}
+  - {verbs: [menyerah, putus asa], action: putus_asa}
+  - {verbs: [gagal, kegagalan, jatuh bangun, terpuruk], action: menunduk}
+  - {verbs: [menunduk, tertunduk, tidak berani, meminta maaf, minta maaf], action: menunduk}
+  - {verbs: [lelah, kelelahan, kecapekan], action: exhausted}
+  - {verbs: [berdemonstrasi, berunjuk rasa, protes, memprotes], action: protest}
+  - {verbs: [presentasi, mempresentasikan, memaparkan, memimpin], action: presentasi}
+  - {verbs: [mengajar, menjelaskan], action: explain}
+  - {verbs: [menunjuk, mengarahkan], action: menunjuk}
+  - {verbs: [berpatroli, berjaga, bertugas], action: stop_hand}
+  - {verbs: [bermain ponsel, menatap layar ponsel, media sosial, scrolling], action: scroll_phone}
+  - {verbs: [berpose, berswafoto, selfie], action: selfie}
+  - {verbs: [membayar], action: pay_card}
+  - {verbs: [panik], action: panik}
+
+# Bahasa tubuh emosi: bila kalimat MENYEBUT emosi tokoh tetapi tidak menyebut tindakan, tubuh mengikuti emosi itu
+# (bukan kegiatan rutin peran). Emosi tenang -> diam alami (tanpa gerak yang tidak perlu).
+emotion_posture:
+  kecewa: menunduk
+  sedih: menunduk
+  menangis: cry
+  putus_asa: putus_asa
+  marah: berkacak
+  marah_besar: kepal_atas
+  kesal: menyilang
+  takut: look_around
+  khawatir: wipe_sweat
+  cemas: wipe_sweat
+  was_was: look_around
+  terkejut: gasp
+  bingung: tilt_curious
+  berpikir: think
+  percaya_diri: tangan_saku
+  bangga: proud
+  tertawa: laugh
+  lelah: sigh
+  malu: menunduk
+  stres: wipe_sweat
+  frustrasi: menyilang
+  bahagia: diam
+  senang: diam
+  tersenyum: diam
+  tenang: diam
+  serius: diam
+  yakin: berdiri_tegak
+
+# Emosi di kalimat -> ekspresi tokoh (menang atas ekspresi bawaan peran)
+emotions:
+  tidak pernah menyangka: terkejut
+  tak pernah menyangka: terkejut
+  tidak menyangka: terkejut
+  tak menyangka: terkejut
+  tegang: cemas
+  cemas: cemas
+  khawatir: khawatir
+  gelisah: was_was
+  takut: takut
+  tidak berani: takut
+  air mata: sedih
+  menahan tangis: sedih
+  merasa bersalah: malu
+  menunduk malu: malu
+  panik: panik
+  marah: marah
+  murka: marah_besar
+  kesal: kesal
+  sedih: sedih
+  menangis: menangis
+  kecewa: kecewa
+  putus asa: putus_asa
+  lelah: lelah
+  capek: lelah
+  bahagia: bahagia
+  senang: senang
+  gembira: bahagia
+  tersenyum: tersenyum
+  tertawa: tertawa
+  bangga: bangga
+  terkejut: terkejut
+  kaget: terkejut
+  bingung: bingung
+  ragu: bingung
+  curiga: curiga
+  licik: licik
+  serius: serius
+  tenang: tenang
+  yakin: yakin
+  percaya diri: percaya_diri
+  berharap: penuh_harap
+  harapan: penuh_harap
+  stres: stres
+  frustrasi: frustrasi
+  malu: malu
+  terharu: terharu
+  dendam: dendam
+  iri: iri
+  fokus: fokus
+  gagal: kecewa
+  kegagalan: kecewa
+  bangkrut: putus_asa
+  dipecat: putus_asa
+
+# =====================================================================
+# PENGENALAN UNIVERSAL (melampaui daftar kata kunci) — dipakai cast_director.py
+# =====================================================================
+# 1) Indeks Character Bible: setiap nama/ID karakter di references/characters.yaml otomatis dikenali
+#    ("pemadam kebakaran", "dokter bedah", "astronot", "samurai", …) tanpa perlu ditulis di atas.
+# 2) Peradaban/bangsa dari field `civ` di Character Bible ("pasukan Mongol", "raja Sparta", "prajurit Majapahit").
+civ_aliases:            # kata di naskah -> kunci civ di Character Bible
+  mongol: kekaisaran_mongol
+  romawi: romawi
+  roma: romawi
+  sparta: sparta
+  athena: athena
+  yunani: athena
+  viking: skandinavia_viking
+  persia: persia_akhemeniyah
+  mesir: mesir_kerajaan_baru
+  firaun: mesir_kerajaan_baru
+  asyur: asyur_baru
+  makedonia: makedonia
+  qin: dinasti_qin
+  tiongkok kuno: dinasti_qin
+  maurya: maurya
+  majapahit: majapahit
+  mataram: mataram_islam
+  templar: ordo_templar
+  norman: eropa_barat_norman
+  inggris: inggris
+  thrakia: thrakia
+  kreta: kreta
+civ_person_words: [pasukan, tentara, prajurit, serdadu, orang, bangsa, rakyat, kaum, para, legiun, laskar, armada,
+                   ksatria, pemanah, raja, kaisar, ratu, jenderal, komandan, panglima, pemimpin, penguasa]
+civ_leader_words: [raja, kaisar, ratu, jenderal, komandan, panglima, pemimpin, penguasa]
+peoples:                # kelompok modern/kolonial -> karakter
+  belanda: [opsir_kolonial]
+  kolonial: [opsir_kolonial]
+  penjajah: [opsir_kolonial]
+  voc: [opsir_kolonial]
+  samurai: [samurai, ronin]
+
+# 3) Morfologi kata pelaku bahasa Indonesia: pe-/peN- (penari, pendaki, pelatih), -wan/-wati/-man (relawan,
+#    budayawan, seniman), dan frasa "ahli/tukang/juru/petugas/kepala/ketua/pemilik/anggota/pemain/pelatih X".
+#    Akar kata dipetakan ke ranah (domain) -> karakter terdekat + aksi; tanpa ranah -> orang umum (konsisten).
+agent_heads: [ahli, tukang, juru, petugas, pegawai, pekerja, kepala, ketua, pemilik, anggota, pemain, pelatih,
+              pemimpin, wakil, pimpinan, staf, tim]
+agent_context_before: [seorang, para, sang, si, sebagai, kaum, banyak, beberapa, setiap, seluruh, sejumlah, ribuan,
+                       ratusan, puluhan, menjadi, jadi, dua, tiga]
+agent_context_after: [itu, tersebut, yang, muda, tua, senior, junior, wanita, perempuan, pria, laki-laki, kami, kita,
+                      baru, lama, terkenal, hebat, ulung, profesional]
+agent_stopwords: [percaya, perlu, pergi, pernah, penting, penuh, pelan, perang, pesan, peluang, pertama, perlu, pertanda, perkara,
+                  pemerintah, pendek, pelajaran, pekerjaan, peristiwa, perasaan, pemikiran, perubahan, pengalaman,
+                  penelitian, persoalan, permainan, pertemuan, perusahaan, pembangunan, pendidikan, pengetahuan,
+                  perjalanan, perjuangan, pertarungan, perlawanan, permata, pesawat, petang, perempuan, pekan,
+                  pelabuhan, pemandangan, penjara, pendapat, pesta, peta, pena, perahu, perut, petir, pedang,
+                  penyakit, perintah, pemilu, pekat, pedas, pelangi, pertanyaan, pendapatan, perdagangan, penjualan,
+                  pembelian, pemasaran, peraturan, persen, periode, permukaan, perhatian, pesan, petunjuk, peralatan]
+domains:                # akar kata -> karakter terdekat & aksi khas
+  - {roots: [lukis, gambar, seni, seniman], chars: [pelukis], action: menulis}
+  - {roots: [nyanyi, musik, gitar, band, penyanyi, musisi, biola], chars: [musisi], action: mikrofon}
+  - {roots: [tari, menari, penari], chars: [wanita_modern], action: dance}
+  - {roots: [olahraga, olahragawan, main bola, sepak bola, atlet, lari, renang, tinju, latih, pelatih, juara], chars: [atlet], action: fist_up}
+  - {roots: [tulis, karang, novel, sastra, penulis, pengarang, sastrawan], chars: [penulis], action: menulis}
+  - {roots: [ajar, didik, pengajar], chars: [guru], action: explain}
+  - {roots: [jual, dagang, jaja], chars: [pedagang], action: count_money}
+  - {roots: [beli, belanja, pembeli], chars: [konsumen], action: pay_card}
+  - {roots: [masak, koki], chars: [koki], action: cook}
+  - {roots: [tani, tanam, kebun, ladang], chars: [petani], action: dig}
+  - {roots: [tambang, gali], chars: [buruh], action: dig}
+  - {roots: [bangun, konstruksi, tukang], chars: [tukang_bangunan], action: hammer}
+  - {roots: [terbang, pilot, penerbang], chars: [pilot], action: salute}
+  - {roots: [kemudi, sopir, supir, kendara, pengemudi], chars: [supir, ojol], action: check_watch}
+  - {roots: [foto, potret, fotografer], chars: [fotografer], action: selfie}
+  - {roots: [ceramah, dakwah, khotbah, penceramah], chars: [ustadz], action: explain}
+  - {roots: [teliti, peneliti, riset], chars: [ilmuwan], action: lab_pour}
+  - {roots: [jaga, penjaga, keamanan], chars: [satpam], action: stop_hand}
+  - {roots: [rawat, perawat], chars: [perawat], action: first_aid}
+  - {roots: [obat, sembuh], chars: [dokter], action: first_aid}
+  - {roots: [hukum, adil, sidang], chars: [hakim], action: membaca}
+  - {roots: [bela, pembela], chars: [pengacara], action: presentasi}
+  - {roots: [tipu, penipu], chars: [penipu_online], action: smirk}
+  - {roots: [curi, pencuri, rampok], chars: [pencuri], action: sneak}
+  - {roots: [ikan, pancing, nelayan, laut], chars: [nelayan], action: fish}
+  - {roots: [usaha, bisnis, niaga], chars: [pengusaha], action: tablet}
+  - {roots: [modal, investasi, saham], chars: [investor], action: tablet}
+  - {roots: [politik, partai, kampanye], chars: [politisi], action: presentasi}
+  - {roots: [perang, tempur, juang, pejuang, pasukan], chars: [prajurit], action: march}
+  - {roots: [bersih, sapu], chars: [petugas_kebersihan], action: sweep}
+  - {roots: [rela, relawan, bantu, tolong, dermawan], chars: [pria_modern], action: carry_box}
+  - {roots: [budaya, budayawan, sejarah, sejarawan, filsafat, filsuf], chars: [akademisi], action: explain}
+  - {roots: [negara, negarawan, pimpin, pemimpin], chars: [pejabat], action: presentasi}
+  - {roots: [bangsa, bangsawan, ningrat], chars: [bangsawan_eropa], action: welcome_arms}
+  - {roots: [kaya, hartawan, konglomerat], chars: [pengusaha], action: count_money}
+  - {roots: [daki, pendaki, gunung], chars: [anak_muda], action: walk}
+  - {roots: [tumpang, penumpang], chars: [pria_modern], action: check_watch}
+  - {roots: [dengar, pendengar, tonton, penonton, baca, pembaca], chars: [pria_modern, wanita_modern, anak_muda], action: clap, group: true}
+
+# 4) Nama orang: gelar menentukan peran ("Pak Budi", "Bu Siti", "Jenderal Sudirman", "Sultan Agung", "Dr. Rina");
+#    nama tanpa gelar = orang umum yang konsisten; aposisi "Budi, seorang nelayan" / "Budi bekerja sebagai sopir"
+#    / "nelayan bernama Budi" mengikat nama ke peran untuk seluruh naskah.
+titles:
+  pak: {gender: m}
+  bapak: {gender: m}
+  mas: {gender: m}
+  bang: {gender: m}
+  om: {gender: m}
+  tuan: {gender: m}
+  bu: {gender: f}
+  ibu: {gender: f}
+  mbak: {gender: f}
+  kak: {}
+  tante: {gender: f}
+  nyonya: {gender: f}
+  nona: {gender: f}
+  raja: {role: raja, gender: m}
+  ratu: {role: raja, gender: f}
+  sultan: {role: raja, gender: m}
+  kaisar: {role: raja, gender: m}
+  pangeran: {role: raja, gender: m}
+  putri: {role: raja, gender: f}
+  jenderal: {role: komandan, gender: m}
+  kapten: {role: komandan}
+  letnan: {role: komandan}
+  kolonel: {role: komandan}
+  mayor: {role: komandan}
+  sersan: {role: tentara}
+  presiden: {role: presiden}
+  menteri: {role: pejabat}
+  gubernur: {role: pejabat}
+  bupati: {role: pejabat}
+  dokter: {role: dokter}
+  dr: {role: dokter}
+  profesor: {role: dosen}
+  prof: {role: dosen}
+  ustadz: {role: ulama, gender: m}
+  ustaz: {role: ulama, gender: m}
+  kiai: {role: ulama, gender: m}
+  haji: {gender: m}
+  hajjah: {gender: f}
+  patih: {role: komandan, gender: m}
+  mpu: {role: dosen, gender: m}
+  detektif: {role: polisi}
+  inspektur: {role: polisi}
+  hakim: {role: hakim}
+  direktur: {role: direktur}
+named_apposition: [seorang, adalah, merupakan, bekerja sebagai, berprofesi sebagai, menjabat sebagai, sebagai]
+female_names: [siti, ani, rina, dewi, sari, putri, ayu, maya, nina, lina, wati, tuti, sri, indah, rani, fitri, nisa,
+               aisyah, fatimah, kartini, citra, dian, rahma, nur, eka, intan, mega, wulan, ratna, yuni, lestari, tari,
+               anisa, salma, zahra, nadia, kirana, melati, mawar, bunga, rosa, maria, anna, sarah, linda, susan]
+male_names: [budi, andi, hendra, rahman, joko, agus, ahmad, dedi, rudi, bayu, dimas, eko, fajar, hadi, iwan, rizky, arif,
+             bambang, slamet, tono, wawan, yanto, adi, aldi, bima, dani, doni, gilang, hari, irfan, kevin, reza, sandi,
+             tomi, wahyu, yoga, anton, beni, dika, dodi, farhan, galih, heru, indra, jaka, kurniawan, lukman, made,
+             nanda, oka, putu, raka, rangga, rian, sigit, teguh, umar, wisnu, yudi, zaki, toni, johan, michael, david]
+person_pool_m: [pria_modern, ayah, anak_muda, pegawai_kantoran, investor, pengusaha]
+person_pool_f: [wanita_modern, ibu_pekerja, ibu, remaja_putri, karyawati, mahasiswi]
+ne_stop: [tuhan, allah, indonesia, islam, kristen, hindu, buddha, senin, selasa, rabu, kamis, jumat, sabtu, minggu,
+          januari, februari, maret, april, mei, juni, juli, agustus, september, oktober, november, desember, eropa,
+          asia, amerika, afrika, australia, belanda, jepang, inggris, prancis, jerman, cina, tiongkok, arab, india,
+          jakarta, bandung, surabaya, jawa, sumatra, kalimantan, sulawesi, bali, papua, makkah, mekah, madinah, syam,
+          baghdad, roma, romawi, mesir, persia, mongol, sparta, athena, yunani, majapahit, mataram, sriwijaya, rupiah,
+          dolar, covid, internet, google, facebook, youtube, instagram, tiktok, whatsapp, ruang, genesis, rg, ai]
+place_preps: [di, ke, dari, menuju, kota, desa, negara, pulau, provinsi, kabupaten, kerajaan, kekaisaran, sungai,
+              gunung, jalan, perusahaan, pt, cv, universitas, bank, partai, sekolah, kampus, rumah, gedung, pasar, toko]
+# Nama nabi: di genre religi, nama ini tidak pernah divisualkan (shot tanpa figur).
+prophet_names: [adam, idris, nuh, hud, saleh, ibrahim, luth, ismail, ishaq, yakub, yusuf, ayub, syuaib, musa, harun,
+                zulkifli, daud, sulaiman, ilyas, ilyasa, yunus, zakaria, yahya, isa, muhammad]
+
+# 5) Narasi orang pertama: "aku/saya" dalam kalimat naratif = tokoh utama cerita (bukan narator Sang Don);
+#    perannya diambil dari deskripsi diri di naskah ("Saya seorang perawat", "aku bekerja sebagai sopir").
+first_person: [aku, saya, gue, gua]
+# 6) Dialog: pembicara dikenali dari atribusi ("…," kata Budi / Budi berkata, "…" / BUDI: …) -> berbicara.
+speech_verbs: [kata, ujar, ucap, tanya, jawab, teriak, bisik, seru, sahut, berkata, bertanya, menjawab, berteriak,
+               berbisik, berseru, menyahut, mengatakan, menegaskan, menjelaskan]

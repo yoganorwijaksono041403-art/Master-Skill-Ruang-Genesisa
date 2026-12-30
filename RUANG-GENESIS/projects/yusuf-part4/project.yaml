@@ -1,0 +1,460 @@
+project:
+  id: yusuf-part4
+  title: Kisah Nabi Yusuf AS — Part 4
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+    words_file: voice_words.json
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  claims:
+  - claim: Alur kisah Nabi Yusuf AS (mimpi, sumur, Mesir, penjara, tafsir mimpi raja, perbendaharaan, pertemuan dengan saudara,
+      memaafkan, keluarga dibawa ke Mesir).
+    type: fakta
+    sources:
+    - 'Al-Qur''an, QS. Yusuf (12): 4–100; terjemah Kemenag RI (https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id/yusuf'
+  notes: 'Visual simbolis: Nabi Yusuf, Nabi Yaqub, dan keluarga nabi tidak divisualkan.'
+segments:
+- id: s1
+  beat: hook
+  text: Di part sebelumnya, Yusuf menafsirkan mimpi raja, dan meminta agar kebenaran tentang dirinya diungkap.
+  meaning: 'rekap: istana yang dijaga prajurit'
+  shot:
+    env: persian_palace
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    ambience: palace
+    sfx:
+    - type: boom
+      gain: 0.9
+      at: 0.1
+    env_variant: &id001
+      waktu: pagi
+      cuaca: cerah
+    formation:
+    - char: prajurit_mesir_baru
+      rows: 1
+      cols: 4
+      action: idle
+      dy: 0.0
+      scale: 0.9
+      spacing: 0.9
+- id: s2
+  beat: konteks
+  text: Setelah kebenarannya terbukti, Yusuf dipercaya untuk mengelola perbendaharaan negeri Mesir.
+  meaning: dipercaya mengelola perbendaharaan negeri
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: palace
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/treasury
+      fps: 30
+      mode: full
+      zoom: 0.04
+    - type: kinetic
+      text: PERBENDAHARAAN MESIR
+      position: top
+      at_word: perbendaharaan
+      emphasis:
+      - MESIR
+    sfx:
+    - type: shimmer
+      gain: 1.0
+      at_word: dipercaya
+    - type: tick
+      gain: 0.6
+      at_word: perbendaharaan
+- id: s3
+  beat: konteks
+  text: Bayangkan perjalanan itu.
+  meaning: ajakan merenungi perjalanan
+  shot:
+    env: desert_pyramids
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      dx: 0.0
+      gestures: none
+    camera:
+      move: pull_out
+      amount: 0.1
+    transition: fade
+    ambience: wind
+    sfx:
+    - type: whoosh
+      gain: 0.6
+      at_word: Bayangkan
+    env_variant: *id001
+    particles:
+      type: dust
+      density: 0.5
+- id: s4
+  beat: konteks
+  text: Anak yang dahulu dibuang ke dalam sumur, kini menjadi orang yang dipercaya oleh seorang raja.
+  meaning: 'dari dasar sumur menuju istana: cahaya membanjiri'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_light
+      fps: 30
+      mode: full
+      zoom: 0.0
+    - type: swap
+      left: SUMUR
+      right: ISTANA
+      swap_word: kini
+      position: upper
+    sfx:
+    - type: riser
+      gain: 0.7
+      at_word: dibuang
+    - type: shimmer
+      gain: 1.1
+      at_word: kini
+- id: s5
+  beat: konteks
+  text: Orang yang pernah kehilangan kebebasannya, kini diberikan tanggung jawab besar untuk mengelola sebuah negeri.
+  meaning: 'tanggung jawab dijalankan: gandum dicatat, diangkut, dan dijaga'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast:
+    - char: juru_tulis_mesir
+      stage: center
+      action: menulis
+      dx: -0.45
+      expression: fokus
+      params:
+        prop_swap:
+          notepad: scroll
+    - char: prajurit_mesir_baru
+      stage: center
+      action: idle
+      dx: 0.55
+      expression: serius
+    camera:
+      move: pan_right
+      amount: 0.07
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: caption
+      text: MENGELOLA SEBUAH NEGERI
+      position: top
+      at: 1.2
+    sfx:
+    - type: pop
+      gain: 0.6
+      at_word: tanggung
+    env_variant: &id002
+      waktu: sore
+      cuaca: cerah
+    formation:
+    - char: petani_mesir
+      rows: 2
+      cols: 4
+      action: carry_box
+      dy: -0.3
+      scale: 0.75
+      travel: 0.12
+      jitter: 0.7
+      spacing: 0.45
+- id: s6
+  beat: konteks
+  text: Namun, ada satu bagian yang lebih mengharukan.
+  meaning: jeda emosional sebelum bagian yang mengharukan
+  shot:
+    env: desert_pyramids
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+      dx: 0.3
+      gestures: none
+    camera:
+      move: pull_out
+      amount: 0.08
+    transition: dip
+    ambience: wind
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: mengharukan
+    env_variant: *id002
+- id: s7
+  beat: konteks
+  text: Ketika musim kekeringan tiba, saudara-saudara Yusuf datang ke Mesir untuk mendapatkan bahan makanan.
+  meaning: musim kekeringan; jalan gurun berdebu menuju Mesir
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: pan_left
+      amount: 0.07
+      handheld: 0.5
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: kinetic
+      text: MUSIM KEKERINGAN
+      position: top
+      at_word: kekeringan
+      emphasis:
+      - KEKERINGAN
+    sfx:
+    - type: thunder
+      gain: 0.5
+      at_word: kekeringan
+    env_variant:
+      waktu: siang
+      cuaca: cerah
+    particles:
+      type: dust
+      density: 1.6
+    formation:
+    - chars:
+      - pedagang_kafilah
+      - petani_mesir
+      - tahanan_mesir
+      rows: 2
+      cols: 3
+      action: walk_tired
+      dy: 0.0
+      scale: 0.85
+      travel: 0.16
+      dx: -1.0
+      jitter: 0.8
+      spacing: 0.45
+- id: s8
+  beat: konteks
+  text: Mereka berdiri di hadapan Yusuf, tetapi tidak mengenalinya.
+  meaning: mereka berdiri di hadapannya tanpa mengenali
+  shot:
+    env: persian_palace
+    shot: medium
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: TIDAK MENGENALINYA
+      position: top
+      at_word: tidak
+      emphasis:
+      - TIDAK
+    sfx:
+    - type: heartbeat
+      gain: 0.8
+      at_word: berdiri
+    env_variant: *id002
+    light:
+      type: pulse
+      strength: 0.25
+- id: s9
+  beat: konteks
+  text: Hingga akhirnya, Yusuf memperkenalkan dirinya.
+  meaning: 'Yusuf memperkenalkan dirinya (QS. Yusuf: 90)'
+  shot:
+    env: persian_palace
+    shot: wide
+    cast: []
+    camera:
+      move: pull_out
+      amount: 0.1
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: AKU ADALAH YUSUF
+      position: top
+      at_word: memperkenalkan
+      emphasis:
+      - YUSUF
+    - type: caption
+      text: 'QS. YUSUF: 90'
+      position: upper
+      at: 0.8
+    sfx:
+    - type: boom
+      gain: 1.2
+      at_word: memperkenalkan
+    env_variant: *id002
+    light:
+      type: sweep
+      strength: 0.4
+- id: s10
+  beat: konteks
+  text: Orang-orang yang dahulu membuangnya ke dalam sumur, kini berdiri di hadapannya.
+  meaning: 'kilas balik: sumur tempat ia dulu dibuang'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: glitch
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_top
+      fps: 30
+      mode: full
+      zoom: 0.0
+    sfx:
+    - type: glass_crack
+      gain: 0.9
+      at_word: dahulu
+    - type: boom
+      gain: 1.0
+      at_word: hadapannya
+- id: s11
+  beat: konteks
+  text: Yusuf memiliki kesempatan untuk membalas semua perlakuan mereka.
+  meaning: 'kesempatan membalas: ketegangan memuncak'
+  shot:
+    env: persian_palace
+    shot: medium
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.12
+      handheld: 0.4
+    transition: cut
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: MEMBALAS?
+      position: top
+      at_word: membalas
+      emphasis:
+      - MEMBALAS?
+    sfx:
+    - type: heartbeat
+      gain: 0.9
+      at_word: kesempatan
+    - type: boom
+      gain: 1.0
+      at_word: membalas
+    env_variant: &id003
+      waktu: malam
+      cuaca: cerah
+    light:
+      type: pulse
+      strength: 0.45
+- id: s12
+  beat: konteks
+  text: Jika kamu berada di posisi Yusuf, apa yang akan kamu lakukan? Membalas, atau memaafkan?
+  meaning: 'pertanyaan pemancing: membalas atau memaafkan'
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+      dx: 0.0
+      gestures:
+      - word: Membalas
+        type: contrast
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: MEMBALAS ATAU MEMAAFKAN?
+      position: top
+      at_word: Membalas
+      emphasis:
+      - MEMAAFKAN?
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/obj/balance
+      fps: 10
+      mode: object
+      interp: true
+      position: upper
+      scale: 0.27
+      at_word: Jika
+      fade: 0.3
+    sfx:
+    - type: tick
+      gain: 0.7
+      at_word: Membalas
+    - type: tick
+      gain: 0.7
+      at_word: memaafkan
+    env_variant: *id003
+- id: s13
+  beat: penutup
+  text: Tulis jawabanmu di komentar. Jawaban Yusuf, ada di part terakhir.
+  meaning: ajakan komentar & part 5
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: presentasi
+      speaking: true
+      expression: yakin
+      dx: 0.0
+      at_word: Tulis
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: caption
+      text: JAWABANNYA DI PART 5
+      position: top
+      at: 0.5
+    sfx:
+    - type: pop
+      gain: 0.7
+      at_word: Tulis
+    env_variant: *id003

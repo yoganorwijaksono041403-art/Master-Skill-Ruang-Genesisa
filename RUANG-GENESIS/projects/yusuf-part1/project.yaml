@@ -1,0 +1,475 @@
+project:
+  id: yusuf-part1
+  title: Kisah Nabi Yusuf AS — Part 1
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+    words_file: voice_words.json
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  claims:
+  - claim: Alur kisah Nabi Yusuf AS (mimpi, sumur, Mesir, penjara, tafsir mimpi raja, perbendaharaan, pertemuan dengan saudara,
+      memaafkan, keluarga dibawa ke Mesir).
+    type: fakta
+    sources:
+    - 'Al-Qur''an, QS. Yusuf (12): 4–100; terjemah Kemenag RI (https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id/yusuf'
+  notes: 'Visual simbolis: Nabi Yusuf, Nabi Yaqub, dan keluarga nabi tidak divisualkan.'
+segments:
+- id: s1
+  beat: hook
+  text: Kisah Nabi Yusuf AS mungkin akan mengubah cara berpikirmu,
+  meaning: 'hook: kisah yang mengubah cara memandang ujian'
+  shot:
+    env: desert_night_camp
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+      dx: 0.0
+      gestures:
+      - word: mengubah
+        type: warn
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    ambience: wind
+    sfx:
+    - type: boom
+      gain: 1.2
+      at_word: Kisah
+    - type: riser
+      gain: 0.6
+      at_word: masalah
+    env_variant: &id001
+      waktu: malam
+      cuaca: cerah
+    light:
+      type: flicker
+      strength: 0.3
+    particles:
+      type: dust
+      density: 0.8
+- id: s2
+  beat: konteks
+  text: dan cara pandangmu dalam melihat sesuatu yang selama ini kamu anggap sebagai masalah, kehilangan, atau ujian.
+  meaning: cara memandang masalah, kehilangan, dan ujian
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.06
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: list
+      position: upper
+      at_word: masalah
+      items:
+      - text: Masalah
+        at_word: masalah
+      - text: Kehilangan
+        at_word: kehilangan
+      - text: Ujian
+        at_word: ujian
+    sfx:
+    - type: pop
+      gain: 0.7
+      at_word: masalah
+    - type: pop
+      gain: 0.7
+      at_word: kehilangan
+    - type: impact
+      gain: 0.9
+      at_word: ujian
+    env_variant: *id001
+    particles:
+      type: embers
+      density: 0.7
+- id: s3
+  beat: konteks
+  text: Bisa jadi, sesuatu yang kamu anggap sedang menghancurkan hidupmu, justru merupakan bagian dari perjalanan yang Allah
+    tetapkan untuk membawamu menuju tempat yang lebih tinggi, dan menjadi jalan dikabulkannya doa-doamu.
+  meaning: 'metafora: ujian adalah anak tangga menuju tempat yang lebih tinggi'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/stairs
+      fps: 13.17
+      mode: full
+      zoom: 0.04
+      interp: true
+    sfx:
+    - type: whoosh
+      gain: 0.6
+      at: 0.0
+    - type: shimmer
+      gain: 1.0
+      at_word: tinggi
+- id: s4
+  beat: konteks
+  text: Hanya saja, manusia belum mampu memahaminya dari sudut pandang yang lebih luas dan lebih dalam.
+  meaning: 'refleksi: kamera mundur memperlihatkan cakrawala yang luas'
+  shot:
+    env: desert_pyramids
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      dx: 0.0
+      gestures:
+      - word: luas
+        type: wide
+    camera:
+      move: pull_out
+      amount: 0.14
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: kinetic
+      text: LEBIH LUAS & LEBIH DALAM
+      position: top
+      at_word: luas
+      emphasis:
+      - LUAS
+      - DALAM
+    sfx:
+    - type: whoosh
+      gain: 0.8
+      at_word: luas
+    env_variant:
+      waktu: sore
+      cuaca: cerah
+    particles:
+      type: dust
+      density: 0.6
+- id: s5
+  beat: konteks
+  text: Semuanya bermula ketika Yusuf masih kecil.
+  meaning: 'bab baru: perkemahan malam, masa kecil Yusuf (tanpa figur)'
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: wind
+    overlay:
+    - type: chapter
+      number: 1
+      text: Sang Pemimpi
+      at_word: Semuanya
+    sfx:
+    - type: sting
+      gain: 0.8
+      at_word: Semuanya
+    env_variant: *id001
+    light:
+      type: flicker
+      strength: 0.35
+    particles:
+      type: embers
+      density: 0.8
+- id: s6
+  beat: konteks
+  text: Suatu hari, ia menceritakan sebuah mimpi kepada ayahnya, Nabi Yaqub AS.
+  meaning: cerita mimpi di dalam kemah, cahaya lampu minyak (tanpa figur)
+  shot:
+    env: desert_night_camp
+    shot: medium
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: fade
+    ambience: wind
+    sfx:
+    - type: tick
+      gain: 0.4
+      at_word: mimpi
+    env_variant: *id001
+    light:
+      type: flicker
+      strength: 0.45
+    particles:
+      type: embers
+      density: 1.0
+- id: s7
+  beat: konteks
+  text: Ia melihat sebelas bintang, matahari, dan bulan bersujud kepadanya.
+  meaning: 'mimpi: sebelas bintang, matahari, dan bulan (simbolis)'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/dream
+      fps: 30
+      mode: full
+      zoom: 0.02
+    sfx:
+    - type: shimmer
+      gain: 1.0
+      at_word: sebelas
+    - type: riser
+      gain: 0.7
+      at_word: matahari
+    - type: boom
+      gain: 0.9
+      at_word: bersujud
+- id: s8
+  beat: konteks
+  text: Mendengar cerita itu, Nabi Yaqub memahami bahwa mimpi tersebut memiliki makna yang besar.
+  meaning: sang ayah memahami makna mimpi; langit malam
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    camera:
+      move: rise
+      amount: 0.1
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: kinetic
+      text: MAKNA YANG BESAR
+      position: top
+      at_word: makna
+      emphasis:
+      - BESAR
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: makna
+    env_variant: *id001
+    particles:
+      type: stars
+      density: 1.2
+- id: s9
+  beat: konteks
+  text: Namun, ia berpesan agar Yusuf tidak menceritakannya kepada saudara-saudaranya.
+  meaning: 'pesan untuk merahasiakan mimpi: Sang Don memberi isyarat diam'
+  shot:
+    env: desert_night_camp
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: shush
+      speaking: true
+      expression: misterius
+      dx: 0.0
+      at_word: tidak
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: cut
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/obj/padlock
+      fps: 10
+      mode: object
+      interp: true
+      position: top
+      scale: 0.28
+      at_word: tidak
+      fade: 0.3
+    sfx:
+    - type: tick
+      gain: 0.7
+      at_word: tidak
+    env_variant: *id001
+    light:
+      type: flicker
+      strength: 0.3
+- id: s10
+  beat: konteks
+  text: Sebab, saudara-saudaranya telah diliputi kecemburuan. Mereka merasa ayah mereka lebih menyayangi Yusuf.
+  meaning: 'kecemburuan membara: api unggun berkobar, cahaya merah berdenyut'
+  shot:
+    env: desert_night_camp
+    shot: wide
+    cast: []
+    camera:
+      move: orbit_left
+      amount: 0.06
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: kinetic
+      text: KECEMBURUAN
+      position: top
+      at_word: kecemburuan
+      emphasis:
+      - KECEMBURUAN
+    sfx:
+    - type: heartbeat
+      gain: 0.9
+      at_word: kecemburuan
+    - type: sting
+      gain: 0.6
+      at_word: menyayangi
+    env_variant: *id001
+    light:
+      type: pulse
+      strength: 0.4
+    particles:
+      type: embers
+      density: 1.4
+- id: s11
+  beat: konteks
+  text: Hingga suatu hari, mereka merencanakan sesuatu yang kejam.
+  meaning: 'rencana kejam: badai gurun di malam hari'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: lower
+      amount: 0.08
+      handheld: 0.5
+    transition: whip
+    ambience: storm
+    overlay:
+    - type: kinetic
+      text: SESUATU YANG KEJAM
+      position: top
+      at_word: kejam
+      emphasis:
+      - KEJAM
+    sfx:
+    - type: thunder
+      gain: 1.0
+      at_word: merencanakan
+    - type: boom
+      gain: 1.0
+      at_word: kejam
+    env_variant:
+      waktu: malam
+      cuaca: badai
+    light:
+      type: lightning
+      strength: 0.5
+- id: s12
+  beat: konteks
+  text: Mereka membawa Yusuf pergi, kemudian melemparkannya ke dalam sebuah sumur.
+  meaning: sumur di tengah gurun; kamera jatuh ke kegelapan
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_top
+      fps: 30
+      mode: full
+      zoom: 0.0
+    sfx:
+    - type: whoosh
+      gain: 1.2
+      at_word: melemparkannya
+    - type: boom
+      gain: 1.3
+      at_word: sumur
+- id: s13
+  beat: konteks
+  text: Seorang anak kecil, sendirian, di dasar sumur yang gelap. Apa yang akan terjadi padanya?
+  meaning: 'dari dasar sumur: lingkaran cahaya jauh di atas, kesendirian'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_bottom
+      fps: 30
+      mode: full
+      zoom: 0.0
+    sfx:
+    - type: heartbeat
+      gain: 0.8
+      at_word: sendirian
+    - type: sting
+      gain: 0.6
+      at_word: Apa
+- id: s14
+  beat: penutup
+  text: Tulis di kolom komentar, apa yang kamu rasakan jika berada di posisi Yusuf. Lanjut ke part dua.
+  meaning: ajakan komentar & penasaran part 2
+  shot:
+    env: desert_night_camp
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: presentasi
+      speaking: true
+      expression: yakin
+      dx: 0.0
+      at_word: Tulis
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: caption
+      text: BERSAMBUNG — PART 2
+      position: top
+      at: 0.5
+    sfx:
+    - type: pop
+      gain: 0.7
+      at_word: Tulis
+    - type: whoosh
+      gain: 0.7
+      at_word: Lanjut
+    env_variant: *id001
+    light:
+      type: flicker
+      strength: 0.3

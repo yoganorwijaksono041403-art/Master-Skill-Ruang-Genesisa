@@ -1,0 +1,537 @@
+project:
+  id: yusuf-part2
+  title: Kisah Nabi Yusuf AS — Part 2
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+    words_file: voice_words.json
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  claims:
+  - claim: Alur kisah Nabi Yusuf AS (mimpi, sumur, Mesir, penjara, tafsir mimpi raja, perbendaharaan, pertemuan dengan saudara,
+      memaafkan, keluarga dibawa ke Mesir).
+    type: fakta
+    sources:
+    - 'Al-Qur''an, QS. Yusuf (12): 4–100; terjemah Kemenag RI (https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id/yusuf'
+  notes: 'Visual simbolis: Nabi Yusuf, Nabi Yaqub, dan keluarga nabi tidak divisualkan.'
+segments:
+- id: s1
+  beat: hook
+  text: Di part sebelumnya, Yusuf kecil dibuang oleh saudara-saudaranya sendiri ke dalam sebuah sumur.
+  meaning: 'rekap: sumur'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_top
+      fps: 30
+      mode: full
+      zoom: 0.0
+    sfx:
+    - type: boom
+      gain: 1.0
+      at: 0.1
+- id: s2
+  beat: konteks
+  text: Bayangkan, seorang anak yang seharusnya mendapatkan kasih sayang keluarganya, justru dibuang oleh saudara-saudaranya
+    sendiri.
+  meaning: perasaan dibuang oleh keluarga sendiri
+  shot:
+    env: desert_pyramids
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: sedih
+      dx: 0.0
+      gestures:
+      - word: dibuang
+        type: down
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: kinetic
+      text: DIBUANG OLEH SAUDARA SENDIRI
+      position: top
+      at_word: dibuang
+      emphasis:
+      - DIBUANG
+    sfx:
+    - type: sting
+      gain: 0.8
+      at_word: dibuang
+    env_variant: &id001
+      waktu: sore
+      cuaca: cerah
+    particles:
+      type: dust
+      density: 0.6
+- id: s3
+  beat: konteks
+  text: Ia terpisah dari ayahnya, dan harus menghadapi ketidakpastian seorang diri.
+  meaning: seorang diri di dasar sumur
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_bottom
+      fps: 30
+      mode: full
+      zoom: 0.0
+    sfx:
+    - type: heartbeat
+      gain: 0.7
+      at_word: seorang
+- id: s4
+  beat: konteks
+  text: Namun, Allah tidak membiarkannya begitu saja.
+  meaning: 'cahaya membanjiri sumur: pertolongan Allah'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_light
+      fps: 30
+      mode: full
+      zoom: 0.0
+    - type: kinetic
+      text: ALLAH TIDAK MEMBIARKANNYA
+      position: top
+      at_word: Allah
+      emphasis:
+      - ALLAH
+    sfx:
+    - type: riser
+      gain: 0.8
+      at_word: Namun,
+    - type: shimmer
+      gain: 1.1
+      at_word: Allah
+- id: s5
+  beat: konteks
+  text: Sebuah rombongan musafir datang, dan menemukan Yusuf di dalam sumur.
+  meaning: rombongan musafir melintasi gurun menuju sumur
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: pan_right
+      amount: 0.08
+    transition: fade
+    ambience: wind
+    sfx:
+    - type: whoosh
+      gain: 0.6
+      at_word: rombongan
+    env_variant: &id002
+      waktu: pagi
+      cuaca: cerah
+    particles:
+      type: dust
+      density: 0.9
+    formation:
+    - char: pedagang_kafilah
+      rows: 2
+      cols: 4
+      action: walk
+      dy: 0.05
+      scale: 0.95
+      travel: 0.22
+      dx: -1.0
+      jitter: 0.6
+      spacing: 0.38
+- id: s6
+  beat: konteks
+  text: Mereka mengangkatnya, membawanya ke Mesir, lalu menjualnya dengan harga yang murah.
+  meaning: 'dijual dengan harga murah: beberapa keping dirham perak'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: room
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/coins
+      fps: 30
+      mode: full
+      zoom: 0.04
+    - type: kinetic
+      text: DENGAN HARGA YANG MURAH
+      position: top
+      at_word: harga
+      emphasis:
+      - MURAH
+    sfx:
+    - type: tick
+      gain: 0.8
+      at_word: menjualnya
+    - type: tick
+      gain: 0.8
+      at_word: harga
+    - type: impact
+      gain: 0.9
+      at_word: murah
+- id: s7
+  beat: konteks
+  text: Di Mesir, Yusuf dibeli oleh seorang pembesar kerajaan, dan tinggal di rumahnya.
+  meaning: 'di Mesir: transaksi antara pedagang kafilah dan pembesar kerajaan'
+  shot:
+    env: persian_palace
+    shot: wide
+    cast:
+    - char: pedagang_kafilah
+      stage: center
+      action: give_item
+      dx: -0.24
+      expression: licik
+      params:
+        item: money_bag
+    - char: pembesar_mesir
+      stage: center
+      action: receive_item
+      dx: 0.24
+      expression: dominan
+    - char: juru_tulis_mesir
+      stage: center
+      action: menulis
+      dx: -0.75
+      scale: 0.92
+      expression: fokus
+      params:
+        prop_swap:
+          notepad: scroll
+    - char: prajurit_mesir_baru
+      stage: center
+      action: idle
+      dx: 0.8
+      scale: 0.95
+      expression: serius
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: caption
+      text: MESIR
+      position: top
+      at: 0.4
+    sfx:
+    - type: pop
+      gain: 0.6
+      at_word: dibeli
+    env_variant: *id001
+- id: s8
+  beat: konteks
+  text: Waktu berlalu. Yusuf tumbuh menjadi seorang pemuda.
+  meaning: waktu berlalu di rumah sang pembesar (pergantian pagi)
+  shot:
+    env: persian_palace
+    shot: wide
+    cast: []
+    camera:
+      move: rise
+      amount: 0.1
+    transition: dip
+    ambience: palace
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/obj/hourglass
+      fps: 10
+      mode: object
+      interp: true
+      position: upper
+      scale: 0.42
+      at_word: Waktu
+      fade: 0.3
+    sfx:
+    - type: clock
+      gain: 0.8
+      at_word: Waktu
+    - type: shimmer
+      gain: 0.7
+      at_word: pemuda
+    env_variant: *id002
+    light:
+      type: sweep
+      strength: 0.35
+    formation:
+    - chars:
+      - petani_mesir
+      - pejabat_mesir
+      - petani_mesir
+      rows: 1
+      cols: 3
+      action: carry_box
+      dy: 0.0
+      scale: 0.85
+      travel: 0.14
+      dx: -0.9
+      jitter: 0.7
+      spacing: 0.6
+    - char: prajurit_mesir_baru
+      rows: 1
+      cols: 2
+      action: idle
+      dx: 0.0
+      dy: -0.35
+      scale: 0.7
+      spacing: 1.6
+- id: s9
+  beat: konteks
+  text: Namun, ujian kembali datang.
+  meaning: 'ujian baru datang: istana di malam mendung'
+  shot:
+    env: persian_palace
+    shot: wide
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.1
+      handheld: 0.4
+    transition: cut
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: UJIAN KEMBALI DATANG
+      position: top
+      at_word: ujian
+      emphasis:
+      - UJIAN
+    sfx:
+    - type: thunder
+      gain: 0.8
+      at_word: ujian
+    env_variant:
+      waktu: malam
+      cuaca: mendung
+    light:
+      type: lightning
+      strength: 0.3
+- id: s10
+  beat: konteks
+  text: Ia menghadapi godaan dan fitnah dari istri pembesar tersebut.
+  meaning: godaan dan fitnah di lorong istana (tanpa figur, tidak vulgar)
+  shot:
+    env: persian_palace
+    shot: medium
+    cast: []
+    camera:
+      move: orbit_right
+      amount: 0.06
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: GODAAN & FITNAH
+      position: top
+      at_word: godaan
+      emphasis:
+      - FITNAH
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/obj/mask
+      fps: 10
+      mode: object
+      interp: true
+      position: center
+      scale: 0.48
+      at_word: godaan
+      fade: 0.3
+    sfx:
+    - type: sting
+      gain: 0.8
+      at_word: godaan
+    - type: glass_crack
+      gain: 0.9
+      at_word: fitnah
+    env_variant:
+      waktu: malam
+      cuaca: cerah
+    light:
+      type: pulse
+      strength: 0.35
+- id: s11
+  beat: konteks
+  text: 'Meskipun tidak bersalah, Yusuf justru harus menerima kenyataan pahit: dirinya dimasukkan ke dalam penjara.'
+  meaning: tidak bersalah, namun dipenjara
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: whip
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/prison
+      fps: 30
+      mode: full
+      zoom: 0.04
+    - type: kinetic
+      text: PENJARA
+      position: top
+      at_word: penjara
+      emphasis:
+      - PENJARA
+    sfx:
+    - type: door
+      gain: 1.2
+      at_word: dimasukkan
+    - type: boom
+      gain: 1.1
+      at_word: penjara
+- id: s12
+  beat: konteks
+  text: Dari seorang anak yang dibuang ke sumur, menjadi seorang budak, hingga akhirnya mendekam di balik jeruji penjara.
+  meaning: 'perjalanan yang makin sulit: sumur → budak → penjara'
+  shot:
+    env: prison_cell
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: cave
+    overlay:
+    - type: timeline
+      position: upper
+      at_word: Dari
+      active: 2
+      points:
+      - label: Sumur
+      - label: Budak
+      - label: Penjara
+    sfx:
+    - type: tick
+      gain: 0.7
+      at_word: sumur
+    - type: tick
+      gain: 0.7
+      at_word: budak
+    - type: impact
+      gain: 0.9
+      at_word: jeruji
+- id: s13
+  beat: konteks
+  text: Seolah-olah, setiap perjalanan hidupnya selalu membawanya pada keadaan yang lebih sulit.
+  meaning: 'refleksi: seolah setiap langkah makin sulit'
+  shot:
+    env: prison_cell
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: sedih
+      dx: 0.0
+      gestures: none
+    camera:
+      move: lower
+      amount: 0.06
+    transition: fade
+    ambience: cave
+    sfx:
+    - type: heartbeat
+      gain: 0.6
+      at_word: sulit
+- id: s14
+  beat: konteks
+  text: Tetapi justru dari balik jeruji itulah, Allah sedang menyiapkan sesuatu yang tidak pernah ia bayangkan.
+  meaning: 'harapan: Allah menyiapkan jalan yang tak terbayangkan'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/stairs
+      fps: 25.85
+      mode: full
+      zoom: 0.02
+      interp: true
+    sfx:
+    - type: riser
+      gain: 0.8
+      at_word: Tetapi
+    - type: shimmer
+      gain: 1.0
+      at_word: menyiapkan
+- id: s15
+  beat: penutup
+  text: Menurutmu, apa yang terjadi di dalam penjara itu? Tulis tebakanmu di komentar. Part tiga segera.
+  meaning: ajakan komentar & part 3
+  shot:
+    env: prison_cell
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: presentasi
+      speaking: true
+      expression: yakin
+      dx: 0.0
+      at_word: Tulis
+    camera:
+      move: push_in
+      amount: 0.06
+    transition: fade
+    ambience: cave
+    overlay:
+    - type: caption
+      text: BERSAMBUNG — PART 3
+      position: top
+      at: 0.5
+    sfx:
+    - type: pop
+      gain: 0.7
+      at_word: Tulis

@@ -1,0 +1,164 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-politik/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-politik/project.yaml
+project:
+  id: uji-politik
+  title: Uji Pemeran politik
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Menjelang pemilu, para politisi turun ke pasar tradisional.
+  meaning: 'hook: [ilustrasi: politisi×3] Menjelang pemilu, para politisi turun ke pasar tradisional.'
+  shot:
+    env: pasar_tradisional
+    shot: wide
+    cast:
+    - char: politisi
+      stage: center
+      action: diam
+      speaking: false
+      expression: percaya_diri
+      dx: -0.45
+    - char: politisi
+      stage: center
+      action: presentasi
+      speaking: false
+      expression: percaya_diri
+      dx: 0.0
+    - char: politisi
+      stage: center
+      action: diam
+      speaking: false
+      expression: percaya_diri
+      dx: 0.45
+      t_offset: 0.35
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: Seorang calon legislatif menyalami para pedagang satu per satu.
+  meaning: 'konteks: [ilustrasi: politisi#2, pedagang×3] Seorang calon legislatif menyalami para pedagang satu per
+    satu.'
+  shot:
+    env: pasar_tradisional
+    shot: medium
+    cast:
+    - char: anggota_dpr
+      stage: center
+      action: handshake
+      speaking: false
+      expression: percaya_diri
+      dx: -0.24
+      partner: 1
+      at_word: menyalami
+    - char: pedagang
+      stage: center
+      action: handshake
+      speaking: false
+      expression: senang
+      dx: 0.24
+      partner: 0
+      at_word: menyalami
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: pelajaran
+  text: Pedagang cabai hanya tersenyum tipis tanpa berkata apa-apa.
+  meaning: 'pelajaran: [ilustrasi: pedagang] Pedagang cabai hanya tersenyum tipis tanpa berkata apa-apa.'
+  shot:
+    env: pasar_tradisional
+    shot: medium
+    cast:
+    - char: pedagang
+      stage: center
+      action: diam
+      speaking: false
+      expression: tersenyum
+      dx: 0.35
+    camera:
+      move: orbit_right
+      amount: 0.05
+    transition: cut
+- id: s4
+  beat: konteks
+  text: Setelah pemilu selesai, janji itu tidak pernah kembali ke pasar.
+  meaning: 'konteks: [campuran: pedagang] Setelah pemilu selesai, janji itu tidak pernah kembali ke pasar.'
+  shot:
+    env: pasar_tradisional
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+      dx: -0.35
+    - char: pedagang
+      stage: center
+      action: count_money
+      speaking: false
+      expression: penuh_harap
+      dx: 0.35
+    camera:
+      move: drift
+      amount: 0.04
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s5
+  beat: penutup
+  text: Rakyat butuh bukti, bukan foto bersama.
+  meaning: 'penutup: [ilustrasi: warga×3] Rakyat butuh bukti, bukan foto bersama.'
+  shot:
+    env: pasar_tradisional
+    shot: wide
+    cast: []
+    formation:
+    - char: kerumunan
+      rows: 2
+      cols: 4
+      action: look_around
+      dx: 0.0
+      dy: 0.0
+      scale: 1.0
+      expression: cemas
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

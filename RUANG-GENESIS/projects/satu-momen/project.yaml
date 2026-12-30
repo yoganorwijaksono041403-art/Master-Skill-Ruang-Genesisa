@@ -1,0 +1,563 @@
+project:
+  id: satu-momen
+  title: Satu Momen Terburuk
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+    words_file: voice_words.json
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Seseorang bisa terlihat jahat hanya karena satu momen ketika dia kehilangan kendali.
+  meaning: 'momen ledakan: Raka kehilangan kendali di kantor, rekan kerja terkejut dan langsung menilai'
+  shot:
+    env: office_open
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: cerah
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: shake_fist
+      at_word: kehilangan
+      expression: marah_besar
+      dx: 0.0
+      energy: 0.9
+    - char: karyawati
+      stage: center
+      action: gasp
+      at_word: kehilangan
+      expression: terkejut
+      dx: 0.78
+      t_offset: -0.18
+      scale: 0.85
+    - char: anak_muda
+      stage: center
+      action: gasp
+      at_word: kehilangan
+      expression: terkejut
+      dx: -0.78
+      scale: 0.85
+    camera:
+      move: push_in
+      amount: 0.12
+      handheld: 0.9
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: JAHAT?
+      position: upper
+      at_word: jahat
+      emphasis:
+      - JAHAT?
+    light:
+      type: pulse
+      strength: 0.35
+    sfx:
+    - type: heartbeat
+      at: 0.0
+      gain: 0.8
+    - type: sting
+      at_word: jahat
+      gain: 1.0
+    - type: glass_crack
+      at_word: kehilangan
+      gain: 1.2
+    - type: boom
+      at_word: kendali.
+      gain: 1.3
+- id: s2
+  beat: misteri
+  text: Padahal, tidak ada yang tahu berapa banyak hal yang selama ini dia tahan.
+  meaning: 'mundur ke belakang: sebelum momen itu, Raka bekerja lembur sendirian; Sang Don membuka pertanyaan'
+  shot:
+    env: office_open
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: cerah
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+      dx: -0.34
+      gestures:
+      - word: tahan
+        type: grip
+    - char: pegawai_kantoran
+      stage: center
+      action: type
+      expression: lelah
+      dx: 0.34
+    camera:
+      move: drift
+      amount: 0.06
+    transition: glitch
+    overlay:
+    - type: caption
+      text: SEBELUM MOMEN ITU...
+      position: top
+      at: 0.2
+    - type: image
+      path: gelas_penuh.png
+      position: upper
+      scale: 0.3
+      at_word: berapa
+    sfx:
+    - type: swoosh
+      at: 0.0
+      gain: 0.8
+    - type: clock
+      at_word: berapa
+      gain: 0.7
+    - type: tick
+      at_word: tahan
+      gain: 0.7
+- id: s3
+  beat: konflik
+  text: Berapa kali dia memilih diam, menahan amarah, memaafkan, dan berusaha memahami keadaan meskipun dirinya sendiri sedang
+    terluka.
+  meaning: 'yang ia tahan: dimarahi atasan, ia memilih diam, menahan amarah, memaafkan'
+  shot:
+    env: ceo_office
+    shot: medium
+    cast:
+    - char: ceo
+      stage: center
+      action: point_at
+      expression: marah
+      dx: -0.32
+    - char: pegawai_kantoran
+      stage: center
+      action: menunduk
+      expression: sakit_hati
+      expression_to: tenang
+      change_word: memaafkan
+      dx: 0.32
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    overlay:
+    - type: icons
+      position: top
+      items:
+      - icon: lock
+        at_word: diam
+      - icon: shield
+        at_word: menahan
+      - icon: heart
+        at_word: memaafkan
+      - icon: heart_broken
+        at_word: terluka
+    sfx:
+    - type: pop
+      at_word: diam
+      gain: 0.7
+    - type: pop
+      at_word: menahan
+      gain: 0.7
+    - type: pop
+      at_word: memaafkan
+      gain: 0.7
+    - type: glass_crack
+      at_word: terluka
+      gain: 1.0
+- id: s4
+  beat: eskalasi
+  text: Sayangnya, semua perjuangan itu sering kali tidak terlihat.
+  meaning: 'perjuangannya tak terlihat: pulang sendirian kelelahan di bawah hujan'
+  shot:
+    env: street_night_rain
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: hujan
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: walk_tired
+      expression: lelah
+      dx: -0.35
+      travel: 0.1
+    camera:
+      move: pan_right
+      amount: 0.07
+    transition: dip
+    overlay:
+    - type: icon
+      icon: eye
+      label: Tidak terlihat
+      at_word: tidak
+    particles:
+      type: rain
+      density: 1.6
+    sfx:
+    - type: thunder
+      at_word: Sayangnya
+      gain: 0.7
+    - type: impact
+      at_word: tidak
+      gain: 0.9
+- id: s5
+  beat: bukti
+  text: Orang-orang lebih mudah mengingat satu kesalahan daripada menghargai seribu kebaikan yang pernah dilakukan.
+  meaning: 'orang-orang bergunjing: satu kesalahan terasa lebih berat dari seribu kebaikan'
+  shot:
+    env: warung_kopi
+    shot: medium
+    cast:
+    - char: karyawati
+      stage: center
+      action: whisper
+      expression: menilai
+      dx: -0.26
+    - char: anak_muda
+      stage: center
+      action: listen_whisper
+      expression: curiga
+      dx: 0.26
+    camera:
+      move: pan_left
+      amount: 0.05
+    transition: whip
+    overlay:
+    - type: versus
+      position: top
+      left: 1 Kesalahan
+      right: 1000 Kebaikan
+      heavier: left
+      at_word: satu
+    sfx:
+    - type: tick
+      at_word: satu
+      gain: 0.8
+    - type: impact
+      at_word: seribu
+      gain: 1.0
+- id: s6
+  beat: pembalikan
+  text: Padahal, seseorang tidak seharusnya dinilai hanya dari satu momen terburuk dalam hidupnya.
+  meaning: 'Sang Don menegaskan: manusia tidak dinilai dari satu momen terburuk'
+  shot:
+    env: don_study
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tajam
+      gestures:
+      - word: tidak
+        type: 'no'
+      - word: satu
+        type: count
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: SATU MOMEN TERBURUK
+      position: top
+      at_word: satu
+      emphasis:
+      - TERBURUK
+    light:
+      type: flicker
+      strength: 0.25
+    sfx:
+    - type: boom
+      at_word: tidak
+      gain: 1.1
+    - type: impact
+      at_word: terburuk
+      gain: 1.0
+- id: s7
+  beat: konteks
+  text: Karena kita semua manusia.
+  meaning: 'kita semua manusia: orang-orang biasa dengan bebannya masing-masing'
+  shot:
+    env: taman_kota
+    shot: wide
+    env_variant:
+      waktu: sore
+      cuaca: cerah
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: walk_tired
+      expression: lelah
+      dx: 0.0
+      travel: 0.12
+    formation:
+    - chars:
+      - ojol
+      - ibu_pekerja
+      - buruh
+      - mahasiswa
+      rows: 1
+      cols: 4
+      action: walk
+      dy: -0.3
+      scale: 0.75
+      jitter: 0.6
+      travel: -0.15
+    camera:
+      move: pull_out
+      amount: 0.1
+    transition: fade
+    overlay:
+    - type: kinetic
+      text: KITA SEMUA MANUSIA
+      position: top
+      at_word: kita
+      emphasis:
+      - MANUSIA
+    sfx:
+    - type: shimmer
+      at_word: manusia
+      gain: 0.9
+- id: s8
+  beat: klimaks
+  text: Ada batas kesabaran, ada rasa lelah, dan ada saat ketika kita tidak mampu lagi mengendalikan semuanya.
+  meaning: 'batas yang pecah: lelah di rumah, sampai tak mampu lagi mengendalikan semuanya'
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: hujan
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: facepalm
+      at_word: tidak
+      expression: putus_asa
+      expression_to: menangis
+      change_word: mengendalikan
+    camera:
+      move: push_in
+      amount: 0.12
+      handheld: 0.5
+    transition: fade
+    overlay:
+    - type: icons
+      position: top
+      items:
+      - icon: hourglass
+        at_word: batas
+      - icon: tear
+        at_word: lelah
+      - icon: chain_broken
+        at_word: mengendalikan
+    light:
+      type: pulse
+      strength: 0.3
+    sfx:
+    - type: clock
+      at_word: batas
+      gain: 0.7
+    - type: heartbeat
+      at_word: lelah
+      gain: 0.9
+    - type: glass_crack
+      at_word: mengendalikan
+      gain: 1.2
+- id: s9
+  beat: solusi
+  text: Jadi, sebelum menghakimi seseorang karena satu kesalahannya, cobalah melihat lebih jauh.
+  meaning: 'ajakan Sang Don: sebelum menghakimi, lihat lebih jauh — kamera mundur memperlihatkan kota'
+  shot:
+    env: city_rooftop
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: cerah
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      gestures:
+      - word: melihat
+        type: wide
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: kinetic
+      text: LIHAT LEBIH JAUH
+      position: top
+      at_word: cobalah
+      emphasis:
+      - JAUH
+    - type: image
+      path: gunung_es.png
+      position: upper
+      scale: 0.28
+      at_word: seseorang
+    particles:
+      type: stars
+      density: 1.0
+    sfx:
+    - type: whoosh
+      at_word: cobalah
+      gain: 0.9
+    - type: riser
+      at_word: melihat
+      gain: 0.8
+- id: s10
+  beat: pembalikan
+  text: Mungkin ada begitu banyak perjuangan yang tidak pernah kamu ketahui.
+  meaning: 'perjuangan yang tak diketahui: Raka menunggui ibunya yang sakit di rumah sakit'
+  shot:
+    env: hospital_ward
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: cerah
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: menunduk
+      expression: sedih
+      dx: 0.0
+    camera:
+      move: push_in
+      amount: 0.1
+    transition: fade
+    light:
+      type: pulse
+      strength: 0.2
+    sfx:
+    - type: heartbeat
+      at: 0.2
+      gain: 0.9
+    - type: tick
+      at_word: perjuangan
+      gain: 0.6
+- id: s11
+  beat: pelajaran
+  text: Jangan terlalu cepat menghakimi seseorang dari satu momen terburuknya.
+  meaning: peringatan tegas Sang Don kepada yang menghakimi; rekan kerja menunduk menyadari
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: chop
+      at_word: Jangan
+      speaking: true
+      expression: tajam
+      dx: 0.0
+      energy: 0.8
+    - char: karyawati
+      stage: center
+      action: menunduk
+      expression: malu
+      dx: 0.78
+      scale: 0.85
+    - char: anak_muda
+      stage: center
+      action: look_down
+      expression: malu
+      dx: -0.78
+      t_offset: 0.5
+      scale: 0.85
+    camera:
+      move: push_in
+      amount: 0.1
+      handheld: 0.4
+    transition: zoom
+    overlay:
+    - type: kinetic
+      text: JANGAN CEPAT MENGHAKIMI
+      position: top
+      at_word: Jangan
+      emphasis:
+      - MENGHAKIMI
+    sfx:
+    - type: boom
+      at_word: Jangan
+      gain: 1.3
+    - type: impact
+      at_word: menghakimi
+      gain: 1.0
+- id: s12
+  beat: penutup
+  text: Sebab, kamu mungkin hanya melihat kesalahannya, tetapi tidak pernah melihat berapa banyak luka, kesabaran, dan perjuangan
+    yang harus dia lalui sebelum akhirnya kehilangan kendali.
+  meaning: 'empati: rekan kerja datang menenangkan Raka; luka, kesabaran, dan perjuangan yang tak terlihat'
+  shot:
+    env: teras_rumah
+    shot: medium
+    env_variant:
+      waktu: sore
+      cuaca: cerah
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: sigh
+      expression: sedih
+      expression_to: tenang
+      change_word: sebelum
+      dx: 0.42
+    - char: karyawati
+      stage: center
+      action: pat_shoulder
+      at_word: tetapi
+      expression: terharu
+      dx: -0.42
+      partner: 0
+    camera:
+      move: rise
+      amount: 0.1
+    transition: fade
+    overlay:
+    - type: icons
+      position: top
+      items:
+      - icon: heart_broken
+        at_word: luka
+      - icon: hourglass
+        at_word: kesabaran
+      - icon: shield
+        at_word: perjuangan
+    light:
+      type: sweep
+      strength: 0.3
+    sfx:
+    - type: pop
+      at_word: luka
+      gain: 0.7
+    - type: pop
+      at_word: kesabaran
+      gain: 0.7
+    - type: pop
+      at_word: perjuangan
+      gain: 0.7
+    - type: boom
+      at_word: kehilangan
+      gain: 1.2

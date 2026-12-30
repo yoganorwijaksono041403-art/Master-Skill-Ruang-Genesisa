@@ -1,0 +1,339 @@
+project:
+  id: yusuf-part5
+  title: Kisah Nabi Yusuf AS — Part 5 (Terakhir)
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+    words_file: voice_words.json
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  claims:
+  - claim: Alur kisah Nabi Yusuf AS (mimpi, sumur, Mesir, penjara, tafsir mimpi raja, perbendaharaan, pertemuan dengan saudara,
+      memaafkan, keluarga dibawa ke Mesir).
+    type: fakta
+    sources:
+    - 'Al-Qur''an, QS. Yusuf (12): 4–100; terjemah Kemenag RI (https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id/yusuf'
+  - claim: 'QS. Al-Baqarah: 216'
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. Al-Baqarah: 216; terjemah Kemenag RI (https://quran.kemenag.go.id)'
+  - claim: 'QS. Ath-Thalaq: 2–3'
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. Ath-Thalaq: 2–3; terjemah Kemenag RI (https://quran.kemenag.go.id)'
+  - claim: 'QS. Al-Insyirah: 5–6'
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. Al-Insyirah: 5–6; terjemah Kemenag RI (https://quran.kemenag.go.id)'
+  notes: 'Visual simbolis: Nabi Yusuf, Nabi Yaqub, dan keluarga nabi tidak divisualkan.'
+segments:
+- id: s1
+  beat: hook
+  text: Di part sebelumnya, saudara-saudara yang dulu membuang Yusuf, kini berdiri di hadapannya.
+  meaning: 'rekap: istana pada malam hari'
+  shot:
+    env: persian_palace
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    ambience: palace
+    sfx:
+    - type: boom
+      gain: 0.9
+      at: 0.1
+    env_variant: &id001
+      waktu: malam
+      cuaca: cerah
+    light:
+      type: pulse
+      strength: 0.3
+    formation:
+    - char: prajurit_mesir_baru
+      rows: 1
+      cols: 4
+      action: idle
+      scale: 0.9
+      spacing: 0.9
+- id: s2
+  beat: konteks
+  text: Yusuf memiliki kesempatan untuk membalas semua perlakuan mereka.
+  meaning: 'ketegangan: kesempatan membalas'
+  shot:
+    env: persian_palace
+    shot: medium
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.1
+      handheld: 0.3
+    transition: cut
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: MEMBALAS?
+      position: top
+      at_word: membalas
+      emphasis:
+      - MEMBALAS?
+    sfx:
+    - type: heartbeat
+      gain: 0.9
+      at_word: kesempatan
+    env_variant: *id001
+    light:
+      type: pulse
+      strength: 0.45
+- id: s3
+  beat: konteks
+  text: Namun, ia justru memilih memaafkan.
+  meaning: 'pilihan memaafkan (QS. Yusuf: 92)'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_light
+      fps: 30
+      mode: full
+      zoom: 0.0
+    - type: kinetic
+      text: MEMAAFKAN
+      position: top
+      at_word: memaafkan
+      emphasis:
+      - MEMAAFKAN
+    - type: caption
+      text: 'QS. YUSUF: 92'
+      position: upper
+      at: 1.5
+    sfx:
+    - type: riser
+      gain: 0.8
+      at_word: Namun,
+    - type: shimmer
+      gain: 1.2
+      at_word: memaafkan
+- id: s4
+  beat: konteks
+  text: Ia kemudian meminta agar ayahnya, Nabi Yaqub, dan seluruh keluarganya dibawa ke Mesir.
+  meaning: 'perjalanan keluarga menuju Mesir: fajar di gurun (tanpa figur)'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      dx: -0.35
+      gestures: none
+    camera:
+      move: pan_right
+      amount: 0.07
+    transition: fade
+    ambience: wind
+    sfx:
+    - type: whoosh
+      gain: 0.6
+      at_word: dibawa
+    env_variant:
+      waktu: pagi
+      cuaca: cerah
+    particles:
+      type: dust
+      density: 0.7
+- id: s5
+  beat: konteks
+  text: Setelah sekian lama terpisah, akhirnya mereka kembali dipertemukan.
+  meaning: 'dipertemukan kembali setelah lama terpisah: cahaya di ujung perjalanan'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/stairs
+      fps: 30
+      mode: full
+      zoom: 0.02
+    sfx:
+    - type: shimmer
+      gain: 1.1
+      at_word: dipertemukan
+- id: s6
+  beat: konteks
+  text: Dan mimpi yang pernah Yusuf ceritakan ketika masih kecil, sebelas bintang, matahari, dan bulan, menjadi kenyataan.
+  meaning: mimpi masa kecil menjadi kenyataan (simbolis)
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/dream_warm
+      fps: 24.35
+      mode: full
+      zoom: 0.02
+      interp: true
+    sfx:
+    - type: shimmer
+      gain: 1.0
+      at_word: sebelas
+    - type: boom
+      gain: 1.0
+      at_word: kenyataan
+- id: s7
+  beat: konteks
+  text: 'Allah berfirman dalam surah Al-Baqarah ayat dua ratus enam belas: Boleh jadi kamu membenci sesuatu, padahal itu baik
+    bagimu. Dan boleh jadi kamu menyukai sesuatu, padahal itu tidak baik bagimu. Allah mengetahui, sedangkan kamu tidak mengetahui.'
+  meaning: 'ayat: boleh jadi kamu membenci sesuatu padahal baik'
+  shot:
+    env: desert_night_camp
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      dx: 0.0
+      gestures: none
+      energy: 0.3
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: dip
+    ambience: wind
+    overlay:
+    - type: caption
+      text: 'QS. AL-BAQARAH: 216'
+      position: top
+      at: 0.6
+    sfx:
+    - type: shimmer
+      gain: 0.6
+      at_word: Allah
+    env_variant: *id001
+    particles:
+      type: stars
+      density: 1.0
+- id: s8
+  beat: konteks
+  text: 'Dalam surah Ath-Thalaq ayat dua dan tiga: Barang siapa bertakwa kepada Allah, niscaya Dia akan membukakan jalan keluar
+    baginya, dan memberinya rezeki dari arah yang tidak disangka-sangkanya.'
+  meaning: 'ayat: jalan keluar dari arah tak disangka (cahaya menembus jeruji)'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/prison
+      fps: 16.79
+      mode: full
+      zoom: 0.03
+      interp: true
+    - type: caption
+      text: 'QS. ATH-THALAQ: 2–3'
+      position: top
+      at: 0.6
+    sfx:
+    - type: riser
+      gain: 0.7
+      at_word: jalan
+- id: s9
+  beat: konteks
+  text: 'Dan dalam surah Al-Insyirah ayat lima dan enam: Maka, sesungguhnya beserta kesulitan ada kemudahan. Sesungguhnya,
+    beserta kesulitan ada kemudahan.'
+  meaning: 'ayat: bersama kesulitan ada kemudahan'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/wheat
+      fps: 19.39
+      mode: full
+      zoom: 0.0
+      interp: true
+    - type: caption
+      text: 'QS. AL-INSYIRAH: 5–6'
+      position: top
+      at: 0.6
+    sfx:
+    - type: shimmer
+      gain: 0.8
+      at_word: kemudahan
+- id: s10
+  beat: penutup
+  text: Mungkin, sumur dalam hidupmu hari ini, adalah jalan menuju Mesir-mu esok hari.
+  meaning: 'penutup: sumur hari ini adalah jalan menuju Mesir esok hari'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/well_bottom
+      fps: 30
+      mode: full
+      zoom: 0.0
+    - type: kinetic
+      text: DARI SUMUR KE MESIR
+      position: top
+      at_word: sumur
+      emphasis:
+      - MESIR
+    sfx:
+    - type: riser
+      gain: 0.7
+      at_word: Mungkin,
+    - type: boom
+      gain: 1.0
+      at_word: Mesir-mu

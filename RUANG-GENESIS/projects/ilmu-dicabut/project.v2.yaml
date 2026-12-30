@@ -1,0 +1,568 @@
+project:
+  id: ilmu-dicabut
+  title: Ilmu yang Dicabut
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  notes: Narasi diringkas dari teks pengguna agar muat kuota suara. Kalimat ayat/hadis = parafrase terjemah (bukan kutipan
+    harfiah). QS. Ali 'Imran 78 & At-Taubah 31 konteks asalnya Ahli Kitab; dipakai sebagai peringatan umum sesuai naskah pengguna.
+  claims:
+  - claim: Allah tidak mencabut ilmu dari manusia, tetapi dengan mewafatkan para ulama; lalu manusia mengangkat pemimpin bodoh
+      yang berfatwa tanpa ilmu, sesat dan menyesatkan.
+    type: fakta
+    sources:
+    - Shahih al-Bukhari no. 100, Kitab al-'Ilm, dari Abdullah bin 'Amr bin al-'Ash. https://sunnah.com/bukhari:100
+    - 'Shahih Muslim no. 2673 (Kitab al-''Ilm). Terjemah Indonesia & derajat: HadeethEnc. https://hadeethenc.com/id/browse/hadith/10118'
+  - claim: Segolongan memutarbalikkan lidah membaca Kitab agar dikira dari Kitab, padahal bukan.
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. Ali ''Imran: 78; terjemah Kemenag RI (Qur''an Kemenag, https://quran.kemenag.go.id); teks & tafsir:
+      https://quran.nu.or.id'
+  - claim: Yang menyembunyikan keterangan dan petunjuk yang diturunkan Allah dilaknat.
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. Al-Baqarah: 159; terjemah Kemenag RI (Qur''an Kemenag, https://quran.kemenag.go.id); teks & tafsir:
+      https://quran.nu.or.id'
+  - claim: Perselisihan dikembalikan kepada Allah dan Rasul.
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. An-Nisa'': 59; terjemah Kemenag RI (Qur''an Kemenag, https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id'
+  - claim: Mereka menjadikan orang alim dan rahib mereka sebagai tuhan selain Allah.
+    type: fakta
+    sources:
+    - 'Al-Qur''an QS. At-Taubah: 31; terjemah Kemenag RI (Qur''an Kemenag, https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id'
+  - claim: Gelar/popularitas tidak menjamin kebenaran; hormati ulama; tidak ada yang maksum selain nabi; periksa dengan Qur'an
+      & sunnah.
+    type: interpretasi
+    sources:
+    - Disimpulkan dari QS. An-Nisa' 59 & At-Taubah 31 (lihat di atas) dan naskah pengguna.
+segments:
+- id: s1
+  beat: hook
+  text: Bagaimana ilmu agama hilang di akhir zaman?
+  meaning: 'hook: pertanyaan yang dijawab hadis berikutnya — bagaimana ilmu agama lenyap'
+  shot:
+    env: desert_night_camp
+    shot: medium
+    env_variant:
+      waktu: malam
+      cuaca: mendung
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: tajam
+      gestures:
+      - word: hilang
+        type: warn
+    camera:
+      move: push_in
+      amount: 0.1
+      handheld: 0.4
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: ILMU AGAMA HILANG?
+      position: lower
+      at_word: hilang
+      emphasis:
+      - HILANG?
+    particles:
+      type: dust
+      density: 1.2
+    light:
+      type: pulse
+      strength: 0.3
+    sfx:
+    - type: boom
+      at_word: hilang
+      gain: 1.3
+- id: s2
+  beat: bukti
+  text: Rasulullah bersabda, Allah tidak mencabut ilmu dari manusia, tetapi mencabutnya dengan mewafatkan para ulama.
+  meaning: 'bukti: hadis — ulama wafat, murid tertinggal sendirian di perpustakaan sepi'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: santri
+      stage: center
+      action: look_around
+      expression: sedih
+      dx: 0.0
+    camera:
+      move: push_in
+      amount: 0.12
+    transition: dip
+    overlay:
+    - type: caption
+      text: HR. Bukhari & Muslim
+      position: top
+      at: 0.3
+    - type: kinetic
+      text: DENGAN MEWAFATKAN PARA ULAMA
+      position: center
+      at_word: mewafatkan
+      emphasis:
+      - ULAMA
+    particles:
+      type: dust
+      density: 1.0
+    light:
+      type: flicker
+      strength: 0.35
+    sfx:
+    - type: impact
+      at_word: mewafatkan
+      gain: 1.3
+    - type: riser
+      at_word: tetapi
+      gain: 0.8
+- id: s3
+  beat: eskalasi
+  text: Lalu manusia mengangkat pemimpin yang bodoh, berfatwa tanpa ilmu, sesat dan menyesatkan.
+  meaning: 'eskalasi: pemimpin tanpa ilmu berfatwa di depan kamera — sesat dan menyesatkan'
+  shot:
+    env: media_room
+    shot: medium
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: tajam
+      dx: -0.32
+      gestures:
+      - word: menyesatkan
+        type: warn
+    - char: influencer_negatif
+      stage: center
+      action: presentasi
+      expression: licik
+      dx: 0.32
+    camera:
+      move: orbit_right
+      amount: 0.07
+    transition: whip
+    overlay:
+    - type: list
+      position: top
+      at_word: bodoh
+      items:
+      - text: Pemimpin yang bodoh
+        at_word: bodoh
+      - text: Berfatwa tanpa ilmu
+        at_word: berfatwa
+      - text: Sesat & menyesatkan
+        at_word: sesat
+    light:
+      type: flicker
+      strength: 0.3
+    sfx:
+    - type: impact
+      at_word: bodoh
+      gain: 1.0
+    - type: impact
+      at_word: berfatwa
+      gain: 1.0
+    - type: boom
+      at_word: menyesatkan
+      gain: 1.3
+- id: s4
+  beat: bukti
+  text: Al-Qur'an memperingatkan, ada yang memutarbalikkan lidahnya membaca Kitab, agar kamu mengira itu dari Kitab, padahal
+    bukan.
+  meaning: 'bukti: ayat — kata manusia yang disamarkan sebagai wahyu'
+  shot:
+    env: elite_library
+    shot: medium
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: curiga
+      dx: -0.32
+      gestures:
+      - word: bukan
+        type: 'no'
+      expression_to: tajam
+      change_word: padahal
+    - char: pembicara
+      stage: center
+      action: talk
+      expression: licik
+      dx: 0.32
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: glitch
+    overlay:
+    - type: caption
+      text: 'QS. Ali ''Imran: 78'
+      position: top
+      at: 0.3
+    - type: icon
+      icon: mask
+      label: DIPUTARBALIKKAN
+      at_word: memutarbalikkan
+      until_word: agar
+    - type: kinetic
+      text: PADAHAL BUKAN DARI KITAB
+      position: upper
+      at_word: padahal
+      emphasis:
+      - BUKAN
+    sfx:
+    - type: glass_crack
+      at_word: memutarbalikkan
+      gain: 1.0
+    - type: impact
+      at_word: bukan
+      gain: 1.4
+- id: s5
+  beat: klimaks
+  text: Mereka yang menyembunyikan keterangan dan petunjuk dari Allah, merekalah yang dilaknat.
+  meaning: 'klimaks peringatan: petunjuk disembunyikan dan dikunci — berujung laknat'
+  shot:
+    env: bank_vault
+    shot: wide
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: dominan
+      dx: -0.55
+      gestures:
+      - word: dilaknat
+        type: down
+    - char: pejabat
+      stage: center
+      action: carry_box
+      expression: curiga
+      dx: 0.5
+    camera:
+      move: push_in
+      amount: 0.1
+      handheld: 0.5
+    transition: whip
+    overlay:
+    - type: caption
+      text: 'QS. Al-Baqarah: 159'
+      position: top
+      at: 0.3
+    - type: icon
+      icon: lock
+      label: DISEMBUNYIKAN
+      at_word: menyembunyikan
+      until_word: Allah,
+    - type: kinetic
+      text: DILAKNAT
+      position: upper
+      at_word: dilaknat
+      emphasis:
+      - DILAKNAT
+    light:
+      type: flicker
+      strength: 0.4
+    sfx:
+    - type: thunder
+      at_word: dilaknat
+      gain: 1.4
+- id: s6
+  beat: solusi
+  text: Jika kalian berselisih, kembalikan kepada Allah dan Rasul-Nya.
+  meaning: 'solusi: perselisihan diredakan dengan kembali kepada Allah dan Rasul-Nya'
+  shot:
+    env: sacred_courtyard
+    shot: medium
+    env_variant:
+      waktu: pagi
+      cuaca: cerah
+    cast:
+    - char: mahasiswa
+      stage: center
+      action: argue
+      expression: marah
+      expression_to: tenang
+      change_word: kembalikan
+      dx: -0.26
+    - char: pria_modern
+      stage: center
+      action: argue
+      expression: marah
+      expression_to: tenang
+      change_word: kembalikan
+      dx: 0.26
+    camera:
+      move: rise
+      amount: 0.09
+    transition: dip
+    overlay:
+    - type: caption
+      text: 'QS. An-Nisa'': 59'
+      position: top
+      at: 0.3
+    - type: kinetic
+      text: KEMBALIKAN KEPADA ALLAH DAN RASUL-NYA
+      position: upper
+      at_word: kembalikan
+      emphasis:
+      - ALLAH
+      - RASUL-NYA
+    particles:
+      type: dust
+      density: 0.6
+    light:
+      type: sweep
+      strength: 0.35
+    sfx:
+    - type: shimmer
+      at_word: kembalikan
+      gain: 1.0
+- id: s7
+  beat: bukti
+  text: Allah mengecam orang yang menjadikan orang alim dan rahib mereka sebagai tuhan selain Allah.
+  meaning: 'bukti: ayat — pemuka agama dipertuhankan; pengikut tunduk, Sang Don menolak'
+  shot:
+    env: throne_hall
+    shot: wide
+    cast:
+    - char: influencer_negatif
+      stage: center
+      action: duduk
+      expression: dominan
+      dy: -0.25
+      scale: 0.85
+    - char: rg-main-cloak
+      stage: center
+      action: shake_head
+      at_word: tuhan
+      speaking: true
+      expression: tajam
+      dx: -0.75
+      gestures: none
+    camera:
+      move: pull_out
+      amount: 0.08
+    transition: cut
+    overlay:
+    - type: caption
+      text: 'QS. At-Taubah: 31'
+      position: top
+      at: 0.3
+    - type: kinetic
+      text: TUHAN SELAIN ALLAH
+      position: upper
+      at_word: tuhan
+      emphasis:
+      - SELAIN
+    sfx:
+    - type: impact
+      at_word: tuhan
+      gain: 1.3
+    formation:
+    - chars:
+      - pria_modern
+      - ibu_rumah_tangga
+      - mahasiswa
+      - kakek
+      rows: 1
+      cols: 4
+      action: bow_to
+      dy: 0.15
+      scale: 0.8
+      jitter: 0.25
+- id: s8
+  beat: pembalikan
+  text: Gelar, popularitas, dan banyaknya pengikut, tidak menjadikan setiap perkataan benar.
+  meaning: 'pembalikan: gelar, popularitas dan banyaknya pengikut bukan ukuran kebenaran'
+  shot:
+    env: podcast_studio
+    shot: wide
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: tajam
+      dx: -0.65
+      gestures:
+      - word: tidak
+        type: 'no'
+    - char: influencer
+      stage: center
+      action: selfie
+      expression: percaya_diri
+      dx: 0.15
+    - char: pelajar
+      stage: center
+      action: scroll_phone
+      expression: senang
+      dx: 0.7
+      scale: 0.9
+    camera:
+      move: pan_left
+      amount: 0.06
+    transition: whip
+    overlay:
+    - type: list
+      position: top
+      at_word: Gelar
+      items:
+      - text: Gelar
+        at_word: Gelar
+      - text: Popularitas
+        at_word: popularitas
+      - text: Banyaknya pengikut
+        at_word: banyaknya
+    sfx:
+    - type: pop
+      at_word: popularitas
+      gain: 0.8
+    - type: impact
+      at_word: tidak
+      gain: 1.3
+- id: s9
+  beat: pelajaran
+  text: Hormati ulama, karena itu menghormati ilmu, tetapi tidak ada manusia yang maksum selain para nabi.
+  meaning: 'pelajaran: hormat kepada ulama/guru, tetapi tidak ada manusia yang maksum selain nabi'
+  shot:
+    env: classroom
+    shot: wide
+    cast:
+    - char: rg-main-nohat
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      expression_to: tajam
+      change_word: tetapi
+      dx: -0.7
+      scale: 1.0
+      gestures:
+      - word: maksum
+        type: 'no'
+    - char: guru_bijak
+      stage: center
+      action: talk
+      expression: bijaksana
+      dx: 0.1
+    - char: santri
+      stage: center
+      action: bow_to
+      expression: tenang
+      dx: 0.62
+    camera:
+      move: pull_out
+      amount: 0.08
+    transition: fade
+    overlay:
+    - type: kinetic
+      text: TIDAK ADA YANG MAKSUM SELAIN PARA NABI
+      position: top
+      at_word: maksum
+      emphasis:
+      - MAKSUM
+    light:
+      type: sweep
+      strength: 0.3
+    sfx:
+    - type: impact
+      at_word: maksum
+      gain: 1.2
+- id: s10
+  beat: solusi
+  text: Periksa setiap perkataan dengan Al-Qur'an dan sunnah.
+  meaning: 'solusi: periksa setiap perkataan dengan Al-Qur''an dan sunnah'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: rg-main-nohat
+      stage: center
+      action: talk
+      speaking: true
+      expression: yakin
+      dx: -0.32
+      gestures:
+      - word: periksa
+        type: count
+    - char: santri
+      stage: center
+      action: rub_chin
+      expression: berpikir
+      dx: 0.32
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: PERIKSA DENGAN AL-QUR'AN & SUNNAH
+      position: top
+      at_word: periksa
+      emphasis:
+      - PERIKSA
+    sfx:
+    - type: swoosh
+      at_word: periksa
+      gain: 1.0
+- id: s11
+  beat: penutup
+  text: Jangan sampai kita lebih fanatik kepada manusia, daripada kepada Allah dan Rasul-Nya.
+  meaning: 'penutup: seruan tegas — Allah dan Rasul di atas fanatisme kepada manusia'
+  shot:
+    env: desert_night_camp
+    shot: medium
+    env_variant:
+      waktu: dini_hari
+      cuaca: cerah
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: chop
+      at_word: Jangan
+      speaking: true
+      expression: tajam
+      energy: 0.8
+    camera:
+      move: push_in
+      amount: 0.14
+      handheld: 0.5
+    transition: zoom
+    overlay:
+    - type: kinetic
+      text: JANGAN FANATIK KEPADA MANUSIA
+      position: top
+      at_word: Jangan
+      emphasis:
+      - FANATIK
+    particles:
+      type: stars
+      density: 1.2
+    light:
+      type: blast
+      strength: 0.35
+      every: 4
+    sfx:
+    - type: boom
+      at_word: Jangan
+      gain: 1.4
+    - type: impact
+      at_word: Allah
+      gain: 1.3

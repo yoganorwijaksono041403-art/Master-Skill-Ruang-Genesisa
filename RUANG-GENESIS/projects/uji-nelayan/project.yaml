@@ -1,0 +1,133 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-nelayan/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-nelayan/project.yaml
+project:
+  id: uji-nelayan
+  title: Uji Pemeran nelayan
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Budi, seorang nelayan tua, menatap laut yang mulai mengamuk.
+  meaning: 'hook: [ilustrasi: name:Budi] Budi, seorang nelayan tua, menatap laut yang mulai mengamuk.'
+  shot:
+    env: beach_sunset
+    shot: medium
+    cast:
+    - char: nelayan
+      stage: center
+      action: fish
+      speaking: false
+      expression: lelah
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: '"Kita harus pulang sekarang," kata Budi kepada anaknya.'
+  meaning: 'konteks: [ilustrasi: name:Budi, anak] "Kita harus pulang sekarang," kata Budi kepada anaknya.'
+  shot:
+    env: beach_sunset
+    shot: wide
+    cast:
+    - char: nelayan
+      stage: center
+      action: talk_to
+      speaking: true
+      expression: yakin
+      dx: -0.34
+      partner: 1
+    - char: anak_laki
+      stage: center
+      action: listen_to
+      speaking: false
+      expression: fokus
+      dx: 0.34
+      partner: 0
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: konteks
+  text: Anaknya menggeleng dan menunjuk jaring yang belum terangkat.
+  meaning: 'konteks: [ilustrasi: anak, name:Budi] Anaknya menggeleng dan menunjuk jaring yang belum terangkat.'
+  shot:
+    env: beach_sunset
+    shot: wide
+    cast:
+    - char: anak_laki
+      stage: center
+      action: menggeleng
+      speaking: false
+      expression: penuh_harap
+      dx: -0.35
+      at_word: menggeleng
+    - char: nelayan
+      stage: center
+      action: diam
+      speaking: false
+      expression: lelah
+      dx: 0.35
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+- id: s4
+  beat: penutup
+  text: Mereka akhirnya berpelukan di dermaga saat badai datang.
+  meaning: 'penutup: [ilustrasi: anak, name:Budi] Mereka akhirnya berpelukan di dermaga saat badai datang.'
+  shot:
+    env: harbour_old
+    shot: medium
+    cast:
+    - char: anak_laki
+      stage: center
+      action: hug
+      speaking: false
+      expression: terharu
+      dx: -0.24
+      partner: 1
+      at_word: berpelukan
+    - char: nelayan
+      stage: center
+      action: hug
+      speaking: false
+      expression: terharu
+      dx: 0.24
+      partner: 0
+      at_word: berpelukan
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    env_variant:
+      cuaca: badai
+    light:
+      type: pulse
+      strength: 0.25

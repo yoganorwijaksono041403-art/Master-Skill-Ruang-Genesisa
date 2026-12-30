@@ -1,0 +1,5 @@
+# RUANG GENESIS — venv Blender (.venv-blender, Python 3.11). Dipasang oleh setup.sh via uv.
+bpy==4.5.4
+numpy
+pillow
+pyyaml

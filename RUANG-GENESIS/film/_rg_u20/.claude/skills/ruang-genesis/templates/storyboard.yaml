@@ -1,0 +1,17 @@
+# RUANG GENESIS — format storyboard tersinkron (PART 8). DIBUAT OTOMATIS oleh scripts/render.py ke
+# projects/<id>/build/storyboard.yaml — pertama sebagai estimasi, lalu disinkronkan ke audio TERUKUR.
+# Skema: schemas/storyboard.schema.json. Contoh satu baris:
+project_id: contoh
+total_duration: 41.1
+synced_to_audio: true
+rows:
+  - segment: s1
+    beat: hook
+    timecode: {start: "00:00.00", end: "00:05.46", voice_start: "00:00.50", voice_end: "00:05.16"}
+    voice: "Pernah merasa semua bukti seolah mendukung pendapatmu? Hati-hati."
+    meaning: "Membuka rasa penasaran: keyakinan yang terasa kuat belum tentu benar."
+    visual_action: "rg-main talk (misterius) [lip-sync]"
+    environment: "psych_lab (medium)"
+    camera: "push_in 0.07 + handheld"
+    effect: "subtitle kata-per-kata, parallax lapisan depan, kartu judul"
+    transition: cut

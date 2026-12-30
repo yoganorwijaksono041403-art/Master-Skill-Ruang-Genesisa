@@ -1,0 +1,501 @@
+project:
+  id: yusuf-part3
+  title: Kisah Nabi Yusuf AS — Part 3
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+    words_file: voice_words.json
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: true
+  claims:
+  - claim: Alur kisah Nabi Yusuf AS (mimpi, sumur, Mesir, penjara, tafsir mimpi raja, perbendaharaan, pertemuan dengan saudara,
+      memaafkan, keluarga dibawa ke Mesir).
+    type: fakta
+    sources:
+    - 'Al-Qur''an, QS. Yusuf (12): 4–100; terjemah Kemenag RI (https://quran.kemenag.go.id); teks & tafsir: https://quran.nu.or.id/yusuf'
+  notes: 'Visual simbolis: Nabi Yusuf, Nabi Yaqub, dan keluarga nabi tidak divisualkan.'
+segments:
+- id: s1
+  beat: hook
+  text: Di part sebelumnya, Yusuf difitnah, dan dimasukkan ke dalam penjara, meskipun ia tidak bersalah.
+  meaning: 'rekap: penjara'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    ambience: cave
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/prison
+      fps: 27.67
+      mode: full
+      zoom: 0.02
+      interp: true
+    sfx:
+    - type: door
+      gain: 0.9
+      at: 0.2
+- id: s2
+  beat: konteks
+  text: Tetapi, di dalam penjara, Yusuf tidak berhenti menggunakan kemampuan yang Allah berikan kepadanya.
+  meaning: di dalam penjara, kemampuan tetap digunakan
+  shot:
+    env: prison_cell
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tajam
+      dx: 0.0
+      gestures:
+      - word: kemampuan
+        type: grip
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    ambience: cave
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: kemampuan
+    light:
+      type: sweep
+      strength: 0.3
+- id: s3
+  beat: konteks
+  text: Ia bertemu dengan dua orang tahanan, yang masing-masing mengalami mimpi.
+  meaning: dua tahanan gelisah memikirkan mimpi mereka
+  shot:
+    env: prison_cell
+    shot: medium
+    cast:
+    - char: tahanan_mesir
+      stage: center
+      action: rub_chin
+      expression: bingung
+      dx: -0.25
+      scale: 0.72
+    - char: tahanan_mesir
+      stage: center
+      action: think
+      expression: cemas
+      dx: 0.25
+      scale: 0.72
+      params:
+        hat_color: dark
+    camera:
+      move: drift
+      amount: 0.05
+    transition: fade
+    ambience: cave
+    sfx:
+    - type: tick
+      gain: 0.6
+      at_word: mimpi
+- id: s4
+  beat: konteks
+  text: Keduanya meminta Yusuf menjelaskan arti mimpi tersebut. Yusuf pun menafsirkannya.
+  meaning: keduanya mendengarkan tafsir (penafsir di luar bingkai)
+  shot:
+    env: prison_cell
+    shot: medium
+    cast:
+    - char: tahanan_mesir
+      stage: center
+      action: listen_to
+      expression: penuh_harap
+      dx: -0.25
+      scale: 0.72
+    - char: tahanan_mesir
+      stage: center
+      action: nod
+      at_word: menafsirkannya
+      expression: terharu
+      dx: 0.25
+      scale: 0.72
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: cut
+    ambience: cave
+    sfx:
+    - type: shimmer
+      gain: 0.7
+      at_word: menafsirkannya
+- id: s5
+  beat: konteks
+  text: Hingga suatu hari, raja Mesir mengalami mimpi yang membuat seluruh pembesar dan orang-orang berilmu kebingungan.
+  meaning: raja Mesir terganggu mimpinya; para pembesar bingung
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: firaun
+      stage: center
+      action: facepalm
+      at_word: mimpi
+      expression: cemas
+      dx: 0.0
+    - char: pejabat_mesir
+      stage: center
+      action: scratch_head
+      expression: bingung
+      dx: -0.6
+      scale: 0.9
+    - char: juru_tulis_mesir
+      stage: center
+      action: shrug
+      expression: bingung
+      dx: 0.6
+      scale: 0.9
+    camera:
+      move: push_in
+      amount: 0.08
+      handheld: 0.3
+    transition: dip
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: KEBINGUNGAN
+      position: top
+      at_word: kebingungan
+      emphasis:
+      - KEBINGUNGAN
+    sfx:
+    - type: sting
+      gain: 0.8
+      at_word: raja
+    - type: heartbeat
+      gain: 0.7
+      at_word: kebingungan
+    env_variant: &id001
+      waktu: malam
+      cuaca: cerah
+    light:
+      type: flicker
+      strength: 0.3
+- id: s6
+  beat: konteks
+  text: Tidak ada yang mampu menjelaskan maknanya.
+  meaning: 'dewan pembesar dan cendekiawan istana: tak seorang pun mampu menafsirkan'
+  shot:
+    env: persian_palace
+    shot: wide
+    cast: []
+    camera:
+      move: pan_left
+      amount: 0.06
+    transition: cut
+    ambience: palace
+    sfx:
+    - type: impact
+      gain: 0.7
+      at_word: Tidak
+    env_variant: *id001
+    formation:
+    - chars:
+      - pejabat_mesir
+      - juru_tulis_mesir
+      - pembesar_mesir
+      - pejabat_mesir
+      rows: 2
+      cols: 4
+      action: menggeleng
+      dy: 0.0
+      scale: 1.0
+      jitter: 0.7
+      spacing: 0.4
+- id: s7
+  beat: konteks
+  text: Sampai akhirnya, seseorang yang pernah dipenjara bersama Yusuf, teringat akan kemampuannya.
+  meaning: mantan tahanan teringat seseorang di penjara
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: tahanan_mesir
+      stage: center
+      action: double_take
+      at_word: teringat
+      expression: terkejut
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/obj/oil_lamp
+      fps: 10
+      mode: object
+      interp: true
+      position: top
+      scale: 0.32
+      at_word: teringat
+      fade: 0.3
+    sfx:
+    - type: sting
+      gain: 0.9
+      at_word: teringat
+    env_variant: &id002
+      waktu: pagi
+      cuaca: cerah
+- id: s8
+  beat: konteks
+  text: Ia menceritakan tentang Yusuf kepada raja.
+  meaning: ia menceritakan tentang Yusuf kepada raja
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: tahanan_mesir
+      stage: center
+      action: whisper
+      dx: -0.3
+      expression: serius
+    - char: firaun
+      stage: center
+      action: listen_whisper
+      dx: 0.3
+      expression: berpikir
+    camera:
+      move: drift
+      amount: 0.05
+    transition: cut
+    ambience: palace
+    sfx:
+    - type: swoosh
+      gain: 0.5
+      at_word: menceritakan
+    env_variant: *id002
+- id: s9
+  beat: konteks
+  text: Yusuf kemudian diminta menafsirkan mimpi tersebut.
+  meaning: raja memerintahkan agar Yusuf dipanggil
+  shot:
+    env: persian_palace
+    shot: wide
+    cast:
+    - char: firaun
+      stage: center
+      action: point
+      at_word: diminta
+      expression: dominan
+    camera:
+      move: pull_out
+      amount: 0.08
+    transition: fade
+    ambience: palace
+    sfx:
+    - type: door
+      gain: 0.7
+      at_word: diminta
+    env_variant: *id002
+    formation:
+    - char: prajurit_mesir_baru
+      rows: 1
+      cols: 2
+      action: march
+      dx: 0.9
+      scale: 0.85
+      jitter: 0.35
+- id: s10
+  beat: konteks
+  text: Ia menjelaskan bahwa Mesir akan mengalami tujuh tahun masa panen melimpah, kemudian disusul tujuh tahun masa kekeringan
+    dan kelaparan.
+  meaning: 'tafsir: tujuh tahun panen melimpah lalu tujuh tahun kekeringan'
+  shot:
+    env: desert_pyramids
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.05
+    transition: dip
+    ambience: wind
+    overlay:
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/seq30/wheat
+      fps: 26.37
+      mode: full
+      zoom: 0.0
+      interp: true
+    - type: kinetic
+      text: TUJUH SUBUR · TUJUH KERING
+      position: top
+      at_word: tujuh
+      emphasis:
+      - KERING
+    sfx:
+    - type: shimmer
+      gain: 0.9
+      at_word: panen
+    - type: thunder
+      gain: 0.6
+      at_word: kekeringan
+- id: s11
+  beat: konteks
+  text: Bukan hanya memberikan penjelasan, Yusuf juga menawarkan strategi untuk menyelamatkan negeri itu dari ancaman kelaparan.
+  meaning: 'strategi: mencatat dan menyimpan hasil panen untuk masa kelaparan'
+  shot:
+    env: desert_pyramids
+    shot: medium
+    cast:
+    - char: juru_tulis_mesir
+      stage: center
+      action: menulis
+      dx: -0.32
+      expression: fokus
+      params:
+        prop_swap:
+          notepad: scroll
+    - char: petani_mesir
+      stage: center
+      action: carry_box
+      dx: 0.32
+      expression: serius
+    camera:
+      move: pan_right
+      amount: 0.06
+    transition: fade
+    ambience: wind
+    overlay:
+    - type: caption
+      text: MENYIMPAN HASIL PANEN
+      position: top
+      at: 1.0
+    sfx:
+    - type: pop
+      gain: 0.7
+      at_word: strategi
+    env_variant: *id002
+    particles:
+      type: dust
+      density: 0.5
+- id: s12
+  beat: konteks
+  text: Namun, sebelum menerima kedudukan dari raja, Yusuf meminta agar perkaranya diperiksa terlebih dahulu, dan kebenaran
+    tentang dirinya diungkap.
+  meaning: perkara diperiksa ulang dan kebenaran diungkap
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: pembesar_mesir
+      stage: center
+      action: membaca
+      dx: -0.32
+      expression: serius
+      params:
+        prop_swap:
+          book: scroll
+    - char: firaun
+      stage: center
+      action: nod
+      at_word: diungkap
+      dx: 0.32
+      expression: bijaksana
+    camera:
+      move: push_in
+      amount: 0.07
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: kinetic
+      text: KEBENARAN DIUNGKAP
+      position: top
+      at_word: kebenaran
+      emphasis:
+      - KEBENARAN
+    - type: sequence
+      path: /tmp/claude-0/s/549635331046/scratchpad/yusuf/obj/scroll_seal
+      fps: 10
+      mode: object
+      interp: true
+      position: upper
+      scale: 0.3
+      at_word: kebenaran
+      fade: 0.3
+    sfx:
+    - type: sting
+      gain: 0.6
+      at_word: diperiksa
+    - type: shimmer
+      gain: 1.0
+      at_word: diungkap
+    env_variant: *id002
+- id: s13
+  beat: konteks
+  text: Kenapa Yusuf memilih membersihkan namanya dulu, sebelum keluar dari penjara? Dan apa yang terjadi setelah kebenaran
+    itu terungkap?
+  meaning: 'pertanyaan pemancing: mengapa membersihkan nama dulu'
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+      dx: 0.0
+      gestures:
+      - word: membersihkan
+        type: think
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    ambience: palace
+    sfx:
+    - type: tick
+      gain: 0.6
+      at_word: Kenapa
+    env_variant: *id001
+- id: s14
+  beat: penutup
+  text: Tulis jawabanmu di komentar. Lanjut ke part empat.
+  meaning: ajakan komentar & part 4
+  shot:
+    env: persian_palace
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: presentasi
+      speaking: true
+      expression: yakin
+      dx: 0.0
+      at_word: Tulis
+    camera:
+      move: push_in
+      amount: 0.05
+    transition: fade
+    ambience: palace
+    overlay:
+    - type: caption
+      text: BERSAMBUNG — PART 4
+      position: top
+      at: 0.5
+    sfx:
+    - type: pop
+      gain: 0.7
+      at_word: Tulis
+    env_variant: *id001

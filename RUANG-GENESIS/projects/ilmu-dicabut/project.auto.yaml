@@ -1,0 +1,336 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/ilmu-dicabut/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/ilmu-dicabut/project.yaml
+project:
+  id: ilmu-dicabut
+  title: Ilmu yang Dicabut
+  format: vertical
+  genre: islamic_history
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: file
+    file: voice.wav
+    keep_timing: true
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims:
+  - claim: Bagaimana ilmu agama hilang di akhir zaman?
+    type: fakta
+    sources: []
+  - claim: Rasulullah bersabda, Allah tidak mencabut ilmu dari manusia, tetapi mencabutnya dengan mewafatkan para
+      ulama.
+    type: fakta
+    sources: []
+  - claim: Lalu manusia mengangkat pemimpin yang bodoh, berfatwa tanpa ilmu, sesat dan menyesatkan.
+    type: fakta
+    sources: []
+  - claim: Al-Qur'an memperingatkan, ada yang memutarbalikkan lidahnya membaca Kitab, agar kamu mengira itu dari
+      Kitab, padahal bukan.
+    type: fakta
+    sources: []
+  - claim: Mereka yang menyembunyikan keterangan dan petunjuk dari Allah, merekalah yang dilaknat.
+    type: fakta
+    sources: []
+  - claim: Jika kalian berselisih, kembalikan kepada Allah dan Rasul-Nya.
+    type: fakta
+    sources: []
+  - claim: Allah mengecam orang yang menjadikan orang alim dan rahib mereka sebagai tuhan selain Allah.
+    type: fakta
+    sources: []
+  - claim: Gelar, popularitas, dan banyaknya pengikut, tidak menjadikan setiap perkataan benar.
+    type: fakta
+    sources: []
+  - claim: Hormati ulama, karena itu menghormati ilmu, tetapi tidak ada manusia yang maksum selain para nabi.
+    type: fakta
+    sources: []
+  - claim: Periksa setiap perkataan dengan Al-Qur'an dan sunnah.
+    type: fakta
+    sources: []
+  - claim: Jangan sampai kita lebih fanatik kepada manusia, daripada kepada Allah dan Rasul-Nya.
+    type: fakta
+    sources: []
+  notes: 'WAJIB: isi sumber nyata tiap klaim, pisahkan fakta/interpretasi/opini, hapus kalimat yang tidak bisa dibuktikan,
+    lalu set verified: true.'
+segments:
+- id: s1
+  beat: hook
+  text: Bagaimana ilmu agama hilang di akhir zaman?
+  meaning: 'hook: suara netral, Bagaimana ilmu agama hilang di akhir zaman?'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: think
+      speaking: true
+      expression: berpikir
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: embers
+      density: 0.8
+    light:
+      type: sweep
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: pembalikan
+  text: Rasulullah bersabda, Allah tidak mencabut ilmu dari manusia, tetapi mencabutnya dengan mewafatkan para ulama.
+  meaning: 'pembalikan: [simbolis: ] suara netral, Rasulullah bersabda, Allah tidak mencabut ilmu dari manusia,
+    tetapi me'
+  shot:
+    env: islamic_library
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.09
+    transition: zoom
+    overlay:
+    - type: kinetic
+      text: Mencabutnya Dengan Mewafatkan Para Ulama
+      position: top
+      at_word: mencabutnya
+      emphasis:
+      - ulama
+    particles:
+      type: embers
+      density: 0.8
+    sfx: impact
+- id: s3
+  beat: konteks
+  text: Lalu manusia mengangkat pemimpin yang bodoh, berfatwa tanpa ilmu, sesat dan menyesatkan.
+  meaning: 'konteks: suara netral, Lalu manusia mengangkat pemimpin yang bodoh, berfatwa tanpa ilmu, sesa'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+    overlay:
+    - type: list
+      position: top
+      at_word: bodoh
+      items:
+      - text: Bodoh
+        at_word: bodoh
+      - text: Berfatwa tanpa ilmu
+        at_word: berfatwa
+      - text: Sesat
+        at_word: sesat
+      - text: Menyesatkan
+        at_word: menyesatkan
+- id: s4
+  beat: pembalikan
+  text: Al-Qur'an memperingatkan, ada yang memutarbalikkan lidahnya membaca Kitab, agar kamu mengira itu dari Kitab,
+    padahal bukan.
+  meaning: 'pembalikan: suara netral, Al-Qur''an memperingatkan, ada yang memutarbalikkan lidahnya membaca Ki'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: tajam
+      dx: 0.35
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: Al-Qur'An Memperingatkan
+      position: top
+      at_word: al-qur'an
+      emphasis:
+      - memperingatkan
+    sfx: impact
+- id: s5
+  beat: konteks
+  text: Mereka yang menyembunyikan keterangan dan petunjuk dari Allah, merekalah yang dilaknat.
+  meaning: 'konteks: suara netral, Mereka yang menyembunyikan keterangan dan petunjuk dari Allah, merekal'
+  shot:
+    env: islamic_library
+    shot: wide
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: orbit_left
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: list
+      position: top
+      at_word: Mereka
+      items:
+      - text: Mereka menyembunyikan keterangan
+        at_word: Mereka
+      - text: Petunjuk dari Allah
+        at_word: petunjuk
+      - text: Merekalah dilaknat
+        at_word: merekalah
+    particles:
+      type: embers
+      density: 0.8
+- id: s6
+  beat: konteks
+  text: Jika kalian berselisih, kembalikan kepada Allah dan Rasul-Nya.
+  meaning: 'konteks: [simbolis: ] suara netral, Jika kalian berselisih, kembalikan kepada Allah dan Rasul-Nya.'
+  shot:
+    env: islamic_library
+    shot: wide
+    cast: []
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+    overlay:
+    - type: list
+      position: top
+      at_word: berselisih
+      items:
+      - text: Berselisih
+        at_word: berselisih
+      - text: Kembalikan kepada Allah
+        at_word: kembalikan
+      - text: Rasul-Nya
+        at_word: Rasul-Nya
+- id: s7
+  beat: konteks
+  text: Allah mengecam orang yang menjadikan orang alim dan rahib mereka sebagai tuhan selain Allah.
+  meaning: 'konteks: [ilustrasi: orang] suara netral, Allah mengecam orang yang menjadikan orang alim dan rahib
+    mereka sebag'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+- id: s8
+  beat: konteks
+  text: Gelar, popularitas, dan banyaknya pengikut, tidak menjadikan setiap perkataan benar.
+  meaning: 'konteks: suara netral, Gelar, popularitas, dan banyaknya pengikut, tidak menjadikan setiap pe'
+  shot:
+    env: islamic_library
+    shot: wide
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: pan_left
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: list
+      position: top
+      at_word: Gelar
+      items:
+      - text: Gelar
+        at_word: Gelar
+      - text: Popularitas
+        at_word: popularitas
+      - text: Banyaknya pengikut
+        at_word: banyaknya
+    particles:
+      type: embers
+      density: 0.8
+- id: s9
+  beat: pembalikan
+  text: Hormati ulama, karena itu menghormati ilmu, tetapi tidak ada manusia yang maksum selain para nabi.
+  meaning: 'pembalikan: [simbolis: ] suara netral, Hormati ulama, karena itu menghormati ilmu, tetapi tidak ada
+    manusia y'
+  shot:
+    env: islamic_library
+    shot: wide
+    cast: []
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: Hormati Ulama
+      position: top
+      at_word: hormati
+      emphasis:
+      - ulama
+    sfx: impact
+- id: s10
+  beat: konteks
+  text: Periksa setiap perkataan dengan Al-Qur'an dan sunnah.
+  meaning: 'konteks: suara netral, Periksa setiap perkataan dengan Al-Qur''an dan sunnah.'
+  shot:
+    env: islamic_library
+    shot: medium
+    cast:
+    - char: rg-main-cloak
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+- id: s11
+  beat: penutup
+  text: Jangan sampai kita lebih fanatik kepada manusia, daripada kepada Allah dan Rasul-Nya.
+  meaning: 'penutup: [simbolis: ] suara bersemangat, Jangan sampai kita lebih fanatik kepada manusia, daripada kepada
+    Allah'
+  shot:
+    env: islamic_library
+    shot: wide
+    cast: []
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    overlay:
+    - type: list
+      position: top
+      at_word: manusia
+      items:
+      - text: Manusia
+        at_word: manusia
+      - text: Daripada kepada Allah
+        at_word: daripada
+      - text: Rasul-Nya
+        at_word: Rasul-Nya
+    particles:
+      type: embers
+      density: 0.8
+    light:
+      type: sweep
+      strength: 0.25

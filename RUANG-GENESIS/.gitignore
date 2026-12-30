@@ -1,0 +1,19 @@
+# Lingkungan & dependensi (dibuat ulang oleh setup.sh)
+.venv-blender/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Cache & hasil render (besar, bisa dibuat ulang)
+assets/cache/
+assets/environments/
+projects/*/build/
+renders/
+logs/
+
+# Paket distribusi (dibuat oleh build_package.py; diunduh langsung, tidak di-commit)
+dist/
+.env
+
+# salinan otomatis auto_project --force
+projects/*/project.yaml.bak
