@@ -2921,6 +2921,9 @@ def foot_y(char: dict | str) -> float:
         return globals()["FOOT_Y"]
 
 
+CEPAT = False          # True: pengecilan kotak (render film panjang), hasil nyaris sama, jauh lebih cepat
+
+
 def draw_character(pose: Pose, char: dict | str = "rg-main", px_per_unit: float = 9.0, ss: int = 2,
                    glow: bool = True, outfit_override: dict | None = None,
                    quality: str = "high") -> tuple[Image.Image, tuple[float, float]]:
@@ -3100,7 +3103,7 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
     if pose.body_rot:
         foot = (origin[0] + hip[0] * s, origin[1] + (hip[1] + FOOT_Y) * s)
         img = img.rotate(pose.body_rot, resample=Image.BICUBIC, center=foot)
-    out = img.resize((W // ss, H // ss), Image.LANCZOS)
+    out = img.reduce(ss) if CEPAT and W % ss == 0 and H % ss == 0 else img.resize((W // ss, H // ss), Image.LANCZOS)
     pen.fx = None          # putus siklus Pen<->SoftFX agar kanvas besar langsung dibebaskan
     return out, (origin[0] / ss, origin[1] / ss)
 

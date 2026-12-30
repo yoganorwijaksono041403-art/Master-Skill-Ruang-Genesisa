@@ -1,0 +1,3 @@
+# rakit.sh <scene>: frame + audio -> hasil/scene<n>.mp4 (-14 LUFS, puncak <= -1.5)
+cd "$(dirname "$0")"; s=$1; M=$(ffmpeg -hide_banner -i hasil/audio_s$s.wav -af loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/{/,/}/p'); g(){ echo "$M" | grep "\"$1\"" | sed 's/.*: "\(.*\)".*/\1/'; }
+ffmpeg -v error -y -framerate 30 -i hasil/s$s/%05d.jpg -i hasil/audio_s$s.wav -af "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=$(g input_i):measured_TP=$(g input_tp):measured_LRA=$(g input_lra):measured_thresh=$(g input_thresh):offset=$(g target_offset),aresample=48000" -c:v libx264 -preset medium -crf 18 -pix_fmt yuv420p -colorspace bt709 -color_primaries bt709 -color_trc bt709 -c:a aac -b:a 192k -movflags +faststart -shortest hasil/scene$s.mp4

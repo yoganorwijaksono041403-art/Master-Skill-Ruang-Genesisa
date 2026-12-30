@@ -157,4 +157,4 @@ if __name__ == "__main__":
         fd = P / "hasil/s1"; fd.mkdir(exist_ok=True)
         for k in range(int(sys.argv[2]), min(int(sys.argv[3]), int(END * FPS)), int(sys.argv[4]) if len(sys.argv) > 4 else 1):
             f = fd / f"{k:05d}.jpg"
-            if not f.exists(): cv2.imwrite(str(f), gambar(k / FPS, k)[:, :, ::-1], [1, 95])
+            if not f.exists(): cv2.imwrite(str(f.with_name("_" + f.name)), gambar(k / FPS, k)[:, :, ::-1], [1, 95]); f.with_name("_" + f.name).rename(f)

@@ -50,7 +50,7 @@ from functools import lru_cache
 RAMBUT = CH.SKILL_DIR / "assets-rambut"
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=8)
 def _sprite(nama, px):
     im = Image.open(RAMBUT / f"{nama}.png").convert("RGBA"); a = np.asarray(im, np.float32).copy(); a[..., :3] *= a[..., 3:] / 255      # skala dengan alpha premultiplied
     ch = [Image.fromarray(a[..., k]).resize((px, px), Image.LANCZOS) for k in range(4)]; b = np.stack([np.asarray(c) for c in ch], -1); al = np.clip(b[..., 3:], 0, 255); b[..., :3] = np.where(al > .5, b[..., :3] * 255 / np.maximum(al, .5), 0)

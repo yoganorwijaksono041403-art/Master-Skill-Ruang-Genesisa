@@ -82,22 +82,32 @@ def _q(v):
     if isinstance(v, (tuple, list)): return tuple(_q(x) for x in v)
     return v
 def _kunci(p): k = tuple(_q(getattr(p, f.name)) for f in fields(p)); _PK.clear() if len(_PK) > 200 else None; _PK[repr(k)] = p; return repr(k)
-def _tokoh(k, ch, ppu):
+_C0 = OrderedDict()
+import character as _CHM; _CHM.CEPAT = True
+def _dasar(k, ch, pb):
+    """gambar tokoh pada resolusi bertingkat; pose sama = tidak digambar ulang walau kamera bergerak"""
+    K_ = (k, ch, pb)
+    if K_ in _C0: _C0.move_to_end(K_); return _C0[K_]
+    im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=pb, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None
+    if bb: ar = np.asarray(im.crop(bb), np.float32) / 255; pa = ar[..., 3:]; r = (ar[..., :3] * pa, pa[..., 0], hx - bb[0], hy, bb[1])
+    _C0[K_] = r
+    while len(_C0) > 12: _C0.popitem(False)
+    return r
+def _tokoh(k, ch, ppu, buram=False):
     K_ = (k, ch, ppu)
     if K_ in _C1: _C1.move_to_end(K_); return _C1[K_]
-    kc = min(1.0, 17.0 / ppu); im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=ppu * kc, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None      # close-up: kanvas dibatasi lalu diperbesar halus
-    if bb:
-        ic = im.crop(bb)
-        if kc < 1: ar = np.asarray(ic, np.float32) / 255; pa = ar[..., 3:]; z = lambda q: cv2.resize(q, (round(ic.width / kc), round(ic.height / kc)), interpolation=cv2.INTER_CUBIC); al = np.clip((z(pa) - .5) * 1.25 + .5, 0, 1); rg = np.clip(z(ar[..., :3] * pa) / np.maximum(z(pa), .02)[..., None], 0, 1); r = (rg, al, (hx - bb[0]) / kc, hy / kc + foot_y(ch) * ppu - bb[1] / kc)
-        else: ar = np.asarray(ic, np.float32) / 255; r = (ar[..., :3], ar[..., 3], hx - bb[0], hy + foot_y(ch) * ppu - bb[1])
+    mx = 9.0 if buram else 17.0; pb = mx if ppu >= mx else round(17.0 * 1.06 ** -math.floor(math.log(17.0 / ppu) / math.log(1.06)), 3); b = _dasar(k, ch, pb); r = None
+    if b:
+        pr, pa, hx, hy, b1 = b; g = ppu / pb; wh = (max(1, round(pa.shape[1] * g)), max(1, round(pa.shape[0] * g))); gx, gy = wh[0] / pa.shape[1], wh[1] / pa.shape[0]; md = cv2.INTER_CUBIC if g > 1 else cv2.INTER_AREA
+        p2, a2 = (pr, pa) if g == 1 else (cv2.resize(pr, wh, interpolation=md), cv2.resize(pa, wh, interpolation=md)); al = np.clip((a2 - .5) * 1.25 + .5, 0, 1) if g > 1 else np.clip(a2, 0, 1); r = (np.clip(p2 / np.maximum(a2, .02)[..., None], 0, 1), al, hx * gx, hy * gy + foot_y(ch) * ppu - b1 * gy)
     _C1[K_] = r
-    while len(_C1) > 9: _C1.popitem(False)
+    while len(_C1) > 5: _C1.popitem(False)
     return r
 def _sinar(k, key, amb, kd, rim, vol, rgb, a):
     K_ = (k, tuple(np.round(np.concatenate([np.ravel(key), np.ravel(amb), np.ravel(kd), np.ravel(rim)]), 2)), vol)
     if K_ in _C2: _C2.move_to_end(K_); return _C2[K_]
     r = relight(rgb, a, key, amb, kd, rim, vol); _C2[K_] = r
-    while len(_C2) > 9: _C2.popitem(False)
+    while len(_C2) > 5: _C2.popitem(False)
     return r
 def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
@@ -132,7 +142,9 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if hpx > 3.4 * H: return            # tepat di samping kamera: di luar bingkai
     ppu = hpx / BODY; rd = p.root_dx
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
-    ppu = round(ppu * 40) / 40; r_ = _tokoh(_kunci(p), c["ch"], ppu)
+    ppu = round(ppu * 40) / 40
+    if fx < -.62 * hpx or fx > W + .62 * hpx: return          # sepenuhnya di luar bingkai
+    r_ = _tokoh(_kunci(p), c["ch"], ppu, bool(c.get("focus")))
     if r_ is None: return
     rgb, a, hx, hy = r_
     key, amb, kd, rim = light_of({**L, **c.get("L", {})}); dm = c["dim"](t) if callable(c.get("dim")) else c.get("dim", 1); key, amb, rim = key * dm, amb * dm, rim * dm; rgb = _sinar((_kunci(p), c['ch'], ppu), key, amb, kd, rim, c.get('vol', .9), rgb, a)
