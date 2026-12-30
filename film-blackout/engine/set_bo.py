@@ -153,7 +153,7 @@ def tambang():
 def peti():aset('wooden_crate_01' if 0 else 'cardboard_box_01',(1.15,1.0,0),10,1.7);aset('cardboard_box_01',(-1.2,1.2,0),-12,1.7);aset('metal_toolbox',(-1.2,1.2,.62),10,1)
 def laptop():
     meja(-1.2,1.2,-.35,.60,.74,pbr('mjl2','oak_veneer_01',1.4,darken=.75));lp=mat('lap','#9a9ca2',.3,.9);kotak('lb',(-.17,-.14,.74),(.17,.10,.756),lp,.005);kotak('ky',(-.15,-.03,.756),(.15,.08,.758),mat('kyb','#17181b',.6),0)
-    e=link(bpy.data.objects.new('e',None));q=kotak('ls',(-.17,0,0),(.17,.007,.222),lp,.004);q.parent=e;q=kotak('lb2',(-.166,-.0012,.004),(.166,0,.218),mat('plastikh','#0d0e11',.45),0);q.parent=e;e.location=(0,.105,.752);e.rotation_euler=(math.radians(-17),0,0);bpy.context.view_layer.update();M=e.matrix_world;P=[M@V(q) for q in((-.158,-.0022,.211),(.158,-.0022,.211),(.158,-.0022,.012),(-.158,-.0022,.012))];mesh('l',P,[(3,2,1,0)],hijau(),smooth=False);LY['laptop']=[list(map(float,p)) for p in P]
+    e=link(bpy.data.objects.new('e',None));q=kotak('ls',(-.17,0,0),(.17,.007,.222),lp,.004);q.parent=e;q=kotak('lb2',(-.166,-.0012,.004),(.166,0,.218),mat('plastikh','#0d0e11',.45),0);q.parent=e;e.location=(0,.105,.752);e.rotation_euler=(math.radians(-17),0,0);bpy.context.view_layer.update();M=e.matrix_world;P=[M@V(q) for q in((-.158,-.0022,.211),(.158,-.0022,.211),(.158,-.0022,.012),(-.158,-.0022,.012))];q=mesh('l',P,[(3,2,1,0)],hijau(),smooth=False);q.visible_diffuse=q.visible_glossy=False;LY['laptop']=[list(map(float,p)) for p in P]
     K.cangkir((.33,.02,.74),.35);aset('binder_notebook',(-.42,.05,.74),12,1)
 def gerbang():
     b=mat('gbt','#3c4046',.55,.7);bt=pbr('tbk','concrete_wall_008',.5,darken=.8)
@@ -170,7 +170,7 @@ def ruang_hrd():
     o=bidang((-.30,-.02,.7425),.21,.297,0,-90,gmb('phk','phk.png',0));monitor((.40,.22,1.02),.42,60,gmb('p1','p1.png',1.0));aset('stationery_supplies',(.05,.28,.74),0,1);K.cangkir((.42,-.15,.74),.5);aset('potted_plant_01',(-1.75,1.6,0),0,1.2);aset('drawer_cabinet',(1.75,1.5,0),-10,1)
 def koridor():
     for x in(-.72,.72):
-        for k in range(2):aset('dining_chair_02',(x+(.5*k if x>0 else -.5*k),.75+.05*k,0),180+(-12 if x>0 else 12),.93)
+        for k in range(2):aset('dining_chair_02',(x+(.5*k if x>0 else -.5*k),.75+.05*k,0),(-14 if x>0 else 14),.93)
     aset('cardboard_box_01',(1.55,.35,0),12,1.0);aset('potted_plant_02',(1.55,.35,.36),0,.55);aset('korean_fire_extinguisher_01',(2.0,1.5,0),0,1)
 def rolling():
     kotak('dd',(-3.4,.9,0),(3.4,1.1,3.6),pbr('plt','painted_plaster_wall',.5,darken=.6),0);[kotak('bl',(a,.80,.02+k*.095),(b,.885,.02+k*.095+.088),pbr('shut'+str(n),'painted_metal_shutter' if os.path.exists(PH+'/tex/painted_metal_shutter/diff.jpg') else 'metal_plate',.7,tint=['#8fa3a8','#a39a86'][n],darken=1.2),.014) for n,(a,b) in enumerate(((-2.55,-.12),(.12,2.55))) for k in range(29)];[kotak('rl',(x-.05,.74,0),(x+.05,.92,2.85),mat('alu','#a9adb3',.28,.9),.006) for x in(-2.6,0,2.6)];[silinder('gk',(x,.77,.12),.03,.05,mat('kng','#b08a3a',.3,1),16) for x in(-1.33,1.33)];kotak('kn',(-3.4,.15,2.95),(3.4,.95,3.08),mat('kns','#7d2a22',.7),.01);aset('trashbag',(-2.0,.35,0),0,1);aset('cardboard_box_01',(2.0,.3,0),14,1.2)
@@ -336,7 +336,7 @@ def kamarg(padam=0,hp=None):
     kotak('tv',(.70,-1.98,.60),(1.95,-1.93,1.33),mat('plastikh','#0d0e11',.45),.01);kotak('tvk',(1.15,-2.05,.52),(1.5,-1.85,.60),mat('plastikh','#0d0e11',.45),.01)
     if padam:bidang((1.325,-1.925,.965),1.19,.67,180,0,mat('tvm','#050506',.08,coat=1));LY.pop('tvg',None)
     else:bidang((1.325,-1.925,.965),1.19,.67,180,0,nama='tvg')
-    aset('ClassicNightstand_01',(-1.85,1.62,0),0,1) if 0 else kotak('nk',(.05,1.35,0),(.55,1.80,.50),pbr('kbk','oak_veneer_01',1.4,darken=.55),.012);aset('alarm_clock_01',(.18,1.52,.50),0,1.1);aset('book_encyclopedia_set_01',(.42,1.6,.50),20,.5);silinder('lk',(.36,1.45,.70),.012,.40,mat('kng','#b08a3a',.3,1),16);loft('kap',[ring(z,r,r,0,40) for r,z in((.13,.86),(.09,1.05),(.086,1.05),(.126,.86))],mat('kplm','#e9d2a4',.7,emit=2.6 if not padam else 0),sub=0).location=(.36,1.45,0)
+    aset('ClassicNightstand_01',(-1.85,1.62,0),0,1) if 0 else kotak('nk',(.05,1.35,0),(.55,1.80,.50),pbr('kbk','oak_veneer_01',1.4,darken=.55),.012);aset('alarm_clock_01',(.18,1.52,.50),0,1.1);aset('book_encyclopedia_set_01',(.42,1.6,.50),20,.5);silinder('lk',(.36,1.45,.70),.012,.40,mat('kng','#b08a3a',.3,1),16);loft('kap',[ring(z,r,r,0,40) for r,z in((.13,.86),(.09,1.05),(.086,1.05),(.126,.86))],mat('kplm','#e9d2a4' if not padam else '#2b2721',.7,emit=2.6 if not padam else 0),sub=0).location=(.36,1.45,0)
     aset('hanging_picture_frame_02',(-2.28,-1.4,1.5),90,.8);aset('potted_plant_01',(1.95,1.45,0),0,1.2);kotak('kp',(-1.5,-2.2,0),(1.0,-.55,.012),pbr('krp','rough_linen',1.2,tint='#5b6470',darken=.9),.004)
     if not padam:lampu((.36,1.45,1.12),(-.6,.3,.8),62,.14,(1,.66,.36));lampu((.36,1.45,1.12),(.6,2.2,1.9),26,.12,(1,.66,.36));lampu((1.32,-1.7,1.0),(-.5,.5,1.0),46,.7,(.55,.72,1));lampu((0,-3.4,2.3),(-.3,.3,1),52,1.2,(1,.80,.62))
     else:lampu((-.2,1.7,2.0),(-.4,-.6,.6),60,1.4,(.42,.56,1));lampu((.4,-2.8,2.2),(-.3,.4,1),26,1.2,(.45,.58,.95))

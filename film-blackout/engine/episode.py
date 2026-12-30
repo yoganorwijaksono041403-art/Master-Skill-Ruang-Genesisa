@@ -62,7 +62,7 @@ EMP=(G,D,R,K)
 TAMU=[dict(ch='fr_tamu',pos=(-2.72,1.75),d=1,mode='duduk',seed=11,ges=False),dict(ch='pw_salma',pos=(-1.28,1.75),d=-1,mode='duduk',seed=12,ges=False,diam='t_gelisah'),dict(ch='fr_barista',pos=(-3.18,.55),d=1,mode='depan',seed=13,ges=False,diam='t_tenang')]
 HP=lambda **k:dict(propR='phone',keys=[(0,dict(hand_R=(12,-24),head_tilt=5,look_y=.45),0)],**k)
 HPT=dict(propR='phone',keys=[(0,dict(hand_R=(15.5,-34),head_tilt=5),0)])      # menelepon
-REK=dict(propR='phone',keys=[(0,dict(hand_R=(13,-34)),0)])      # merekam
+REK=dict(propR='phone',keys=[(0,dict(hand_R=(18,-27)),0)])      # merekam
 from daftar_shot import susun
 susun(globals())
 S.sort(key=lambda s:s['t0'])
@@ -221,5 +221,6 @@ if __name__=='__main__':
         for s in S:
             p=f'{a.out}/s{s["i"]:03d}.mp4'
             if s['i']%n!=i-1 or os.path.exists(p):continue
+            if s['view']=='bm' and len(os.listdir(SQ+'/bm'))<93 or s['view'] not in('bm','hitam') and not (F.PLATES/s['view']/'cam.json').exists():print('tunda',s['i']);continue
             rshot(s,a.out);print('ok',s['i'],s['view'],round(s['t1']-s['t0'],2),flush=True);jml+=1
             if jml>=4:break
