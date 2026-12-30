@@ -80,7 +80,7 @@ P2 = dict(K=(3.75, -2.75), R=(4.72, -3.20), G=(5.85, -3.30), D=(6.95, -2.85))
 def tokoh2(T, n):
     C = []
     for sd, s in enumerate("RKDG"):
-        x, y = P2[s]; i = bicara(T); las = L[i]["s"] if i is not None else L[max([k for k, q in enumerate(L) if q["a"] <= T] or [0])]["s"]; fc = {"K": 1, "R": 1 if las in "GD" or T > A[8] - 3 else -1, "D": -1, "G": -1 if las in "RK" or T > T_STOP else 1}[s]
+        x, y = P2[s]; i = bicara(T); las = L[max([k for k, q in enumerate(L) if q["a"] <= T + .2201] or [0])]["s"]; fc = {"K": 1, "R": 1 if las in "GD" or T > A[8] - 3 else -1, "D": -1, "G": -1 if las in "RK" or T > T_STOP else 1}[s]
         lihat = s != "K" and Z[0] - .1 < T < A[1] - .1 or T_GAUN + .1 < T < A[8] - .1 and s in "RG"; tt = 1.9 + sd * .1
         c = dict(ch=NM[s], pos=(x, y), z=-.07, act="diam", t0=-3, seed=sd + 3, ex=Q.halus(ekspresi, s, T), prm=dict(energy=0))
         def post(p, t, s=s, sd=sd, fc=fc, lihat=lihat):
