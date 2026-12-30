@@ -20,3 +20,10 @@ Interior mobil, pintu yang bisa dibuka, suspensi, dan jari tangan untuk close-up
 
 ## Lisensi aset
 Tekstur dan model lingkungan: Poly Haven (CC0). Mobil, gaun, jas, rambut: dibuat di proyek ini. Tekstur mobil diproyeksikan dari gambar referensi pengguna; lambang merek dihapus dan pelatnya fiksi.
+
+## Mobil versi 2 (menggantikan bodi `kendaraan.py`)
+- `mobil2.py`: `python mobil2.py <m3|innova|avanza|agya_gr|agya> <folder crop+mask> <kerja> <keluaran> <sudut> <lebar> <sampel> <utas>`. Memakai roda dan tabel ukuran dari `kendaraan.py`, jadi keduanya wajib ada.
+- `uji_jalan.py`: uji jalan malam (shot A depan, B samping, C melintas, D belakang, E santai). Render bisa dilanjutkan: frame yang sudah ada dilewati.
+- `suara_mobil.py`: suara mesin dari data laju yang sama. `rakit_uji_mobil.py`: menyatukan frame dan suara.
+- Buang frame 0 tiap shot (blur geraknya belum penuh).
+- Jangan jalankan dua proses pertama kali bersamaan untuk Agya dan Agya GR: tekstur sampingnya satu berkas.
