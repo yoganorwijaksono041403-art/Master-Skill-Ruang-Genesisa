@@ -133,9 +133,10 @@ def khusus3(T, n):
 
 
 # ------------------------------------------------------------------ Scene 4 & 5: duduk berempat
-KUR = dict(R=(-1.18, 1.46, 1), K=(-.88, 2.34, 1), D=(-.40, 2.34, -1), G=(.14, 1.50, -1)); MEJA = -19.5
+KURSI = dict(R=(-1.18, 1.46, 1), K=(-.88, 2.34, 1), D=(-.40, 2.34, -1), G=(.14, 1.50, -1)); MEJA = -19.5
 def tokoh4(T, n):
-    C = []
+    C = []; ru = ez(clamp((T - T_DUDUK + .8) / .9)) if SC == "4" else 1          # sebelum Genesis duduk mereka renggang; Dimas & Risky bergeser memberi tempat
+    KUR = {k: ({"D": -.24, "K": -.84}.get(k, v[0]) * (1 - ru) + v[0] * ru,) + v[1:] for k, v in KURSI.items()}
     for sd, s in enumerate("RKDG"):
         x, y, d = KUR[s]; duduk = s != "G" or SC == "5" or T > T_DUDUK + .45
         if s == "G" and SC == "4" and T < T_DTG: continue

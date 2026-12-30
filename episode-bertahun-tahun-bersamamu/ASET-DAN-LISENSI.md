@@ -15,9 +15,11 @@ Musik: tidak ada.
 
 ## Pemeran suara
 
+Pilihan pemilik proyek, sama dengan film "The Fake Rich" Episode 1.
+
 | Tokoh | Suara ElevenLabs |
 |---|---|
 | Genesis, narasi | Bambang - Grounded and authoritative |
-| Raka | Beni - Expressive Young Storyteller |
-| Risky | Arki - Carefree and Laid-back (menunggu keputusan pemilik proyek) |
-| Dimas | Azril - Calm & Friendly |
+| Raka | Acelora - Natural Male |
+| Dimas | Fry - Firm Storyteller |
+| Risky | Budi - Punchy and Assertive (suara Andre) |
