@@ -16,7 +16,7 @@ D4 = [("R", "Gue sampai bingung. Pelanggan itu pesan makanan, tapi begitu datang
       ("K", "Sudahlah. Semua pekerjaan memang ada dramanya. Gue saja kemarin sudah sepakat soal harga mobil, pas ketemu orangnya malah nawar lagi.", 1.6, "s4_risky", "santai"), ("R", "Namanya juga jual beli. Kalau nggak ditawar, bukan pelanggan namanya.", .4, "s4_kiri", "tersenyum"), ("K", "Kalau tawarannya masuk akal, gue terima. Ini malah minta harga teman, padahal baru kenal!", .4, "s4_risky", "skeptis"), ("D", "Setidaknya kalian masih berurusan dengan manusia. Gue kemarin seharian berhadapan dengan sistem yang error.", .9, "s4_dimas", "tenang"), ("R", "Terus siapa yang lu marahi?", .45, "s4_dua", "tenang"), ("D", "Komputer.", .7, "s4_dimas", "tenang"), ("K", "Hahaha! Komputernya jawab apa?", .4, "s4_risky", "senang"), ("D", "Dia diam. Sama seperti gue setelah sadar masalahnya ternyata salah sendiri.", .6, "s4_dimas", "tersenyum"),
       ("G", "Wah, ramai sekali. Gue ditinggal rapat lagi?", 2.7, "s4_lebar", "tersenyum"), ("R", "Nah, ini dia. Kita baru saja membahas masalah pekerjaan.", .4, "s4_kiri", "senang"), ("G", "Bagus. Berarti gue datang di waktu yang tepat untuk tidak ikut pusing.", .45, "s4_lebar", "tersenyum"), ("K", "Lu pesan apa?", .4, "s4_risky", "tenang"), ("G", "Americano, nggak pakai gula.", .45, "g_berdiri", "tenang"), ("K", "Sudah tahu. Dari dulu pesanannya itu terus.", .35, "s4_risky", "menyindir"), ("G", "Daripada pesan yang manis, nanti lu yang minta.", .4, "g_berdiri", "tersenyum"), ("R", "Hahaha! Sudah, duduk dulu. Ada cerita yang belum selesai.", .35, "s4_kiri", "senang"),
       ("G", "Oke. Gue dengarkan. Semoga kali ini ceritanya lebih menarik daripada rapat tadi.", 2.2, "s4_kanan", "tersenyum")]
-D5 = [("R", "Pokoknya minggu depan kita kumpul lagi. Jangan ada yang menghilang.", 2.6, "s4_kiri", "yakin"), ("K", "Khususnya satu orang yang tadi datang paling terakhir.", .4, "s4_risky", "menyindir"), ("G", "Kalau gue telat lagi, kalian pesan duluan saja.", .5, "s4_kanan", "tersenyum"), ("D", "Masalahnya, kalau lu nggak ada, siapa yang kami jadikan bahan candaan?", .45, "s4_dimas", "tersenyum"), ("G", "Hahaha. Berarti selama ini gue punya peran penting.", .4, "s4_kanan", "senang"), ("R", "Sangat penting. Terutama untuk membayar kopi.", .35, "s4_dua", "senang")] + [("N", q, g, "", "tenang") for q, g in (("Pada akhirnya, hidup tetap berjalan.", 3.0), ("Orang-orang datang dan pergi.", .9), ("Ada yang menjadi bagian dari cerita panjang, ada pula yang hanya menemani kita di beberapa babak.", 1.0), ("Dan mungkin, tidak semua hal yang pernah kita impikan harus berakhir seperti yang kita bayangkan.", 1.2), ("Aku masih punya banyak hal untuk diperjuangkan.", 1.2), ("Masih ada mimpi yang ingin kucapai.", .9), ("Hanya saja, kali ini aku tidak lagi membayangkan siapa yang akan berdiri di sampingku ketika semuanya berhasil.", 1.2))]
+D5 = [("R", "Pokoknya minggu depan kita kumpul lagi. Jangan ada yang menghilang.", 2.6, "s4_kiri", "yakin"), ("K", "Khususnya satu orang yang tadi datang paling terakhir.", .4, "s4_risky", "menyindir"), ("G", "Kalau gue telat lagi, kalian pesan duluan saja.", .5, "s4_kanan", "tersenyum"), ("D", "Masalahnya, kalau lu nggak ada, siapa yang kami jadikan bahan candaan?", .45, "s4_dimas", "tersenyum"), ("G", "Hahaha. Berarti selama ini gue punya peran penting.", .4, "s4_kanan", "senang"), ("R", "Sangat penting. Terutama untuk membayar kopi.", .35, "s4_kiri", "senang")] + [("N", q, g, "", "tenang") for q, g in (("Pada akhirnya, hidup tetap berjalan.", 3.0), ("Orang-orang datang dan pergi.", .9), ("Ada yang menjadi bagian dari cerita panjang, ada pula yang hanya menemani kita di beberapa babak.", 1.0), ("Dan mungkin, tidak semua hal yang pernah kita impikan harus berakhir seperti yang kita bayangkan.", 1.2), ("Aku masih punya banyak hal untuk diperjuangkan.", 1.2), ("Masih ada mimpi yang ingin kucapai.", .9), ("Hanya saja, kali ini aku tidak lagi membayangkan siapa yang akan berdiri di sampingku ketika semuanya berhasil.", 1.2))]
 B = {"2": D2, "3": D3, "4": D4, "5": D5}[SC]
 import character as CH
 CH.EXPRESSIONS["terkejut_s"] = CH.X(CH.E(h=2.9, kind="round"), mouth="o"); CH.EXPRESSIONS["bingung_s"] = CH.X(CH.E(-1.1, 3.2, .0), mouth="flat"); CH.EXPRESSIONS["sendu"] = CH.X(CH.E(-1.0, 2.0, .3), mouth="flat"); CH.EXPRESSIONS["senyum_tipis"] = CH.X(CH.E(.4, 2.2, .1), mouth="smile")
@@ -47,9 +47,9 @@ elif SC == "3":
     END = Z[11] + 13.0; m = lambda i, f: A[i] + (Z[i] - A[i]) * f; BUANG = Z[11] + 3.6; PERGI = BUANG + 3.0
     SH = [(0, "s3_belakang"), (3.6, "s3_samping"), (9.6, "s2_gaun"), (A[0] - .5, "s3_kaca"), (A[1] - .4, "s3_samping"), (m(1, .5), "s3_detail"), (A[2] - .4, "s2_gaun"), (m(2, .55), "s3_kaca"), (A[3] - .4, "kerja"), (m(3, .42), "kerja2"), (m(3, .75), "s3_samping"), (A[4] - .5, "s3_kaca"), (A[5] - .4, "s3_belakang"), (m(5, .5), "s3_samping"), (A[6] - .5, "bayang"), (A[7] - .3, "rumah"), (m(7, .62), "bayang"), (A[8] - .5, "s3_samping"), (m(8, .55), "s3_detail"), (A[9] - .4, "bayang2"), (m(9, .6), "s3_belakang"), (A[10] - .4, "s2_gaun"), (A[11] - .5, "s3_samping"), (Z[11] + 1.8, "s3_belakang"), (PERGI + 2.3, "s2_gaun")]
 elif SC == "4":
-    T_DTG = Z[13] + .75; T_DUDUK = Z[21] + .25; END = Z[22] + 1.6; SH = [(0, "s4_lebar")] + normal(0, 6) + [(Z[5] + .15, "s4_lebar")] + normal(6, 14) + [(Z[13] + .15, "s4_lebar")] + normal(15, 22) + [(T_DUDUK - .15, "s4_lebar")] + normal(22, 23) + [(Z[22] + .2, "s4_lebar")]
+    T_DTG = Z[13] + .75; T_DUDUK = Z[21] + .25; END = Z[22] + 1.6; SH = [(0, "s4_lebar")] + normal(0, 6) + [(Z[5] + .15, "s4_lebar")] + normal(6, 14) + [(Z[13] + .15, "s4_lebar")] + normal(15, 22) + [(T_DUDUK - .15, "s4_dua")] + normal(22, 23) + [(Z[22] + .2, "s4_dua")]
 else:
-    END = Z[-1] + 6.2; SH = [(0, "s4_lebar")] + normal(0, 6) + [(Z[5] + .3, "s4_lebar"), (A[7] - .3, "s4_dua"), (A[8] + 2.6, "s4_risky"), (A[9] - .4, "s4_kiri"), (A[9] + 3.6, "s4_dimas"), (A[10] - .4, "s4_kanan"), (A[11] + .2, "s4_lebar"), (A[12] - .3, "s4_dua"), (A[12] + 3.4, "s4_kanan")]
+    END = Z[-1] + 6.2; SH = [(0, "s4_dua")] + normal(0, 6) + [(Z[5] + .3, "s4_dua"), (A[7] - .3, "s4_kanan"), (A[8] + 2.6, "s4_risky"), (A[9] - .4, "s4_kiri"), (A[9] + 3.6, "s4_dimas"), (A[10] - .4, "s4_kanan"), (A[11] + .2, "s4_dua"), (A[12] + 3.4, "s4_kanan")]
 SH = [q for q in SH if q[0] < END]
 TR = []
 for q in L:
@@ -140,17 +140,16 @@ def lirik(s, T, x, d, KUR):          # pandangan berpindah halus ke pembicara
     def tuju(t): i = bicara(t); q = L[i]["s"] if i is not None else None; return .5 * (1 if (KUR[q][0] - x) * d > 0 else -.4) if q and q != s else .5
     return sum(tuju(T + .06 - .035 * j) for j in range(8)) / 8
 def tokoh4(T, n):
-    C = []; ru = ez(clamp((T - T_DUDUK + .8) / .9)) if SC == "4" else 1          # sebelum Genesis duduk mereka renggang; Dimas & Risky bergeser memberi tempat
+    C = []; ru = ez(clamp((T - T_DUDUK + 1.1) / .9)) if SC == "4" else 1          # sebelum Genesis duduk mereka renggang; Dimas & Risky bergeser memberi tempat
     KUR = {k: ({"D": -.24, "K": -.84}.get(k, v[0]) * (1 - ru) + v[0] * ru,) + v[1:] for k, v in KURSI.items()}
     for sd, s in enumerate("RKDG"):
-        x, y, d = KUR[s]; duduk = s != "G" or SC == "5" or T > T_DUDUK + .45
+        x, y, d = KUR[s]; duduk = s != "G" or SC == "5" or T > T_DUDUK - .17
         if s == "G" and SC == "4" and T < T_DTG: continue
         i = bicara(T); q = L[i]["s"] if i is not None else None
         if not duduk:
             c = dict(ch=NM[s], pos=(.72, 1.05), z=0, act="diam", t0=-3, seed=6, ex=Q.halus(ekspresi, s, T), prm=dict(energy=0)); ds = Pose()
             c["post"] = lambda p, t: replace(p, view="three_quarter", facing=-1, eye_open=kedip(T, 3), mouth_open=0, mouth_shape=mulut("G", T), look=-.12, look_y=.25, lean=0, head_tilt=0, hand_L=(-10, 1), hand_R=(7.5, -1), prop_L=None, prop_R=None, leg_L=ds.leg_L, leg_R=ds.leg_R, foot_L=None, foot_R=None, root_dx=0, root_dy=0)
             if T < T_DTG + 1.7: c.update(act="walk", t0=T_DTG, prm=dict(direction=-1, energy=.3), path=[(T_DTG, 2.5, .75), (T_DTG + 1.7, .72, 1.05)], post=lambda p, t: replace(p, mouth_open=0, mouth_shape=mulut("G", T)))
-            if T > T_DUDUK: u = ez(clamp((T - T_DUDUK) / .45)); c["pos"] = (.72 + (x + .16 - .72) * u, 1.05 + (y - 1.05) * u)
             C.append(c); continue
         def post(p, t, s=s, sd=sd, d=d):
             bas = dict(R=((5.5, -4.6), (13.5, MEJA)), K=((8, MEJA + 2), (12, MEJA + 1)), D=((8, MEJA + 2), (12, MEJA + 1)), G=((5.5, -4.6), (13.5, MEJA)))[s]; g = []
@@ -158,7 +157,7 @@ def tokoh4(T, n):
             if s == "K" and SC == "4": g = [(cari(6, "harga") - .2, .4, 1.3, .6, (13, -27)), (cari(8, "harga") - .2, .4, 1.1, .6, (13, -26))]
             if s == "D" and SC == "4": g = [(cari(9, "sistem") - .3, .4, 1.0, .6, (13, -25))]
             if s == "R" and SC == "5": g = [(cari(0, "minggu") - .1, .4, 1.2, .6, (15, -27)), (A[8] + .4, .5, 1.6, .7, (15, -26)), (A[10] + .3, .5, 1.5, .7, (14, -27)), (A[12] + 1.2, .5, 1.6, .7, (15, -26))]
-            h = gestur(T, g, bas[1]); ln = 3.2 + 1.6 * condong(s, T); lk = lirik(s, T, x, d, KUR)
+            h = gestur(T, g, bas[1]); ln = 3.2 + 1.6 * condong(s, T) + (7 * (1 - ez(clamp((T - T_DUDUK + .1) / .9))) if s == "G" and SC == "4" else 0); lk = lirik(s, T, x, d, KUR)
             hl, hr = bas[0], h
             if d < 0: hl, hr = (-h[0], h[1]), (-bas[0][0], bas[0][1])
             return replace(p, seat=None, fx=(), eye_open=kedip(T, sd), mouth_open=0, mouth_shape=mulut(s, T), look=lk * d, look_y=0, lean=ln * d, head_tilt=1.5 * d, hand_L=hl, hand_R=hr, bend_L=-d, bend_R=-d, arm_over=True, prop_L=None, prop_R=None, shrug_L=.22 * math.sin(T * 1.6 + sd), shrug_R=.22 * math.sin(T * 1.6 + sd))
@@ -167,7 +166,7 @@ def tokoh4(T, n):
 
 
 L4 = dict(key=(1.42, 1.12, .84), amb=(.44, .41, .43), rim=(1.75, 1.22, .68), dir=(-.25, .75, .6), refl=.10); L3 = dict(key=(1.05, .86, .66), amb=(.30, .29, .32), rim=(1.7, 1.2, .72), dir=(-.2, .6, .4), refl=.16)
-FOK = dict(s4_kiri="R", s4_kanan="G", s4_risky="K", s4_dimas="D", s2_gen="G"); PLT = dict(g_berdiri="s4_lebar", bayang="s3_kaca", bayang2="s3_kaca", kerja="kerja", kerja2="kerja", rumah="rumah")
+GS = .08; FOK = dict(s4_kiri="R", s4_kanan="G", s4_risky="K", s4_dimas="D", s2_gen="G"); PLT = dict(g_berdiri="s4_lebar", bayang="s3_kaca", bayang2="s3_kaca", kerja="kerja", kerja2="kerja", rumah="rumah")
 DOL = dict(s2_gaun=.10, s3_detail=.12, s3_samping=.06, s3_kaca=.07, s3_belakang=.06, bayang=.08, bayang2=.05, kerja=.10, kerja2=.08, rumah=.12, s2_papan=.05)
 def asap(im, T, pl, cam, nama=''):
     """asap rokok: untaian tipis yang naik & melebar"""
@@ -219,9 +218,9 @@ def gambar(T, fi=0):
     if n == "s4_lebar": zm += .06
     awal = SC == "4" and n == "s4_lebar" and b < T_DTG
     if awal: zm += .14
-    if SC == "5" and n == "s4_lebar" and T > Z[5]: zm = 1.34 - .24 * ez(u)       # kamera menjauh perlahan dari meja
+    if SC == "5" and n == "s4_dua" and T > Z[5]: zm = (1.13 - .13 * ez(u)) if T < A[8] else (1.0 + .10 * ez(u))       # kamera menjauh perlahan dari meja
     if SC == "3" and T > PERGI + 2.3: zm = 1.0 + .14 * u
-    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else dict(sx=.11) if awal else dict(sx=.05) if n in ("s4_dimas", "s3_samping") else dict(sx=-.065) if n == "s2_kiri" else dict(sx=.045) if n == "s2_kanan" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
+    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else dict(sx=.11) if awal else dict(sx=.05) if n in ("s4_dimas", "s3_samping") else dict(sx=-.065) if n == "s2_kiri" else dict(sx=.045) if n == "s2_kanan" else dict(sx=GS) if n == "s2_gen" and T > T_STOP else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
     if n in ("s2_papan", "s2_gaun", "s3_detail"): C = []
     if n in ("s2_gaun", "s3_detail"): im = kilau_gaun(im)
     if pn.startswith("s4"): kota(im, inv, T)
