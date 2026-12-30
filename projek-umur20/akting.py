@@ -10,7 +10,7 @@ import math
 from dataclasses import replace
 from functools import lru_cache
 import numpy as np
-from animate import Pose, GROUND, SHOULDER_W, TORSO, THIGH, SHIN, VIEWS
+from animate import YAW_BADAN, rot, skeleton, UPPER_ARM, FOREARM, Pose, GROUND, SHOULDER_W, TORSO, THIGH, SHIN, VIEWS
 
 U_M = 50.0          # satuan rig per meter (tinggi 89 satuan = 1,78 m)
 # target tangan (keluar badan, bawah, depan, siku terangkat)
@@ -62,13 +62,32 @@ def kaki(p, fL, fR, lepas=0.0):
     return replace(p, root_dy=dy + lepas, foot_L=fL, foot_R=fR)
 
 
+def tangan3d(p, sisi, sh, hd, keluar=5.0):
+    """tangan di layar -> target 3D yang terproyeksi tepat di titik yang sama (kontak meja/cangkir tidak bergeser)"""
+    y = math.radians(YAW_BADAN.get(p.view, 0.0)) * p.facing; c, s = math.cos(y), math.sin(y); X, Y = rot((hd[0] - sh[0], hd[1] - sh[1]), p.lean); R = UPPER_ARM + FOREARM - .25; S0, S1 = SHOULDER_W, -TORSO + 1.0
+    if abs(s) < .2:                                      # tampak depan: kedalaman dari sisa panjang lengan
+        w0 = X / max(c, .2); z = max(2.0, min(9.0, .55 * math.sqrt(max(0, R * R - w0 * w0 - Y * Y)))); return (sisi * w0 + S0, Y - .1 * z + S1, z)
+    # w2 = (X - w0 c)/s ; cari w0 terdekat ke posisi 'keluar' yang masih terjangkau (selang kuadrat, jadi kontinu)
+    pw = sisi * (keluar - S0); f = lambda w0: ((X - w0 * c) / s); g = lambda w0: w0 * w0 + f(w0) ** 2 + (Y - .1 * f(w0)) ** 2 - R * R
+    A = 1 + (c / s) ** 2 * 1.01; g0, g1, gm = g(0), g(1), g(-1); A = (g1 + gm) / 2 - g0; Bq = (g1 - gm) / 2; D = Bq * Bq - 4 * A * g0; v = -Bq / (2 * A)
+    bt = (X - 3.0 * s) / c; pw = min(pw, bt) if s > 0 else max(pw, bt)      # tangan selalu di depan dada
+    w0 = v if D <= 0 else min(max(pw, v - math.sqrt(D) / (2 * A)), v + math.sqrt(D) / (2 * A)); z = f(w0); return (sisi * w0 + S0, Y - .1 * z + S1, z)
+
+
+def ke3d(p, condong=None):
+    """pose 2D lama -> lengan IK 3D. condong: ubah kemiringan badan tanpa menggeser tangan (kontak tetap)"""
+    if p.view == "back" or p.arm3_L is not None: return p
+    k0 = skeleton(p); hL, hR = k0["armL"][2], k0["armR"][2]; q = replace(p, lean=p.lean if condong is None else condong); k = skeleton(q)
+    return replace(q, arm3_L=tangan3d(q, -1, k["shL"], hL), arm3_R=tangan3d(q, 1, k["shR"], hR), pole_L=6.0, pole_R=6.0, fore_L=0.0, fore_R=0.0)
+
+
 def tokoh(t, view="three_quarter", facing=1, berat=(0.0,), toleh=(0.0,), tunduk=(0.0,), miring=(0.0,), mata=((0.0, 0.0),), kiri=(REHAT,), kanan=(REHAT,), saku_L=None, saku_R=None,
-          ekspresi=((0, "tenang"),), kedipan=(1.2,), seed=0, kaki_x=(-4.6, 4.6), prop_R=None, prop_L=None, langkah=None, napas=1.0):
+          ekspresi=((0, "tenang"),), kedipan=(1.2,), seed=0, kaki_x=(-4.6, 4.6), prop_R=None, prop_L=None, langkah=None, napas=1.0, condong=(0.0,)):
     """satu frame akting. Semua lintasan memakai format jalur()."""
     w = jalur(list(berat), t); br = math.sin(2 * math.pi * t / (3.9 + (seed % 5) * .23) + seed) * napas; kx = {"front": 1.0, "three_quarter": .80, "side": .4}.get(view, 1.0)
     e = [x for x in ekspresi if t >= x[0]] or [ekspresi[0]]; ek = min(1.0, (t - e[-1][0]) / .45) if len(e) > 1 else 1.0
     lk = jalur(list(mata), t); hL, hR = busur(list(kiri), t), busur(list(kanan), t); ry = -br * .16
-    p = Pose(view=view, facing=facing, lean=1.5 * w, head_tilt=jalur(list(miring), t) - .9 * w, head_yaw=jalur(list(toleh), t), head_pitch=jalur(list(tunduk), t), look=float(lk[0]), look_y=float(lk[1]),
+    p = Pose(view=view, facing=facing, lean=1.5 * w - facing * jalur(list(condong), t), head_tilt=jalur(list(miring), t) - .9 * w, head_yaw=jalur(list(toleh), t), head_pitch=jalur(list(tunduk), t), look=float(lk[0]), look_y=float(lk[1]),
              shrug_L=-.45 * w - br * .20, shrug_R=.55 * w - br * .20, root_dx=1.7 * w, expression=e[-1][1], expr_from=e[-2][1] if len(e) > 1 and ek < 1 else None, expr_k=ek, eye_open=kedip(t, kedipan),
              arm3_L=(hL[0], hL[1] + ry, hL[2]), arm3_R=(hR[0], hR[1] + ry, hR[2]), pole_L=hL[3], pole_R=hR[3], pocket_L=float(bool(saku_L) and saku_L[0] <= t <= saku_L[1]), pocket_R=float(bool(saku_R) and saku_R[0] <= t <= saku_R[1]), prop_R=prop_R, prop_L=prop_L)
     if langkah is not None: return langkah(p, t)
@@ -81,7 +100,7 @@ class Jalan:
     """berjalan sepanjang layar lalu berhenti wajar. x akhir = 0 (satuan rig). arah = +1 ke kanan."""
 
     def __init__(self, t_henti, n=9, langkah=14.5, tempo=.53, arah=1, henti=(-3.7, 3.7)):
-        self.f, self.te = arah, t_henti; hk = {"L": henti[0], "R": henti[1]}; dep, blk = ("R", "L") if arah > 0 else ("L", "R")
+        self.vx, self.vy = 1.0, 0.0; self.f, self.te = arah, t_henti; hk = {"L": henti[0], "R": henti[1]}; dep, blk = ("R", "L") if arah > 0 else ("L", "R")
         # urutan dari belakang: langkah penutup (kaki belakang merapat), sebelumnya kaki depan mendarat
         S = [(t_henti, blk, hk[blk]), (t_henti - tempo * 1.08, dep, hk[dep])]; x = hk[dep]; tt = t_henti - tempo * 1.08; kk = blk
         for i in range(n): tt -= tempo; x -= arah * (langkah * (.80 if i == 0 else 1.0)); S.append((tt, kk, x)); kk = dep if kk == blk else blk
@@ -109,4 +128,5 @@ class Jalan:
         def ayun(a, k): z = 6.2 * k * m; return (a[0] + .3 * m, a[1] - .035 * z * z - .3 * m, a[2] + z)      # lengan berlawanan dengan kaki
         d = 1 if self.f > 0 else -1
         p = replace(p, root_dx=0.0, lean=p.lean * (1 - m) - self.f * 1.6 * m, arm3_L=ayun(p.arm3_L, -s), arm3_R=ayun(p.arm3_R, s), shrug_L=p.shrug_L + .35 * s * m * d, shrug_R=p.shrug_R - .35 * s * m * d)
-        return replace(p, root_dy=float(np.interp(t, self.T, self.DY)) + .03, lutut_L=.38 + .62 * m, lutut_R=.38 + .62 * m, foot_L=(lx - X, GROUND - ly), foot_R=(rx - X, GROUND - ry - .15 * (1 - m)))
+        kn = (.38 + .62 * m) * min(1.0, .35 + .65 * abs(self.vx)); ax, bx = (lx - X), (rx - X)
+        return replace(p, root_dy=float(np.interp(t, self.T, self.DY)) + .03, lutut_L=kn, lutut_R=kn, foot_L=(ax * self.vx + (1 - abs(self.vx)) * -2.6, GROUND - ly - ax * self.vy), foot_R=(bx * self.vx + (1 - abs(self.vx)) * 2.6, GROUND - ry - bx * self.vy - .15 * (1 - m)))

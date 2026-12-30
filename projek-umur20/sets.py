@@ -163,7 +163,11 @@ def s_hp_():
     for s in (-1, 1):
         q = c + Vector((s * .092, -.022, -.060)); K.sphere("h", q, .040, bl); fw = Vector((0, math.cos(a), math.sin(a)))
         for k in range(4): jari3d(q + fw * (.004 + .021 * k) + Vector((-s * .012, .012, -.012)), Vector((-s * .30, .10, -.25)) + fw * .12, Vector((-s, 0, 0)), bl, .80, .75)       # empat jari di balik ponsel, ujungnya muncul di tepi
-        jari3d(q + Vector((-s * .010, -.004, .026)) + fw * .012, Vector((-s * .55, 0, .10)) + fw * .8, Vector((-s * .6, 0, 0)), bl, 1.12, .35); e = q + Vector((s * .12, -.33, -.07)); d = e - q; o = K.cylinder("arm", (q + e) / 2, .036, d.length, sl); o = o or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y")
+        jari3d(q + Vector((-s * .010, -.004, .026)) + fw * .012, Vector((-s * .55, 0, .10)) + fw * .8, Vector((-s * .6, 0, 0)), bl, 1.12, .35); e = q + Vector((s * .12, -.33, -.07)); d = e - q; o = K.cylinder("arm", (q + e) / 2, .029, d.length, bl); o = o or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = d.to_track_quat("Z", "Y")
+        if s < 0:                                                    # jam tangan Riki: tali baja, muka jam menghadap pemakai
+            bj = K.mat_basic("jam", (.55, .57, .60), .25, 1.0); w = q + d.normalized() * .085
+            for nm, r_, h_, m_, of in (("tali", .0335, .020, bj, 0.), ("rumah", .021, .012, bj, .036), ("muka", .017, .013, K.mat_basic("mk", (.02, .025, .035), .15, coat=1), .0365)):
+                up = Vector((0, 0, 1)); up = (up - up.dot(d.normalized()) * d.normalized()).normalized(); o = K.cylinder(nm, w + up * of, r_, h_, m_) or bpy.context.object; o.rotation_mode = "QUATERNION"; o.rotation_quaternion = (d if nm == "tali" else up).to_track_quat("Z", "Y")
     area((-.3, .7, 1.7), (-.3, 1.34, .9), .5, 6, (1, .8, .6))
 def s_belajar():
     """meja belajar malam: laptop, buku, lampu, catatan tempel, jendela kota"""
@@ -208,6 +212,41 @@ V["e_cg2"] = (_k(False), dict(loc=(.25, .10, 1.24), tgt=(-1.08, 1.62, 1.08), len
 V["e_cr2"] = (_k(False), dict(loc=(-1.55, .10, 1.24), tgt=(-.12, 1.62, 1.08), lens=40, dof=2.1, f=1.4, m=2.0), dict(exp=.85, bloom=.35))
 V["belajar"] = (s_belajar, dict(loc=(-.35, -1.35, 1.32), tgt=(.02, 1.45, 1.10), lens=31, dof=2.85, f=2.2, m=1.9), dict(exp=1.45, bloom=.35))
 V["kantor_kerja"] = (S.s_kantor, dict(loc=(-1.5, -3.6, 1.45), tgt=(.75, 2.2, 1.12), lens=32, dof=4.0, f=2.4, m=1.9), dict(exp=.1, bloom=.3))
+def s_kantor2():
+    """kantor siang: jendela besar menghadap kota, lantai kayu, meja berisi kerja, tanaman, sekat kaca, matahari masuk"""
+    fit, area = S.fit, S.area; K.world_color((.10, .12, .16), .6); W_ = 9.0
+    S.walls(W_, -5, 6.5, 3.15, K.mat_pbr("lk", "herringbone_parquet", scale=.9, tint=(.62, .52, .44), rough_mult=1.05), S.plaster((.62, .60, .57), "plastered_wall_02"), right=False, back=False); al = K.mat_basic("al", (.05, .05, .055), .35, .8); pt = K.mat_basic("pt", (.78, .76, .72), .5); ky = K.mat_pbr("kym", "european_walnut_veneer_04", scale=1.1, tint=(.80, .62, .46), rough_mult=.55)
+    K.plane("kota", (.4, 11.5, 2.3), (19, 19 * KTA), K.mat_image_emit("kt", IM / "kota_siang.jpg", 2.1), rot=(R(90), 0, 0)); [setattr(o, "visible_shadow", False) for o in bpy.data.objects if o.name.startswith("kota")]
+    for i in range(7): K.box("mu", (-4.5 + i * 1.5, 6.45, 1.55), (.06, .10, 3.1), al)
+    for z in (.42, 2.62): K.box("mh", (0, 6.45, z), (9, .09, .05), al)
+    K.box("kc", (0, 6.47, 1.6), (9, .01, 3.1), K.mat_basic("gls", (.6, .7, .75), .02, 0, alpha=.05, coat=1)); K.box("lis", (0, 6.38, .10), (9, .06, .2), pt)
+    K.box("wk", (4.5, .75, 1.57), (.12, 11.5, 3.15), S.plaster((.24, .29, .32), "plastered_wall_02"))
+    for y in (1.2, 3.1, 5.0):
+        K.box("pn", (4.40, y, 1.75), (.05, 1.25, .85), ky, .006); K.box("pnd", (4.36, y, 1.75), (.02, 1.08, .68), K.mat_basic("pi%d" % int(y * 10), [(.75, .42, .20), (.18, .36, .42), (.80, .74, .62)][int(y) // 2 % 3], .8))
+    rnd = random.Random(4); scr = [K.mat_image_emit("ly%d" % i, IM / f"layar{i}.png", 1.5) for i in range(3)]
+    for r_ in range(3):
+        for s in (-1, 1):
+            x, y = s * (2.35 + .12 * r_), 1.1 + r_ * 1.9; K.box("mj", (x, y, .735), (1.65, .78, .035), ky, .008)
+            for q in (-.76, .76): K.box("kk", (x + q, y, .36), (.05, .66, .72), al, .004)
+            K.box("lc", (x + .52, y + .04, .36), (.42, .58, .60), pt, .008); K.box("mon", (x - .12, y + .14, 1.12), (.66, .03, .40), al, .008); K.plane("sc", (x - .12, y + .12, 1.12), (.63, .37), scr[(r_ + (s > 0)) % 3], rot=(R(90), 0, 0)); K.box("ms", (x - .12, y + .16, .86), (.05, .05, .22), al); K.box("msk", (x - .12, y + .16, .757), (.26, .18, .012), al, .004)
+            K.box("kb", (x - .12, y - .16, .764), (.44, .14, .018), pt, .004); K.box("kr", (x - .62, y - .14, .757), (.22, .30, .008), K.mat_basic("krt", (.86, .84, .80), .9), rot=(0, 0, rnd.uniform(-.3, .3)))
+            fit("modern_arm_chair_01", (x, y - .82, 0), rz=180 + rnd.uniform(-22, 22), height=.86); fit("binder_notebook", (x + .55, y - .12, .757), rz=rnd.uniform(-30, 30), size=.28); fit("tea_set_01" if False else "ceramic_vase_02", (x + .70, y + .22, .757), height=.17); fit("desk_lamp_arm_01", (x - .66, y + .22, .757), rz=rnd.uniform(0, 90), height=.42)
+    for x, y, h in ((-3.9, 5.7, 1.3), (3.75, 5.9, 1.12), (.15, 6.0, 1.15), (3.95, -.4, 1.5)): fit("potted_plant_02" if h > 1.6 else "potted_plant_01", (x, y, 0), height=h)
+    for y in (.2, 2.6, 5.0):
+        for x in (-2.35, 2.35): K.box("pl", (x, y, 2.55), (1.5, .09, .05), al, .006); K.box("ple", (x, y, 2.522), (1.44, .07, .01), K.mat_emit("ple", (1, .93, .82), 9)); [K.cylinder("kb", (x + q, y, 2.85), .004, .58, al) for q in (-.6, .6)]
+    K.light_sun((58, 0, 205), 4.6, (1, .84, .62), 1.0); area((0, 6.2, 1.9), (0, 0, .8), 8, 260, (.86, .92, 1), 2.8); area((-2.6, -4.6, 2.6), (0, 0, 1), 2.5, 95, (1, .90, .78)); S.fog(.006, (1, .95, .88), (8.8, 11.3, 3), (0, .7, 1.55))
+def s_taman2():
+    """taman kota pagi: jalan setapak, bangku, lampu, semak; pepohonan & cahaya asli dari panorama CC0"""
+    fit = S.fit; K.world_hdri("sunny_vondelpark", strength=.32, rot_deg=150, tint=(1, .95, .86)); rg = K.mat_pbr("lg", "leafy_grass", scale=1, tint=(.62, .78, .36))
+    K.plane("lawn", (0, 9.4, -.02), (60, 14), rg, uv_scale=(26, 6)); K.plane("pave", (0, 0, 0), (16, 6.4), K.mat_pbr("pv", "herringbone_pavement_02", scale=1, tint=(.72, .62, .54)), uv_scale=(7, 3)); K.box("kerb", (0, 3.25, .06), (16, .16, .12), K.mat_pbr("kb", "concrete", scale=1), .02)
+    K.plane("hutan", (1.0, 16.2, 5.80), (26, 26 * TMN), K.mat_image_emit("ht", IM / "taman_pagi.jpg", .95), rot=(R(90), 0, 0))
+    fit("painted_wooden_bench", (2.35, 2.35, 0), rz=-8, size=1.7); fit("street_lamp_01", (-1.75, 3.0, 0), height=4.0); fit("metal_trash_can", (3.75, 2.7, 0), height=.8); rnd = random.Random(5)
+    for x, y, h in ((-5.2, 9.0, 7.2), (5.6, 8.6, 7.6)): fit("island_tree_02" if x < 0 else "island_tree_01", (x, y, 0), rz=x * 30, height=h)
+    for i in range(20): fit(("shrub_01", "shrub_03", "shrub_02", "grass_medium_01")[i % 4], (-6.2 + i * .66, 4.0 + rnd.uniform(0, 1.5), 0), rz=i * 60, height=rnd.uniform(.35, .95))
+    K.light_sun((62, 0, 158), 3.4, (1, .80, .50), 1.0); S.area((-2.5, -4.6, 3.0), (0, 1, 1), 3.5, 60, (1, .93, .84)); S.fog(.0016, (1, .90, .70), (60, 18, 9), (0, 6, 4.4))
+TMN = .6520; KTA = .3649
+V["kantor2"] = (s_kantor2, dict(loc=(-1.5, -3.6, 1.45), tgt=(.75, 2.2, 1.12), lens=32, dof=4.4, f=2.6, m=1.9), dict(exp=.1, bloom=.3))
+V["taman2"] = (s_taman2, dict(loc=(-1.2, -4.8, 1.35), tgt=(.1, 1, 1.35), lens=34, dof=5.0, f=2.0), {})
 V["e_rhp"] = (_k(False, False), *V["cu_riki"][1:])
 for k_ in range(6): V[f"tun{k_}"] = ((lambda k: lambda: s_tuntutan(k))(k_), dict(loc=(.25, -3.6, .95), tgt=(0, 5.2, 3.05), lens=24, dof=None, m=1.8), dict(exp=1.1, bloom=.35))
 S.V.clear(); S.V.update(V)

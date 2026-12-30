@@ -171,7 +171,7 @@ def body_front(pen, sk, pose, o, rim):
     if at == "kaos":
         _tee_front(pen, sk, pose, main, sh, g.get("kalung"))
         for s_ in (-1, 1):
-            pen.fold([B(s_ * 7.0, -T + 6.5), B(s_ * 3.2, -T + 10.5)], .9, 42); pen.fold([B(s_ * 6.6, -3), B(s_ * 1.5, -7.5)], .95, 38); pen.fold([B(s_ * 6.4, 1), B(s_ * 2.0, -2.0)], .9, 34); pen.gleam([B(s_ * 5.6, -T + 9), B(s_ * 3.0, -T + 11.4)], .5, 36)
+            pen.fold([B(s_ * 7.0, -T + 6.5), B(s_ * 3.2, -T + 10.5)], 1.2, 24); pen.fold([B(s_ * 6.6, -3), B(s_ * 1.5, -7.5)], 1.3, 22); pen.fold([B(s_ * 6.4, 1), B(s_ * 2.0, -2.0)], 1.2, 20); pen.gleam([B(s_ * 5.6, -T + 9), B(s_ * 3.0, -T + 11.4)], .5, 36)
         pen.line([B(-6.9, 1.7), B(6.9, 1.7)], CH.shade(main, .72), .16, caps=False)
         if g.get("aksen"): pen.poly([B(3.0 + S, -T + 9), B(4.9 + S, -T + 9), B(4.9 + S, -T + 9.7), B(3.0 + S, -T + 9.7)], fill=CH.C(g["aksen"]))
     elif at == "hoodie":

@@ -20,3 +20,8 @@ Paket sistem: `fluidsynth` + `FluidR3_GM.sf2`; pip: `opencv-python-headless scip
 - `projek-umur20/akting.py`: lengan IK 3D (`Pose.arm3_L/R`, siku tidak pernah membalik), tangan menempuh busur, toleh kepala mulus (`head_yaw`, `head_pitch`), tumpuan berat badan, jalan dengan telapak terkunci (`Jalan`). `gerak.py`: daftar akting dan sikap diam khas tiap tokoh.
 - `assets-rambut/v2/`: rambut tiap 18 derajat; sudut di antaranya diputar di permukaan bola lalu dicampur.
 - Tangan tetap bulat. Uji: `pytest tests/test_gaya_pria.py` (4 tes, termasuk kemulusan gerak) dan `python uji_gerak.py`.
+
+## Episode 1 versi 4 (30 Desember 2026)
+
+- `projek-umur20/ep1.py`: `F.HOOK["peta"]` mengganti tokoh lama ke desain v4, `F.HOOK["pose"]` mengubah pose lama ke lengan IK 3D (`akting.ke3d`, titik sentuh tangan tidak bergeser). `Tempuh` = jalan di lantai 3D dengan telapak terkunci.
+- Latar baru `kantor2` dan `taman2` di `sets.py`; panorama CC0 Poly Haven (sunset_jhbcentral, sunny_vondelpark) di `projek-umur20/img/`.

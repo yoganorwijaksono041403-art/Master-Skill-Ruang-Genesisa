@@ -100,8 +100,10 @@ def _sinar(k, key, amb, kd, rim, vol, rgb, a):
     r = relight(rgb, a, key, amb, kd, rim, vol); _C2[K_] = r
     while len(_C2) > 9: _C2.popitem(False)
     return r
+HOOK = {"peta": {}, "pose": None}      # episode: ganti tokoh (desain baru) & ubah pose akhir (IK 3D)
 def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
+    if c["ch"] in HOOK["peta"]: c = dict(c, ch=HOOK["peta"][c["ch"]])
     pos = c["pos"]
     if c.get("path"):
         ts = [q[0] for q in c["path"]]; pos = (np.interp(t, ts, [q[1] for q in c["path"]]), np.interp(t, ts, [q[2] for q in c["path"]]))
@@ -128,6 +130,8 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if c.get("fx0", True):
         from dataclasses import replace; p = replace(p, fx=())
     if c.get("post"): p = c["post"](p, t)
+    if HOOK["pose"]: p = HOOK["pose"](p, c, t)
+    if c.get("jalan"): pos = c["jalan"](t)[:2]
     z0 = c.get("z", 0); X, Y, Z = world(pl, (pos[0], pos[1], z0)); d = Z - cam.tz
     if d < .25: return
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)
