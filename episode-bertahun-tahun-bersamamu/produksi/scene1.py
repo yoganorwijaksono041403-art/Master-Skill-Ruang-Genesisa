@@ -138,20 +138,30 @@ def plat(n, k):
     iv = 1 / np.load(z).astype(np.float32); iv = cv2.dilate(cv2.morphologyEx(iv, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (31, 31))), np.ones((3, 3), np.uint8)); return (im, iv) + b[2:6] + (cv2.GaussianBlur(iv, (0, 0), 9),)
 KM = dict(s1_lebar=dict(zoom=1.0, dz=.05), s1_trio=dict(zoom=1.0, sx=.13), s1_empat=dict(zoom=.97, sx=-.055), trio_k=dict(zoom=1.0, sx=-.10), s1_raka=dict(zoom=1.0), s1_risky=dict(zoom=1.0), s1_dimas=dict(zoom=1.0), s1_gen=dict(zoom=1.0, sx=.13), datang=dict(zoom=1.08, dz=.02), turun=dict(zoom=1.0))
 FOK = dict(s1_raka="R", s1_risky="K", s1_dimas="D", s1_gen="G")
+GANTUNG = set("yang dan untuk di dari ke kalau dengan seperti tidak pas atau jika hanya ini itu lu gue aku kita kami dia juga sudah belum akan bisa harus saja".split()) - set("ini itu dia kita saja juga".split())
+gantung = lambda w: w.lower() in GANTUNG
+def potongan(W_, mx=6):
+    """kalimat -> potongan teks yang enak dibaca: putus di tanda baca, tidak menyisakan kata sambung atau satu kata sendirian"""
+    sg = [[]]
+    for w in W_:
+        sg[-1].append(w)
+        if w[0][-1] in ".?!" or w[0][-1] == "," and len(sg[-1]) >= 3: sg.append([])
+    sg = [r for r in sg if r]; o = []
+    for r in sg:
+        n = -(-len(r) // mx); 
+        while n > 1:
+            t = round(len(r) / n); k = min(range(max(2, t - 2), min(len(r) - 1, t + 2, mx + 1) + 1), key=lambda k: abs(k - t) + 3 * gantung(r[k - 1][0]) + 5 * (len(r) - k < 2)); o.append(r[:k]); r = r[k:]; n = -(-len(r) // mx)
+        o.append(r)
+    g = []
+    for r in o:          # gabungkan potongan sangat pendek dalam satu kalimat ("Dim," / "Wah,")
+        if g and (len(r) == 1 or len(g[-1]) == 1) and len(g[-1]) + len(r) <= mx: g[-1] = g[-1] + r
+        else: g.append(r)
+    return g
 def subtitel(im, T):
     i = next((k for k, q in enumerate(L) if q["a"] - .05 <= T <= min(q["b"] + .25, L[k + 1]["a"] - .24 if k + 1 < len(L) else 1e9)), None)          # teks tidak terbawa ke shot berikutnya
     if i is None: return im
-    W_ = L[i]["w"]; fr = [[]]
-    for w in W_:
-        fr[-1].append(w)
-        if len(fr[-1]) >= 6 or w[0][-1] in ".?!," and len(fr[-1]) >= 3: fr.append([])
-    fr = [q for q in fr if q]
-    if len(fr) > 1 and len(fr[-1]) == 1: akh = fr.pop(); fr[-1] += akh
-    q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(F.W * .050)); ln = [[]]; lb = 0
-    for w in q:
-        l = d.textlength(w[0] + " ", font=f)
-        if lb + l > F.W * .80 and ln[-1]: ln.append([]); lb = 0
-        ln[-1].append(w); lb += l
+    fr = potongan(L[i]["w"]); q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(F.W * .050)); pj = lambda r: d.textlength(" ".join(w[0] for w in r), font=f)
+    ln = [q] if pj(q) <= F.W * .80 or len(q) < 3 else min(([q[:k], q[k:]] for k in range(1, len(q))), key=lambda z: max(pj(z[0]), pj(z[1])) + (F.W * .12 if gantung(z[0][-1][0]) else 0) + (F.W * .3 if len(z[1]) == 1 else 0))          # dua baris seimbang
     y = int(F.H * (.845 - .024 * (len(ln) - 1)))
     for r in ln:
         x = (F.W - d.textlength(" ".join(w[0] for w in r), font=f)) / 2

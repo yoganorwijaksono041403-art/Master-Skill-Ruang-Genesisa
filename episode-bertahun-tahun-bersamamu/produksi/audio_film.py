@@ -29,17 +29,30 @@ def napas(keluar=True): d = 1.5 if keluar else .8; q = T(d); return verb(norm((b
 def pintu_mobil(tutup):
     if tutup: d = .7; q = T(d); return verb(norm(modes((62, 118, 205, 380), (11, 16, 24, 40), (1.3, 1, .5, .25), d) + bp(nz(d), 160, 1400) * np.exp(-q * 42) * .9 + bp(nz(d), 1500, 4200) * np.exp(-q * 85) * .2, .8), .6, .14)
     return verb(norm(pad((modes((520, 1240, 2300), (55, 70, 90), (1, .6, .3), .18) + bp(nz(.18), 700, 3200) * np.exp(-T(.18) * 75) * .8, 0), (modes((330, 860), (45, 60), (.6, .3), .15), .07), (bp(nz(.5), 140, 620) * np.sin(np.pi * T(.5) / .5) ** 2 * .22, .10)), .6), .5, .12)
-def bmw_datang(t0):
+def bmw_datang(t0, tmati):
+    """BMW enam silinder: terdengar dari kejauhan, mendekat, turun gigi + letupan, raungan pendek saat berhenti, langsam, lalu dimatikan.
+    Energi utama dipindah ke 200-3500 Hz supaya terdengar di speaker ponsel, bukan hanya dengung bas."""
     import bpy  # noqa: F401  (modul uji_jalan memerlukannya)
     import suara_mobil as B
-    d0 = 1.6; D = 11.5; th = 66 / 30; d = d0 + th + 5.2; t = np.arange(int(d * SR)) / SR; u = np.clip((t - d0) / th, 0, 1); sisa = np.where(t < d0, D + (d0 - t) * D * 2.1 / th * .92, D * (1 - u) ** 2.1); v = np.abs(np.gradient(sisa, t)); mati = d0 + th + .85
-    rpm = np.clip(820 + v * 190, 820, 3100); rpm = np.convolve(np.pad(rpm, 2400, "edge"), np.ones(4801) / 4801, "valid")[:len(t)]; rpm = np.where(t > mati, 820 * np.exp(-(t - mati) * 5), rpm); beb = np.where(t < d0, .50, .22) * np.where(t > mati, np.exp(-(t - mati) * 9), 1); beb = np.convolve(np.pad(beb, 2400, "edge"), np.ones(4801) / 4801, "valid")[:len(t)]
-    y = B.knalpot_bmw(t, np.maximum(rpm, 90), beb, np.ones(len(t)), np.random.default_rng(4)); amp = (.16 + .84 * np.clip(6 / (sisa + 6), 0, 1) ** 1.3) * np.where(t > mati, np.exp(-(t - mati) * 7), 1) * np.minimum(1, t / .8); ban = bp(np.random.default_rng(5).normal(0, 1, len(t)), 700, 5200) * (v / 12) ** 1.4 * .10; y = y * amp * .5 + ban * amp; y = y * np.minimum(1, (t[-1] - t) / .2); pan = -np.clip(.25 + sisa / 16, 0, .85); put(np.stack([y * (1 - np.maximum(0, pan) * .7), y * (1 + np.minimum(0, pan) * .7)], 1), t0 - d0, .50)
+    d0 = 2.6; D = 11.5; th = 66 / 30; mati = tmati - t0 + d0; d = mati + 1.2; n = int(d * SR); t = np.arange(n) / SR; hal = lambda x, k: np.convolve(np.pad(x, k // 2, "edge"), np.ones(k + 1) / (k + 1), "valid")[:n]
+    u = np.clip((t - d0) / th, 0, 1); sisa = np.where(t < d0, D + (d0 - t) * D * 2.1 / th * .92, D * (1 - u) ** 2.1); lp_ = d0 + .25; bl = d0 + th + .10
+    rpm = np.interp(t, [0, 1.6, lp_, lp_ + .12, lp_ + .30, lp_ + 1.0, d0 + th, bl, bl + .16, bl + .55, mati, mati + .35], [2300, 2750, 3050, 3550, 3300, 1900, 950, 900, 2900, 900, 860, 200]); beb = np.interp(t, [0, 1.6, lp_, lp_ + .10, lp_ + .4, d0 + th, bl, bl + .10, bl + .35, mati, mati + .25], [.55, .75, .70, .55, .30, .28, .30, .95, .30, .27, 0])
+    rpm = hal(rpm, 2400); beb = hal(beb, 1600); y = B.knalpot_bmw(t, np.maximum(rpm, 120), beb, np.ones(n), np.random.default_rng(4))
+    let = np.zeros(n); rg = np.random.default_rng(8)          # letupan knalpot saat gas dilepas
+    for a, b in ((lp_ + .32, lp_ + 1.25), (bl + .26, bl + .70)):
+        x = a
+        while x < b: m = int(rg.uniform(.02, .045) * SR); k = int(x * SR); e = np.exp(-np.arange(m) / (m * .25)); let[k:k + m] += bp(rg.normal(0, 1, m), 180, 3200) * e * rg.uniform(.35, .8); x += rg.choice((.055, .08, .12)) * rg.uniform(.8, 1.3)
+    z = np.tanh(y * 2.4); L = lambda x: x / (np.sqrt((x[int(1.6 * SR):int((d0 + th) * SR)] ** 2).mean()) + 1e-9); z = .30 * L(bp(z, 45, 150)) + .85 * L(bp(z, 150, 420)) + 1.0 * L(bp(z, 420, 1300)) + .50 * L(bp(z, 1300, 3600)) + .10 * L(bp(z, 3600, 9000)); z = z / np.sqrt((z[int(1.6 * SR):int((d0 + th) * SR)] ** 2).mean())
+    lgs = np.sqrt((z[int((bl + .9) * SR):int((mati - .1) * SR)] ** 2).mean()); kj = np.interp(t, [0, bl - .05, bl + .05, bl + .45, bl + .8, d], [1, 1, .52, .52, .34 / lgs, .34 / lgs])          # langsam tetap terdengar
+    jauh = np.clip(6 / (sisa + 6), 0, 1) ** 1.25; tj = np.clip((sisa - 4) / 26, 0, 1); z = z * (1 - tj) + lp(z, 900) * tj; v = np.abs(np.gradient(sisa, t)); ban = bp(np.random.default_rng(5).normal(0, 1, n), 600, 5200) * np.clip(v / 11, 0, 1.3) ** 1.3 * .55
+    z = 2.2 * np.tanh(z / 2.2)
+    y = ((z * kj + let * 1.5) * jauh + ban * jauh ** 1.4) * np.minimum(1, t / 1.3) * np.where(t > mati, np.exp(-(t - mati) * 9), 1) * np.minimum(1, (d - t) / .2); y = verb(y, .5, .10)[:n]; y = y[:, None] if y.ndim == 1 else y; pan = -np.clip(.15 + sisa / 18, 0, .75); put(np.concatenate([y[:, :1], y[:, -1:]], 1) * np.stack([1 - np.maximum(0, pan) * .7, 1 + np.minimum(0, pan) * .7], 1), t0 - d0, db(-9.5))
+    put(verb(norm(modes((210, 520, 1180), (26, 40, 60), (1, .6, .3), .3), .4), .5, .12), tmati + .12, .16, -.3)
 A, Z, END = S.A, S.Z, S.END
 if SC in "123":
     kota(-41 if SC != "3" else -44); kafe(0, END, {"1": -40, "2": -41, "3": -48}[SC], 900)
 if SC == "1":
-    bmw_datang(S.T_DAT); put(pintu_mobil(False), S.T_PINTU + .08, .45, -.35); put(pintu_mobil(True), A[9] - .42, .55, -.35); langkah(A[9] - 1.15, A[9] - .55, .16, "langkahbasah", .5, -.3)
+    bmw_datang(S.T_DAT, S.T_PINTU - .02); put(pintu_mobil(False), S.T_PINTU + .10, .60, -.30); put(pintu_mobil(True), A[9] - .42, .55, -.35); langkah(A[9] - 1.15, A[9] - .55, .16, "langkahbasah", .5, -.3)
     for o in (0, .11, .23, .37): langkah(S.T_JALAN + .1, END, .11, "langkahbasah", .53, .1, o)
 if SC == "2":
     for o in (0, .12, .25, .39): langkah(0, 1.9, .11, "langkahbasah", .53, -.2, o)

@@ -19,7 +19,7 @@ D4 = [("R", "Gue sampai bingung. Pelanggan itu pesan makanan, tapi begitu datang
 D5 = [("R", "Pokoknya minggu depan kita kumpul lagi. Jangan ada yang menghilang.", 2.6, "s4_kiri", "yakin"), ("K", "Khususnya satu orang yang tadi datang paling terakhir.", .4, "s4_risky", "menyindir"), ("G", "Kalau gue telat lagi, kalian pesan duluan saja.", .5, "s4_kanan", "tersenyum"), ("D", "Masalahnya, kalau lu nggak ada, siapa yang kami jadikan bahan candaan?", .45, "s4_dimas", "tersenyum"), ("G", "Hahaha. Berarti selama ini gue punya peran penting.", .4, "s4_kanan", "senang"), ("R", "Sangat penting. Terutama untuk membayar kopi.", .35, "s4_dua", "senang")] + [("N", q, g, "", "tenang") for q, g in (("Pada akhirnya, hidup tetap berjalan.", 3.0), ("Orang-orang datang dan pergi.", .9), ("Ada yang menjadi bagian dari cerita panjang, ada pula yang hanya menemani kita di beberapa babak.", 1.0), ("Dan mungkin, tidak semua hal yang pernah kita impikan harus berakhir seperti yang kita bayangkan.", 1.2), ("Aku masih punya banyak hal untuk diperjuangkan.", 1.2), ("Masih ada mimpi yang ingin kucapai.", .9), ("Hanya saja, kali ini aku tidak lagi membayangkan siapa yang akan berdiri di sampingku ketika semuanya berhasil.", 1.2))]
 B = {"2": D2, "3": D3, "4": D4, "5": D5}[SC]
 import character as CH
-CH.EXPRESSIONS["terkejut_s"] = CH.X(CH.E(h=2.9, kind="round"), mouth="o"); CH.EXPRESSIONS["bingung_s"] = CH.X(CH.E(-1.1, 3.2, .0), mouth="flat"); CH.EXPRESSIONS["sendu"] = CH.X(CH.E(-1.0, 2.0, .3), mouth="flat"); CH.EXPRESSIONS["senyum_tipis"] = CH.X(CH.E(.4, 2.2, .1), mouth="smirk_small")
+CH.EXPRESSIONS["terkejut_s"] = CH.X(CH.E(h=2.9, kind="round"), mouth="o"); CH.EXPRESSIONS["bingung_s"] = CH.X(CH.E(-1.1, 3.2, .0), mouth="flat"); CH.EXPRESSIONS["sendu"] = CH.X(CH.E(-1.0, 2.0, .3), mouth="flat"); CH.EXPRESSIONS["senyum_tipis"] = CH.X(CH.E(.4, 2.2, .1), mouth="smile")
 
 
 def rencana():
@@ -103,11 +103,11 @@ def tokoh2(T, n):
     return C
 G3 = (5.45, -2.55); NYALA = 7.0; YK, YR = 0.6, 0.4
 def tokoh3(T, n):
-    blk = n in ("s3_belakang",); x, y = G3; c = dict(ch=NM["G"], pos=(x, y), z=-.07, act="diam", t0=-3, seed=6, ex=ekspresi("G", T), prm=dict(energy=0))
+    blk = n in ("s3_belakang",); x, y = G3; c = dict(ch=NM["G"], pos=(x, y), z=-.07, act="diam", t0=-3, seed=6, ex=Q.halus(ekspresi, "G", T), prm=dict(energy=0))
     isap = [(9.7, .8, 1.1, .9)] + [(A[i] - 1.3, .8, .9, .9) for i in (2, 5, 9)] + [(Z[4] + .2, .7, .7, .8)]
     def post(p, t):
         ds = Pose(); f = -1; api = 5.4 <= T <= 8.6; mulutx = (5.0, -32.0); saku = (7.5, -1); ro = T > 5.0 and T < BUANG
-        hd = gestur(T, [(4.0, .55, .25, .4, (4, -13)), (4.9, .5, 3.4, .7, mulutx)] + [(a, u, h, d, mulutx) for a, u, h, d in isap], (8.5, -3)); hl = gestur(T, [(5.6, .5, 2.2, .6, (-15.5, -29.5))], (7.5, -1)); prop = "rokok" if ro else None
+        hd = gestur(T, [(4.0, .55, .25, .4, (4, -13)), (4.9, .5, 3.4, .7, mulutx)] + [(a, u, h, d, mulutx) for a, u, h, d in isap], (8.5, -3)); hl = gestur(T, [(5.6, .5, 2.2, .6, (-13.8, -27.0))], (7.5, -1)); prop = "rokok" if ro else None
         # tangan kiri-layar = depan (menghadap kiri): memegang rokok; tangan lain: korek lalu masuk saku
         v = dict(view="back" if blk else "three_quarter", facing=1 if blk else f, eye_open=kedip(T, 3), mouth_open=0, mouth_shape=None, look=-.10, look_y=.05 if T < Z[11] else .35, lean=0, head_tilt=0, hand_L=(-hd[0], hd[1]), hand_R=hl if api else saku, prop_L=prop, prop_R="korek" if 6.1 <= T <= 7.9 else None, leg_L=ds.leg_L, leg_R=ds.leg_R, foot_L=None, foot_R=None, root_dx=0, root_dy=0, shrug_L=.35 * math.sin(T * 1.1), shrug_R=.35 * math.sin(T * 1.1))
         if blk: v.update(prop_L=None, prop_R=None)
@@ -162,7 +162,7 @@ def tokoh4(T, n):
     return C
 
 
-L4 = dict(key=(1.05, .82, .60), amb=(.30, .29, .32), rim=(1.25, .88, .5), dir=(-.25, .75, .6), refl=.10); L3 = dict(key=(1.05, .86, .66), amb=(.30, .29, .32), rim=(1.7, 1.2, .72), dir=(-.2, .6, .4), refl=.16)
+L4 = dict(key=(1.42, 1.12, .84), amb=(.44, .41, .43), rim=(1.75, 1.22, .68), dir=(-.25, .75, .6), refl=.10); L3 = dict(key=(1.05, .86, .66), amb=(.30, .29, .32), rim=(1.7, 1.2, .72), dir=(-.2, .6, .4), refl=.16)
 FOK = dict(s4_kiri="R", s4_kanan="G", s4_risky="K", s4_dimas="D", s2_gen="G"); PLT = dict(g_berdiri="s4_lebar", bayang="s3_kaca", bayang2="s3_kaca", kerja="kerja", kerja2="kerja", rumah="rumah")
 DOL = dict(s2_gaun=.10, s3_detail=.12, s3_samping=.06, s3_kaca=.07, s3_belakang=.06, bayang=.08, bayang2=.05, kerja=.10, kerja2=.08, rumah=.12, s2_papan=.05)
 def asap(im, T, pl, cam, nama=''):
@@ -170,7 +170,8 @@ def asap(im, T, pl, cam, nama=''):
     if SC != "3": return
     isp = [(5.1, 8.8), (10.0, 11.5)] + [(A[i] - .75, A[i] + .15) for i in (2, 5, 9)] + [(Z[4] + .65, Z[4] + 1.5)]
     if any(p < T < q for p, q in isp) and nama == "s3_samping":     # batang rokok di bibir, di depan tangan
-        q = F.world(pl, (G3[0], G3[1], 1.305)); mx, my, ms = cam.out(*q); p0 = (int((mx - .060 * ms) * 8), int(my * 8)); p1 = (int((mx - .185 * ms) * 8), int((my + .012 * ms) * 8)); w_ = max(2, int(ms * .013)); cv2.line(im, p0, p1, (.74, .71, .66), w_, cv2.LINE_AA, 3); pm = (int(p0[0] + (p1[0] - p0[0]) * .30), int(p0[1] + (p1[1] - p0[1]) * .30)); cv2.line(im, p0, pm, (.55, .33, .15), w_, cv2.LINE_AA, 3)
+        q = F.world(pl, (G3[0], G3[1], 1.305)); mx, my, ms = cam.out(*q); p0 = (int((mx - .060 * ms) * 8), int(my * 8)); p1 = (int((mx - .222 * ms) * 8), int((my + .012 * ms) * 8)); w_ = max(2, int(ms * .013)); cv2.line(im, p0, p1, (.74, .71, .66), w_, cv2.LINE_AA, 3); pm = (int(p0[0] + (p1[0] - p0[0]) * .30), int(p0[1] + (p1[1] - p0[1]) * .30)); cv2.line(im, p0, pm, (.55, .33, .15), w_, cv2.LINE_AA, 3)
+        if 6.35 < T < 7.6: kd = .8 + .2 * math.sin(T * 37); F.glow(im, p1[0] / 8 - ms * .012, p1[1] / 8 - ms * .006, ms * .045 * kd, (1, .62, .20), .75 * min(1, (T - 6.35) / .15, (7.6 - T) / .2))
         if T > 7.0: cv2.circle(im, p1, int(w_ * .62 * 8), (1.0, .36, .08), -1, cv2.LINE_AA, 3); F.glow(im, p1[0] / 8, p1[1] / 8, ms * .02, (1, .35, .1), .5 + .3 * math.sin(T * 3))
     if not 7.2 < T < BUANG + 2: return
     v = F.world(pl, (G3[0] - .30, G3[1] - .02, 1.12)); d = v[2] - cam.tz
@@ -178,14 +179,49 @@ def asap(im, T, pl, cam, nama=''):
     x, y, s = cam.out(*v); lay = np.zeros((F.H // 2, F.W // 2), np.float32); r = np.random.default_rng(2).random((46, 3)); hemb = [Z[i] for i in ()] 
     for a, b, c in r: u = (T * .16 + a) % 1; xx = x + s * (.05 * math.sin(u * 7 + b * 6 + T * .6) * (.3 + u) + .10 * u * (b - .3)); yy = y - s * (.05 + .85 * u); cv2.circle(lay, (int(xx / 2), int(yy / 2)), max(1, int(s * (.008 + .05 * u) / 2)), float(.16 * math.sin(math.pi * min(1, u * 1.1)) ** 1.2), -1, cv2.LINE_AA)
     lay = np.clip(cv2.GaussianBlur(lay, (0, 0), s * .012 + 1), 0, .5); im += cv2.resize(lay, (F.W, F.H))[..., None] * np.array((.62, .60, .58), np.float32)
+lama_ = lambda n: n in ("kerja", "kerja2", "rumah")
+def kilau_gaun(im):
+    """gaun sebagai pusat emosi: putih hangat, lipatan & renda terbaca, latar lebih dalam"""
+    l = im.max(2, keepdims=True); t = .16 + .80 * (1 - np.exp(-np.clip(l - .16, 0, None) / .60)); im = im * np.where(l > .16, t / np.maximum(l, 1e-4), 1)
+    for sg, k in ((F.W * .045, .55), (F.W * .007, .22)): im = im + (im - cv2.GaussianBlur(im, (0, 0), sg)) * k
+    im = np.clip(im, 0, None); m = im.mean(2, keepdims=True); im = im + (im - m) * .12; return np.clip((im - .5) * 1.24 + .50, 0, None) * np.array((1.02, .995, .965), np.float32)
+@lru_cache(maxsize=1)
+def _sel(w, h): r = np.random.default_rng(11); return r.random((h, w)).astype(np.float32) * 6.283, (.5 + 1.6 * r.random((h, w))).astype(np.float32)
+def kota(im, inv, T):
+    """kota di balik jendela hidup: lampu berkelip pelan, lampu mobil melintas (di belakang kaca, tertutup tokoh & kusen)"""
+    z = 1 / np.maximum(cv2.resize(inv, (F.W // 4, F.H // 4), interpolation=cv2.INTER_AREA), 1e-4); far = float(np.percentile(z, 99.5)); m = cv2.GaussianBlur((z > far * .90).astype(np.float32), (0, 0), 1.2)
+    if m.mean() < .02: return
+    ph, sp = _sel(14, 25); tw = cv2.resize(1 + .30 * np.sin(ph + T * sp), (F.W // 4, F.H // 4), interpolation=cv2.INTER_CUBIC); lay = np.zeros((F.H // 4, F.W // 4, 3), np.float32); ys = np.where(m.max(1) > .5)[0]; y0 = ys[0] + (ys[-1] - ys[0]) * .80; r = F.W // 4 * .020
+    for i in range(6):
+        v = (.050, -.038, .044, -.055, .033, -.047)[i]; x = ((i * .37 + T * v) % 1.3 - .15) * F.W // 4; c = (1, .93, .78) if v > 0 else (1, .30, .20)
+        for dx in (-1, 1): cv2.circle(lay, (int((x + dx * r * 1.25) * 16), int((y0 + (i % 3) * r * 1.5) * 16)), int(r * 16), tuple(q * .30 for q in c), -1, cv2.LINE_AA, 4)
+    lay = cv2.GaussianBlur(lay, (0, 0), 1.3); M = cv2.resize(m, (F.W, F.H))[..., None]; hot = np.clip((im.max(2, keepdims=True) - .34) / .2, 0, 1); im *= 1 + (cv2.resize(tw, (F.W, F.H))[..., None] - 1) * M * hot; im += cv2.resize(lay, (F.W, F.H)) * M
+CGK = ((-.86, 1.50, 0), (-.78, 1.86, 1), (-.40, 1.88, 2))
+def uap(im, inv, T, pl, cam):
+    """uap kopi tipis naik dari tiap cangkir"""
+    lay = np.zeros((F.H // 2, F.W // 2), np.float32); zc = []
+    for x, y, j in CGK:
+        v = F.world(pl, (x, y, .90)); 
+        if v[2] - cam.tz < .5: continue
+        px, py, s = cam.out(*v); r = np.random.default_rng(j + 5).random((16, 3)); zc.append(v[2])
+        for a, b, c in r: u = (T * .22 + a) % 1; xx = px + s * (.016 * math.sin(u * 6 + b * 6 + T * .9) * (.4 + u) + (b - .5) * .035); cv2.circle(lay, (int(xx * 8), int((py - s * .15 * u) * 8)), max(8, int(s * (.006 + .014 * u) * 8)), .20 * math.sin(math.pi * u) ** 1.3, -1, cv2.LINE_AA, 4)
+    if not zc: return
+    lay = np.clip(cv2.GaussianBlur(lay, (0, 0), F.W * .0035 + .5), 0, .34); lay = cv2.resize(lay, (F.W, F.H))[..., None]; im *= 1 - lay; im += lay * np.array((.80, .74, .68), np.float32)
 def gambar(T, fi=0):
-    k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pn = PLT.get(n, n); pl = F.plate(pn); z0 = {"s4_lebar": 1.14, "s4_dua": 1.0, "g_berdiri": 1.85, "kerja": 1.55, "kerja2": 1.75, "rumah": 1.55}.get(n, 1.0)
+    k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pn = PLT.get(n, n); pl = F.plate(pn); z0 = {"s4_lebar": 1.14, "s4_dua": 1.0, "g_berdiri": 1.85, "kerja": 1.85, "kerja2": 2.0, "rumah": 1.55}.get(n, 1.0)
     dz = DOL.get(n, .04); zm = z0 + dz * u
+    j = sum(1 for q in SH[:k] if q[1] == n)          # sudut yang dipakai ulang: bingkai sedikit berbeda, tidak terasa mengulang
+    if n in ("s4_kiri", "s4_risky", "s4_dimas", "s4_kanan", "s3_samping", "s2_kiri", "s2_kanan", "s2_gen", "s3_kaca"): zm += (0, .10, .045, .15)[j % 4]
+    if n == "s4_lebar": zm += .06
+    awal = SC == "4" and n == "s4_lebar" and b < T_DTG
+    if awal: zm += .14
     if SC == "5" and n == "s4_lebar" and T > Z[5]: zm = 1.34 - .24 * ez(u)       # kamera menjauh perlahan dari meja
     if SC == "3" and T > PERGI + 2.3: zm = 1.0 + .14 * u
-    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
+    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else dict(sx=.11) if awal else dict(sx=.05) if n == "s4_dimas" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
     if n in ("s2_papan", "s2_gaun", "s3_detail"): C = []
-    if n in ("s2_gaun", "s3_detail"): l_ = im.max(2, keepdims=True); im = im * np.where(l_ > .30, (.30 + .62 * (1 - np.exp(-(l_ - .30) / .62))) / np.maximum(l_, 1e-4), 1)          # bahu sorot: detail renda gaun tidak hangus
+    if n in ("s2_gaun", "s3_detail"): im = kilau_gaun(im)
+    if pn.startswith("s4"): kota(im, inv, T)
+    if lama_(n): ll = dict(ll, key=(1.75, 1.6, 1.42), amb=(.62, .62, .68), rim=(2.6, 2.3, 1.9))
     if SC == "3" and n == "s3_samping" and 6.2 < T < 7.9: g = .5 + .5 * math.sin(T * 31) * .3; ll = dict(ll, key=(1.9 + .5 * g, 1.25 + .3 * g, .62), dir=(-.75, -.1, .6))     # nyala korek menerangi wajah
     for c in sorted(C, key=lambda c: -c["pos"][1]):
         s = next((x for x, y in NM.items() if y == c["ch"]), "L")
@@ -193,9 +229,9 @@ def gambar(T, fi=0):
         if c.get("hantu"):
             al = min(1, (T - a) / 1.4) * (1 - clamp((T - (b - 1.6)) / 1.4) if n == "bayang2" else 1) * .80; q = im.copy(); F.actor(q, inv, pl, cam, c, T, END, dict(ll, key=(1.2, 1.12, 1.0), amb=(.6, .58, .56)), 0); im = im * (1 - al) + q * al; continue
         F.actor(im, inv, pl, cam, c, T, END, ll, .6)
-    asap(im, T, pl, cam, n); F.dust(im, T, 30, 5, (1, .84, .60), .4); lama = n in ("kerja", "kerja2", "rumah"); im = F.grade(im, T, sat=.62 if lama else 1.06, warm=.03 if lama else .012, con=1.05, fi=fi); g = min(1, T / .7) * min(1, max(0, (END - T) / (2.2 if SC == "5" else .7)))
-    if lama: g *= min(1, (T - a) / .35, (b - T) / .35 + .02)
-    if n == "s3_detail": m = np.clip((np.arange(F.H, dtype=np.float32) / F.H - .66) / .17, 0, 1); im = im * (1 - .55 * m * m * (3 - 2 * m))[:, None, None]          # gradasi tetap sepanjang shot: subtitel terbaca, tidak berkedip
+    asap(im, T, pl, cam, n); uap(im, inv, T, pl, cam) if pn.startswith("s4") else None; F.dust(im, T, 30, 5, (1, .84, .60), .4); lama = lama_(n); im = F.grade(im, T, sat=.62 if lama else 1.06, warm=.03 if lama else .012, con=1.05, fi=fi, ev=1.22 if pn.startswith("s4") else 1.3 if n.startswith("kerja") else 1); g = min(1, T / .7) * min(1, max(0, (END - T) / (2.2 if SC == "5" else .7)))
+    if lama: g *= min(1, 1 if n == "kerja2" else (T - a) / .35, 1 if n == "kerja" else (b - T) / .35 + .02)
+    if n == "s3_detail": m = np.clip((np.arange(F.H, dtype=np.float32) / F.H - .66) / .17, 0, 1); im = im * (1 - (m * m * (3 - 2 * m))[:, None, None] * np.array((.50, .56, .62), np.float32))          # gradasi tetap sepanjang shot: subtitel terbaca, tidak berkedip
     im = (np.clip(im * g, 0, 1) * 255).astype(np.uint8); im = Q.subtitel(im, T); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); d.text((F.W * .05, F.H * .045), "RUANG GENESIS", font=font("title", int(F.W * .028)), fill=(226, 190, 104, 165))
     if SC == "5" and T > Z[-1] + 2.9: e = ez(clamp((T - Z[-1] - 2.9) / 1.0)); al = int(255 * e); d.rectangle((0, 0, F.W, F.H), fill=(6, 5, 5, al)); d.text((F.W / 2, F.H * .47), "RUANG GENESIS", font=font("title", int(F.W * .085)), fill=(226, 184, 92, al), anchor="mm"); d.line((F.W * (.5 - .2 * e), F.H * .502, F.W * (.5 + .2 * e), F.H * .502), fill=(190, 150, 70, al), width=4)
     return np.asarray(p)
