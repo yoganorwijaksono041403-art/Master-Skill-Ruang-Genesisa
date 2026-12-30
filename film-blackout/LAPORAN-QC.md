@@ -50,6 +50,8 @@ Timecode menurut film akhir.
 
 **Interaksi tangan di bawah target 8**, jadi menurut aturan ketat film ini belum lulus penuh di kategori itu.
 
+Keputusan pengguna 30-12-2026: tangan **tetap bulat** di semua ukuran shot. Jadi bentuk bola adalah gaya yang disengaja, bukan cacat yang harus diperbaiki. Nilai 6 dibiarkan apa adanya karena dinilai sebelum keputusan itu.
+
 ## Batasan yang perlu diketahui
 - Penilaian audio dari pengukuran dan ASR, bukan didengar manusia.
 - Tempat asing: jalan "New York" dan "Jakarta pagi" memakai HDRI kota lain; hanya udara Jakarta malam yang foto asli Jakarta.
