@@ -12,7 +12,8 @@
 | Resolusi / fps / codec | 1080×1920, 30, H.264 + AAC 48 kHz | sama |
 | Frame / durasi | 3.172 / 105,73 dtk | 3.172 / 105,73 dtk |
 | Loudness / true peak | −14,9 LUFS / −1,2 dBTP | sama (audio tidak diubah) |
-| Flicker, frame hitam, clipping, audio bolong | tidak ada | tidak ada |
+| Flicker, clipping, audio bolong | tidak ada | tidak ada |
+| Frame hitam | 0 | 2 (fade-in dari hitam di 0,07 dtk pertama, disengaja) |
 | Frame beku ≥ 1,5 dtk | **ada** (end card, frame 3101, ±3 dtk) | **tidak ada** |
 
 ## Temuan, penyebab, perbaikan
@@ -41,3 +42,7 @@
 | End card (103–106 dtk) | 9 · – · – · – · 9 · 9 · 9 | Tidak beku lagi |
 
 Satu kategori masih di bawah 8 dan dilaporkan apa adanya: **jari pada close-up ponsel.** Ada konflik permintaan. Tanggal 27-12-2026 kamu menolak jari ("malah tambah jelek… biarkan tangannya bulat"), sedangkan directive terbaru meminta jari pada close-up saat memegang benda. Saya mengikuti penolakan yang eksplisit dan tetap memakai tangan bulat.
+
+## Berkas
+- Film final: `v2/umur20-episode-1-v2.mp4` (rilis 51,7 MB, H.264 dua tahap 3,7 Mbps setara v1; master CRF 16 berukuran 205 MB tidak di-commit karena batas GitHub 100 MB)
+- Bukti: `audit/banding_final.jpg` (v1 vs v2 di titik perbaikan), `audit/lipsync_28s.jpg`, `audit/kontak_per_detik.jpg` (1 frame per detik, seluruh film)
