@@ -123,7 +123,7 @@ def subtitel(im, T):
         fr[-1].append(w)
         if len(fr[-1]) >= 6 or w[0][-1] in ".?!," and len(fr[-1]) >= 3: fr.append([])
     fr = [q for q in fr if q]
-    if len(fr) > 1 and len(fr[-1]) == 1: fr[-2] += fr.pop()
+    if len(fr) > 1 and len(fr[-1]) == 1: akh = fr.pop(); fr[-1] += akh
     q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(F.W * .050)); ln = [[]]; lb = 0
     for w in q:
         l = d.textlength(w[0] + " ", font=f)

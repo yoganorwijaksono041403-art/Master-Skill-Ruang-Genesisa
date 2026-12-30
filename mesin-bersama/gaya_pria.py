@@ -272,4 +272,14 @@ def install():
     def shoe_(pen, foot, view, f, side, col, rim, boot=False):
         k = getattr(CH, "_sepatu", None)
         return shoe(pen, foot, view, f, side, col, rim, *k) if k else o_shoe(pen, foot, view, f, side, col, rim, boot)
+    o_prop = CH.draw_prop
+
+    def prop(pen, name, H, ang, facing, rim):
+        f = facing
+        if name == "rokok":
+            a, b = (H[0] + f * 1.6, H[1] - 2.2), (H[0] + f * 5.6, H[1] - 3.3); pen.line([a, b], (236, 232, 222, 255), .78, caps=False); pen.line([a, CH._at(a, b, .28)], (206, 150, 84, 255), .80, caps=False); pen.circle(b, .50, fill=(255, 120, 40, 255)); pen.circle(b, .95, fill=(255, 110, 30, 70)); return
+        if name == "korek":
+            x, y = H[0] + f * .8, H[1] - 4.0; pen.poly([(x - .9, y), (x + .9, y), (x + .9, y + 3.6), (x - .9, y + 3.6)], fill=(176, 180, 190, 255), outline=(80, 82, 90, 255), width=.15, mat="metal"); pen.circle((x, y - 1.6), 3.0, fill=(255, 170, 60, 46)); pen.poly([(x - .55, y - .2), (x - .7, y - 1.4), (x, y - 3.4), (x + .65, y - 1.3), (x + .5, y - .2)], fill=(255, 190, 80, 255)); pen.poly([(x - .25, y - .2), (x, y - 1.7), (x + .28, y - .2)], fill=(255, 244, 206, 255)); return
+        return o_prop(pen, name, H, ang, facing, rim)
+    CH.draw_prop = prop
     CH.draw_headwear, CH._eye_poly, CH.draw_front_details, CH.draw_body, CH.draw_arm, CH.draw_legs, CH.draw_shoe, CH._draw_character = headwear, eye, front, body, arm_, legs, shoe_, one

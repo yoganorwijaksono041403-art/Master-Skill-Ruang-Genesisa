@@ -98,3 +98,8 @@ characters:
       rim: [120, 88, 46]
       gaya: {atasan: kemeja, rambut: quiff, mata: {w: 0.98, h: 1.08, slant: 0.1}, sepatu: boots, sol: "#2a221a"}
     signature_props: [coffee]
+  pengantin:
+    name: Sosok dalam angan-angan (Scene 3)
+    category: utama_variasi
+    extends: rg-partner-formal
+    outfit: {color: "#f1ece4", trim: "#e8dcc8", shoes: "#e8e0d6", accessories: [], rim: [150, 130, 110]}

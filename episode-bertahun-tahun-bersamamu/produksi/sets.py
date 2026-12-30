@@ -137,7 +137,7 @@ def lingkungan():
     grs = K.mat_basic("garis", (.62, .62, .60), .6)
     for x in (-4.6, 1.7, 3.0, 9.0): K.box("gp", (x, -4.2, -.068), (.10, 4.0, .004), grs)
     # kehidupan: bangku, papan menu berdiri, tempat sampah, sepeda motor terlalu mirip merek -> tidak dipakai
-    kay = K.mat_pbr("bar", "dark_wooden_planks", scale=1, tint=(.42, .34, .28)); bs = K.mat_basic("besi_h", (.03, .03, .032), .35, .7); K.box("pm", (-3.05, -.95, .55), (.62, .05, .95), bs, .01, rot=(R(-9), 0, 0)); K.plane("pmt", (-3.05, -.985, .56), (.54, .84), K.mat_image_emit("mn", U.IM / "menu.png", .25), rot=(R(81), 0, 0)); K.cylinder("smp", (2.62, -.55, .42), .20, .74, bs, 40, bevel=.02); K.cylinder("smp2", (2.62, -.55, .80), .21, .05, K.mat_basic("st_s", (.5, .5, .52), .25, 1), 40, bevel=.01)
+    kay = K.mat_pbr("bar", "dark_wooden_planks", scale=1, tint=(.42, .34, .28)); bs = K.mat_basic("besi_h", (.03, .03, .032), .35, .7); K.box("pm", (-3.05, -.95, .55), (.62, .05, .95), bs, .01, rot=(R(-9), 0, 0)); K.plane("pmt", (-3.05, -.985, .56), (.54, .84), K.mat_image_emit("mn", U.IM / "menu.png", .25), rot=(R(81), 0, 0)); K.cylinder("smp", (3.78, -.80, .42), .20, .74, bs, 40, bevel=.02); K.cylinder("smp2", (3.78, -.80, .80), .21, .05, K.mat_basic("st_s", (.5, .5, .52), .25, 1), 40, bevel=.01)
     area((2.6, -15, 6.0), (2.0, -3.5, .8), 5, 400, (.74, .82, 1)); area((-9, -8, 4.5), (-1.6, -4.0, .9), 3, 330, (1, .74, .48)); area((13, -9, 4), (5.6, -4.4, .8), 3, 260, (1, .78, .55))
 
 
@@ -201,6 +201,17 @@ def s_parkir():
 V = {"jajar": (s_parkir, dict(loc=(2.65, -14.6, 1.55), tgt=(2.65, 0, 2.0), lens=14, dof=10.6, f=8, m=1.9), dict(exp=.55, bloom=.40)),
      "parkir": (s_parkir, dict(loc=(1.5, -11.6, 1.45), tgt=(-1.2, 0, 2.05), lens=27, dof=8.2, f=8, m=1.9), dict(exp=.55, bloom=.40)),
      "toko": (s_parkir, dict(loc=(3.1, -6.6, 1.5), tgt=(5.55, .4, 2.35), lens=27, dof=7.4, f=5.6, m=1.9), dict(exp=.45, bloom=.40))}
+def s2():
+    lingkungan(); hangat(); kilap(mobil(*INNOVA, nyala=.0)); area((5.6, -8.5, 4.6), (5.6, -2.6, 1.0), 2.4, 120, (1, .82, .60))
+def s4():
+    U.CUP_G = False; U.s_kafe(); U.kursi(-.86, 2.46, 8); U.kursi(-.12, 2.46, -8); [U.cup(x, y) for x, y in ((-.86, 1.50), (-.78, 1.86), (-.40, 1.88))]; U.pendant(-.6, 1.65, 2.12, 40)
+V.update({"kerja": (lambda: envs.ENVS["office_open"]("vertical"), None, dict()), "rumah": (lambda: envs.ENVS["ruang_keluarga"]("vertical"), None, dict())})
+_K = dict(exp=.95, bloom=.35)
+V.update({"s2_lebar": (s2, dict(loc=(5.0, -11.2, 1.42), tgt=(5.3, -2, 2.20), lens=25, dof=7.8, f=8, m=1.9), dict(exp=.62, bloom=.34)), "s2_papan": (s2, dict(loc=(5.2, -6.8, 1.55), tgt=(6.0, 0, 3.75), lens=30, dof=7.2, f=8, m=1.9), dict(exp=.5, bloom=.36)),
+ "s2_kiri": (s2, dict(loc=(5.5, -6.7, 1.45), tgt=(4.2, -2.9, 1.36), lens=37, dof=3.7, f=2, m=2.0), dict(exp=.62, bloom=.34)), "s2_kanan": (s2, dict(loc=(5.0, -6.8, 1.45), tgt=(6.45, -3, 1.36), lens=37, dof=3.8, f=2, m=2.0), dict(exp=.62, bloom=.34)), "s2_gen": (s2, dict(loc=(6.7, -6.2, 1.46), tgt=(5.65, -3.2, 1.36), lens=39, dof=2.9, f=2, m=2.0), dict(exp=.62, bloom=.34)),
+ "s2_gaun": (s2, dict(loc=(4.35, -3.6, 1.45), tgt=(4.95, 1.2, 1.32), lens=33, dof=4.7, f=2.8, m=2.0), dict(exp=.45, bloom=.34)), "s3_detail": (s2, dict(loc=(4.75, -1.3, 1.72), tgt=(4.95, 1.2, 1.66), lens=40, dof=2.4, f=2.0, m=2.0), dict(exp=.45, bloom=.34)),
+ "s3_belakang": (s2, dict(loc=(3.7, -7.4, 1.35), tgt=(5.35, .4, 2.05), lens=27, dof=5.0, f=4, m=1.9), dict(exp=.55, bloom=.36)), "s3_samping": (s2, dict(loc=(7.6, -4.6, 1.48), tgt=(5.55, -2.3, 1.42), lens=36, dof=3.0, f=1.8, m=2.0), dict(exp=.62, bloom=.34)), "s3_kaca": (s2, dict(loc=(7.75, 2.5, 1.58), tgt=(5.35, -2.5, 1.40), lens=30, dof=5.4, f=2.8, m=2.0), dict(exp=.75, bloom=.34)),
+ "s4_lebar": (s4, dict(loc=(1.35, -4.0, 1.5), tgt=(-.42, 2.4, 1.16), lens=30, dof=6.0, f=5.6, m=1.95), _K), "s4_dua": (s4, dict(loc=(-.52, -2.0, 1.28), tgt=(-.60, 1.8, 1.08), lens=30, dof=3.7, f=3.2, m=1.8), _K), "s4_kiri": (s4, dict(loc=(.55, -.75, 1.24), tgt=(-1.14, 1.6, 1.10), lens=33, dof=2.8, f=1.6, m=2.2), _K), "s4_kanan": (s4, dict(loc=(-1.75, -.75, 1.26), tgt=(-.04, 1.6, 1.10), lens=33, dof=2.8, f=1.6, m=2.2), _K), "s4_risky": (s4, dict(loc=(.10, -.35, 1.32), tgt=(-.80, 2.34, 1.14), lens=36, dof=2.9, f=1.6, m=2.2), _K), "s4_dimas": (s4, dict(loc=(-.95, -.40, 1.32), tgt=(-.18, 2.34, 1.14), lens=36, dof=2.9, f=1.6, m=2.2), _K)})
 G_ = dict(exp=.72, bloom=.34)
 V.update({
  "s1_lebar": (s1(), dict(loc=(-1.9, -11.6, 1.45), tgt=(-1.25, -3, 1.72), lens=27, dof=7.0, f=8, m=1.9), G_), "s1_trio": (s1(), dict(loc=(-1.7, -9.3, 1.38), tgt=(-1.05, -4, 1.30), lens=32, dof=4.6, f=4, m=1.9), G_),
