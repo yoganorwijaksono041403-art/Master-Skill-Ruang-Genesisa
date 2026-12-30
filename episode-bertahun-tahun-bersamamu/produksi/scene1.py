@@ -12,14 +12,16 @@ from common import font, clamp
 P = Path(__file__).resolve().parent; FPS = 30; ez = F.ez
 N = dict(R="sb_raka", K="sb_risky", D="sb_dimas", G="fg_genesis")
 # (tokoh, teks, jeda sebelum, plate, ekspresi)
-B = [("R", "Sudah gue chat tiga kali. Belum dibaca juga.", 2.9, "s1_raka", "kesal"), ("K", "Telepon saja. Siapa tahu dia lupa kalau punya teman.", .45, "s1_risky", "menyindir"), ("D", "Jangan begitu. Mungkin masih ada pekerjaan yang harus diselesaikan.", .5, "s1_dimas", "tenang"),
+B = [("R", "Sudah gue chat tiga kali. Belum dibaca juga.", 2.9, "s1_raka", "lelah"), ("K", "Telepon saja. Siapa tahu dia lupa kalau punya teman.", .45, "s1_risky", "menyindir"), ("D", "Jangan begitu. Mungkin masih ada pekerjaan yang harus diselesaikan.", .5, "s1_dimas", "tenang"),
      ("R", "Dim, lu ini selalu membela dia. Kalau dia telat satu jam pun pasti lu punya alasan.", .45, "s1_trio", "skeptis"), ("D", "Ya memang begitu orangnya. Kalau sudah fokus, susah diganggu.", .45, "s1_dimas", "tersenyum"), ("K", "Makanya gue penasaran. Sebenarnya dia itu kerja atau lagi membangun kerajaan?", .5, "s1_risky", "menilai"),
-     ("R", "Hahaha! Kerajaan apa? Yang jelas malam ini dia harus bayar kopi.", .35, "s1_raka", "tertawa"), ("K", "Nah, itu baru keputusan yang bijaksana.", .4, "s1_trio", "senang"),
-     ("R", "Nah! Tuh rajanya datang!", 3.35, "s1_raka", "terkejut"),
+     ("R", "Hahaha! Kerajaan apa? Yang jelas malam ini dia harus bayar kopi.", .35, "s1_raka", "tertawa"), ("K", "Nah, itu baru keputusan yang bijaksana.", .4, "trio_k", "senang"),
+     ("R", "Nah! Tuh rajanya datang!", 3.35, "s1_raka", "terkejut_s"),
      ("G", "Wah, lengkap sekali. Lagi rapat penting?", 3.0, "s1_gen", "tersenyum"), ("K", "Iya. Rapat membahas orang yang susah diajak nongkrong.", .5, "s1_risky", "menyindir"), ("G", "Berarti rapatnya membahas gue?", .5, "s1_gen", "tenang"), ("R", "Betul. Dan hasil rapatnya, lu wajib traktir.", .4, "s1_empat", "senang"),
      ("G", "Hahaha. Baru datang sudah kena pajak.", .4, "s1_gen", "senang"), ("D", "Lu dari mana saja?", .6, "s1_dimas", "tenang"), ("G", "Ada sedikit urusan. Kalian sudah lama?", .6, "s1_empat", "tenang"), ("K", "Nggak lama. Cuma sempat ganti topik pembicaraan, pesan minum, dan hampir pulang.", .45, "s1_risky", "menyindir"),
-     ("G", "Kalau begitu, lain kali gue datang lebih lama.", .55, "s1_gen", "tersenyum"), ("R", "Jangan! Maksud gue lebih cepat!", .25, "s1_raka", "terkejut"),
+     ("G", "Kalau begitu, lain kali gue datang lebih lama.", .55, "s1_gen", "tersenyum"), ("R", "Jangan! Maksud gue lebih cepat!", .25, "s1_raka", "terkejut_s"),
      ("D", "Sudah, ayo masuk. Dari tadi Raka paling semangat, katanya mau cerita sesuatu.", 1.7, "s1_dimas", "tersenyum"), ("K", "Benar. Katanya ada kejadian menarik di tempatnya.", .4, "s1_risky", "santai"), ("R", "Eh, jangan dibocorkan dulu. Ceritanya harus pakai suasana.", .3, "s1_raka", "yakin"), ("G", "Kalau begitu, gue pesan kopi dulu. Takut ceritanya sampai besok.", .5, "s1_gen", "tersenyum")]
+from character import EXPRESSIONS as _EX, X as _X, E as _E
+_EX["terkejut_s"] = _X(_E(h=2.9, kind="round"), mouth="o")
 suku = lambda w: max(1, len(re.findall(r"ai\b|au\b|[aiueo]", w.lower())))
 def rencana():
     f = P / "suara/scene1.json"; J = json.load(open(f))["baris"] if f.exists() else None; t = 0; L = []
@@ -66,7 +68,7 @@ def ekspresi(s, T):
     i = bicara(T)
     if i is not None and L[i]["s"] == s: e = L[i]["ex"]; return "senang" if e == "tertawa" else e
     if any(s in w and a <= T <= b for a, b, w in TAWA): return "tertawa" if s in "RK" and T_TAWA - .1 <= T <= T_TAWA + 1.1 else "senang"
-    if s != "G" and T_DAT + .5 < T < A[8]: return "terkejut" if s == "R" and T > T_DAT + 1.6 else "tenang"
+    if s != "G" and T_DAT + .5 < T < A[8]: return "terkejut_s" if s == "R" and T > T_DAT + 1.6 else "tenang"
     return dict(R="santai", K="santai", D="tenang", G="tenang")[s]
 POS = dict(R=(-1.32, -5.05), K=(-.12, -4.52), D=(-2.42, -4.92), G=(-3.62, -5.72))
 def arah(s, T):    # menghadap lawan bicara
@@ -106,14 +108,14 @@ def orang(T, n):
     return C
 @lru_cache(maxsize=6)
 def plat(n, k):
-    b = F.plate(dict(datang="s1_datang", turun="s1_turun").get(n, n))
+    b = F.plate(dict(datang="s1_datang", turun="s1_turun", trio_k="s1_trio").get(n, n))
     if n not in ("datang", "turun"): return b
-    d = P / "urut" / n; d = d if d.exists() and list(d.glob("0*.png")) else P / "urut_prev" / n; f = d / f"{k:03d}.png"
+    d = P / "urut" / (n + "_bersih"); f = d / f"{k:03d}.png"
     if not f.exists(): f = min(d.glob("[0-9][0-9][0-9].png"), key=lambda q: abs(int(q.stem) - k))
-    im = cv2.imread(str(f))[:, :, ::-1].astype(np.float32) / 255; z = d / f"z{int(f.stem):03d}.npy"
+    im = cv2.imread(str(f))[:, :, ::-1].astype(np.float32) / 255; z = P / "urut" / n / f"z{int(f.stem):03d}.npy"
     if not z.exists(): return (im,) + b[1:]
     iv = 1 / np.load(z).astype(np.float32); iv = cv2.dilate(iv, np.ones((5, 5), np.uint8)); return (im, iv) + b[2:6] + (cv2.GaussianBlur(iv, (0, 0), 9),)
-KM = dict(s1_lebar=dict(zoom=1.0, dz=.05), s1_trio=dict(zoom=1.06), s1_empat=dict(zoom=1.10), s1_raka=dict(zoom=1.0), s1_risky=dict(zoom=1.0), s1_dimas=dict(zoom=1.0), s1_gen=dict(zoom=1.0), datang=dict(zoom=1.08, dz=.02), turun=dict(zoom=1.0))
+KM = dict(s1_lebar=dict(zoom=1.0, dz=.05), s1_trio=dict(zoom=1.0, sx=.13), s1_empat=dict(zoom=.97, sx=-.055), trio_k=dict(zoom=1.0, sx=-.10), s1_raka=dict(zoom=1.0), s1_risky=dict(zoom=1.0), s1_dimas=dict(zoom=1.0), s1_gen=dict(zoom=1.0, sx=.13), datang=dict(zoom=1.08, dz=.02), turun=dict(zoom=1.0))
 FOK = dict(s1_raka="R", s1_risky="K", s1_dimas="D", s1_gen="G")
 def subtitel(im, T):
     i = next((k for k, q in enumerate(L) if q["a"] - .05 <= T <= q["b"] + .25), None)
@@ -136,7 +138,7 @@ def subtitel(im, T):
         y += int(F.H * .040)
     return np.asarray(p)
 def gambar(T, fi=0):
-    k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pl = plat(n, int(clamp((T - a) * FPS, 0, 77 if n == "datang" else 29)) if n in ("datang", "turun") else 0); q = KM[n]; dz = q.get("dz", .045); cam = F.Cam(pl[2], tx=0, tz=0, zoom=q["zoom"] + dz * u, sx=0, sy=0); im, inv = F.warp(pl, cam); im = im.copy(); fo = FOK.get(n)
+    k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pl = plat(n, int(clamp((T - a) * FPS, 0, 77 if n == "datang" else 29)) if n in ("datang", "turun") else 0); q = KM[n]; dz = q.get("dz", .045); cam = F.Cam(pl[2], tx=0, tz=0, zoom=q["zoom"] + dz * u, sx=q.get("sx", 0), sy=0); im, inv = F.warp(pl, cam); im = im.copy(); fo = FOK.get(n)
     for c in sorted(orang(T, n), key=lambda c: -c["pos"][1]):
         s = [x for x, y in N.items() if y == c["ch"]][0]
         if c.get("hide") or (n in ("s1_raka", "s1_risky", "s1_dimas") and s == "G" and T < A[9] - .3): continue
