@@ -307,6 +307,15 @@ def benda(pen, name, H, f, rim):
         q = [(x - 2.5, y - 6.6), (x + 2.5, y - 6.6), (x + 1.9, y + 1.6), (x - 1.9, y + 1.6)]; pen.poly(q, fill=(236, 230, 220, 255), outline=(120, 108, 92, 255), width=.18, mat="cotton")
         pen.poly([(x - 2.35, y - 4.3), (x + 2.35, y - 4.3), (x + 2.05, y - .6), (x - 2.05, y - .6)], fill=(126, 84, 50, 255), mat="cotton"); pen.poly([(x - 2.8, y - 7.5), (x + 2.8, y - 7.5), (x + 2.8, y - 6.4), (x - 2.8, y - 6.4)], fill=(38, 34, 32, 255), outline=(90, 80, 70, 255), width=.12, mat="plastic")
         pen.ellipse((x + f * .4, y + 1.0), 2.3, 1.2, fill=(12, 12, 15, 255))
+    elif name == "keranjang":              # keranjang anyaman kosong, dipeluk dua tangan
+        T_, Bw, y0, y1 = 9.2, 7.2, y - 4.2, y + 5.2; c = (168, 118, 66, 255); L_ = lambda v, s: x + s * (T_ + (Bw - T_) * v)
+        pen.ellipse((x, y0), T_, 2.0, fill=(48, 30, 17, 255), outline=CH.shade(c, .7), width=.3); el = lambda v, r, a0, a1: [(x + (T_ + (Bw - T_) * v) * math.cos(math.radians(a)), y0 + (y1 - y0) * v + r * math.sin(math.radians(a))) for a in range(a0, a1 + 1, 6)]
+        pen.poly(el(0, 2.0, 0, 180)[::-1] + el(1, 1.5, 0, 180), fill=c, outline=(84, 54, 28, 255), width=.22, mat="cotton")
+        for k in range(1, 8): v = k / 8; pen.line(el(v, 2.0 - .5 * v, 2, 178), CH.shade(c, .62 if k % 2 else 1.25), .26, caps=False)
+        for k in range(15):
+            a = math.radians(6 + 168 * k / 14); pen.line([(x + T_ * math.cos(a), y0 + 2.0 * math.sin(a)), (x + Bw * math.cos(a), y1 + 1.5 * math.sin(a))], CH.shade(c, .55), .22, caps=False)
+        pen.line(el(0, 2.0, 0, 180), CH.shade(c, 1.35), .75, caps=False)
+        for s in (-1, 1): pen.circle((x + s * 6.6, y + 1.6), 2.6, fill=(12, 12, 15, 255), outline=rim, width=.25)
     else:                                  # ponsel: punggung abu grafit, bingkai logam, dua lensa
         a = .16 * f; R_ = lambda u, v: (x + u * math.cos(a) - v * math.sin(a), y - 2.2 + u * math.sin(a) + v * math.cos(a))
         pen.poly([R_(-2.4, -4.6), R_(2.4, -4.6), R_(2.4, 4.4), R_(-2.4, 4.4)], fill=(66, 70, 80, 255), outline=(168, 172, 184, 255), width=.24, mat="metal")
@@ -348,7 +357,7 @@ def install():
     def arm_(pen, sk, a, pose, o, rim): return arm(pen, sk, a, pose, o, rim) if G(o) else o_arm(pen, sk, a, pose, o, rim)
 
     o_prop = CH.draw_prop
-    def prop(pen, name, H, ang, f, rim): return benda(pen, name, H, f, rim) if name in ("gelas_kertas", "ponsel") else o_prop(pen, name, H, ang, f, rim)
+    def prop(pen, name, H, ang, f, rim): return benda(pen, name, H, f, rim) if name in ("gelas_kertas", "ponsel", "keranjang") else o_prop(pen, name, H, ang, f, rim)
     CH.draw_prop = prop
 
     def legs(pen, sk, pose, o, rim):

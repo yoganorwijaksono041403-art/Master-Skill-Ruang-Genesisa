@@ -25,3 +25,8 @@ Paket sistem: `fluidsynth` + `FluidR3_GM.sf2`; pip: `opencv-python-headless scip
 
 - `projek-umur20/ep1.py`: `F.HOOK["peta"]` mengganti tokoh lama ke desain v4, `F.HOOK["pose"]` mengubah pose lama ke lengan IK 3D (`akting.ke3d`, titik sentuh tangan tidak bergeser). `Tempuh` = jalan di lantai 3D dengan telapak terkunci.
 - Latar baru `kantor2` dan `taman2` di `sets.py`; panorama CC0 Poly Haven (sunset_jhbcentral, sunny_vondelpark) di `projek-umur20/img/`.
+
+## Episode 2 (30 Desember 2026)
+
+- `ladang3d.py`: set ladang, cincin, ruang keluarga, serta animasi 3D `tumbuh` dan `timbang` (48 frame, diinterpolasi). `ep2.py` = film, `audio2.py` = suara. Urutan: `ladang3d.py plate ladang janji keluarga`, `ladang3d.py tumbuh`, `ladang3d.py timbang`, `seg_ep2.sh`, `audio2.py`.
+- Waktu kata suara diambil dari hasil ElevenLabs (`ep2/waktu2.py`), dirapikan dengan energi audio.
