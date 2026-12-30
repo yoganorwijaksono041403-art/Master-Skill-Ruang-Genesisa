@@ -82,7 +82,7 @@ def tokoh2(T, n):
     for sd, s in enumerate("RKDG"):
         x, y = P2[s]; i = bicara(T); las = L[i]["s"] if i is not None else L[max([k for k, q in enumerate(L) if q["a"] <= T] or [0])]["s"]; fc = {"K": 1, "R": 1 if las in "GD" or T > A[8] - 3 else -1, "D": -1, "G": -1 if las in "RK" or T > T_STOP else 1}[s]
         lihat = s != "K" and Z[0] - .1 < T < A[1] - .1 or T_GAUN + .1 < T < A[8] - .1 and s in "RG"; tt = 1.9 + sd * .1
-        c = dict(ch=NM[s], pos=(x, y), z=-.07, act="diam", t0=-3, seed=sd + 3, ex=ekspresi(s, T), prm=dict(energy=0))
+        c = dict(ch=NM[s], pos=(x, y), z=-.07, act="diam", t0=-3, seed=sd + 3, ex=Q.halus(ekspresi, s, T), prm=dict(energy=0))
         def post(p, t, s=s, sd=sd, fc=fc, lihat=lihat):
             ds = Pose(); hL, hR, ly, tilt = (-10, 1), (10, 1), 0, 0; prL = prR = None
             if s == "K": hR = gestur(T, [(A[0] - .1, .3, 2.6, .6, (20, -44)), (cari(4, "koleksinya") - .4, .4, .9, .5, (17, -26))], (7.5, -1)); ly = -.5 if A[0] < T < A[1] else 0
@@ -141,7 +141,7 @@ def tokoh4(T, n):
         if s == "G" and SC == "4" and T < T_DTG: continue
         i = bicara(T); q = L[i]["s"] if i is not None else None
         if not duduk:
-            c = dict(ch=NM[s], pos=(.72, 1.05), z=0, act="diam", t0=-3, seed=6, ex=ekspresi(s, T), prm=dict(energy=0)); ds = Pose()
+            c = dict(ch=NM[s], pos=(.72, 1.05), z=0, act="diam", t0=-3, seed=6, ex=Q.halus(ekspresi, s, T), prm=dict(energy=0)); ds = Pose()
             c["post"] = lambda p, t: replace(p, view="three_quarter", facing=-1, eye_open=kedip(T, 3), mouth_open=0, mouth_shape=mulut("G", T), look=-.12, look_y=.25, lean=0, head_tilt=0, hand_L=(-10, 1), hand_R=(7.5, -1), prop_L=None, prop_R=None, leg_L=ds.leg_L, leg_R=ds.leg_R, foot_L=None, foot_R=None, root_dx=0, root_dy=0)
             if T < T_DTG + 1.7: c.update(act="walk", t0=T_DTG, prm=dict(direction=-1, energy=.3), path=[(T_DTG, 2.5, .75), (T_DTG + 1.7, .72, 1.05)], post=lambda p, t: replace(p, mouth_open=0, mouth_shape=mulut("G", T)))
             if T > T_DUDUK: u = ez(clamp((T - T_DUDUK) / .45)); c["pos"] = (.72 + (x + .16 - .72) * u, 1.05 + (y - 1.05) * u)
@@ -157,7 +157,7 @@ def tokoh4(T, n):
             hl, hr = bas[0], h
             if d < 0: hl, hr = (-h[0], h[1]), (-bas[0][0], bas[0][1])
             return replace(p, seat=None, fx=(), eye_open=kedip(T, sd), mouth_open=0, mouth_shape=mulut(s, T), look=lk * d, look_y=0, lean=ln * d, head_tilt=1.5 * d, hand_L=hl, hand_R=hr, bend_L=-d, bend_R=-d, arm_over=True, prop_L=None, prop_R=None, shrug_L=.22 * math.sin(T * 1.6 + sd), shrug_R=.22 * math.sin(T * 1.6 + sd))
-        C.append(dict(ch=NM[s], pos=(x, y), act="duduk", t0=-20, prm=dict(direction=d, energy=0, secondary=False), post=post, vol=.95, seed=sd + 3, ex=ekspresi(s, T)))
+        C.append(dict(ch=NM[s], pos=(x, y), act="duduk", t0=-20, prm=dict(direction=d, energy=0, secondary=False), post=post, vol=.95, seed=sd + 3, ex=Q.halus(ekspresi, s, T)))
     return C
 
 

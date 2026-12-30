@@ -63,6 +63,26 @@ def gestur(T, daftar, dasar):
     return tuple(v)
 W0 = lambda i, k=0: L[i]["w"][k][1]
 HAHA = [(q["s"], w[1], w[2] + .25) for q in L for w in q["w"] if w[0].lower().startswith("haha")]; TAWA = [(Z[5] + .3, Z[6] - 1.6, "RKD"), (Z[7] - .3, Z[7] + .5, "D"), (T_TAWA - .1, T_TAWA + 1.45, "RKDG"), (Z[12] - .2, A[13] + 1.0, "RKD"), (Z[16] - .5, Z[16] + .4, "RD"), (Z[22] - .4, T_JALAN + .5, "RKD"), (Z[22] + .1, T_JALAN + .3, "G")]
+_RUN = {}
+def _runut(fn, s, maju, lama):
+    """urutan ekspresi tokoh [(waktu mulai, nama)]; keadaan yang lebih singkat dari transisi dilewati agar wajah tidak meloncat dua kali"""
+    K = (fn.__module__, s)
+    if K not in _RUN:
+        n = int((L[-1]["b"] + 12) * 30); r = []
+        for k in range(-30, n):
+            e = fn(s, k / 30 + maju)
+            if not r or r[-1][1] != e: r.append([k / 30, e])
+        while True:
+            i = next((i for i in range(1, len(r) - 1) if r[i + 1][0] - r[i][0] < lama + .05), None)
+            if i is None: break
+            r[i][1] = r[i + 1][1]; del r[i + 1]
+            if r[i][1] == r[i - 1][1]: del r[i]
+        _RUN[K] = r
+    return _RUN[K]
+def halus(fn, s, T, maju=.12, lama=.35):
+    """ekspresi sebagai urutan waktu: wajah mulai berubah sedikit sebelum bicara dan berganti lewat kedip/morf"""
+    r = _runut(fn, s, maju, lama); i = max((i for i, q in enumerate(r) if q[0] <= T + 1e-6), default=0)
+    return [(-99, r[i - 1][1]), tuple(r[i])] if i and T - r[i][0] <= lama + .04 else r[i][1]
 def ekspresi(s, T):
     if any(q == s and a <= T <= b for q, a, b in HAHA): return "tertawa"
     i = bicara(T)
@@ -99,7 +119,7 @@ def orang(T, n):
     C = []
     for sd, s in enumerate("RKDG"):
         if s == "G" and T < T_PINTU: continue
-        c = dict(ch=N[s], pos=pos_[s], z=-.07, act="diam", t0=-3, seed=sd + 3, ex=ekspresi(s, T), prm=dict(energy=0), post=pose(s, T, sd))
+        c = dict(ch=N[s], pos=pos_[s], z=-.07, act="diam", t0=-3, seed=sd + 3, ex=halus(ekspresi, s, T), prm=dict(energy=0), post=pose(s, T, sd))
         if s == "G" and n == "turun":      # bangkit dari kursi di balik pintu yang terbuka
             u = ez(clamp((T - T_PINTU - .62) / .75)); c.update(pos=(-5.98 + .10 * u, -5.50 - .06 * u), z=-.07 - .62 * (1 - u)); c["hide"] = T - T_PINTU < .55
         if T >= T_JALAN: # berjalan ke kafe, menghadap arah jalan
@@ -119,7 +139,7 @@ def plat(n, k):
 KM = dict(s1_lebar=dict(zoom=1.0, dz=.05), s1_trio=dict(zoom=1.0, sx=.13), s1_empat=dict(zoom=.97, sx=-.055), trio_k=dict(zoom=1.0, sx=-.10), s1_raka=dict(zoom=1.0), s1_risky=dict(zoom=1.0), s1_dimas=dict(zoom=1.0), s1_gen=dict(zoom=1.0, sx=.13), datang=dict(zoom=1.08, dz=.02), turun=dict(zoom=1.0))
 FOK = dict(s1_raka="R", s1_risky="K", s1_dimas="D", s1_gen="G")
 def subtitel(im, T):
-    i = next((k for k, q in enumerate(L) if q["a"] - .05 <= T <= q["b"] + .25), None)
+    i = next((k for k, q in enumerate(L) if q["a"] - .05 <= T <= min(q["b"] + .25, L[k + 1]["a"] - .24 if k + 1 < len(L) else 1e9)), None)          # teks tidak terbawa ke shot berikutnya
     if i is None: return im
     W_ = L[i]["w"]; fr = [[]]
     for w in W_:
