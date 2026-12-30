@@ -134,6 +134,11 @@ def khusus3(T, n):
 
 # ------------------------------------------------------------------ Scene 4 & 5: duduk berempat
 KURSI = dict(R=(-1.18, 1.46, 1), K=(-.88, 2.34, 1), D=(-.40, 2.34, -1), G=(.14, 1.50, -1)); MEJA = -19.5
+def condong(s, T):          # badan maju pelan sebelum bicara dan kembali pelan sesudahnya
+    hl = lambda u: (lambda c: c * c * (3 - 2 * c))(clamp(u)); return max([hl((T - q["a"] + .35) / .55) * hl((q["b"] + .60 - T) / .55) for q in L if q["s"] == s and q["a"] - .4 < T < q["b"] + .7] or [0])
+def lirik(s, T, x, d, KUR):          # pandangan berpindah halus ke pembicara
+    def tuju(t): i = bicara(t); q = L[i]["s"] if i is not None else None; return .5 * (1 if (KUR[q][0] - x) * d > 0 else -.4) if q and q != s else .5
+    return sum(tuju(T + .06 - .035 * j) for j in range(8)) / 8
 def tokoh4(T, n):
     C = []; ru = ez(clamp((T - T_DUDUK + .8) / .9)) if SC == "4" else 1          # sebelum Genesis duduk mereka renggang; Dimas & Risky bergeser memberi tempat
     KUR = {k: ({"D": -.24, "K": -.84}.get(k, v[0]) * (1 - ru) + v[0] * ru,) + v[1:] for k, v in KURSI.items()}
@@ -153,8 +158,7 @@ def tokoh4(T, n):
             if s == "K" and SC == "4": g = [(cari(6, "harga") - .2, .4, 1.3, .6, (13, -27)), (cari(8, "harga") - .2, .4, 1.1, .6, (13, -26))]
             if s == "D" and SC == "4": g = [(cari(9, "sistem") - .3, .4, 1.0, .6, (13, -25))]
             if s == "R" and SC == "5": g = [(cari(0, "minggu") - .1, .4, 1.2, .6, (15, -27)), (A[8] + .4, .5, 1.6, .7, (15, -26)), (A[10] + .3, .5, 1.5, .7, (14, -27)), (A[12] + 1.2, .5, 1.6, .7, (15, -26))]
-            h = gestur(T, g, bas[1]); a = i is not None and L[i]["s"] == s; ln = jalur(T, [(0, 3.2)])[0] + (1.6 if a else 0); lk = .5; tw = dict(R=0, K=0, D=0, G=0)[s]
-            if q and q != s: lk = .5 * (1 if (KUR[q][0] - x) * d > 0 else -.4)
+            h = gestur(T, g, bas[1]); ln = 3.2 + 1.6 * condong(s, T); lk = lirik(s, T, x, d, KUR)
             hl, hr = bas[0], h
             if d < 0: hl, hr = (-h[0], h[1]), (-bas[0][0], bas[0][1])
             return replace(p, seat=None, fx=(), eye_open=kedip(T, sd), mouth_open=0, mouth_shape=mulut(s, T), look=lk * d, look_y=0, lean=ln * d, head_tilt=1.5 * d, hand_L=hl, hand_R=hr, bend_L=-d, bend_R=-d, arm_over=True, prop_L=None, prop_R=None, shrug_L=.22 * math.sin(T * 1.6 + sd), shrug_R=.22 * math.sin(T * 1.6 + sd))
