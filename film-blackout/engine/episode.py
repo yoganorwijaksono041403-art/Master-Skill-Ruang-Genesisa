@@ -122,6 +122,7 @@ def gambar(s,t):
         if o.get('gelap') is not None:cx.d*=np.array(o['gelap'],np.float32)
         if o.get('padamkota'):padam_kota(cx.d,t,T(*o['padamkota'][0]),T(*o['padamkota'][1]))
         if v.startswith('k_') and v not in('k_tv','k_tv2'):lalu_lintas(cx,t)
+        if o.get('pra'):o['pra'](cx,t)
         L=o.get('L',SIANG);L_={k:tuple(q) for k,q in L.items()}
         for c in sorted(s['cast'] or [],key=lambda c:-world(pl,(*(c['pos']),0))[2]):
             if c.get('dari') and t<T(*c['dari']):continue
@@ -130,7 +131,7 @@ def gambar(s,t):
             q=pasang_layar(cx,o['layar'](t),t);wd=np.linalg.norm(q[1]-q[0])
             if o.get('tangan')==1:br=q[2];bola(cx,br[0]+wd*.17,br[1]-wd*.10,wd*.25);jempol(cx,br[0]+wd*.10,br[1]-wd*.22,br[0]-wd*.10,br[1]-wd*.52,wd*.085)
         if o.get('kedip'):   # lampu cadangan berkedip
-            k=1-.55*max(0,math.sin(t*2.1))**12-.30*(math.sin(t*37)>.93);cx.d*=k
+            cx.d*=1-.38*max(0,math.sin(t*2.1))**4
         if o.get('dep'):o['dep'](cx,t)
     d=cx.d
     if o.get('hujan'):rain(d,t,130,.34)

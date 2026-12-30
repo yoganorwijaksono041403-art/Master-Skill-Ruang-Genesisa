@@ -142,7 +142,7 @@ def susun(g):
     shot(('7j',-.15),'k_wide2',meja(*EMP),z=(1.0,1.05),L=WARM)
     shot(('7k',-.15),'k_genc',meja(G),z=(1.0,1.05),L=WARM)
     shot(('7l',-.12),'k_dim',meja(D),z=(1.06,1.12),L=WARM)
-    shot(('7l$',.25),'k_wide',meja(*EMP)+TAMU[:2]+[jl('fr_barista',('7l$',.1),-2.6,.75,-.95,.62,dur=1.75,propR='tray' if 0 else None,henti=('7l$',1.85))],z=(1.02,1.06),L=WARM)
+    shot(('7l$',.25),'k_wide',meja(*EMP)+TAMU[:2]+[jl('fr_barista',('7l$',.05),-1.65,1.40,.03,1.36,dur=1.75,propR='coffee',keys=[(0,dict(hand_R=(13,-17)),0)],henti=('7l$',1.80),diam='t_tenang')],z=(1.02,1.06),L=WARM)
     shot(('7m',-.8),'k_tv2',[du(R,.45,.95,1,lihat=.6,diam='t_curiga') if 0 else st('fr_tamu',-.55,-.35,1,lihat=.6,diam='t_kaget')],layar=lambda t:LY.tv(t,'7m'),z=(1.0,1.05),L=WARM)
     shot(('7m:otoritas',-.1),'k_tv',layar=lambda t:LY.tv(t,'7m'),z=(1.0,1.10),L=WARM)
     shot(('7m:pemerintah',-.1),'k_wide',[dict(c,lihat=.75,diam='t_kaget' if c['ch']!=G else 't_tajam') for c in meja(*EMP)]+[dict(TAMU[0],lihat=.6),dict(TAMU[1],lihat=.7,d=1),dict(TAMU[2],lihat=.6)],z=(1.08,1.13),L=WARM)
@@ -192,7 +192,7 @@ def susun(g):
     shot(('9a:para',-.1),'g_tv',layar=lambda t:LY.tv(t,'9a'),z=(1.08,1.16),L=KAMAR)
     shot(('9a$',.30),'g_lebar',[du(G,-.28,.10,1,lihat=.4,**GT)],z=(1.05,1.07),L=KAMAR,dep=lampu_mati)
     shot(('9a$',PADAM),'g_lebar_x',[du(G,-.28,.10,1,lihat0=.4,tatap=[(('9a$',PADAM+.6),-.2)],diam='t_kaget',**GT)],z=(1.07,1.09),L=GELAP)
-    shot(('9a$',2.75),'g_jen_x',[st(G,-.62,1.15,1,lihat=.2,punggung=True)],z=(1.0,1.07),L=GELAP,dep=rumah_mati)
+    shot(('9a$',2.75),'g_jen_x',[st(G,-.93,1.55,1,lihat=.2,punggung=True)],z=(1.0,1.07),L=GELAP,pra=rumah_mati)
     shot(('9b',-.55),'p_g_x',layar=LY.obrolan,tangan=1,z=(1.0,1.05),getar=[('9b',-.12)])
     shot(('9c$',.35),'g_cu_x',[du(G,-.36,.25,1,lihat=.05,diam='t_tenang',propR='phone',keys=[(0,dict(hand_L=(10,-9),hand_R=(13,-19),lean=5,head_tilt=7,look_y=.6),0)])],z=(1.0,1.04),L=LAYARL)
     shot(('9d',-.25),'p_g_x',layar=LY.obrolan,tangan=1,z=(1.05,1.12),getar=[('9d',-.12)])
@@ -221,7 +221,13 @@ def mati_server2(cx,t):
 def lampu_mati(cx,t):
     u=t-T('9a$',PADAM-.42)
     if u>0:cx.d*=(.25 if int(u*22)%3 else .95)
-def rumah_mati(cx,t):pass
+def rumah_mati(cx,t):
+    """jendela rumah tetangga padam satu per satu"""
+    import episode as E
+    d,inv=E.warp(E.pelat('g_jen')[0],cx.cam);W=d.shape[1];m=np.clip((d.mean(2)-.45)*4,0,1)*(1/np.maximum(inv,1e-4)>4);a=T('9a$',2.75)
+    for i,(x0,x1) in enumerate(((0,.36),(.36,.53),(.53,.72),(.72,1.01))):
+        u=t-a-(1.7,.75,1.2,2.2)[i];k=1 if u<0 else (.4+.6*(int(u*30)%3==0) if u<.16 else 0);m[:,int(x0*W):int(x1*W)]*=k
+    cx.d[:]=cx.d*(1-m[...,None])+d*m[...,None]*.9
 _VR=None
 def viral(t):
     """video antrean yang viral (bingkai film sendiri di dalam ponsel)"""
