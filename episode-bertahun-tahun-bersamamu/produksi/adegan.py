@@ -211,13 +211,13 @@ def gambar(T, fi=0):
     k = max(i for i, q in enumerate(SH) if q[0] <= T + 1e-6); a, n = SH[k]; b = SH[k + 1][0] if k + 1 < len(SH) else END; u = clamp((T - a) / max(.1, b - a)); pn = PLT.get(n, n); pl = F.plate(pn); z0 = {"s4_lebar": 1.14, "s4_dua": 1.0, "g_berdiri": 1.85, "kerja": 1.85, "kerja2": 2.0, "rumah": 1.55}.get(n, 1.0)
     dz = DOL.get(n, .04); zm = z0 + dz * u
     j = sum(1 for q in SH[:k] if q[1] == n)          # sudut yang dipakai ulang: bingkai sedikit berbeda, tidak terasa mengulang
-    if n in ("s4_kiri", "s4_risky", "s4_dimas", "s4_kanan", "s3_samping", "s2_kiri", "s2_kanan", "s2_gen", "s3_kaca"): zm += (0, .10, .045, .15)[j % 4]
+    if n in ("s4_kiri", "s4_risky", "s4_dimas", "s4_kanan", "s3_samping", "s2_kiri", "s2_kanan", "s2_gen", "s3_kaca"): zm += ((0, .05, .02, .07) if n in ("s2_kiri", "s2_kanan") else (0, .10, .045, .15))[j % 4]
     if n == "s4_lebar": zm += .06
     awal = SC == "4" and n == "s4_lebar" and b < T_DTG
     if awal: zm += .14
     if SC == "5" and n == "s4_lebar" and T > Z[5]: zm = 1.34 - .24 * ez(u)       # kamera menjauh perlahan dari meja
     if SC == "3" and T > PERGI + 2.3: zm = 1.0 + .14 * u
-    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else dict(sx=.11) if awal else dict(sx=.05) if n == "s4_dimas" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
+    cam = F.Cam(pl[2], tz=0, zoom=zm, **(dict(sx=-.40, sy=.04) if n == "g_berdiri" else dict(sx=-.05) if n == "s4_dua" else dict(sx=.11) if awal else dict(sx=.05) if n in ("s4_dimas", "s3_samping") else dict(sx=-.065) if n == "s2_kiri" else dict(sx=.045) if n == "s2_kanan" else {})); im, inv = F.warp(pl, cam); im = im.copy(); C = tokoh2(T, n) if SC == "2" else tokoh3(T, n) if SC == "3" else tokoh4(T, n); fo = FOK.get(n); ll = LT if SC == "2" else L3 if SC == "3" else L4
     if n in ("s2_papan", "s2_gaun", "s3_detail"): C = []
     if n in ("s2_gaun", "s3_detail"): im = kilau_gaun(im)
     if pn.startswith("s4"): kota(im, inv, T)

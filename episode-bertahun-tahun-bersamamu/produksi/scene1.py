@@ -162,7 +162,7 @@ def subtitel(im, T):
     if i is None: return im
     fr = potongan(L[i]["w"]); q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(F.W * .050)); pj = lambda r: d.textlength(" ".join(w[0] for w in r), font=f)
     ln = [q] if pj(q) <= F.W * .80 or len(q) < 3 else min(([q[:k], q[k:]] for k in range(1, len(q))), key=lambda z: max(pj(z[0]), pj(z[1])) + (F.W * .12 if gantung(z[0][-1][0]) else 0) + (F.W * .3 if len(z[1]) == 1 else 0))          # dua baris seimbang
-    y = int(F.H * (.845 - .024 * (len(ln) - 1)))
+    y = int(F.H * (.845 - .006 * (len(ln) - 1)))
     for r in ln:
         x = (F.W - d.textlength(" ".join(w[0] for w in r), font=f)) / 2
         for w in r: d.text((x, y), w[0], font=f, fill=(247, 206, 110, 255) if w[1] - .02 <= T <= w[2] + .04 else (250, 247, 240, 255), stroke_width=max(2, F.W // 270), stroke_fill=(10, 8, 6, 235), anchor="lm"); x += d.textlength(w[0] + " ", font=f)
