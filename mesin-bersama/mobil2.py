@@ -13,7 +13,7 @@ MM = lambda P: [(1 - x, y) for x, y in P][::-1]       # cermin poligon tampak de
 
 # Zona: koordinat pecahan gambar potong. cermin otomatis untuk depan/belakang.
 Z = {"m3": dict(
-    cat=(.0045, .0045, .0055), sabuk=.955, kabin=(-.92, 1.45), kaca_tinta=(.52, .56, .60),
+    cat=(.0045, .0045, .0055), sabuk=.955, kabin=(-.92, 1.45), kaca_tinta=(.66, .70, .74),
     depan=dict(
         kisi=[[(.306, .60), (.311, .53), (.328, .475), (.358, .456), (.462, .456), (.480, .468), (.4865, .51), (.4865, .825), (.474, .846), (.382, .846), (.352, .82), (.316, .70)]],
         lubang=[[(.150, .785), (.178, .725), (.196, .700), (.300, .700), (.334, .800), (.350, .848), (.212, .848), (.188, .838)]],
@@ -30,6 +30,7 @@ Z = {"m3": dict(
         lampu=[[(.040, .52), (.060, .512), (.130, .487), (.100, .54), (.090, .58), (.050, .58)]], lampu_b=[[(.888, .380), (.945, .386), (.955, .492), (.920, .482)]],
         garis=[[(.345, .352), (.335, .42), (.3295, .60), (.332, .785)], [(.572, .092), (.557, .322), (.546, .50), (.543, .70), (.548, .785)], [(.766, .250), (.757, .335), (.740, .45), (.702, .60), (.681, .72), (.655, .785), (.332, .785)]],
         gagang=[(.516, .418), (.702, .392)]),
+    pintu=[(.345, .352), (.335, .42), (.3295, .60), (.332, .785), (.548, .785), (.543, .70), (.546, .50), (.557, .322), (.5715, .088), (.530, .088), (.490, .102), (.446, .148), (.400, .236), (.366, .325)],
     garis_belakang=[(.200, .300), (.200, .42), (.235, .56), (.270, .595), (.735, .595), (.768, .56), (.803, .42), (.803, .300)],
     lipat=[(.12, 0), (.20, .004), (.265, .022), (.34, -.010), (.50, -.004), (.64, -.012), (.735, -.001), (.80, -.002), (.885, .013), (.93, .004), (1.0, 0), (1.6, 0)], pinggang=.034, sayap=.020,
     knalpot=[(.257, .835), (.323, .835), (.675, .835), (.741, .835)], bibir=.030, pelat_d=(.370, .640, .628, .726), pelat_b=(.370, .445, .630, .530), spion=(.905, -.47, 1.035), kisi_z=9, ambient=(.02, .10, 1.0))}
@@ -220,10 +221,19 @@ def buat(n, ref, kerja, nyala=1.0, h=.010):
         me.polygons.foreach_set("material_index", idx.astype(np.int32)); me.update(calc_edges=True); me.shade_smooth()
         # UV depan / belakang / samping dipakai sesuai zona lampu
         x, y, zz = v2.T; F, R_, S_ = g["F"], g["R"], g["S"]; uf = np.stack([(x * F[3] + F[0]) / F[4], 1 - (F[1] - zz * F[2]) / F[5]], 1); ur = np.stack([(-x * R_[3] + R_[0]) / R_[4], 1 - (R_[1] - zz * R_[2]) / R_[5]], 1); us_ = np.stack([((y + L / 2) * S_[2] + S_[0]) / S_[4], 1 - (S_[1] - zz / S_[3] * S_[2]) / S_[5]], 1); li = np.repeat(idx, 3)[:, None]; w = f2.ravel(); uvw = np.where(np.isin(li, (4,)), ur[w], np.where(np.isin(li, (5, 6)), us_[w], uf[w])); me.uv_layers.new(name="u").data.foreach_set("uv", uvw.astype(np.float32).ravel()); me.normals_split_custom_set_from_vertices(n2.astype(np.float64)); o = bpy.data.objects.new(nm, me); col.objects.link(o); o.parent = bd; return o
+    # pintu pengemudi (kanan, -X) dipisah pada engsel depan
+    ds = engsel = None
+    if z.get("pintu"):
+        ds = _bulat([((u * g["S"][4] - g["S"][0]) / g["S"][2] - L / 2, (g["S"][1] - v_ * g["S"][5]) / g["S"][2] * g["S"][3]) for u, v_ in z["pintu"]], 1); ye = ds[:, 0].min() + .03; xe = float(np.nanmax(g["xs"][np.argmin(np.abs(gy - ye))])) - .05; engsel = bpy.data.objects.new("engsel_" + n, None); col.objects.link(engsel); engsel.parent = bd; engsel.location = (-xe, ye, 0)
+        q0 = v[f].mean(1); pnt = (q0[:, 0] < 0) & (_sd(ds, y, zz) > 0) & (xsu - x < .16); idx[pnt & (idx == 7)] = 7
+        po = pasang("pintu_" + n, v, f[pnt], nn, idx[pnt], mats); po.parent = engsel; po.location = (xe, -ye, 0); f = f[~pnt]; idx = idx[~pnt]
+        yt = (ds[:, 0].min() + ds[:, 0].max()) / 2; _kotak("panel_pintu", (-xe + .035, yt, z["sabuk"] - .38), (.055, np.ptp(ds[:, 0]) - .16, .58), _pr("plastik_int", (.010, .010, .011), .65), engsel, .02).location -= Vector((-xe, ye, 0))
     pasang("bodi_" + n, v, f, nn, idx, mats)
     # kaca jendela & lensa lampu
     v, f, nn = g["glas"]; x, y, zz, m, A, S = zona(v, f, nn); k = ((S("jendela") > -.012) & (np.abs(m[:, 0]) > .3) & (x > .3)) | ((A("kd") > -.012) & (y < .25) & (m[:, 1] < 0) & (zz > .5)) | ((A("kb") > -.012) & (y > .25) & (m[:, 1] > 0) & (zz > .5))
     kc = bpy.data.materials.new("kaca_" + n); kc.use_nodes = True; N, K = kc.node_tree.nodes, kc.node_tree.links; N.clear(); tr = N.new("ShaderNodeBsdfTransparent"); tr.inputs[0].default_value = (*z["kaca_tinta"], 1); gl = N.new("ShaderNodeBsdfGlossy"); gl.inputs["Roughness"].default_value = .004; gl.inputs[0].default_value = (1, 1, 1, 1); fr_ = N.new("ShaderNodeFresnel"); fr_.inputs[0].default_value = 1.52; mx = N.new("ShaderNodeMixShader"); ou = N.new("ShaderNodeOutputMaterial"); K.new(fr_.outputs[0], mx.inputs[0]); K.new(tr.outputs[0], mx.inputs[1]); K.new(gl.outputs[0], mx.inputs[2]); K.new(mx.outputs[0], ou.inputs[0])
+    if engsel:
+        kp = k & (v[f].mean(1)[:, 0] < 0) & (np.abs(m[:, 0]) > .3) & (_sd(ds, y, zz) > -.02); po = pasang("kaca_pintu_" + n, v, f[kp], nn, np.zeros(kp.sum(), int), [kc]); po.parent = engsel; po.location = -engsel.location; k &= ~kp
     pasang("kaca_" + n, v, f[k], nn, np.zeros(k.sum(), int), [kc]); v, f, nn = g["lens"]; x, y, zz, m, A, S = zona(v, f, nn); k = (A("lampu") > -.003) & (y < -L / 2 + 1.05) & (m[:, 1] < .2)
     ln = kc.copy(); ln.name = "lensa"; [q for q in ln.node_tree.nodes if q.type == "BSDF_TRANSPARENT"][0].inputs[0].default_value = (.94, .96, 1, 1); pasang("lensa_" + n, v, f[k], nn, np.zeros(k.sum(), int), [ln])
     # bilah kisi mengikuti lengkung hidung, bingkai kisi, pelat
@@ -279,13 +289,14 @@ def buat(n, ref, kerja, nyala=1.0, h=.010):
 def q_sign(v, f): return np.sign(v[f].mean(1)[:, 0])
 
 
-def atur(root, jarak=0., belok=0., angguk=0., guling=0., naik=0., frame=None):
+def atur(root, jarak=0., belok=0., angguk=0., guling=0., naik=0., frame=None, pintu=None):
     """jarak (m) -> putaran roda; belok (derajat) roda depan; angguk/guling (derajat), naik (m) = gerak suspensi bodi."""
     n = root["nama"]; R_ = math.radians
     for o in root.children_recursive:
         if o.name.startswith("roda_"): o.rotation_euler = (jarak / root["jari"], 0, 0); frame is not None and o.keyframe_insert("rotation_euler", frame=frame)
         elif o.name.startswith("hub_D"): o.rotation_euler = (0, 0, R_(belok)); frame is not None and o.keyframe_insert("rotation_euler", frame=frame)
         elif o.name.startswith("sasis_"): o.rotation_euler = (R_(angguk), R_(guling), 0); o.location = (0, 0, naik); frame is not None and (o.keyframe_insert("rotation_euler", frame=frame), o.keyframe_insert("location", frame=frame))
+        elif o.name.startswith("engsel_") and pintu is not None: o.rotation_euler = (0, 0, R_(pintu)); frame is not None and o.keyframe_insert("rotation_euler", frame=frame)
         elif o.name.startswith("setir_"): o.rotation_euler = (R_(64), 0, R_(belok * 6)); frame is not None and o.keyframe_insert("rotation_euler", frame=frame)
 
 
@@ -299,4 +310,4 @@ def studio(root, out, sudut, W_=1000, sp=24, ut=2, D=9.6, tz=.68, cz=1.35, lens=
 
 
 if __name__ == "__main__":
-    n, ref, kerja, out, sud, W_, sp, ut = sys.argv[1:9]; bpy.ops.wm.read_factory_settings(use_empty=True); import time; t = time.time(); r = buat(n, ref, kerja); print("bangun", round(time.time() - t), "dtk", flush=True); atur(r, .3, 12 if "belok" in sys.argv else 0); studio(r, out, [float(q) for q in sud.split(",")], int(W_), int(sp), int(ut)); print("selesai", round(time.time() - t), flush=True)
+    n, ref, kerja, out, sud, W_, sp, ut = sys.argv[1:9]; bpy.ops.wm.read_factory_settings(use_empty=True); import time; t = time.time(); r = buat(n, ref, kerja); print("bangun", round(time.time() - t), "dtk", flush=True); atur(r, .3, 12 if "belok" in sys.argv else 0, pintu=62 if "pintu" in sys.argv else None); studio(r, out, [float(q) for q in sud.split(",")], int(W_), int(sp), int(ut)); print("selesai", round(time.time() - t), flush=True)

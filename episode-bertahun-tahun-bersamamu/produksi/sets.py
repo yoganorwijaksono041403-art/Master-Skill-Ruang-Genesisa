@@ -6,7 +6,7 @@ import sets_umur20 as U
 sys.argv = _av
 from sets_ll import *
 import sets_ll as S
-import kendaraan as KD
+import mobil2 as KD
 import numpy as np
 U.P = P; REF = P / "ref"; KJ = P / "kerja_mobil"
 EM = lambda n, c, s: K.mat_emit(n, c, s)
@@ -116,11 +116,69 @@ def toko(x0=3.05, x1=8.95):
     area((cx, 2.0, 3.1), (cx, 2.2, 0), 2.6, 210, (1, .80, .58)); area((cx, -.3, 2.9), (cx, -3.4, 0), 3.4, 55, (1, .74, .46)); area((cx, -1.0, 4.4), (cx, -.1, 4.3), 2.4, 22, (1, .76, .5))
 
 
-def mobil(n, x, y, rz):
-    r = KD.buat(n, str(REF), str(KJ), 1.0); r.location = (x, y, -.07); r.rotation_euler[2] = R(rz); a = R(rz); h = {"m3": .72, "innova": .92}.get(n, .8)
-    for s in (-1, 1):
-        p = Vector((s * .66, -2.45, h)); p.rotate(r.rotation_euler); q = Vector((s * .9, -9, .0)); q.rotate(r.rotation_euler); spot(Vector((x, y, 0)) + p, Vector((x, y, 0)) + q, 150 if n == "m3" else 40, (.93, .96, 1), 62, .05)
+def mobil(n, x, y, rz, nyala=1.0, pintu=None, belok=0, jarak=0.):
+    r = KD.buat(n, str(REF), str(KJ), nyala); r.location = (x, y, -.07); r.rotation_euler[2] = R(rz); KD.atur(r, jarak=jarak, belok=belok, pintu=pintu); h = {"m3": .68, "innova": .88}.get(n, .8)
+    if nyala > .3:
+        for s in (-1, 1): l = K.light_spot("sorot", (s * .68, -2.5, h), (s * 1.4, -11, .0), 120, (.92, .96, 1), 74, 1.0, .05); l.parent = r
     return r
+
+
+def lingkungan():
+    """parkiran + fasad kafe + toko pengantin, tanpa mobil"""
+    U.s_luar.__globals__["fit"] = lambda a, *k, **q: [] if a == "covered_car" else fit(a, *k, **q)
+    U.s_luar()
+    for o in list(bpy.context.scene.objects):
+        if o.type == "MESH" and o.name.startswith("w2"): bpy.data.objects.remove(o)
+    br = K.mat_pbr("br", "red_brick_03", scale=.7, tint=(.30, .25, .22)); K.box("w2a", (2.77, .15, 3.6), (.58, .3, 7.2), br); K.box("w2b", (14.4, .15, 3.6), (10.9, .3, 7.2), br); K.box("w2c", (6, .2, 6.45), (6, .3, 1.7), br); toko()
+    for o in bpy.context.scene.objects:
+        for m in getattr(o.data, "materials", []) or []:
+            for nd in (m.node_tree.nodes if m and m.use_nodes else []):
+                if ("Volume" in nd.bl_idname or "Scatter" in nd.bl_idname) and "Density" in nd.inputs: nd.inputs["Density"].default_value *= .35
+    grs = K.mat_basic("garis", (.62, .62, .60), .6)
+    for x in (-4.6, 1.7, 3.0, 9.0): K.box("gp", (x, -4.2, -.068), (.10, 4.0, .004), grs)
+    # kehidupan: bangku, papan menu berdiri, tempat sampah, sepeda motor terlalu mirip merek -> tidak dipakai
+    kay = K.mat_pbr("bar", "dark_wooden_planks", scale=1, tint=(.42, .34, .28)); bs = K.mat_basic("besi_h", (.03, .03, .032), .35, .7); K.box("pm", (-3.05, -.95, .55), (.62, .05, .95), bs, .01, rot=(R(-9), 0, 0)); K.plane("pmt", (-3.05, -.985, .56), (.54, .84), K.mat_image_emit("mn", U.IM / "menu.png", .25), rot=(R(81), 0, 0)); K.cylinder("smp", (2.62, -.55, .42), .20, .74, bs, 40, bevel=.02); K.cylinder("smp2", (2.62, -.55, .80), .21, .05, K.mat_basic("st_s", (.5, .5, .52), .25, 1), 40, bevel=.01)
+    area((2.6, -15, 6.0), (2.0, -3.5, .8), 5, 400, (.74, .82, 1)); area((-9, -8, 4.5), (-1.6, -4.0, .9), 3, 330, (1, .74, .48)); area((13, -9, 4), (5.6, -4.4, .8), 3, 260, (1, .78, .55))
+
+
+def hangat():
+    """untaian lampu gantung di atas parkiran, jendela & lampu dinding di sisi kiri, gedung kota di ujung lahan"""
+    kb = K.mat_basic("kabel", (.01, .01, .011), .6); bh = EM("bohlam", (1, .62, .28), 26); sk = K.mat_basic("soket", (.02, .02, .02), .5)
+    for (a, b, n) in (((-9.6, -.25, 4.3), (-1.0, -8.3, 4.0), 15), ((-8.6, -8.2, 4.1), (1.9, -.35, 4.2), 17), ((-9.8, -4.6, 4.3), (4.4, -5.2, 4.1), 20)):
+        cu = bpy.data.curves.new("kabel", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = .008; sp = cu.splines.new("POLY"); sp.points.add(48); f = lambda t: (a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t - 2.2 * t * (1 - t))
+        for i, p in enumerate(sp.points): p.co = (*f(i / 48), 1)
+        cu.materials.append(kb); o = bpy.data.objects.new("kabel", cu); bpy.context.scene.collection.objects.link(o)
+        for i in range(n):
+            x, y, z = f((i + .5) / n); K.cylinder("sk", (x, y, z - .04), .016, .07, sk, 12); K.sphere("bohlam", (x, y, z - .115), .042, bh, seg=16)
+        for i in range(4): x, y, z = f((i + .5) / 4); l = K.light_point("lb", (x, y, z - .15), 42, (1, .66, .36), .10); l.visible_glossy = False
+    for x, y in ((-9.7, -4.6), (-8.7, -8.25)): K.cylinder("tng", (x, y, 2.1), .05, 4.4, K.mat_basic("besi_h", (.03, .03, .032), .35, .7), 20)
+    bk = K.mat_basic("blk", (.016, .016, .018), .35, .5)
+    for x in (-5.4, -7.9):      # jendela kantor di dinding bata kiri
+        K.box("kj", (x, -.02, 1.75), (1.75, .10, 1.95), bk); K.plane("jj", (x, -.08, 1.75), (1.6, 1.8), K.mat_image_emit("jj%d" % int(-x), U.IM / "malam.png", .10), rot=(R(90), 0, 0)); K.box("kjt", (x, -.10, 1.75), (.05, .05, 1.8), bk); K.box("kjm", (x, -.10, 2.05), (1.6, .05, .05), bk)
+    for x in (-4.45, -6.65, -9.1): K.box("ld", (x, -.10, 2.55), (.14, .18, .34), bk, .01); K.box("ldk", (x, -.12, 2.55), (.10, .16, .24), EM("ldk", (1, .66, .34), 9)); spot((x, -.30, 2.45), (x, -.12, 0), 60, (1, .68, .38), 95, .08); spot((x, -.30, 2.65), (x, -.05, 6), 40, (1, .68, .38), 80, .08)
+    fit("potted_plant_04", (-6.65, -.55, .05), height=1.15)
+    # gedung kota di kejauhan (kiri)
+    rnd = random.Random(8); gd = K.mat_basic("gdj", (.035, .036, .042), .9); jn = [EM("jnk%d" % i, c, e) for i, (c, e) in enumerate((((1, .70, .40), 1.6), ((.78, .88, 1), 1.0)))]
+    for i in range(9):
+        x, h, w = -15 - rnd.uniform(0, 10), rnd.uniform(9, 24), rnd.uniform(5, 8); y = 26 - i * 6.2; K.box("gdj", (x, y, h / 2), (5, w, h), gd)
+        for fl in range(1, int(h / 3)):
+            for k in range(int(w / 1.7)):
+                if rnd.random() < .33: K.plane("jnk", (x + 2.52, y - w / 2 + 1 + k * 1.7, fl * 3), (1.0, 1.4), rnd.choice(jn), rot=(R(90), 0, R(90)))
+
+
+def kilap(o, e=2.8):
+    """bidang cahaya lembut khusus bodi mobil (light linking): menegaskan garis, tidak menerangi set"""
+    c = bpy.data.collections.new("bodi_saja"); [c.objects.link(q) for q in o.children_recursive if q.type in ("MESH", "CURVE", "FONT") and not q.name.startswith("kaca")]
+    for loc, en, sx, sy, cl in (((0, 0, 4.4), 150, 1.3, 7, (1, .84, .66)), ((-5, -.5, 2.4), 95, .6, 7.5, (1, .74, .48)), ((5, -.5, 2.4), 95, .6, 7.5, (.78, .86, 1)), ((0, -7.5, 2.6), 80, 4, .5, (1, .86, .7))):
+        l = bpy.data.lights.new("kilap", "AREA"); l.shape = "RECTANGLE"; l.energy = en * e; l.size = sx; l.size_y = sy; l.color = cl; q = bpy.data.objects.new("kilap", l); bpy.context.scene.collection.objects.link(q); q.parent = o; q.location = loc; q.rotation_euler = (Vector((0, 0, .8)) - Vector(loc)).to_track_quat("-Z", "Y").to_euler(); q.visible_camera = False; q.light_linking.receiver_collection = c
+
+
+INNOVA = ("innova", .75, -3.05, 82); M3P = ("m3", -5.75, -4.25, 80)      # Innova di depan kafe; M3 masuk dari kiri, pintu pengemudi (kanan) menghadap kamera
+def s1(m3=False, nyala=.12, pintu=None):
+    def f():
+        lingkungan(); hangat(); kilap(mobil(*INNOVA, nyala=.0))
+        if m3: kilap(mobil(*M3P, nyala=nyala, pintu=pintu))
+    return f
 
 
 def s_parkir():
@@ -143,6 +201,12 @@ def s_parkir():
 V = {"jajar": (s_parkir, dict(loc=(2.65, -14.6, 1.55), tgt=(2.65, 0, 2.0), lens=14, dof=10.6, f=8, m=1.9), dict(exp=.55, bloom=.40)),
      "parkir": (s_parkir, dict(loc=(1.5, -11.6, 1.45), tgt=(-1.2, 0, 2.05), lens=27, dof=8.2, f=8, m=1.9), dict(exp=.55, bloom=.40)),
      "toko": (s_parkir, dict(loc=(3.1, -6.6, 1.5), tgt=(5.55, .4, 2.35), lens=27, dof=7.4, f=5.6, m=1.9), dict(exp=.45, bloom=.40))}
+G_ = dict(exp=.72, bloom=.34)
+V.update({
+ "s1_lebar": (s1(), dict(loc=(-1.9, -11.6, 1.45), tgt=(-1.25, -3, 1.72), lens=27, dof=7.0, f=8, m=1.9), G_), "s1_trio": (s1(), dict(loc=(-1.7, -9.3, 1.38), tgt=(-1.05, -4, 1.30), lens=32, dof=4.6, f=4, m=1.9), G_),
+ "s1_raka": (s1(), dict(loc=(-2.9, -7.6, 1.48), tgt=(-1.45, -5, 1.36), lens=40, dof=3.0, f=1.8, m=2.0), G_), "s1_risky": (s1(), dict(loc=(.75, -7.6, 1.42), tgt=(-.22, -4.4, 1.33), lens=38, dof=3.3, f=1.8, m=2.0), G_), "s1_dimas": (s1(), dict(loc=(-1.1, -7.8, 1.45), tgt=(-2.45, -4.9, 1.36), lens=40, dof=3.1, f=1.8, m=2.0), G_),
+ "s1_datang": (s1(), dict(loc=(-2.2, -12.0, 1.25), tgt=(-3.6, -3.4, 1.62), lens=24, dof=8.2, f=8, m=1.9), G_), "s1_turun": (s1(True), dict(loc=(-1.75, -7.7, 1.42), tgt=(-5.45, -4.95, 1.20), lens=29, dof=4.0, f=2.8, m=2.0), G_),
+ "s1_empat": (s1(True), dict(loc=(-3.0, -11.4, 1.42), tgt=(-2.75, -4, 1.60), lens=25, dof=6.4, f=6, m=1.9), G_), "s1_gen": (s1(True), dict(loc=(-1.75, -7.8, 1.44), tgt=(-3.75, -5, 1.36), lens=40, dof=3.3, f=1.8, m=2.0), G_)})
 S.V.clear(); S.V.update(V)
 if __name__ == "__main__":
     ap = argparse.ArgumentParser(); ap.add_argument("v", nargs="+"); ap.add_argument("--preview", action="store_true"); a = ap.parse_args()
