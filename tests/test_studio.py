@@ -18,7 +18,7 @@ import studio as ST
     ("iklan produk parfum 15 detik tanpa tokoh", "B", "dunia-3d"),
 ])
 def test_brief_memilih_mode(teks, mode, mesin):
-    r = ST.rencana({"permintaan": teks}); assert (r["mode"], r["mesin"][0]) == (mode, mesin), r
+    r = ST.rencana({"permintaan": teks}); assert r["mode"] == mode and mesin in r["mesin"], r
 
 
 def test_kartun_tidak_pernah_otomatis():
@@ -36,7 +36,7 @@ def test_yang_belum_bisa_dikatakan_terus_terang():
 
 
 def test_modul_hanya_yang_perlu():
-    r = ST.rencana({"permintaan": "infografis data penjualan tanpa tokoh, 15 detik"}); assert "karakter" not in r["modul"] and "gerak_grafis" in r["modul"] and len(r["modul"]) < len(ST.MODUL)
+    r = ST.rencana({"permintaan": "infografis data penjualan tanpa tokoh, 15 detik"}); assert "efek" not in r["modul"] and "gerak_grafis" in r["modul"] and len(r["modul"]) < len(ST.MODUL)
 
 
 def test_registri_lengkap_dan_berbukti():
@@ -69,3 +69,12 @@ def test_kamera_dan_set_dunia():
 def test_grafis_tergambar_semua_format(w, h):
     pytest.importorskip("skia"); sys.path.insert(0, str(SK / "gerak-grafis/scripts")); import grafis
     for n in grafis.JENIS: im = grafis.gambar(n, w, h, 2.5, 5); assert im.shape[:2] == (h, w) and im.std() > 2, n
+
+
+def test_motion_graphics_selalu_bernarator():
+    r = ST.rencana({"permintaan": "motion graphics visualisasi data tanpa tokoh, 20 detik"}); assert "rg-main" in str(r["tokoh"]) and "karakter" in r["modul"]
+    pytest.importorskip("skia"); sys.path.insert(0, str(RG / "scripts/film")); import adegan as AD
+    f = dict(tokoh={}, plat={"x": {"grafis": {"jenis": "batang"}}}, adegan=[dict(id=1, tokoh={}, dialog=[dict(s="N", t="a", plat="x")])])
+    with pytest.raises(SystemExit, match="narator utama"): AD.periksa_nama(f, 0)
+    AD.periksa_nama({**f, "tanpa_narator": True}, 0)
+    AD.periksa_nama({**f, "tokoh": {"S": {"ch": "rg-main"}}, "adegan": [dict(id=1, tokoh={"S": {}}, dialog=[dict(s="S", t="a", plat="x")])]}, 0)

@@ -52,6 +52,8 @@ def rencana(b):
     if sisip and TK[sisip]["mesin"]: mesin.append(TK[sisip]["mesin"])
     if mode == "A" or b.get("naskah_final") or any(ada(k, T) for k in ("dialog", "narasi", "narator", "voice over", "suara")): M += ["suara", "tipografi"]
     if mode == "B" and q["mesin"] == "gerak-grafis" and "naskah" not in T: M = [m for m in M if m != "cerita"]
+    narator = q["mesin"] == "gerak-grafis" or bool(sisip and TK[sisip]["mesin"] == "gerak-grafis")
+    if q["mesin"] == "gerak-grafis": M += ["karakter", "lingkungan", "kamera", "suara"]; mesin = ["film", *mesin]          # narator utama di studio 3D
     for m, W in dict(efek=["hujan", "badai", "api", "asap", "ledakan", "kebakaran", "salju", "kabut", "partikel", "banjir"], fisika=["mobil", "motor", "kapal", "pesawat", "runtuh", "jatuh", "kain", "mesin"], prosedural=["simulasi", "laut", "antariksa", "sains"], sejarah=["revisi", "perbaiki", "versi lama"]).items():
         if any(ada(w, T) for w in W): M.append(m)
     M = [m for m in MODUL if m in M]; g = genre(T, b.get("genre")); G = GENRE.get(g); d = float(b.get("durasi") or next((float(x) * (60 if y.startswith("m") else 1) for x, y in re.findall(r"(\d+(?:[.,]\d+)?)\s*(detik|dtk|menit)", T.replace(",", "."))), 0)); fmt = b.get("format") or next((f for f, w in dict(mendatar=["mendatar", "horizontal", "landscape", "16:9", "youtube panjang"], persegi=["persegi", "square", "1:1"]).items() if any(ada(k, T) for k in w)), "tegak")
@@ -65,7 +67,7 @@ def rencana(b):
     if any(ada(w, T) for w in ("elevenlabs", "suara asli", "suara final")): tanya.append("Setuju memakai layanan suara berbayar?")
     br = [sum(BEBAN[m][i] for m in mesin[:1]) * d / 60 for i in (0, 1)] if d else None
     if br and br[0] > 60: X.append(f"dunia 3D penuh {d:.0f} dtk perlu ±{br[0] / 60:.1f} jam draf dan ±{br[1] / 60:.0f} jam final: pakai hanya untuk shot penting, sisanya plat berparalaks")
-    return dict(mode=mode, teknik=asli, status=q["status"], mesin=mesin, modul=M, genre=g, bahasa=G, tokoh=tk or ("tanpa tokoh" if tanpa or mode == "B" else ["genesis"]), format=fmt, durasi=d or None, berkas="project.yaml" if q["mesin"] == "narasi" else "film.yaml", waktu_mesin_menit=br and [round(x) for x in br], tema=(G or {}).get("tema", MEREK["warna"]["data" if mode == "B" else "sinematik"]), peringatan=list(dict.fromkeys(X)), tanya=tanya)
+    return dict(mode=mode, teknik=asli, status=q["status"], mesin=mesin, modul=M, genre=g, bahasa=G, tokoh=tk or (["Sang Don (narator utama, rg-main)"] if narator else "tanpa tokoh" if tanpa or mode == "B" else ["genesis"]), format=fmt, durasi=d or None, berkas="project.yaml" if q["mesin"] == "narasi" else "film.yaml", waktu_mesin_menit=br and [round(x) for x in br], tema=(G or {}).get("tema", MEREK["warna"]["data" if mode == "B" else "sinematik"]), peringatan=list(dict.fromkeys(X)), tanya=tanya)
 
 
 def cetak(r):

@@ -203,6 +203,17 @@ plat:
   dermaga: {dunia: {set: lingkungan, env: harbour_old, kamera: {jenis: lacak, ikut: G, geser: [.6, 0, 1.25], jarak: 5.2, tinggi: .35, sudut: 14, lensa: 32}}}
 ```
 
+### Motion graphics bernarator (wajib untuk karya grafis)
+
+```yaml
+tokoh: {S: {ch: rg-main, suara: {...}}}
+plat: {lebar: {set: "narator:lebar"}, medium: {set: "narator:medium"}, samping: {set: "narator:samping"}, dekat: {set: "narator:dekat", samar_layar: 9}}
+dialog:
+  - {s: S, t: "...", plat: medium, grafis: {jenis: garis, tema: korporat, isi: {...}}}     # tampil di layar studio sampai `grafis` berikutnya, terus berjalan walau kamera berpindah
+```
+
+Sudut mendatar (`format: mendatar`): `narator:m_lebar`, `m_medium`, `m_samping`. Layar hampir persegi di sudut tegak: satu pesan per layar, teks besar.
+
 - `grafis`: jenis dan contoh isi di skill `gerak-grafis`. Kalimat yang sudah tampil sebagai tipografi (`kinetik`, `ungkap`, `judul`, …) tidak diulang di subtitle. Matikan subtitle satu
   kalimat dengan `subtitle: false`.
 - `dunia`: tahap `dunia` merender setiap frame di Blender dengan tokoh berada di dalam ruang. Skill `dunia-3d`. `sampel` (final) dan `sampel_draf` mengatur mutu dan waktu.

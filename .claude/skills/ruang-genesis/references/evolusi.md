@@ -83,6 +83,7 @@ espresso, pemeriksaan membeku/serempak/berulang. Desain tokoh tidak berubah: tes
 | Mobil Genesis | bodi buatan sendiri | **Car Concept** pada film "Pakai Car Concept saja" | 30 Des; model M3 buatan sendiri tetap tersedia |
 | Skill | dua plugin lama, lalu satu skill tanpa modul | **satu pusat + modul terpisah** | 31 Des: "Bangun ekosistem skill modular" |
 | Gaya 2D kartun | modul uji | **tidak dipakai kecuali diminta** | ditolak pengguna 31 Des |
+| Motion graphics tanpa tokoh | uji-grafis versi pertama | **narator utama selalu tampil** | 31 Des: "setiap animasi motion grapich harus ada narator utama ruang genesis" |
 | Logo di hasil render | tanda air dan kartu penutup | **bersih, tanpa logo** | 31 Des: pengguna memasang logo sendiri |
 
 ## 3. Asal bagian

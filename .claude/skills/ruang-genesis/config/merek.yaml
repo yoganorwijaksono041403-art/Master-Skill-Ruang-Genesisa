@@ -2,6 +2,7 @@
 dna: [intelektual, strategis, kritis, berkedalaman psikologis, bercerita kuat, profesional, berani memakai sudut pandang lain]
 suara_merek: tenang, dewasa, tidak menggurui, tidak pamer
 kanal: {youtube: "@RUANGGENESIS", instagram: "@ruang.genesis", facebook: "RUANGGENESISS"}   # ejaan sesuai pemilik; dipakai hanya pada materi promosi
+narator: {tokoh: rg-main, nama: Sang Don, wajib: "semua motion graphics (arahan pemilik 31 Des 2026)", cara: "studio narator 3D, grafis di layar besar"}
 unsur:
   pembuka: {pakai: "episode seri atau bila diminta", paling_lama_dtk: 3, cara: "plat grafis jenis pembuka, atau teks3d"}
   penutup: {pakai: "seri atau promosi", paling_lama_dtk: 4, cara: "plat grafis jenis penutup, sisakan ruang kosong untuk logo"}

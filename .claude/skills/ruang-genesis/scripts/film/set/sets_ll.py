@@ -280,9 +280,11 @@ def depth_pass(out):
     f = next(out.glob("z_*.exr")); im = bpy.data.images.load(str(f)); im.colorspace_settings.name = "Non-Color"; w, h = im.size
     a = np.empty(w * h * im.channels, np.float32); im.pixels.foreach_get(a); a = a.reshape(h, w, -1)[::-1, :, 0]
     np.save(out / "depth.npy", np.clip(a, .05, 4000).astype(np.float32)); f.unlink(); (out / "tmp.png").unlink()
+LAYAR, MENDATAR = None, False          # LAYAR = empat sudut layar hidup (diisi set), masuk ke cam.json
 def render(name, preview):
-    t0 = time.time(); fn, cm, kw = V[name]; random.seed(7); K.reset(); w, h = (940, 1670) if not preview else (1252, 2226)
+    global LAYAR; LAYAR = None; t0 = time.time(); fn, cm, kw = V[name]; random.seed(7); K.reset(); w, h = (940, 1670) if not preview else (1252, 2226)
     if name == "jajar": w, h = 1920, 1080
+    if MENDATAR: w, h = h, w
     if preview: w, h = w // 3, h // 3
     wd = 1.7 if name in ("jalan", "foto") else 1; w0 = w; w = int(w * wd) // 2 * 2
     K.setup_render(w, h, samples=16 if preview else 20); c_ = bpy.context.scene.cycles; c_.max_bounces = 4; c_.diffuse_bounces = 3; c_.glossy_bounces = 2; c_.volume_bounces = 0; c_.adaptive_threshold = .05; c_.use_light_tree = True; fn()
@@ -290,7 +292,7 @@ def render(name, preview):
     scn = bpy.context.scene; out = P / ("plates_prev" if preview else "plates") / name; out.mkdir(parents=True, exist_ok=True)
     c = scn.camera; bpy.context.view_layer.update(); M = c.evaluated_get(bpy.context.evaluated_depsgraph_get()).matrix_world.copy()
     fpx = K.project((M @ Vector((1, 0, -10)))); f0 = K.project((M @ Vector((0, 0, -10)))); f_ = (fpx[0] - f0[0]) * 10
-    json.dump(dict(M=[list(r) for r in M], f=f_, cx=f0[0], cy=f0[1], w=w, h=h, wref=w0), open(out / "cam.json", "w"))
+    json.dump(dict(M=[list(r) for r in M], f=f_, cx=f0[0], cy=f0[1], w=w, h=h, wref=w0, **({"layar": LAYAR} if LAYAR else {})), open(out / "cam.json", "w"))
     fg = bpy.data.collections.get("FG"); K.render_layers(out, None, None); depth_pass(out)
     print(f"[set] {name} {time.time() - t0:.0f} dtk", flush=True)
 if __name__ == "__main__":

@@ -46,6 +46,9 @@ python3 $RG/scripts/studio.py kemampuan <kata>                     # bisa atau t
 | Yang tetap | character bible, integrasi cahaya/bayangan/skala | DNA merek, mutu, QC (`config/merek.yaml`) |
 | Berkas | `film.yaml` / `project.yaml` | `film.yaml` dengan plat `grafis` / `dunia`, `format: tegak, mendatar, persegi` |
 
+**Motion graphics wajib menampilkan narator utama** (Sang Don, `rg-main`), arahan pengguna 31 Des 2026. Ia berdiri di studio 3D (`set: "narator:lebar"` dll.) dan berbicara, grafisnya hidup
+di layar besar di belakangnya; grafis layar penuh hanya sisipan. `buat_film.py` menolak proyek grafis tanpa narator; `tanpa_narator: true` hanya bila pengguna memintanya.
+
 Tokoh tetap selalu Mode A walaupun ada sisipan grafis. Kartun/2D/tanah liat hanya bila diminta dengan jelas. Kemampuan berstatus GAMBAR atau EKSPERIMENTAL:
 tunjukkan contoh pendek dulu. Status TIDAK: katakan terus terang dan tawarkan jalan keluarnya. Bertanya hanya yang ditandai `TANYA`.
 

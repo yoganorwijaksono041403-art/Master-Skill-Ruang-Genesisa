@@ -18,6 +18,7 @@ def _pustaka():
     SIAP.update({f"ll:{k}": v for k, v in S.V.items()})
     import sets_umur20 as U; SIAP.update({f"umur20:{k}": v for k, v in U.V.items()})
     import sets_umur20b as U2; SIAP.update({f"umur20:{k}": v for k, v in U2.V.items()})
+    import sets_narator as NR; SIAP.update({f"narator:{k}": v for k, v in NR.V.items()})
     import sets_bertahun as T; SIAP.update({f"kafe:{k}": v for k, v in T.V.items() if k.startswith("s4")}); SIAP.update({f"parkir:{k}": v for k, v in T.V.items() if not k.startswith("s4")}); return dict(ll=S, umur20=U, kafe=T, parkir=T)
 def pilih(d, M):
     n = d["set"]; km = d.get("kamera"); kw = {k: d[k] for k in ("exp", "bloom") if k in d}
@@ -35,7 +36,7 @@ if __name__ == "__main__":
     M = _pustaka(); arg = _a[1:]
     if "--daftar" in arg: sys.path.append(str(jalur.FILM / "set/kota")); import kota; print("LOKASI KOTA (kota:...):", *sorted(kota.VIEW), sep="\n  "); print("SIAP PAKAI:", *sorted(SIAP), sep="\n  "); print("LINGKUNGAN (env:...):", *sorted(envs.ENVS), sep="\n  "); sys.exit()
     prev = "--preview" in arg; import naskah; film = naskah.muat(); F = {n: q for n, q in (film.get("plat") or {}).items() if not {"dunia", "grafis"} & set(q)}; pakai = [a for a in arg if not a.startswith("--")] or list(F); gagal = []
-    import plat_mobil
+    import plat_mobil; S.MENDATAR = film.get("format") == "mendatar"
     sys.path.append(str(jalur.FILM / "set/kota"))
     for n in pakai:
         if plat_mobil.bergerak(F[n]):

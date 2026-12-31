@@ -61,8 +61,12 @@ def berita(t, q, W, H):
     return im
 
 
+def grafis(t, q, W, H):
+    """motion graphics dari skill gerak-grafis di layar set: {jenis: grafis, isi: {jenis, tema, isi}, dari, lama}"""
+    import sys; p = str(jalur.RG / ".claude/skills/gerak-grafis/scripts"); p in sys.path or sys.path.append(p); import grafis as G
+    z = q["isi"]; return Image.fromarray(np.asarray(G.gambar(z["jenis"], W, H, max(0.0, t - q["dari"]), q["lama"], z.get("isi"), z.get("tema", "emas")))[..., :3])
 def gambar(t, q, W, H): return Image.open(jalur.gambar(q["berkas"])).convert("RGB").resize((W, H), Image.LANCZOS)
-JENIS = dict(grafik=grafik, kurs=kurs, tabel=tabel, peringatan=peringatan, berita=berita, gambar=gambar)
+JENIS = dict(grafik=grafik, kurs=kurs, tabel=tabel, peringatan=peringatan, berita=berita, gambar=gambar, grafis=grafis)
 
 
 def pasang(im, pl, cam, isi, t, F_):
@@ -75,5 +79,6 @@ def pasang(im, pl, cam, isi, t, F_):
     if H > 1400: W, H = int(W * 1400 / H), 1400
     if isi and isi.get("jenis") not in JENIS: raise SystemExit(f"isi_layar jenis '{isi.get('jenis')}' tidak ada; pilihan: {', '.join(JENIS)}")
     s = np.asarray(JENIS[isi["jenis"]](t, isi, W, H) if isi else Image.new("RGB", (W, H), (5, 6, 9)), np.float32) / 255
+    if isi and isi.get("samar"): s = cv2.GaussianBlur(s, (0, 0), float(isi["samar"]))          # di luar fokus saat close-up tokoh
     A = cv2.getPerspectiveTransform(np.float32([[0, 0], [W, 0], [W, H], [0, H]]), D); y = cv2.warpPerspective(s, A, (F_.W, F_.H), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE); g = np.zeros((F_.H, F_.W), np.float32); cv2.fillConvexPoly(g, D.astype(np.int32), 1.0); g = cv2.dilate(g, np.ones((9, 9)))
     hj = np.clip((im[..., 1] - np.maximum(im[..., 0], im[..., 2]) - .05) / .10, 0, 1) * g; k = cv2.GaussianBlur(hj, (0, 0), .8)[..., None]; o = im * (1 - k) + y * k; d = o[..., 1] - np.maximum(o[..., 0], o[..., 2]); sisa = np.clip(d, 0, None) * g * np.clip(hj * 4, 0, 1) * (1 - k[..., 0]); o[..., 1] -= sisa; return np.clip(o, 0, 1)

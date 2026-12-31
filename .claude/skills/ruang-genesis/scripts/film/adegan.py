@@ -36,6 +36,7 @@ CAHAYA = dict(
     dingin=dict(key=(.90, .98, 1.15), amb=(.34, .38, .48), rim=(1.0, 1.2, 1.6), dir=(.35, .72, .55), refl=.10))
 
 
+NARATOR = ("rg-main", "fg_genesis")
 def periksa_nama(film, n):
     """salah ketik nama harus ditolak: ekspresi tak dikenal dulu diam-diam menjadi wajah marah"""
     import difflib
@@ -48,10 +49,14 @@ def periksa_nama(film, n):
     for w in d.get("wajah") or []: q_("ekspresi", w.get("ekspresi"), CH.EXPRESSIONS)
     for z in d.get("shot") or []: q_("plat", z.get("plat"), film.get("plat") or {})
     for k in (d.get("tokoh") or {}).values(): [q_("gestur", g.get("jenis"), GESTUR) for g in k.get("gestur") or []]
+    for q in d.get("dialog") or []:
+        if q.get("grafis"): q_("jenis grafis", q["grafis"].get("jenis"), GR().JENIS)
+    pakai_grafis = any("grafis" in q for q in (film.get("plat") or {}).values()) or any(q.get("grafis") for a in film["adegan"] for q in a.get("dialog") or [])
+    if pakai_grafis and not film.get("tanpa_narator") and not any(str((film["tokoh"].get(k) or {}).get("ch", "")).startswith(NARATOR) for a in film["adegan"] for k in a.get("tokoh") or {}): X.append("motion graphics wajib menampilkan narator utama (ch: rg-main); `tanpa_narator: true` hanya bila pengguna memintanya")          # arahan pengguna 31 Des 2026
     for z in {q.get("plat") for q in [*(d.get("dialog") or []), *(d.get("shot") or [])]} & set(film.get("plat") or {}):
         q = film["plat"][z]
         if "grafis" in q: q_("jenis grafis", q["grafis"].get("jenis"), GR().JENIS)
-        if film.get("format", "tegak") != "tegak" and not {"grafis", "dunia"} & set(q): X.append(f"plat '{z}': format {film['format']} hanya untuk plat dunia/grafis")
+        if film.get("format", "tegak") != "tegak" and not {"grafis", "dunia"} & set(q) and not str(q.get("set", "")).startswith("narator:m_"): X.append(f"plat '{z}': format {film['format']} hanya untuk plat dunia, grafis, dan narator:m_*")
     if X: raise SystemExit(f"adegan {d.get('id', n + 1)}: " + "; ".join(dict.fromkeys(X)))
 
 
@@ -248,7 +253,7 @@ class Panggung:
         elif "grafis" in d: im = s._grafis({**d["grafis"], **(z.get("grafis") or {})}, T - z["t"], b - z["t"])
         elif mb: im = F.cv2.resize(F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))), (F.W, F.H), interpolation=F.cv2.INTER_CUBIC); im = np.clip(im, 0, 1)      # kamera dan tokoh (pengemudi) sudah ada di urutan 3D
         elif "urutan" in d: q_ = int(clamp((T - z["t"] - float(z.get("tunda", 0))) * FPS + 1e-4, 0, FM.frame(d) - 1)); q_ = FM.frame(d) - 1 - q_ if z.get("balik") else q_; dl = F.urutan_dalam(z["plat"], q_); pl = (F.urutan(z["plat"], q_), dl[0] if dl else pl[1], *pl[2:6], dl[1] if dl else pl[6])
-        if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = LS.pasang(im, pl, cam, s.isi_layar.get(z["plat"]), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
+        if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = LS.pasang(im, pl, cam, (dict(s._papan(T), samar=float(g_("samar_layar", 0))) if s._papan(T) else s.isi_layar.get(z["plat"])), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
         if z.get("layar"):            # shot sisipan ponsel: tanpa tokoh, waktu pesan mengikuti dialog
             import layar; im = layar.sisipan(im, T, u, s._waktu_layar(z["layar"]))
         C = [] if z.get("layar") or mb else [s.pemeran(q, T) for q in s.urut if s.hadir(q, T) and q not in smb and (hanya is None or q in hanya)]; L = {**s.cahaya, **{a_: tuple(b_) if isinstance(b_, list) else b_ for a_, b_ in (g_("cahaya", {}) or {}).items()}}
@@ -263,6 +268,11 @@ class Panggung:
         im = im if "grafis" in d else F.grade(im, T, fi=fi, **g); r = min(1, T / float(s.d.get("buka", .5)) if s.d.get("buka", .5) else 1) * min(1, max(0, (a.END - T) / float(s.d.get("tutup", .5))) if s.d.get("tutup", .5) else 1)
         im = (np.clip(im * r, 0, 1) * 255).astype(np.uint8)
         return s._teks(im, T) if teks else im
+
+    def _papan(s, T):
+        """grafis di layar studio narator: ditulis pada kalimat (`grafis: {jenis, tema, isi}`), tampil sampai grafis berikutnya, tetap berjalan walau kamera berpindah"""
+        G = [(max(0.0, l["a"] - .22), l["d"]["grafis"]) for l in s.a.L if l["d"].get("grafis")]; i = max((k for k, g in enumerate(G) if g[0] <= T + 1e-6), default=0)          # -.22 = saat shot otomatis berpindah, jadi isi layar berganti tepat di potongan
+        return None if not G else dict(jenis="grafis", isi=G[i][1], dari=G[i][0], lama=(G[i + 1][0] if i + 1 < len(G) else s.a.END + 1) - G[i][0])
 
     def _grafis(s, q, t, d):
         """plat motion graphics (modul gerak-grafis): {jenis, tema, isi}; masuk dan keluar mengikuti panjang shot"""

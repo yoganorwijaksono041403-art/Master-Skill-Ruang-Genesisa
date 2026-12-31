@@ -11,6 +11,8 @@ description: >-
 Aturan utama ada di skill `ruang-genesis`. Modul ini untuk karya yang memang berupa grafis. Di dalam film bertokoh, grafis harus menyatu dengan dunia 3D
 (layar, benda, atau `teks3d`/`grafik3d` dari modul `dunia-3d`), bukan bidang datar yang menggantikan adegan.
 
+**Selalu ada narator utama** (Sang Don) yang tampil dan berbicara, di studio 3D dengan layar besar: `references/film-mode.md` bagian "Motion graphics bernarator". Contoh: `projects/uji-grafis/film.yaml`.
+
 - `python scripts/grafis.py --daftar` : semua jenis dan kegunaannya.
 - `python scripts/grafis.py pasar peta --tema korporat --ukuran 360x640 --keluar lihat.jpg` : lembar contoh.
 - Dari kode: `gambar(nama, W, H, t, d, isi, tema)` menghasilkan satu frame RGB; contoh `isi` ada di `CONTOH`.
