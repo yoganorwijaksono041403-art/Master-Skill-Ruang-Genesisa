@@ -92,6 +92,8 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 
 Daftar: `.venv-blender/bin/python .claude/skills/ruang-genesis/scripts/film/plat.py --daftar`
 
+Sesudah mengubah isi sebuah set, render ulang platnya: `RG_FILM=projects/<id> .venv-blender/bin/python .claude/skills/ruang-genesis/scripts/film/plat.py --ulang <nama plat>`. Perubahan di `film.yaml` dan pada sudut `kota:` terdeteksi sendiri.
+
 Kamera untuk tokoh setinggi 1,78 m: jarak 3,8 m dengan `lens: 24, m: 2.0` memberi dua orang utuh; jarak 2,3 m dengan
 `lens: 26` memberi satu orang medium. `dof` = jarak fokus (meter), `f` kecil = latar lebih kabur.
 Di plat: `zoom`, `sx`/`sy` (geser bingkai; sx positif memindahkan gambar ke kanan), `dorong`, `fokus: R` (yang lain kabur dan

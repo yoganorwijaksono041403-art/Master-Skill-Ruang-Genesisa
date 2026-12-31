@@ -1,4 +1,5 @@
 """PLAT mode film (Blender/Cycles): set 3D + kamera -> plates/<nama>/{plate.png, depth.npy, cam.json}. Jalankan dengan python Blender.
+`--preview` cepat; `--ulang` merender ulang meski naskah tidak berubah (dipakai setelah isi sebuah set diubah).
 film.yaml:
 plat:
   kafe_lebar: {set: "kafe:s4_lebar"}                          # sudut siap pakai (daftar: python plat.py --daftar)
@@ -25,7 +26,11 @@ def pilih(d, M):
         return (lambda: envs.ENVS[n[4:]]("vertical")), (dict(km) if km else None), kw
     if ":" in n: f, c, k = SIAP[n]; return f, {**(c or {}), **(km or {})} or None, {**k, **kw}
     m, f = n.split("."); return getattr(M[m], f), dict(km), kw
-def kunci(d): return json.dumps({k: d.get(k) for k in ("set", "kamera", "exp", "bloom", *(["ev"] if "ev" in d else []))}, sort_keys=True)      # berubah -> plat dirender ulang
+def sudut(n):
+    """isi sudut kota: ikut ke kunci, supaya perbaikan pada pustaka lokasi membuat plat lama dirender ulang"""
+    sys.path.append(str(jalur.FILM / "set/kota")); import view_bo, view_fr
+    return repr({**view_fr.VIEW, **view_bo.VIEW}.get(n))
+def kunci(d): return json.dumps({**{k: d.get(k) for k in ("set", "kamera", "exp", "bloom", *(["ev"] if "ev" in d else []))}, **({"sudut": sudut(d["set"][5:])} if str(d.get("set", "")).startswith("kota:") else {})}, sort_keys=True)      # berubah -> plat dirender ulang
 if __name__ == "__main__":
     M = _pustaka(); arg = _a[1:]
     if "--daftar" in arg: sys.path.append(str(jalur.FILM / "set/kota")); import kota; print("LOKASI KOTA (kota:...):", *sorted(kota.VIEW), sep="\n  "); print("SIAP PAKAI:", *sorted(SIAP), sep="\n  "); print("LINGKUNGAN (env:...):", *sorted(envs.ENVS), sep="\n  "); sys.exit()
@@ -38,7 +43,7 @@ if __name__ == "__main__":
             except Exception as e: import traceback; traceback.print_exc(); gagal.append(n)
             continue
         o = jalur.P / ("plates_prev" if prev else "plates") / n
-        if (o / "cam.json").exists() and (o / "depth.npy").exists() and (o / "plate.png").exists() and ((o / "kunci.json").read_text() if (o / "kunci.json").exists() else kunci(F[n])) == kunci(F[n]): continue
+        if "--ulang" not in arg and (o / "cam.json").exists() and (o / "depth.npy").exists() and (o / "plate.png").exists() and ((o / "kunci.json").read_text() if (o / "kunci.json").exists() else kunci(F[n])) == kunci(F[n]): continue
         if str(F[n].get("set", "")).startswith("kota:"):
             import kota
             try: kota.render(n, F[n]["set"][5:], o, prev, F[n].get("kamera"), F[n].get("ev")); (o / "kunci.json").write_text(kunci(F[n]))

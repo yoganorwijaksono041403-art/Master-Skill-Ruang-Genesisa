@@ -33,21 +33,29 @@ Tulis skor dengan bukti (nama lembar, waktu). Jelaskan setiap nilai di bawah 8. 
 ## 4. Uji penyatuan skill (31 Desember 2026)
 
 **Mode film**, `projects/uji-film` ("Kursi yang Disisakan", 2 adegan, 8 shot, 6 kalimat, 32,1 detik, final 1080×1920):
-964 dari 964 frame, −14,2 LUFS, −2,0 dBTP, selisih dialog 0 ms, tanpa frame beku/hitam/kedip, bibir hanya pembicara.
+964 dari 964 frame, −14,2 LUFS, −2,0 dBTP, selisih dialog 0 ms, tanpa frame beku/hitam/kedip, bibir hanya pembicara, gerak tanpa hentakan.
+Dirender ulang penuh sesudah taman dibangun ulang: **QC 15 dari 15**.
 
 | Shot | Identitas | Dunia 3D | Gerak | Bibir | Material | Kamera | Cerita |
 |---|---|---|---|---|---|---|---|
 | Kafe lebar | 9 | 8 | 8 | 8 | 9 | 8 | 8 |
 | Kafe dekat (Raka, Dimas, Genesis) | 9 | 9 | 8 | 8 | 9 | 8 | 8 |
-| Taman, Raka datang | 9 | 8 | 8 | 8 | **7** | 8 | 8 |
-| Taman, Genesis dekat | 9 | 8 | 8 | 8 | **7** | 8 | 8 |
+| Taman, Raka datang | 9 | 9 | 8 | 8 | 8 (dulu 7) | 8 | 8 |
+| Taman, Genesis dekat | 9 | 9 | 8 | 8 | 8 (dulu 7) | 8 | 8 |
 
 Dinilai pembuatnya dari lembar shot, lembar per detik, dan frame ukuran penuh; suara hanya diukur, tidak didengar.
-**Di bawah 8:** material taman. Rumput buram dan gedung kelabu; lingkungan luar ruang siang hari belum setara kafe.
+Material taman tadinya 7 (rumput buram, gedung kelabu, batang polos). Taman kini memakai pohon, rumput, dan paving bertekstur nyata, dengan kabut tipis.
 
 Ditemukan dan diperbaiki lewat uji ini: tokoh terlalu kecil di lingkungan `env:`, jendela gedung menyala di siang hari,
 Dimas terpotong tepi, tubuh berputar dalam satu frame saat berhenti berjalan (cacat lama BLACKOUT), frame dan plat lama
 terpakai setelah naskah berubah, angka `-.55` terbaca sebagai teks, dan pemeriksa menganggap pudar pembuka sebagai frame hitam.
+
+**Mobil, lokasi, dan layar hidup**, `projects/uji-mobil` (3 adegan, 6 shot, 19,1 detik, **draf** 540×960): QC 15 dari 15, −14,1 LUFS, −2,0 dBTP.
+BMW hitam datang, melintas, lalu mengerem dengan lampu rem menyala (97–142 km/jam); Raka di depan ATM yang menolak penarikan; Genesis dan Raka
+di bandara saat papan penerbangan berubah menjadi "DIBATALKAN" satu per satu. Mobil baru dilihat pada resolusi pratinjau, belum dirender final di skill ini.
+
+Cacat yang ditemukan uji ini dan sudah diperbaiki: tokoh hilang di semua lokasi `kota:` (matriks kamera terbalik), nama ekspresi yang salah menjadi wajah
+marah tanpa peringatan, modul ponsel/gelas dan foto keluarga yang tertinggal di branch lama, dan huruf set yang hanya ditemukan bila proyek berada di folder tertentu.
 
 **Mode narasi**, `projects/uji-gabungan` ("Berani Berkata Tidak", 4 shot, 17,4 detik, draf 540×960): semua butir QC lulus
 kecuali resolusi, karena draf. −14,3 LUFS, −2,0 dBTP. Bibir berubah per bunyi dan menutup di m/b/p. Diperbaiki: judul
@@ -62,11 +70,17 @@ menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
 | Suara Supertonic + penyelaras CTC | teruji sampai waktu kata |
 | Layar ponsel (4 jenis) | teruji sebagai gambar; belum dipakai di film utuh |
 | 304 karakter, 373 aksi, 64 ekspresi | tes otomatis; tokoh tetap dan perempuan juga dilihat mata |
-| 72 lingkungan | terdaftar dan dipakai di karya sebelumnya; `env:` di mode film baru diuji pada `taman_kota` |
-| `bmw_datang`, mobil M3/Innova/Car Concept | teruji di film acuan; belum dirender ulang di skill gabungan |
+| 72 lingkungan `env:` | terdaftar dan dipakai di karya sebelumnya; di mode film diuji pada `taman_kota` |
+| 110+ sudut lokasi `kota:` | 48 sudut, mewakili setiap set dan lokasi utama, dirender pratinjau dan dilihat; ATM dan bandara teruji di video. Sisanya variasi sudut dari set yang sama |
+| Set simbolis `umur20:` (lintasan, podium, ladang, cincin, keluarga, daftar periksa) | 7 set baru dirender pratinjau dan dilihat |
+| Layar hidup di set (grafik, kurs, tabel, peringatan, berita, gambar) | peringatan dan tabel teruji di video; jenis lain teruji sebagai gambar |
+| Properti metafora 3D (`properti.py`) | 17 dari 19 jenis dirender dan dilihat; `kompas` dan `berkas` belum: EKSPERIMENTAL. Belum dipakai di film utuh di skill ini |
+| Mobil di `film.yaml`: M3 ngebut, melintas, rem + suara mesin | teruji ujung ke ujung sebagai draf |
+| Mobil datang ke kafe (`urutan: datang`) | 51 dari 78 frame pratinjau dirender dan dilihat; benar |
+| Tokoh turun (`urutan: turun`), Innova, Avanza, Agya, Car Concept bergerak | model teruji di film acuan dan set diam; gerakannya belum dirender ulang di sini: EKSPERIMENTAL |
+| Berlari, ekspresi `panik_s` | tes otomatis; belum dipakai di film utuh |
 | Musik opsional (`musik_film.py`) | EKSPERIMENTAL di skill gabungan |
 | Overlay `photo` layar penuh dan sinar (`story_graphics.py`) | EKSPERIMENTAL: ditulis ulang karena sumber hilang |
-| Mobil Avanza dan Agya, urutan mobil di dalam `film.yaml` | EKSPERIMENTAL / belum tersambung |
 | Film > 3 menit lewat `film.yaml` | EKSPERIMENTAL: baru diuji ±32 detik |
 
 ## 6. Kecepatan (4 CPU, tanpa GPU)
@@ -76,6 +90,7 @@ menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
 | Plat pratinjau / penuh | ±45 dtk / ±135 dtk per sudut |
 | Frame film 1080×1920, tiga tokoh duduk | ±0,9 frame/dtk (619 frame: 691 dtk) |
 | Frame film 1080×1920, dua tokoh berdiri | ±1,9 frame/dtk (345 frame: 179 dtk) |
+| Mobil pratinjau, per frame | ±6–8 dtk (satu shot 2,5 dtk ≈ 8–10 menit); mutu final jauh lebih lama |
 | Draf narasi 540×960 | ±13 frame/dtk (521 frame: 40 dtk) |
 
 Perkiraan kasar: 1 menit film dialog = 15–35 menit render frame + ±2,5 menit per sudut kamera baru.
