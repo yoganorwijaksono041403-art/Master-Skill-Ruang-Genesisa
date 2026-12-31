@@ -72,7 +72,7 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 `gestur: [{mulai, jenis}]` (di luar dialog), `ch` (kostum khusus adegan ini).
 
 ### Lain-lain per adegan
-- `gerak: [{s: R, mulai: 0, dari: [-2.6, .9], ke: [-.55, .55], laju: .95, hadap: 1}]`: berjalan; langkah terkunci ke laju dan bunyinya otomatis.
+- `gerak: [{s: R, mulai: 0, dari: [-2.6, .9], ke: [-.55, .55], laju: .95, hadap: 1}]`: berjalan; gerak menyamping memakai langkah terencana: telapak terkunci di tanah, berangkat dan berhenti dari sikap berdiri, bunyi tepat saat telapak mendarat (panjang/tempo langkah dibulatkan, jadi waktu tiba bisa bergeser sedikit dari `laju`).
 - `shot: [{mulai: 0, plat: meja_lebar, dorong: .06}]`: shot tambahan; menang atas shot otomatis yang terlalu dekat.
 - `wajah: [{s: G, mulai: "akhir:1", sampai: tamat, ekspresi: senyum_tipis}]`: ekspresi di luar dialog.
 - `hujan: .8`, `debu: .4`, `buka`/`tutup` (pudar), `bayang`, `grade: {ev, sat, warm, con}`, `gema`.

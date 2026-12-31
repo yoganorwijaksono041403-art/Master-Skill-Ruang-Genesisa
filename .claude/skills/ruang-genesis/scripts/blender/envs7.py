@@ -225,11 +225,9 @@ def kafe_kencan(fmt):
     wall = K.mat_pbr("cwall", "red_brick", scale=1.0, tint=(0.75, 0.55, 0.45))
     _room(room, W, D, H, Y0, floor, wall, K.mat_basic("cceil", (0.18, 0.15, 0.13), 0.8))
     back = D / 2
-    K.box("bigwin", (0, back - 0.01, 1.55), (W - 1.6, 0.04, 1.9), K.mat_emit("cwin", (0.55, 0.42, 0.46), 0.9), coll=room)
-    for i in range(9):                                              # siluet gedung kota di balik kaca (senja)
-        bw, bh = 0.35 + (i % 3) * 0.15, 0.5 + ((i * 37) % 7) * 0.12
-        K.box(f"cityb{i}", (-(W - 1.6) / 2 + 0.3 + i * (W - 2.2) / 8, back - 0.03, 0.62 + bh / 2), (bw, 0.01, bh),
-              K.mat_emit(f"citybm{i}", (0.16, 0.12, 0.16), 0.5), coll=room)
+    from pathlib import Path                                        # kota malam kabur di balik kaca (dulu siluet kotak datar)
+    K.plane("bigwin", (0, back - 0.02, 1.55), (W - 1.6, 1.9), K.mat_image_emit("cwin", Path(__file__).resolve().parents[2]
+            / "assets-film/img/malam.png", 1.6), rot=(math.pi / 2, 0, 0), coll=room)
     for x in (-(W - 1.6) / 2, -0.9, 0.9, (W - 1.6) / 2):
         K.box(f"cmull{x}", (x, back - 0.05, 1.55), (0.08, 0.08, 1.95), K.mat_basic("cmul", (0.08, 0.07, 0.06), 0.5), coll=room)
     tbl = _fit("WoodenTable_02", (0, 0.6, 0), room, height=0.75)

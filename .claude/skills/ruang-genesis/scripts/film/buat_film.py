@@ -65,7 +65,7 @@ def main():
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENCV_NUM_THREADS="1", MALLOC_ARENA_MAX="2")
         for i in pilih:
             n = round(N.Adegan(film, i).END * 30); o = H / f"{sub}frame_{ids[i]}"; o.mkdir(exist_ok=True); t0 = time.time(); gagal = ""
-            import hashlib; sd = N.Adegan(film, i); pk_ = sorted({z["plat"] for z in sd.SH}); bk = [HERE / "adegan.py", HERE / "mesin.py", HERE / "naskah.py", HERE / "layar.py", P / f"suara/{ids[i]}/kata.json", *(P / ("plates_prev" if a.draf else "plates") / q / "cam.json" for q in pk_)]
+            import hashlib; sd = N.Adegan(film, i); pk_ = sorted({z["plat"] for z in sd.SH}); bk = [HERE / "adegan.py", HERE / "mesin.py", HERE / "naskah.py", HERE / "layar.py", HERE / "akting.py", HERE.parent / "character.py", HERE.parent / "fonem.py", P / f"suara/{ids[i]}/kata.json", *(P / ("plates_prev" if a.draf else "plates") / q / "cam.json" for q in pk_)]
             kc = hashlib.sha1((json.dumps([sd.d, film["tokoh"], [film.get("plat", {}).get(q) for q in pk_], film.get("tanda_air"), film.get("subtitle"), film.get("subtitle_y")], sort_keys=True, default=str) + "".join(hashlib.sha1(b.read_bytes()).hexdigest() if b.exists() else "-" for b in bk)).encode()).hexdigest(); kf = o / "kunci.txt"
             if not kf.exists() or kf.read_text() != kc:          # naskah, suara, plat, atau mesin berubah: frame lama tidak boleh tercampur
                 for f in o.glob("[0-9]*.jpg"): f.unlink()

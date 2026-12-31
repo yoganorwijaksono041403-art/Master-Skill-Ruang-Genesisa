@@ -32,7 +32,26 @@ Tulis skor dengan bukti (nama lembar, waktu). Jelaskan setiap nilai di bawah 8. 
 
 ## 4. Uji penyatuan skill (31 Desember 2026)
 
-HASIL_UJI
+**Mode film**, `projects/uji-film` ("Kursi yang Disisakan", 2 adegan, 8 shot, 6 kalimat, 32,1 detik, final 1080×1920):
+964 dari 964 frame, −14,2 LUFS, −2,0 dBTP, selisih dialog 0 ms, tanpa frame beku/hitam/kedip, bibir hanya pembicara.
+
+| Shot | Identitas | Dunia 3D | Gerak | Bibir | Material | Kamera | Cerita |
+|---|---|---|---|---|---|---|---|
+| Kafe lebar | 9 | 8 | 8 | 8 | 9 | 8 | 8 |
+| Kafe dekat (Raka, Dimas, Genesis) | 9 | 9 | 8 | 8 | 9 | 8 | 8 |
+| Taman, Raka datang | 9 | 8 | 8 | 8 | **7** | 8 | 8 |
+| Taman, Genesis dekat | 9 | 8 | 8 | 8 | **7** | 8 | 8 |
+
+Dinilai pembuatnya dari lembar shot, lembar per detik, dan frame ukuran penuh; suara hanya diukur, tidak didengar.
+**Di bawah 8:** material taman. Rumput buram dan gedung kelabu; lingkungan luar ruang siang hari belum setara kafe.
+
+Ditemukan dan diperbaiki lewat uji ini: tokoh terlalu kecil di lingkungan `env:`, jendela gedung menyala di siang hari,
+Dimas terpotong tepi, tubuh berputar dalam satu frame saat berhenti berjalan (cacat lama BLACKOUT), frame dan plat lama
+terpakai setelah naskah berubah, angka `-.55` terbaca sebagai teks, dan pemeriksa menganggap pudar pembuka sebagai frame hitam.
+
+**Mode narasi**, `projects/uji-gabungan` ("Berani Berkata Tidak", 4 shot, 17,4 detik, draf 540×960): semua butir QC lulus
+kecuali resolusi, karena draf. −14,3 LUFS, −2,0 dBTP. Bibir berubah per bunyi dan menutup di m/b/p. Diperbaiki: judul
+menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
 
 ## 5. Status kemampuan
 
@@ -52,4 +71,12 @@ HASIL_UJI
 
 ## 6. Kecepatan (4 CPU, tanpa GPU)
 
-KECEPATAN
+| Pekerjaan | Terukur |
+|---|---|
+| Plat pratinjau / penuh | ±45 dtk / ±135 dtk per sudut |
+| Frame film 1080×1920, tiga tokoh duduk | ±0,9 frame/dtk (619 frame: 691 dtk) |
+| Frame film 1080×1920, dua tokoh berdiri | ±1,9 frame/dtk (345 frame: 179 dtk) |
+| Draf narasi 540×960 | ±13 frame/dtk (521 frame: 40 dtk) |
+
+Perkiraan kasar: 1 menit film dialog = 15–35 menit render frame + ±2,5 menit per sudut kamera baru.
+Memori: tiap proses render tumbuh sampai ±3 GB per 120 frame, jadi maksimal 4 proses pada 16 GB.

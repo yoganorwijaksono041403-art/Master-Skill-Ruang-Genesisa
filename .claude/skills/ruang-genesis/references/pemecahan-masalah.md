@@ -10,6 +10,7 @@ Masalah pemasangan alat: `documentation/pemecahan-masalah.md`.
 | Latar tembus lewat dahi (kepala "bolong") | kilau dahi ditulis langsung ke alpha | kilau dicampur di atas warna kepala; sudah benar di `character.py`, jangan memakai salinan lama |
 | Siku terlipat ke atas atau membalik | target tangan di luar jangkauan, solusi IK 2D melompat | IK 3D berkutub tetap (`akting.ke3d`); pindahkan target, jangan paksa |
 | Kaki meluncur | kecepatan pindah ≠ panjang langkah | pakai `gerak` + `laju`; mesin mengunci langkah ke laju |
+| Tubuh berputar dalam satu frame saat berhenti | pose jalan (samping) diganti pose berdiri (depan) | satu rencana langkah `Jalan` untuk berangkat, berjalan, dan berhenti |
 | Orang tampak berjalan mundur | sosok tampak belakang tanpa wajah, atau badan samping yang bergerak ke kamera | tampak samping/depan, bergerak ke arah wajah |
 | Motor/mobil jalan sendiri | pengendara tidak dibuat | setiap kendaraan bergerak punya pengendara |
 | Seperti robot atau boneka | gestur dan anggukan otomatis | hapus; satu gestur pada kata penting, pendengar diam |
@@ -32,6 +33,7 @@ Masalah pemasangan alat: `documentation/pemecahan-masalah.md`.
 | Mobil seperti mainan | bodi kotak, material polos | model berdetail, cat berlapis, HDRI, bayangan ban, roda ikut laju |
 | Shot terasa kosong | wide terlalu jauh | perbesar `zoom`; wajah minimal ±15% tinggi bingkai pada percakapan |
 | Perubahan naskah tidak terlihat di hasil | frame/plat lama terpakai | sudah dijaga berkas kunci; bila ragu hapus folder `hasil/frame_<id>` |
+| Video narasi pendek/bisu tetapi tahap render ditandai selesai | render terputus meninggalkan MP4 setengah jadi | kini ditulis ke `*.sebagian.mp4` dan baru diberi nama akhir setelah utuh; `--from render` selalu merender ulang |
 | Posisi/kamera ditolak atau salah | YAML membaca `-.55` sebagai teks | sudah diubah menjadi angka saat dibaca; `-0.55` selalu aman |
 
 ## Teks

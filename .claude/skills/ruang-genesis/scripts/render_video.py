@@ -1002,7 +1002,7 @@ def _title_card(img, text, k, W, H):
         else:
             cur = (cur + " " + w).strip()
     lines.append(cur)
-    y = H * (0.12 if H > W else 0.07)        # format lebar: lebih tinggi agar tidak menabrak kepala tokoh
+    y = H * (0.088 if H > W else 0.07)       # format lebar: lebih tinggi agar tidak menabrak kepala tokoh
     a = int(255 * k)
     for ln in lines:
         d.text((W / 2, y), ln, font=f, fill=color("gold_light") + (a,), anchor="ma", stroke_width=4,
@@ -1292,11 +1292,12 @@ def main():
     rc = render_cfg()
     print(f"[4/5] render {len(fr)} frame {W}x{H} @ {FPS}fps dengan {worker_count()} proses …", flush=True)
     ss = fr.start / FPS
+    sebagian = out.with_suffix(".sebagian.mp4")      # nama akhir hanya untuk berkas utuh; render terputus tidak dianggap jadi
     cmd = ["ffmpeg", "-y", "-v", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS),
            "-i", "-", "-ss", f"{ss:.3f}", "-t", f"{len(fr) / FPS:.3f}", "-i", str(mixwav),
            "-map", "0:v", "-map", "1:a", "-c:v", rc["video_codec"], "-preset", rc["preset"], "-crf", str(rc["crf"]),
            "-pix_fmt", rc["pixel_format"], "-af", "loudnorm=I=-14:TP=-1.5:LRA=11,aresample=192000,alimiter=limit=0.78:attack=4:release=60:level=false,aresample=48000", "-c:a", rc["audio_codec"], "-b:a", rc["audio_bitrate"],
-           "-ar", str(rc["audio_sample_rate"]), "-movflags", "+faststart", "-shortest", str(out)]
+           "-ar", str(rc["audio_sample_rate"]), "-movflags", "+faststart", "-shortest", str(sebagian)]
     ff = subprocess.Popen(cmd, stdin=subprocess.PIPE)
     done = 0
     nw = worker_count()
@@ -1334,6 +1335,7 @@ def main():
     ff.stdin.close()
     if ff.wait() != 0:
         raise RuntimeError("ffmpeg gagal")
+    sebagian.replace(out)
     (build / "plan.json").write_text(json.dumps({k: v for k, v in plan.items() if k != "env_mouth"}, indent=1,
                                                 ensure_ascii=False, default=str))
     print(f"[5/5] selesai: {out} ({time.time() - t0:.0f} dtk). Jalankan quality_check.py untuk QC.", flush=True)

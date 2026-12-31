@@ -414,8 +414,9 @@ def produce(pfile: Path, draft=False, force=False, only=None, from_stage=None) -
         st.set("voice", "done", f"{timeline['total_duration']:.2f} dtk terukur, provider {timeline['provider']}; "
                                 f"storyboard disinkronkan")
     # 9. RENDER (animasi + sound design + editing + encode)
-    if stage("render") and not force and video.exists() and video.stat().st_mtime > pfile.stat().st_mtime \
-            and (build / "timeline.json").exists():
+    ulang = from_stage and STAGES.index(from_stage) <= STAGES.index("render")          # --from render berarti render ulang
+    if stage("render") and not (force or ulang) and video.exists() and (build / "timeline.json").exists() \
+            and video.stat().st_mtime > max(pfile.stat().st_mtime, (build / "timeline.json").stat().st_mtime):
         st.set("render", "done", f"{video.name} sudah ada & lebih baru dari project.yaml (pakai --force untuk render ulang)")
     if stage("render"):
         cmd = [sys.executable, str(Path(__file__).parent / "render_video.py"), str(pfile)] + (["--draft"] if draft else [])

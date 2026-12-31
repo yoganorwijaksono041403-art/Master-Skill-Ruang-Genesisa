@@ -99,12 +99,14 @@ def tokoh(t, view="three_quarter", facing=1, berat=(0.0,), toleh=(0.0,), tunduk=
 class Jalan:
     """berjalan sepanjang layar lalu berhenti wajar. x akhir = 0 (satuan rig). arah = +1 ke kanan."""
 
-    def __init__(self, t_henti, n=9, langkah=14.5, tempo=.53, arah=1, henti=(-3.7, 3.7)):
+    def __init__(self, t_henti, n=9, langkah=14.5, tempo=.53, arah=1, henti=(-3.7, 3.7), dari_diam=False):
         self.vx, self.vy = 1.0, 0.0; self.f, self.te = arah, t_henti; hk = {"L": henti[0], "R": henti[1]}; dep, blk = ("R", "L") if arah > 0 else ("L", "R")
         # urutan dari belakang: langkah penutup (kaki belakang merapat), sebelumnya kaki depan mendarat
         S = [(t_henti, blk, hk[blk]), (t_henti - tempo * 1.08, dep, hk[dep])]; x = hk[dep]; tt = t_henti - tempo * 1.08; kk = blk
         for i in range(n): tt -= tempo; x -= arah * (langkah * (.80 if i == 0 else 1.0)); S.append((tt, kk, x)); kk = dep if kk == blk else blk
         self.S = S[::-1]; self.sw = tempo * .74; self.t0 = self.S[1][0]
+        if dari_diam:          # langkah pertama berangkat dari sikap berdiri, bukan dari pose melangkah yang membeku
+            _, k0, x0 = self.S[0]; k1 = self.S[1][1]; self.S.insert(0, (self.S[0][0] - 99, k1, x0 + (hk[k1] - hk[k0]) * .8))
         T = np.arange(self.t0 - .6, t_henti + 2.0, 1 / 240); fx = np.array([[self._fx(k, t)[0] for k in "LR"] for t in T]).mean(1); g = np.exp(-.5 * (np.arange(-120, 121) / 240 / .15) ** 2); g /= g.sum()
         self.T, self.X = T, np.convolve(np.pad(fx, 120, mode="edge"), g, "valid"); dy = []
         for t, X in zip(T, self.X):

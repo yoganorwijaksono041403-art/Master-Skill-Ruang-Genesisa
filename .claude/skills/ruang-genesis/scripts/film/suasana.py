@@ -74,10 +74,13 @@ def buat(pg):
     a, d = pg.a, pg.d; n = int(round(a.END * SR)); M = np.zeros((n + SR * 4, 2)); R = np.random.default_rng(len(a.L) + 7); CUE = []; su = d.get("suasana", "ruang"); su = [[su, None]] if isinstance(su, str) else su
     for nm, g in su: f, b = SUASANA[nm]; g = b if g is None else g; put(_rms(f(n), g), 0); CUE.append((0, "sepanjang adegan", f"suasana {nm}", f"{g} dB RMS"))
     lantai = d.get("lantai", "langkah")
-    for g in d.get("gerak") or []:          # langkah kaki mengikuti orang yang terlihat berjalan; jarak & posisi menentukan kekerasan & stereo
-        t0 = a.t(g["mulai"]); q0 = g.get("dari", d["tokoh"][g["s"]]["pos"]); v = float(g.get("laju", 1.0)); L = math.dist(q0, g["ke"]); t1 = min(t0 + L / v, a.END); sela = .72 / v / 1.36; t = t0 + sela * .4; j = 0
-        while t < t1 - .05: x = q0[0] + (g["ke"][0] - q0[0]) * (t - t0) / max(L / v, .1); put(mk(lantai), t, float(g.get("gain_langkah", .15)) * R.uniform(.8, 1.1), float(np.clip(x / 3, -.7, .7))); t += sela * R.uniform(.97, 1.03); j += 1
-        CUE.append((t0, f"{g['s']} berjalan", f"{j} langkah ({lantai})", "otomatis"))
+    for k in d["tokoh"]:          # langkah kaki dibunyikan tepat saat telapak yang terlihat mendarat; posisi menentukan stereo
+        for g in pg.gerak(k):
+            if g["J"]: W = [z[0] for z in g["J"].S[2:]]
+            else: v = float(g.get("laju", 1.0)); W = list(np.arange(g["a"] + .2, g["b"] - .05, .72 / v / 1.36))
+            W = [t for t in W if 0 <= t < a.END]
+            for t in W: put(mk(lantai), t, float(g.get("gain_langkah", .15)) * R.uniform(.8, 1.1), float(np.clip(pg.pos(k, t)[0] / 3, -.7, .7)))
+            CUE.append((g["a"], f"{k} berjalan", f"{len(W)} langkah ({lantai})", "otomatis, saat telapak mendarat"))
     for f in d.get("foley") or []:
         t = a.t(f["pada"]); g = float(f.get("gain", .2))
         if f["bunyi"] == "mobil_datang": bmw_datang(t, a.t(f["sampai"]))

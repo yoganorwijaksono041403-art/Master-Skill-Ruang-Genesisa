@@ -85,14 +85,26 @@ def test_gerak_tokoh_mulus_dan_siku_benar(film):
     from animate import skeleton
     for g in film[3]:
         for k in g.urut:
-            jalan = [(q["a"], q["a"] + math.dist(q["dari"], q["ke"]) / q["laju"]) for q in g.gerak(k)]; lama = None
+            lama = None
             for j in range(0, int(g.a.END * 30), 1):
                 T = j / 30; c = g.pemeran(k, T)
-                if c["act"] == "walk" or any(abs(T - b) < .1 for _, b in jalan): lama = None; continue
                 from animate import pose_at
                 p = c["post"](pose_at(c["act"], T - c["t0"], 99, c["prm"]), T - c["t0"]); sk = skeleton(p); q = np.array([*sk["armL"][1], *sk["armL"][2], *sk["armR"][1], *sk["armR"][2]])
                 if lama is not None: assert np.abs(q - lama).max() < 4.0, (g.a.id, k, T, np.abs(q - lama).max())
                 lama = q
+
+
+def test_telapak_terkunci_saat_berjalan(film):
+    """telapak yang menapak tidak meluncur di tanah, dan berangkat/berhenti tanpa lompatan"""
+    g = film[3][1]; q = g.gerak("R")[0]; J = q["J"]
+    for k in "LR":
+        diam = 0
+        for j in range(int(q["a"] * 60), int(q["b"] * 60) + 30):
+            (x0, y0), (x1, y1) = J._fx(k, j / 60), J._fx(k, (j + 1) / 60)
+            if y0 == y1 == 0: assert abs(x1 - x0) < .01; diam += 1
+        assert diam > 20
+    X = np.array([g.pos("R", j / 30)[0] for j in range(int(g.a.END * 30))])
+    assert X[0] == pytest.approx(-2.6, abs=.02) and X[-1] == pytest.approx(-.55, abs=.02) and np.abs(np.diff(X)).max() < .05 and (np.diff(X) > -.002).all()
 
 
 def test_tokoh_berjalan_ke_arah_wajahnya(film):

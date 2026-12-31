@@ -12,7 +12,7 @@ def periksa(film):
     cat("Format", (v["width"], v["height"]) == ((540, 960) if draf else (1080, 1920)) and v["codec_name"] == "h264" and v["r_frame_rate"] == "30/1" and v["pix_fmt"] == "yuv420p" and au["codec_name"] == "aac", f"{v['width']}x{v['height']} {v['codec_name']} {v['r_frame_rate']} {au['codec_name']}{' (DRAF, bukan final)' if draf else ''}")
     raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-vf", "scale=135:240", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True).stdout; G = np.frombuffer(raw, np.uint8).reshape(-1, 240, 135, 3); g = G.astype(np.float32).mean(3)
     cat("Jumlah frame", len(G) == n, f"{len(G)} dari {n}"); cat("Durasi audio = gambar", abs(float(au["duration"]) - n / 30) < .06, f"{float(au['duration']):.2f} vs {n / 30:.2f} dtk")
-    d = np.abs(np.diff(g, axis=0)).mean((1, 2)); cut = set(); t0 = 0; tepi = set()
+    d = np.abs(np.diff(g, axis=0)).mean((1, 2)); cut = set(); t0 = 0; tepi = set(range(0, 17))          # pudar masuk pembuka
     for s in S:
         for z in s.SH: cut |= {round((t0 + z["t"]) * 30) + e for e in (-2, -1, 0, 1)}
         for q in s.L:

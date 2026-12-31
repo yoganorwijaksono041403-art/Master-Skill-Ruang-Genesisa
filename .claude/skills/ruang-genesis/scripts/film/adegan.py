@@ -13,7 +13,7 @@ from animate import Pose
 from common import font, clamp
 from jalur import P
 from naskah import FPS, Adegan, ez, gantung, potongan
-from akting import REHAT, SAKU, jalur, kedip, ke3d, tokoh as akting
+from akting import REHAT, SAKU, Jalan, jalur, kedip, ke3d, tokoh as akting
 
 CH.EXPRESSIONS.setdefault("terkejut_s", CH.X(CH.E(h=2.9, kind="round"), mouth="o")); CH.EXPRESSIONS.setdefault("bingung_s", CH.X(CH.E(-1.1, 3.2, .0), mouth="flat"))
 CH.EXPRESSIONS.setdefault("sendu", CH.X(CH.E(-1.0, 2.0, .3), mouth="flat")); CH.EXPRESSIONS.setdefault("senyum_tipis", CH.X(CH.E(.4, 2.6, .1), mouth="smile"))
@@ -31,7 +31,7 @@ CAHAYA = dict(
 
 class Panggung:
     def __init__(s, film, n):
-        s.a = Adegan(film, n); s.film = film; s.d = s.a.d; s.urut = list(s.d["tokoh"]); s._rencana = {k: s._susun(k) for k in s.urut}
+        s.a = Adegan(film, n); s.film = film; s.d = s.a.d; s.urut = list(s.d["tokoh"]); s._gerak = {}; s._rencana = {k: s._susun(k) for k in s.urut}
         c = s.d.get("cahaya", "interior"); s.cahaya = dict(CAHAYA[c]) if isinstance(c, str) else {**CAHAYA[c.get("dasar", "interior")], **{a: tuple(b) if isinstance(b, list) else b for a, b in c.items() if a != "dasar"}}
 
     # ------------------------------------------------------------ rencana akting (dihitung sekali)
@@ -58,12 +58,25 @@ class Panggung:
         while t < s.a.END + 1: o.append(t); t += 2.9 + 2.4 * r.random()
         return o
 
-    def gerak(s, k): return [dict(g, a=s.a.t(g["mulai"])) for g in s.d.get("gerak") or [] if g["s"] == k]
+    def gerak(s, k):
+        """perjalanan tokoh k, terurut. J = langkah terencana (telapak terkunci, berangkat dan berhenti dari sikap berdiri); None = berjalan menjauh/mendekat"""
+        if k in s._gerak: return s._gerak[k]
+        o = []; awal = s.d["tokoh"][k]["pos"]
+        for g in s.d.get("gerak") or []:
+            if g["s"] != k: continue
+            q0, q1 = [float(v) for v in g.get("dari", awal)], [float(v) for v in g["ke"]]; a = s.a.t(g["mulai"]); D = math.dist(q0, q1); v = float(g.get("laju", 1.0)); J = None; b = a + D / v; dx = abs(q1[0] - q0[0])
+            if dx > .3 and dx >= .8 * abs(q1[1] - q0[1]):
+                sat = 50.0 / float(s.d["tokoh"][k].get("tinggi", 1.0)); lk = min(21.0, 9 + 12.5 * v); n = max(2, round(dx * sat / lk + .2)); lk = dx * sat / (n - .2); tp = max(.36, lk / (v * dx / D * sat)); b = a + tp * (n + 1.08) + .1; J = Jalan(b, n=n, langkah=lk, tempo=tp, arah=1 if q1[0] > q0[0] else -1, dari_diam=True)
+            o.append(dict(g, a=a, b=b, q0=q0, q1=q1, J=J)); awal = q1
+        s._gerak[k] = o; return o
 
     def pos(s, k, T):
         p = np.array(s.d["tokoh"][k]["pos"], float)
-        for g in s.gerak(k):
-            q0 = np.array(g.get("dari", p), float); q1 = np.array(g["ke"], float); d = np.linalg.norm(q1 - q0) / float(g.get("laju", 1.0)); p = q0 + (q1 - q0) * clamp((T - g["a"]) / max(d, .01)) if T >= g["a"] or "dari" in g else p
+        for i, g in enumerate(s.gerak(k)):
+            if T < g["a"] and (i or "dari" not in g): break
+            q0, q1 = np.array(g["q0"]), np.array(g["q1"])
+            if g["J"]: x0 = g["J"].x(g["a"] - 1); p = q0 + (q1 - q0) * (1 - g["J"].x(T) / x0)
+            else: p = q0 + (q1 - q0) * clamp((T - g["a"]) / max(g["b"] - g["a"], .01))
         return tuple(float(v) for v in p)
 
     def hadir(s, k, T):
@@ -77,9 +90,9 @@ class Panggung:
         for g in s.d["tokoh"][k].get("berbalik") or []:
             if T >= s.a.t(g["mulai"]): h = int(g["hadap"])
         for g in s.gerak(k):
-            q0, q1 = g.get("dari", s.d["tokoh"][k]["pos"]), g["ke"]; d = math.dist(q0, q1) / float(g.get("laju", 1.0))
-            if g["a"] <= T < g["a"] + d and abs(q1[0] - q0[0]) > .05: return 1 if q1[0] > q0[0] else -1
-            if T >= g["a"] + d and "hadap" in g: h = int(g["hadap"])
+            f = 1 if g["q1"][0] > g["q0"][0] else -1
+            if (g["a"] <= T or "dari" in g) and T < g["b"] and abs(g["q1"][0] - g["q0"][0]) > .05: return f
+            if T >= g["b"]: h = int(g.get("hadap", f if abs(g["q1"][0] - g["q0"][0]) > .05 else h))
         return h
 
     # ------------------------------------------------------------ satu tokoh pada waktu T
@@ -91,9 +104,9 @@ class Panggung:
         lihat = next((g for g in q.get("lihat") or [] if a.t(g["mulai"]) <= T <= a.t(g["sampai"])), None); tunduk = 0.0; ly = 0.0
         for g in q.get("lihat") or []:        # melihat ponsel/benda/langit: tunduk positif ke bawah
             t0, t1 = a.t(g["mulai"]), a.t(g["sampai"]); w = ez((T - t0) / .45) * (1 - ez((T - t1) / .5)); tunduk += w * float(g.get("tunduk", 14)); ly += w * .05 * float(g.get("tunduk", 14)); yaw += w * (float(g.get("toleh", yaw)) - yaw)
-        jl = next((g for g in s.gerak(k) if g["a"] <= T < g["a"] + math.dist(g.get("dari", q["pos"]), g["ke"]) / float(g.get("laju", 1.0))), None)
+        jl = next((g for g in s.gerak(k) if not g["J"] and g["a"] <= T < g["b"]), None); lk = next((g["J"] for g in reversed(s.gerak(k)) if g["J"] and (g["a"] <= T or ("dari" in g and g is s.gerak(k)[0]))), None)
         if jl:
-            q0 = tuple(jl.get("dari", q["pos"])); t1 = jl["a"] + math.dist(q0, jl["ke"]) / float(jl.get("laju", 1.0)); f = 1 if jl["ke"][0] >= q0[0] else -1; pg = bd.get("kiri") or bd.get("kanan")
+            q0 = tuple(jl["q0"]); t1 = jl["b"]; f = 1 if jl["ke"][0] >= q0[0] else -1; pg = bd.get("kiri") or bd.get("kanan")
             c.update(act="walk", t0=jl["a"], prm=dict(direction=f, energy=.32), path=[(jl["a"], *q0), (t1, *jl["ke"])], post=lambda p, t: replace(p, mouth_open=0, mouth_shape=ms, eye_open=eo, prop_L=pg if f > 0 else None, prop_R=pg if f < 0 else None)); return c
         if s.duduk(k, T):
             mj = float(q.get("meja", -19.5)); ps = q.get("tangan_duduk") or [[5.5, -4.6], [13.5, mj]]; bawah, atas = ps      # tangan jauh di paha, tangan dekat di meja (bukan simetris)
@@ -110,7 +123,8 @@ class Panggung:
             return o, ((0 if not r["G"][sisi] else -9, 1e9) if saku and not any(g[0] <= T <= g[0] + g[1] + g[2] + g[3] for g in r["G"][sisi]) else None)
         kr, sl = lintasan("L"); kn, sr = lintasan("R"); berat = [.45 * (1 if sd % 2 else -1)]
         if a.END > 9: berat.append((4.0 + sd * 1.7, 1.6, -.45 * (1 if sd % 2 else -1)))        # pindah tumpuan satu kali, pelan
-        p0 = akting(max(0.0, T), view=q.get("tampak", "three_quarter"), facing=h, berat=berat, kiri=kr, kanan=kn, saku_L=sl, saku_R=sr, prop_L=bd.get("kiri"), prop_R=bd.get("kanan"), seed=sd, kedipan=r["kedip"])
+        tb = q.get("tampak", "three_quarter"); tb = "front" if tb == "three_quarter" and s.hadap(k, T - .09) != s.hadap(k, T + .09) else tb      # berbalik lewat tampak depan, tidak membalik dalam satu frame
+        p0 = akting(max(0.0, T), view=tb, langkah=lk, facing=h, berat=berat, kiri=kr, kanan=kn, saku_L=sl, saku_R=sr, prop_L=bd.get("kiri"), prop_R=bd.get("kanan"), seed=sd, kedipan=r["kedip"])
         c.update(act="diam", post=lambda p, t: replace(p0, head_yaw=None if p0.view == "back" else yaw, head_pitch=tunduk, look=mata, look_y=ly, mouth_open=0, mouth_shape=ms, eye_open=eo, expression=p.expression, expr_from=p.expr_from, expr_k=p.expr_k, foot_L=p0.foot_L, foot_R=p0.foot_R, fx=()))
         return c
 
