@@ -596,6 +596,14 @@ adegan:
   - {mulai: 'kata:0:perubahan-.08', plat: stasiun}
   - {mulai: 'kata:0:perjuangan-.08', plat: bengkel}
   - {mulai: 'kata:1:datang', plat: ruang_kerja}
+  grafis_ruang:
+  - jenis: tanjakan
+    mulai: 0.1
+    sampai: tamat
+    pos: [0, 1.3, 1.35]
+    r: 1.35
+    lebar: 2.5
+    plat: [galangan, stasiun, bengkel, gedung, ruang_kerja]
   akhir: 0.35
 - id: koridor
   suasana: hening
@@ -796,6 +804,21 @@ adegan:
   shot:
   - {mulai: 'kata:0:aku-.15', plat: spbu}
   - {mulai: 'kata:1:kenyataan-.1', plat: terowongan}
+  grafis_ruang:
+  - jenis: naik
+    mulai: 0
+    sampai: kata:0:aku
+    pos: [0, 0.6, 0]
+    r: 1.2
+    n: 90
+    plat: [teater]
+  - jenis: jalur
+    mulai: awal:1-.2
+    sampai: tamat
+    pos: [0, 0.4, 0]
+    r: 2.2
+    plat: [tol, terowongan]
+    pantul: 0
   akhir: 0.15
 - id: makam
   suasana: hening
@@ -812,6 +835,14 @@ adegan:
   dialog:
   - {s: G, t: 'kehilangan yang belum siap kuterima,', jeda: 0.3, plat: makam, ekspresi: sedih, batin: true}
   hujan: 0.35
+  grafis_ruang:
+  - jenis: naik
+    mulai: 0
+    sampai: tamat
+    pos: [0.6, 0.8, 0]
+    r: 0.9
+    n: 70
+    warna: [0.62, 0.8, 1.0]
   akhir: 0.35
 - id: proyek
   suasana: hening
@@ -898,6 +929,13 @@ adegan:
     laju: 0.65
     hadap: 1
   grafis_ruang:
+  - jenis: jalur
+    mulai: 0
+    sampai: kata:0:berat-.4
+    pos: [0, 0.4, 0]
+    r: 2.3
+    plat: [gurun]
+    pantul: 0
   - jenis: jam
     mulai: awal:1-.22
     sampai: tamat
@@ -920,6 +958,14 @@ adegan:
   - {s: G, t: 'Aku mungkin tidak mendapatkan semua yang kuinginkan darimu,', jeda: 0.45, plat: mal, ekspresi: berpikir, batin: true}
   shot:
   - {mulai: 'kata:0:semua-.1', plat: hotel}
+  grafis_ruang:
+  - jenis: orbit
+    mulai: 0
+    sampai: tamat
+    pos: [0, 0, 1.05]
+    r: 0.62
+    nyala: [0.1, 0.5, 0.9]
+    plat: [mal, hotel]
   akhir: 0.3
 - id: sahabat2
   suasana: hening
@@ -1019,6 +1065,21 @@ adegan:
     laju: 0.65
     hadap: 1
   grafis_ruang:
+  - jenis: naik
+    mulai: 0
+    sampai: awal:1
+    pos: [0, 0.6, 0]
+    r: 1.4
+    n: 110
+    plat: [pesisir]
+  - jenis: tanjakan
+    mulai: awal:1-.2
+    sampai: kata:1:kembali-.5
+    pos: [0, 1.2, 1.5]
+    r: 1.1
+    lebar: 2.1
+    plat: [tunggu]
+    isi: [0.16, 0.22, 0.2, 0.3, 0.36, 0.34, 0.46, 0.55, 0.6, 0.72, 0.84, 1.0]
   - jenis: jalur
     mulai: kata:1:kembali-.5
     sampai: tamat
@@ -1085,6 +1146,13 @@ adegan:
     r: 8
     warna: [0.95, 0.9, 0.8]
   grafis_ruang:
+  - jenis: naik
+    mulai: 0
+    sampai: awal:1
+    pos: [0, 0.6, 0]
+    r: 1.2
+    n: 120
+    plat: [atap_dekat]
   - jenis: konfeti
     mulai: akhir:1+.9
     sampai: tamat
@@ -1152,6 +1220,23 @@ adegan:
     r: 2.3
     plat: [ak_jalan]
     pantul: 0
+  - jenis: tanjakan
+    mulai: awal:0+8.95
+    sampai: awal:0+12.0
+    pos: [0, 1.4, 1.5]
+    r: 1.05
+    lebar: 2.2
+    isi: [0.18, 0.26, 0.22, 0.34, 0.4, 0.38, 0.5, 0.58, 0.64, 0.74, 0.86, 1.0]
+    plat: [ak_stasiun]
+  - jenis: kertas
+    mulai: awal:0+11.6
+    sampai: awal:0+13.45
+    pos: [-0.4, 0.7, 2.9]
+    r: 1.3
+    n: 16
+    sebar: 0.7
+    angin: 0.9
+    plat: [ak_kota]
   - jenis: jam
     mulai: awal:0+13.45
     sampai: awal:0+16.65

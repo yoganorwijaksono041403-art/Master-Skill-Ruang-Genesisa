@@ -90,7 +90,7 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
 
 ## 3. Plat (sudut kamera)
 
-`set` menerima empat bentuk:
+`set` menerima enam bentuk:
 1. **Siap pakai**: `kafe:… parkir:… umur20:… ll:…`. Sudut ini sudah dipakai di film jadi, jadi pilihan pertama.
    `umur20:` juga berisi `start kosong` (lintasan lari), `podium`, `ladang`, `keluarga`, `janji` (cincin), `cek0…cek5` (daftar periksa).
 2. **`kota:<sudut>`**: lebih dari 110 sudut lokasi nyata dari BLACKOUT dan The Fake Rich, diunduh sendiri (Poly Haven, CC0) saat pertama dipakai:
@@ -99,6 +99,14 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
    restoran `r_lebar`, `jkt_pagi jkt_malam`. Titik (0, 0) adalah tempat tokoh utama. `kamera: {loc, tgt, lens, f, fokus}` dan `ev` (terang ±) boleh ditimpa.
 3. **`env:<lingkungan>`**: salah satu dari 72 lingkungan. **Beri `kamera` sendiri**; kamera bawaannya untuk mode narasi dan membuat tokoh terlalu kecil.
 4. **`<modul>.<fungsi>`** set sendiri di `scripts/film/set/`, wajib dengan `kamera`.
+5. **`foto360:<nama>`** (tercepat, ±2 dtk per sudut, tanpa Blender): pindaian 360° tempat nyata dari Poly Haven (CC0, lebih dari 1.000: stasiun, dermaga, teater,
+   terowongan, gurun, air terjun, museum, …; daftar: `https://api.polyhaven.com/assets?t=hdris`). `arah: 0..1` = letak tengah bingkai, `kamera: {jarak: 3, naik: -8}`
+   (jarak 1.6 = medium, 3 = utuh, 4.4 = lebar; `naik` negatif menunduk), `jauh` = jarak dinding/kaki langit, `ev`, `kabut`, `warna_kabut`, `basah: .9` (genangan memantul), `malam: .75`, `kabur`, `warna`.
+   Contoh 48 lokasi: `projects/selamat-tinggal-2026/film.yaml`. Lihat dulu tempat kakinya: jangan berdiri di air, di kursi, atau di rel; hindari papan iklan yang terbaca.
+6. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
+
+Kunci plat lain: `suasana` (bunyi lokasi, bersilang halus di potongan), `cahaya` (nama), `subtitle_y`, `asal: [x, 0]` (menggeser tokoh di bingkai) atau `asal: otomatis`
+(tokoh yang berjalan lewat beberapa lokasi berturut-turut selalu melintas di tengah; laju ±.6–.7 dan shot < 3 dtk supaya tidak keluar bingkai).
 
 Daftar: `.venv-blender/bin/python .claude/skills/ruang-genesis/scripts/film/plat.py --daftar`
 
@@ -118,6 +126,25 @@ pecahan 0..1 gambar plat. Otomatis: daun/rumput, uap cangkir set `kafe:`, lampu 
 | `{urutan: tuang}` | espresso mengalir ke cangkir, permukaan kopi naik; shot sisipan tanpa tokoh | 96 frame |
 
 Supaya tangan tampak mendorong pintu: `gestur: [{mulai: …, jenis: dorong, tangan: kiri}]` pada tokoh yang masuk. Contoh lengkap keduanya: `projects/uji-akting/film.yaml`. Render sekali per proyek (±5 dtk/frame pratinjau), frame yang sudah ada tidak diulang.
+
+### Grafis cahaya di dalam lokasi (`grafis_ruang.py`)
+Motion graphics yang berada di ruang yang sama dengan tokoh: terhalang benda, melingkari tokoh, memantul di lantai, bergeser bersama kamera.
+```yaml
+grafis_ruang:
+  - {jenis: angka, teks: "2026", mulai: .3, sampai: "awal:1", pos: [0, 1.5, 2.35], r: .78, urai: 1.5, plat: [kota_malam]}
+```
+| Jenis | Untuk gagasan |
+|---|---|
+| `angka` | tahun, angka, kata pendek yang terbentuk dari cahaya lalu luruh |
+| `jam` / `tanjakan` | waktu berjalan / naik-turun perjuangan (lambang; angka nyata memakai `grafis` di layar Sang Don) |
+| `jalur` / `gelombang` | tujuan, perjalanan / ketenangan |
+| `nadi` (`henti: dtk`) / `orbit` (`nyala: [..]`) | hidup dan mati / hal yang mengelilingi seseorang |
+| `tanya` / `susun` / `naik` | pertanyaan / pikiran yang tersusun / doa, harapan |
+| `daun salju kertas konfeti` | benda jatuh dengan hambatan udara, ayunan, putaran, lalu mendarat |
+
+Satu grafis per gagasan, letakkan di atas atau di belakang tokoh, jangan menutup wajah. Bunyi halusnya otomatis. Karya yang memuat motion graphics tetap menampilkan Sang Don minimal di satu adegan.
+Kembang api: `kembang_api: [{pada: "akhir:1", pos: [0, 120, 60], r: 11, teks: "2027", tahan: 5}]`; ledakannya terdengar menyusul cahayanya. Beri ruang langit di bingkai.
+Subtitle di tengah dan kecil: `subtitle_y: .53`, `subtitle_ukuran: .68` pada film; kamera menunduk (`naik: -8`) supaya wajah berada di atasnya.
 
 ### Layar hidup di dalam set
 Plat `kota:` yang punya layar (`atm x_kurs bandara st_* lg_* edc spbu k_tv g_tv x_email b_layar p_*`) diisi lewat `isi_layar`; tanpa itu layarnya mati (gelap).

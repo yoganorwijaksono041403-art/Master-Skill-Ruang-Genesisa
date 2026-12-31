@@ -5,13 +5,14 @@ Di adegan: grafis_ruang: [{jenis, mulai: "awal:0", sampai: "akhir:0", pos: [x, y
   jam       piringan waktu 12 bulan dengan jarum yang berlari · nadi garis detak di udara · jalur jalan cahaya di lantai menuju kaki langit
   orbit     tiga lingkar mengitari tokoh (nyala: [waktu, ..] satu per satu) · tanya tanda tanya yang naik lalu luruh
   naik      butir cahaya terangkat · gelombang riak di lantai · susun rangka yang merakit diri dari pecahan
+  tanjakan  dua belas tiang cahaya (bulan) naik-turun lalu bangkit, dengan garis dan titik yang menapakinya; lambang, bukan data
 Benda berfisika (hambatan udara, angin, putaran): daun, salju, kertas (halaman kalender, isi: [JAN, ..]), konfeti"""
 import math
 from functools import lru_cache
 import cv2, numpy as np
 import alam as AL
 EMAS = (1.0, .72, .32); BENDA = ("daun", "salju", "kertas", "konfeti")
-JENIS = ("angka", "jam", "nadi", "jalur", "orbit", "tanya", "naik", "gelombang", "susun", *BENDA)
+JENIS = ("angka", "jam", "nadi", "jalur", "orbit", "tanya", "naik", "gelombang", "susun", "tanjakan", *BENDA)
 _e = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1))
 
 
@@ -75,6 +76,10 @@ def _ruas(k, t, d, i):
         for q in range(4):
             u = ((t * .24 + q / 4) % 1) if t > q / 4 / .24 * .25 else 0
             if u > 0: a, b = _lingkar(r * (.25 + 2.2 * u), 84); add(_datar(a, .015), _datar(b, .015), ms * math.sin(math.pi * u) ** .7 * .7, .012)
+    elif j == "tanjakan":
+        H_ = np.array(k.get("isi") or (.42, .58, .40, .30, .48, .26, .16, .30, .24, .46, .66, .95)) * r; n = len(H_); lb = float(k.get("lebar", 2.6)); X = np.linspace(-.5, .5, n) * lb; g_ = _e((t - np.arange(n) * .11) / .7); h = H_ * g_ * (1 + .015 * np.sin(t * 2 + np.arange(n))); e = lb / n * .30
+        for sx, sy in ((-1, -1), (1, -1), (1, 1), (-1, 1)): a = np.stack([X + sx * e, np.full(n, sy * e), np.zeros(n)], 1); b = a + np.stack([h * 0, h * 0, h], 1); add(a, b, ms * g_ * (.55 if sy < 0 else .22), .008); c2 = np.stack([X + (-sy) * sx * 0 + (sx if sx == sy else -sx) * e, np.full(n, (sy if sx != sy else -sy) * e), h], 1); add(b, c2, ms * g_ * .9, .010)
+        p = np.stack([X, X * 0, h + .10 * r], 1); u = np.clip(t * .75 / max(d * .55, 1) * n, 0, n - 1); v = np.clip(u - np.arange(n - 1), 0, 1); add(p[:-1], p[:-1] + (p[1:] - p[:-1]) * v[:, None], ms * (v > 0) * 1.0, .016, np.array(k.get("warna2", (1, .92, .74)))); q = int(min(u, n - 2)); o = p[q:q + 1] + (p[q + 1:q + 2] - p[q:q + 1]) * (u - q); add(o, o + .001, ms * 1.4, .06, np.array((1, .95, .85)))
     elif j == "susun":
         f = (1 + 5 ** .5) / 2; V = np.array([(a * 1, b * f, 0) for a in (-1, 1) for b in (-1, 1)] + [(0, a * 1, b * f) for a in (-1, 1) for b in (-1, 1)] + [(b * f, 0, a * 1) for a in (-1, 1) for b in (-1, 1)], float) / 1.902 * r
         E = [(a, b) for a in range(12) for b in range(a) if np.linalg.norm(V[a] - V[b]) < 1.06 * r]; A, B = (np.array([V[e[q]] for e in E]) for q in (0, 1)); n = len(E); q = rg.random((n, 4)); m_ = _e((t - q[:, 0] * 1.1) / 1.3)[:, None]; lp = (q[:, 1:4] - .5) * r * 5; g = t * .45

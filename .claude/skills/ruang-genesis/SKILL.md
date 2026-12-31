@@ -196,6 +196,18 @@ Genesis: pakai `tenang`, `tersenyum`, `senyum_tipis`, `berpikir`; `percaya_diri`
 
 ---
 
+### Delapan sistem gerak (periksa semuanya sebelum menyerahkan)
+| Sistem | Yang menjalankannya |
+|---|---|
+| 1. Idle | `hidup.py`: napas, tumpuan badan, lirikan, berbeda tiap tokoh |
+| 2. Jalan & pindah | `gerak`: telapak terkunci di tanah, ancang-ancang, berhenti bertahap |
+| 3. Ekspresi mikro | kedip bervariasi, alis, sudut bibir; `ekspresi`, `reaksi`, `wajah` |
+| 4. Tangan | `gestur` pada kata yang bermakna, tidak berulang |
+| 5. Interaksi | cangkir, ponsel, pintu, meja, setir, tokoh lain (`benda`, `minum`, `dorong`, `lihat`) |
+| 6. Gerak ikutan | rambut, jas, kain menyusul badan dan angin |
+| 7. Kamera | dipilih dari isi shot, berparalaks, tanpa zoom bolak-balik |
+| 8. Benda & lingkungan | `alam`, benda jatuh `grafis_ruang`, hujan, uap, kendaraan |
+
 ## 7. Gambar
 
 **Kamera.** Wide untuk tempat, medium untuk percakapan, close-up untuk emosi, detail untuk benda yang disebut.
@@ -211,6 +223,12 @@ memang ramai. Tiap lokasi punya identitas; jangan memakai satu latar berulang un
 Sebelum membangun set baru, cek yang sudah ada: `plat.py --daftar` (110+ sudut `kota:` seperti bandara, ATM, rumah sakit,
 kantor, SPBU, pelabuhan), 72 lingkungan `env:`, dan set film. Layar di dalam set (berita, kurs, tabel, grafik) hidup lewat
 `isi_layar`; benda metafora 3D (jam pasir, kompas, gembok, cap) dibuat dengan `set/properti.py`. Cara pakai: `film-mode.md` §3.
+
+**Banyak lokasi dalam satu film.** Pindaian 360° tempat nyata (`foto360:`, lebih dari 1.000 lokasi CC0) siap dalam ±2 detik per sudut dan dipakai lebih dulu
+bila naskah berpindah-pindah tempat; set 3D penuh untuk lokasi yang butuh benda disentuh, orang duduk, atau kamera bebas. Tiap lokasi punya bunyinya sendiri.
+
+**Grafis cahaya di dalam lokasi** (`grafis_ruang`): angka, jam, jalur, detak, orbit, tanda tanya, rangka pikiran, tanjakan, butir cahaya, daun, salju, halaman kalender,
+konfeti, kembang api bertulisan. Pilih menurut makna kalimat, satu per gagasan. Contoh lengkap: `projects/selamat-tinggal-2026/film.yaml`.
 
 **Dunia bergerak.** Daun dan rumput tertiup angin, uap di cangkir, lampu jauh bernapas, sorot kendaraan lewat di jendela malam: otomatis
 (`film/alam.py`). Tirai/kain dan riak air ditandai wilayahnya (`alam: {kain, air}`). Urutan 3D siap pakai: pintu kafe terbuka (`urutan: pintu`)

@@ -120,7 +120,7 @@ def buat(pg):
         t0 = a.t(q["pada"]); pn = float(np.clip(q["pos"][0] / 40, -.8, .8)); put(_luncur(), t0 - 1.0, .8, pn); put(_ledak(q.get("r", 9)), t0 + .32, 1.0, pn); put(_kretek(2.6 if q.get("teks") else 1.5), t0 + .55, 1.0, pn); CUE.append((t0, "kembang api", "luncur, ledakan jauh, gemeretak", "menyusul .32 dtk"))
     for q in d.get("grafis_ruang") or []:
         t0, t1 = a.t(q.get("mulai", 0)), a.t(q.get("sampai", "tamat")); j = q["jenis"]
-        if j in ("angka", "susun", "orbit", "jalur"): put(_kilau(), t0 + .1, 1.0); CUE.append((t0, f"grafis {j}", "kilau halus", ""))
+        if j in ("angka", "susun", "orbit", "jalur", "tanjakan"): put(_kilau(), t0 + .1, 1.0); CUE.append((t0, f"grafis {j}", "kilau halus", ""))
         if j == "jam": [put(_detik(), t, .8 if n % 2 else 1.0) for n, t in enumerate(np.arange(t0 + .3, t1 - .3, .5))]; CUE.append((t0, "grafis jam", "detik jam", ""))
         if j == "kertas": [put(norm(bp(nz(.16), 900, 5200) * np.sin(np.pi * T(.16) / .16) ** 1.4, .05), t0 + .4 + n * .42, 1.0, (-1) ** n * .4) for n in range(int((t1 - t0 - .6) / .42))]; CUE.append((t0, "halaman kalender", "kertas tertiup", ""))
     lantai = d.get("lantai", "langkah")
