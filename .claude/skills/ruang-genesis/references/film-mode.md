@@ -205,7 +205,7 @@ Plat `kota:` yang punya layar (`atm x_kurs bandara st_* lg_* edc spbu k_tv g_tv 
 - Tanpa keduanya, waktu kata hanya PERKIRAAN dan QC sengaja menggagalkannya.
 - ElevenLabs: ID di `config/suara-tokoh.yaml`; minta izin, rekam setelah animasi siap, simpan ke `rekaman/`, jalankan `suara` lagi.
 
-**Suasana:** `kafe jalan_malam ruang kantor taman hujan malam ramai angin hening` dan suasana lokasi
+**Suasana:** `kafe jalan_malam ruang kantor taman hujan malam ramai angin pantai hening` dan suasana lokasi
 `bursa brankas studio toko pabrik kantor_ramai bank server gudang rumah_sakit bandara pelabuhan stasiun koridor`, bisa digabung `[[kafe, -38], [hujan, -44]]`.
 **Foley:** `foley: [{pada: "kata:2:kopi", bunyi: cangkir, gain: .1, pan: .2, aksi: cangkir diletakkan}]`. Bunyi: `cangkir kursi
 napas tarik_napas pintu_mobil_buka pintu_mobil_tutup` dan semua efek mode narasi.

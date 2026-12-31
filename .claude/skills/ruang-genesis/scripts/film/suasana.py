@@ -14,6 +14,7 @@ from jalur import P, ASET
 from sfx_dasar import SR, T, bp, lp, hp, nz, verb, norm, modes, pad, mk
 import audio_sync as AS
 
+import lambang as LB
 M = None; R = np.random.default_rng(1)
 def st(x): return x if x.ndim == 2 else np.stack([x, x], 1)
 def db(x): return 10 ** (x / 20)
@@ -82,7 +83,12 @@ def _bip(n, jeda, f, v):
     return y[:n]
 def _angin(n): return _pita(n, 70, 700, .013) * (.6 + .6 * np.sin(np.arange(n) / SR * .8) ** 2)
 # suasana per lokasi (asal: BLACKOUT), dipakai bersama plat `kota:`
-LOKASI = dict(bursa=(lambda n: _gumam(n, 200, 3000, .016) + st(_dengung(n, 60, .004) + _klik(n, 9, .045)), -34), brankas=(lambda n: st(_dengung(n, 50, .006)), -48), studio=(lambda n: st(_pita(n, 90, 700, .0035)), -50), toko=(lambda n: _gumam(n, 200, 2200, .006) + st(_dengung(n, 100, .0035)), -40),
+def _ombak(n):
+    """ombak pecah di pasir: gemuruh rendah yang datang, buih yang surut; dua gelombang bersilang kiri-kanan"""
+    t_ = np.arange(n) / SR; Y = []
+    for s_ in (0, 1): u = (t_ / 5.2 + .5 * s_ + .06 * np.sin(t_ * .7 + s_)) % 1; e1 = np.exp(-((u - .30) / .13) ** 2); e2 = np.where(u > .28, np.exp(-(u - .28) * 5.5), 0) * np.clip((u - .28) * 14, 0, 1); Y.append(_pita(n, 60, 420, 1.0) * (.22 + e1) + _pita(n, 900, 6500, .55) * (.10 + e2))
+    a, b = Y; return np.stack([a + .45 * b, b + .45 * a], 1)
+LOKASI = dict(pantai=(_ombak, -38), bursa=(lambda n: _gumam(n, 200, 3000, .016) + st(_dengung(n, 60, .004) + _klik(n, 9, .045)), -34), brankas=(lambda n: st(_dengung(n, 50, .006)), -48), studio=(lambda n: st(_pita(n, 90, 700, .0035)), -50), toko=(lambda n: _gumam(n, 200, 2200, .006) + st(_dengung(n, 100, .0035)), -40),
     pabrik=(lambda n: st(_dengung(n, 48, .010) + _pita(n, 200, 1800, .004)), -36), kantor_ramai=(lambda n: _gumam(n, 200, 2200, .003) + st(_pita(n, 70, 520, .005) + _klik(n, 5, .03)), -42), bank=(lambda n: _gumam(n, 160, 3200, .014) + st(_pita(n, 60, 600, .006)), -38), server=(lambda n: st(_dengung(n, 118, .012) + _pita(n, 300, 3500, .010)), -36),
     gudang=(lambda n: st(_pita(n, 60, 600, .006) + _dengung(n, 50, .004)), -44), rumah_sakit=(lambda n: st(_pita(n, 80, 500, .004) + _dengung(n, 100, .002) + _bip(n, .95, 980, .02)), -44), bandara=(lambda n: _gumam(n, 150, 2400, .013) + st(_pita(n, 60, 420, .007)), -38), pelabuhan=(lambda n: st(_pita(n, 60, 600, .012) + _dengung(n, 36, .007) + _angin(n) * .5), -38),
     stasiun=(lambda n: _gumam(n, 180, 2600, .012) + st(_pita(n, 60, 350, .006)), -38), koridor=(lambda n: _gumam(n, 150, 1500, .006) + st(_pita(n, 80, 500, .004)), -44))
@@ -93,6 +99,19 @@ def _ledak(r=9): d = 1.5; q = T(d); return verb(norm(lp(nz(d), 190) * np.exp(-q 
 def _kretek(d=1.5): q = T(d); x = np.zeros(len(q)); r = np.random.default_rng(3); [x.__setitem__(slice(i, i + 90), x[i:i + 90] + r.normal(size=len(x[i:i + 90])) * np.exp(-np.arange(len(x[i:i + 90])) / 22) * r.uniform(.2, 1)) for i in (r.random(70) ** 1.4 * (len(q) - 100)).astype(int)]; return verb(norm(bp(x, 1200, 7000), .07), .9, .35)
 def _kilau(d=1.7): q = T(d); return verb(norm(bp(nz(d), 1800, 7500) * np.sin(np.pi * q / d) ** 2 * .35 + sum(np.sin(2 * np.pi * f * q) * np.exp(-((q - t0).clip(0)) * 3.2) * (q > t0) * .16 for f, t0 in ((1318, .15), (1760, .38), (2217, .62), (2637, .9))), .075), 1.4, .45)
 def _detik(): return verb(norm(modes((2100, 3400), (90, 130), (1, .5), .12), .10), .5, .2)
+def _jantung(): q = T(.42); return norm(np.sin(2 * np.pi * 52 * q) * np.exp(-q * 16) + .7 * np.sin(2 * np.pi * 46 * (q - .17)) * np.exp(-(q - .17).clip(0) * 17) * (q > .17), .16)
+def _kepak(): d = .26; q = T(d); return norm(bp(nz(d), 260, 1900) * np.sin(np.pi * (q / d) ** .6) ** 2, .07)
+def _gigi(): return norm(modes((640, 1480, 2350), (60, 80, 110), (1, .6, .3), .10), .05)
+def _desir(d): q = T(d); return norm(bp(nz(d), 3200, 9000) * np.sin(np.pi * q / d) ** .5, .045)
+def lambang(j, t0, t1):
+    """bunyi lambang bergambar, seirama gerak yang terlihat -> nama bunyi"""
+    L = max(.3, t1 - t0)
+    if j == "jantung": [put(_jantung(), t0 + (n + .08) / 1.15, 1.0) for n in range(int((L - .2) * 1.15) + 1)]; return "detak jantung"
+    if j in ("sayap", "burung", "kupu"): [put(_kepak(), t0 + .15 + n * dict(sayap=.75, burung=.52, kupu=.40)[j], dict(sayap=1.0, burung=.6, kupu=.35)[j], (-1) ** n * .35) for n in range(int((L - .3) / dict(sayap=.75, burung=.52, kupu=.40)[j]) + 1)]; put(_kilau(), t0 + .1, .6); return "kepak sayap"
+    if j == "roda": [put(_gigi(), t0 + .1 + n * .17, .8 if n % 2 else 1.0, .2) for n in range(int((L - .2) / .17))]; return "roda gigi"
+    if j == "jampasir": put(_desir(L), t0, 1.0); put(_kilau(), t0 + .1, .7); return "pasir berdesir"
+    if j == "api": put(_kretek(L), t0, 1.2); put(norm(lp(nz(L), 300) * np.sin(np.pi * T(L) / L) ** .6, .05), t0, 1.0); return "api menyala"
+    put(_kilau(), t0 + .1, 1.0); return "kilau halus"
 def bunyi(n):
     if n in FOLEY: return FOLEY[n]()
     try: return mk(n)
@@ -117,12 +136,13 @@ def buat(pg):
             if nm not in SUASANA: raise SystemExit(f"suasana '{nm}' tidak ada; pilihan: {', '.join(sorted(SUASANA))}")
             f, bw = SUASANA[nm]; L_ = b + .18 - t0; y = _rms(f(int(L_ * SR)), bw if g is None else g); m = min(len(y) // 2, int(.34 * SR)); e = np.ones(len(y)); e[:m] = np.sin(np.linspace(0, np.pi / 2, m)); e[-m:] = np.cos(np.linspace(0, np.pi / 2, m)); put(y * (e[:, None] if y.ndim == 2 else e), t0); CUE.append((t0, f"lokasi {z['plat']}", f"suasana {nm}", f"{bw if g is None else g} dB RMS"))
     for q in d.get("kembang_api") or []:          # bunyi menyusul cahaya: ledakan jauh, tidak mengejutkan
-        t0 = a.t(q["pada"]); pn = float(np.clip(q["pos"][0] / 40, -.8, .8)); put(_luncur(), t0 - 1.0, .8, pn); put(_ledak(q.get("r", 9)), t0 + .32, 1.0, pn); put(_kretek(2.6 if q.get("teks") else 1.5), t0 + .55, 1.0, pn); CUE.append((t0, "kembang api", "luncur, ledakan jauh, gemeretak", "menyusul .32 dtk"))
+        t0 = a.t(q["pada"]); pn = float(np.clip(q["pos"][0] / 40, -.8, .8)); put(_luncur(), t0 - 1.0, .8, pn); put(_ledak(q.get("r", 9)), t0 + .32, 1.0, pn); put(_kretek(2.6 if (q.get("teks") or q.get("bentuk")) else 1.5), t0 + .55, 1.0, pn); CUE.append((t0, "kembang api", "luncur, ledakan jauh, gemeretak", "menyusul .32 dtk"))
     for q in d.get("grafis_ruang") or []:
         t0, t1 = a.t(q.get("mulai", 0)), a.t(q.get("sampai", "tamat")); j = q["jenis"]
         if j in ("angka", "susun", "orbit", "jalur", "tanjakan"): put(_kilau(), t0 + .1, 1.0); CUE.append((t0, f"grafis {j}", "kilau halus", ""))
+        if j in LB.JENIS: CUE.append((t0, f"lambang {j}", lambang(j, t0, min(t1, a.END)), "seirama gerak"))
         if j == "jam": [put(_detik(), t, .8 if n % 2 else 1.0) for n, t in enumerate(np.arange(t0 + .3, t1 - .3, .5))]; CUE.append((t0, "grafis jam", "detik jam", ""))
-        if j == "kertas": [put(norm(bp(nz(.16), 900, 5200) * np.sin(np.pi * T(.16) / .16) ** 1.4, .05), t0 + .4 + n * .42, 1.0, (-1) ** n * .4) for n in range(int((t1 - t0 - .6) / .42))]; CUE.append((t0, "halaman kalender", "kertas tertiup", ""))
+        if j == "kertas": [put(norm(bp(nz(.16), 900, 5200) * np.sin(np.pi * T(.16) / .16) ** 1.4, .05), t0 + .4 + n * .42, 1.0, (-1) ** n * .4) for n in range(int((t1 - t0 - .6) / .42))]; CUE.append((t0, "lembar kertas", "kertas tertiup", ""))
     lantai = d.get("lantai", "langkah")
     for k in d["tokoh"]:          # langkah kaki dibunyikan tepat saat telapak yang terlihat mendarat; posisi menentukan stereo
         for g in pg.gerak(k):

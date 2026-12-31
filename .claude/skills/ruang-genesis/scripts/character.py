@@ -255,6 +255,7 @@ class Pen:
                    width=max(1, int(width * self.s)))
 
     def text(self, c, txt, size, fill, kind="title"):
+        if txt == "RG" and size >= 4 and not SIMBOL: return          # mode film: tanpa logo di benda (pengguna memasang logo sendiri)
         self.d.text(self.P(c), txt, font=font(kind, max(6, int(size * self.s))), fill=fill, anchor="mm")
 
     # lipatan & bayangan lembut

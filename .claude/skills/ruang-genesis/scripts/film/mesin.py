@@ -185,6 +185,7 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     sw = int(ww + abs(dirx) * hh * .55) + 60; shh = int(hh * sq) + 40; off = 30 + (abs(dirx) * hh * .55 if dirx < 0 else 0)
     # y'=(hy - y)*sq ke ATAS layar (cahaya depan) atau ke bawah (cahaya belakang)
     back = L.get("back", False); sgn = 1 if back else -1; base = 20 if back else shh - 20
+    if p.body_rot and not back: shh += int(max(0, hh - hy) * sq) + 4          # terbaring: bayangan bagian bawah tidak terpotong lurus
     A = np.float32([[1, -dirx * .55, off + dirx * .55 * hy], [0, -sq * sgn, base + sgn * sq * hy]])
     sm = cv2.warpAffine(sh, A, (sw, shh)); sm = cv2.GaussianBlur(sm, (0, 0), max(1.5, hpx * .012))
     paste(dst, np.zeros(3, np.float32), sm * sb, fx - (off + hx), fy - base, inv, Z, .5)
@@ -196,7 +197,9 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if blur:                            # ruang kosong di sekeliling dulu: tanpa ini tepi kabur terpotong lurus di batas gambar tokoh
         q_ = int(3 * blur * W / 1080) + 2; rgb = np.pad(rgb, ((q_, q_), (q_, q_), (0, 0))); a = np.pad(a, q_); ox -= q_; oy -= q_; hh += 2 * q_; ww += 2 * q_
         rgb = cv2.GaussianBlur(rgb * a[..., None], (0, 0), blur * W / 1080); a2 = cv2.GaussianBlur(a, (0, 0), blur * W / 1080); rgb = rgb / np.maximum(a2, 1e-3)[..., None]; a = a2
-    oy -= (lift + 12.5 * math.sin(math.radians(p.body_rot or 0)) ** 2) * ppu;          # terbaring: kepala bertumpu di tanah, tidak tenggelam
+    if p.body_rot:          # miring atau terbaring: titik terendah tubuh bertumpu di tanah, tidak tenggelam dan tidak terpotong permukaan
+        bw = np.flatnonzero(a.max(1) > .5); oy -= max(0.0, float(bw[-1]) - hy - 1.2 * ppu - (hh - r_[1].shape[0]) / 2) if len(bw) else 0
+    oy -= lift * ppu
     y1 = max(0, int(oy)); amb_px = dst[y1:max(y1 + 1, min(H, int(oy + hh * .7))), max(0, int(ox)):max(1, min(W, int(ox + ww)))]
     if amb_px.size: rgb = rgb * .95 + amb_px.reshape(-1, 3).mean(0) * .05
     rx, ry = ox - math.floor(ox), oy - math.floor(oy)          # letak pecahan piksel: gerak pelan tidak bergetar per piksel

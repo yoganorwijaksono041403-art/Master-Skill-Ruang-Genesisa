@@ -29,9 +29,9 @@ teknik:
 gerak_objek:
   tokoh_diam_hidup:    {status: TERUJI, bukti: "projects/uji-akting", pakai: "otomatis (film/hidup.py)"}
   jalan:               {status: TERUJI, bukti: "projects/uji-film adegan 2", pakai: "gerak: [{s, dari, ke, laju}]"}
-  lari:                {status: EKSPERIMENTAL, bukti: "tes otomatis", pakai: "gerak: cara: lari"}
+  lari:                {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026)", pakai: "main: {G: {aksi: lari, ke, laju}} atau gerak: cara: lari"}
   duduk_dan_minum:     {status: TERUJI, bukti: "projects/uji-film adegan 1", pakai: "duduk: true, gestur minum"}
-  mengetik_menyetir_benda_lain: {status: EKSPERIMENTAL, bukti: "aksi ada di mode narasi", pakai: "motion_library"}
+  mengetik_menyetir_benda_lain: {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026): 60+ shot dengan aksi berbeda, mengetik sampai memancing", pakai: "main per shot; 373 aksi di motion_library"}
   mobil:               {status: TERUJI, bukti: "projects/uji-mobil (draf), Bertahun-Tahun Bersamamu", pakai: "plat: {mobil: m3, jalan, sopir}"}
   kapal_laut:          {status: GAMBAR, bukti: "set laut", pakai: "dunia: {set: laut}"}
   pesawat:             {status: GAMBAR, bukti: "set udara dibuat ulang dan dilihat 31 Des 2026: badan tabung, jendela, kokpit, mesin berkipas", pakai: "dunia: {set: udara}"}
@@ -45,7 +45,12 @@ gerak_objek:
 efek:
   cahaya_global_bayangan_pantulan: {status: TERUJI, bukti: "semua plat Cycles", pakai: "bawaan"}
   kabut_volumetrik:    {status: GAMBAR, bukti: "harbour_old, misty_forest", pakai: "bawaan lingkungan"}
-  hujan_salju:         {status: GAMBAR, bukti: "hujan di badai dan neon, salju di set alam, dilihat 31 Des 2026", pakai: "cuaca: hujan | salju"}
+  hujan_salju:         {status: TERUJI, bukti: "hujan: projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026); salju baru gambar", pakai: "cuaca: hujan | salju"}
+  lokasi_foto360:      {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026)", pakai: "plat: {set: foto360:<nama>}, kam: orbit | crane | vertigo | .."}
+  ruangan_ruang_genesis: {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026)", pakai: "plat: {set: rg:ruang | rg:catur | rg:kerja | rg:papan}"}
+  lambang_bergambar:   {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026)", pakai: "grafis_ruang: 14 lambang tanpa huruf (jampasir, kupu, sayap, otak, ..)"}
+  kembang_api:         {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026)", pakai: "kembang_api: [{pada, pos, r, bentuk: kupu | hati}]"}
+  gaya_sinema:         {status: TERUJI, bukti: "projects/selamat-tinggal-2026 (film 1080p, 31 Des 2026)", pakai: "gaya: genesis | dingin | hangat"}
   api_asap_ledakan:    {status: GAMBAR, bukti: "set api malam dan ledakan dilihat 31 Des 2026; volume prosedural", pakai: "dunia: {set: api}"}
   motion_blur_dof:     {status: TERUJI, bukti: "plat dan dunia-3d", pakai: "bukaan, rana"}
   gradasi_warna:       {status: TERUJI, bukti: "mode film", pakai: "grade: {ev, warm, sat, con}"}

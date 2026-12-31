@@ -939,9 +939,8 @@ adegan:
     plat: narator
     ekspresi: tenang
     gestur:
-    - {kata: ketenangan, jenis: buka, tahan: 0.8}
-    - {kata: fisik, jenis: angkat, tahan: 0.6}
-    - {kata: mental, jenis: buka, tahan: 0.7}
+    - {kata: ketenangan, jenis: buka, naik: 0.66, maju: 0.45, tahan: 0.6, turun: 0.8}
+    - {kata: mental, jenis: buka, naik: 0.66, maju: 0.45, tahan: 0.9, turun: 0.8}
     grafis: {jenis: abstrak, tema: emas}
   - {s: G, t: adalah sesuatu yang jauh lebih berharga daripada yang selama ini kusadari., jeda: 0.2, plat: danau, ekspresi: senyum_tipis, batin: true}
   shot:
