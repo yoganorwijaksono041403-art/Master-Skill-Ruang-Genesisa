@@ -26,9 +26,12 @@ def _halus(x, s): return cv2.GaussianBlur(x, (0, 0), s)
 def medan(nama, kunci):
     """peta tetap per plat (ukuran kecil): bobot daun & rumput, fase angin, lampu jauh, kedalaman"""
     import mesin as F
-    im, iv, c, M, *_ = F.plate(nama); sk = 480 / im.shape[1]; g = cv2.resize(im, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA); h, w = g.shape[:2]; z = 1 / np.maximum(cv2.resize(iv, (w, h), interpolation=cv2.INTER_AREA), 1e-4); q = c.get("wref", c["w"]) / w
+    im, iv, c, M, *_f = F.plate(nama); sk = 480 / im.shape[1]; g = cv2.resize(im, None, fx=sk, fy=sk, interpolation=cv2.INTER_AREA); h, w = g.shape[:2]; z = 1 / np.maximum(cv2.resize(iv, (w, h), interpolation=cv2.INTER_AREA), 1e-4); q = c.get("wref", c["w"]) / w
     X, Y = np.meshgrid(np.arange(w, dtype=np.float32) * im.shape[1] / w, np.arange(h, dtype=np.float32) * im.shape[0] / h); x, y = (X - c["cx"]) / c["f"] * z, -(Y - c["cy"]) / c["f"] * z; tinggi = M[2, 0] * x + M[2, 1] * y - M[2, 2] * z + M[2, 3]
     r, gr, b = g[..., 0], g[..., 1], g[..., 2]; mx, mn = g.max(2), g.min(2); hijau = np.clip((gr - np.maximum(r * .92, b)) / np.maximum(mx, .03) * 9, 0, 1) * np.clip((mx - .015) * 40, 0, 1) * np.clip(((mx - mn) / np.maximum(mx, .03) - .12) * 6, 0, 1)
+    if c.get("layar"):          # layar kunci hijau bukan tanaman: tanpa ini layar ikut tertiup angin dan tepinya bergelombang
+        v = [_f[0] @ np.array([*q_, 1.0]) for q_ in c["layar"]]
+        if all(-u[2] > .03 for u in v): pg = np.zeros((h, w), np.uint8); cv2.fillConvexPoly(pg, np.int32([[(c["cx"] + c["f"] * u[0] / -u[2]) * w / im.shape[1], (c["cy"] - c["f"] * u[1] / -u[2]) * h / im.shape[0]] for u in v]), 1); hijau = hijau * (cv2.dilate(pg, np.ones((9, 9))) == 0)
     dekat = z < 60; benih = ((hijau > .4) & (tinggi > .35) & dekat).astype(np.float32); pdt = _halus(benih, 13); zs = _halus(benih * z, 13) / np.maximum(pdt, 1e-4)          # daun gelap ikut: sekitar benih hijau dan pada kedalaman yang sama
     batang = _halus(((r > gr * 1.12) & (tinggi < 2.6)).astype(np.float32), 2.5); daun = ((pdt > .035) & (np.abs(z - zs) < .28 * zs) & (tinggi > .35)).astype(np.float32); daun = np.clip(_halus(daun, 4.5) * 1.2 - .1, 0, 1) * np.clip(1 - batang * 1.6, 0, 1); rumput = np.clip(_halus(hijau * (tinggi < .30) * (tinggi > -.4) * dekat, 3), 0, 1)
     if daun.mean() < .004: daun = daun * 0

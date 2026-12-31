@@ -356,3 +356,12 @@ def test_gambar_rambut_tidak_menumpuk_memori_dan_ikut_kepala():
     import gaya_pria as GP, rambut_lukis as RB, mesin as F, inspect
     assert GP._rambut.cache_info().maxsize <= 6 and GP._sumber.cache_info().maxsize <= 8 and RB.rambut_px.cache_info().maxsize <= 8
     a, b = (np.asarray(GP._rambut("comma", 120, y, 0.0, None)).astype(int) for y in (10.0, 10.2)); assert 0 < np.abs(a - b).mean() < 3
+
+
+def test_layar_hijau_tidak_tertiup_angin(monkeypatch):
+    """layar kunci hijau di set pernah dianggap daun: tepinya bergelombang dan hijau bocor"""
+    import numpy as np, alam, mesin as F
+    h, w = 400, 240; im = np.full((h, w, 3), .2, np.float32); im[80:200, 60:180] = (.4, .85, .5); M = np.eye(4); M[:3, :3] = [[1, 0, 0], [0, 0, -1], [0, 1, 0]]; M[2, 3] = 1.5; iv = np.full((h, w), .2, np.float32)
+    c = dict(f=200, cx=120, cy=200, w=w, h=h, wref=w); L = [[(x - 120) / 40, 5, 1.5 - (y - 200) / 40] for x, y in ((60, 80), (180, 80), (180, 200), (60, 200))]
+    for layar, ada in ((None, True), (L, False)):
+        monkeypatch.setattr(F, "plate", lambda n: (im, iv, dict(c, layar=layar), M, np.linalg.inv(M), 1 / iv, iv)); f = getattr(alam.medan, "__wrapped__", alam.medan); assert (f("uji", str(ada))["daun"].max() > 0) == ada
