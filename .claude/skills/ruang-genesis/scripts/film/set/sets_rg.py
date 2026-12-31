@@ -1,5 +1,5 @@
 """RUANGAN RUANG GENESIS dan AREA KERJA KANTORNYA (3D realistis, tanpa logo).
-rg:ruang / rg:ruang_dekat   ruang utama: dinding pilar (psikologi, strategi, ambisi, kekuasaan, pengaruh, finansial), rak buku, meja catur, jam lantai
+rg:ruang / rg:ruang_dekat   ruang utama: karya relief wajah emas di dinding (tanpa tulisan), rak buku, meja catur, jam lantai
 rg:catur                    meja catur di tengah, dua kursi berhadapan. Pemain berdiri/duduk di x = -.70 dan .70, y = -.08
 rg:kerja / rg:kerja_samping area kerja: meja depan y = .55 (x = -.85 dan .95), meja tengah y = 2.5; tokoh yang bekerja berada di BELAKANG meja (y meja + .45)
 rg:papan                    sudut rapat dengan papan strategi; tokoh yang menjelaskan di (-.75, .4), pendengar di (.75, .1)"""
@@ -12,10 +12,19 @@ def _huruf(u, tebal=True):
     f = sorted((RG / "assets/fonts").rglob("*.ttf")); q = [x for x in f if ("Cinzel" in x.name)] or f; return ImageFont.truetype(str(q[0]), u)
 def _gambar(nama, w, h, isi, dasar=(0, 0, 0)):
     d = P / "plates_prev/_tekstur"; d.mkdir(parents=True, exist_ok=True); im = Image.new("RGB", (w, h), dasar); isi(ImageDraw.Draw(im), w, h); p = d / f"{nama}.png"; im.save(p); return p
-def _pilar(g, w, h):
-    f = _huruf(74); n = ("PSIKOLOGI", "STRATEGI", "AMBISI", "KEKUASAAN", "PENGARUH", "FINANSIAL")
-    for i, t in enumerate(n): b = g.textbbox((0, 0), t, font=f); x, y = w * (.27 if i < 3 else .73), h * (.2 + .3 * (i % 3)); g.text((x - (b[2] - b[0]) / 2, y - (b[3] - b[1]) / 2 - b[1]), t, font=f, fill=(255, 196, 112))
-    g.line([(w / 2, h * .12), (w / 2, h * .88)], fill=(150, 104, 50), width=3)
+def _relief(g, w, h):
+    """karya dinding tanpa tulisan: wajah yang terbentuk dari garis emas, separuh terang separuh tenggelam dalam gelap (sisi tersembunyi manusia)"""
+    cx, cy = w / 2, h * .5; n = 46
+    def tinggi(x, y):
+        u, v = (x - cx) / (h * .30), (y - cy) / (h * .42); d = 1 - u * u - v * v
+        if d <= 0: return 0.0
+        z = math.sqrt(d) * 26; z += 15 * math.exp(-(u / .11) ** 2 - ((v - .08) / .26) ** 2)          # hidung
+        for s_ in (-1, 1): z -= 13 * math.exp(-((u - s_ * .36) / .19) ** 2 - ((v + .16) / .10) ** 2)          # rongga mata
+        return z - 8 * math.exp(-(u / .26) ** 2 - ((v - .50) / .045) ** 2) + 5 * math.exp(-(u / .24) ** 2 - ((v - .58) / .05) ** 2)
+    for k in range(n):
+        y = h * (.05 + .90 * k / (n - 1)); P_ = [(x, y - tinggi(x, y)) for x in range(int(w * .04), int(w * .96), 6)]
+        for a, b in zip(P_, P_[1:]):
+            m = tinggi(a[0], y) / 26; t = .10 + (.95 if a[0] < cx else .20) * min(1, max(0, m)) + .10 * (1 - abs(a[0] - cx) / (w * .5)); g.line([a, b], fill=tuple(int(min(255, c * t)) for c in (255, 188, 98)), width=3)
 def _grafik(k):
     def g_(g, w, h):
         r = random.Random(k); C = [(255, 186, 88), (90, 190, 255), (110, 225, 165)][k % 3]; y = h * .7; T = []
@@ -50,9 +59,9 @@ def ruang(catur=False):
     K.world_color((.010, .011, .015)); r = random.Random(8); W, H, B = 6.6, 3.5, 4.0
     ky = K.mat_pbr("ky", "dark_wood", scale=1.0, tint=(.60, .45, .36)); em = K.mat_basic("em", (.62, .42, .18), .28, .9); dd = K.mat_pbr("dd", "concrete_wall_006", scale=1.0, tint=(.20, .20, .23)); ht = K.mat_basic("ht", (.014, .014, .017), .3, coat=.5)
     S.walls(W, -6, B, H, K.mat_pbr("lt", "herringbone_parquet", scale=1.0, tint=(.40, .31, .26), rough_mult=.6), dd, K.mat_basic("pf", (.03, .028, .028), .9))
-    K.box("panel", (0, B - .08, 2.18), (3.5, .08, 1.72), ht, .02); K.plane("huruf", (0, B - .125, 2.18), (3.36, 1.6), K.mat_image_emit("pilar", _gambar("pilar", 1344, 640, _pilar), 1.5), rot=(R(90), 0, 0))
+    K.box("panel", (0, B - .08, 2.18), (3.5, .08, 1.72), ht, .02); K.plane("huruf", (0, B - .125, 2.18), (3.36, 1.6), K.mat_image_emit("relief", _gambar("relief", 1344, 640, _relief), 1.6), rot=(R(90), 0, 0))
     for s in (-1, 1): K.box("garis", (s * 1.79, B - .10, 2.18), (.025, .05, 1.76), K.mat_emit("gr", (1, .66, .32), 5))
-    for s in (-1, 1):          # rak buku penuh di kiri dan kanan dinding pilar
+    for s in (-1, 1):          # rak buku penuh di kiri dan kanan dinding relief
         x = s * 2.56; K.box("rk", (x, B - .03, 1.55), (1.36, .05, 3.0), ky)
         for q in (-.67, .67): K.box("rk", (x + q, B - .20, 1.55), (.05, .36, 3.0), ky, .006)
         for i in range(7):
