@@ -1,0 +1,59 @@
+# DAFTAR KEMAMPUAN RUANG GENESIS — sumber tunggal untuk "bisa atau tidak". Dibaca scripts/studio.py.
+# status: TERUJI = pernah menjadi video yang dirender dan dilihat · GAMBAR = baru frame diam yang dilihat ·
+#         EKSPERIMENTAL = kodenya ada, hasil belum dilihat/belum layak · TIDAK = belum bisa; lihat `ganti`.
+# Jangan menaikkan status tanpa mengisi `bukti`. mode: A = signature (stickman 2.5D + dunia 3D realistis), B = universal.
+# mesin: film | narasi | dunia-3d | gerak-grafis | animasi-2d (nama folder skill, atau mode di skill utama)
+teknik:
+  animasi_2_5d:        {mode: A, mesin: film, status: TERUJI, bukti: "projects/uji-film, uji-akting; Bertahun-Tahun Bersamamu", kata: [2.5d, stickman, genesis, dialog]}
+  sinematik:           {mode: A, mesin: film, status: TERUJI, bukti: "projects/uji-film", kata: [film pendek, sinematik, episode]}
+  hybrid_2_5d_3d:      {mode: A, mesin: dunia-3d, status: EKSPERIMENTAL, bukti: "3 lingkungan dilihat sebagai gambar; projects/uji-dunia3d", kata: [kamera bergerak, orbit, tracking]}
+  narasi:              {mode: A, mesin: narasi, status: TERUJI, bukti: "projects/uji-gabungan (draf)", kata: [narasi, narator, voice over]}
+  penjelas:            {mode: A, mesin: narasi, status: TERUJI, bukti: "CBDC dan Kehidupan Laki-laki (karya lama)", kata: [explainer, penjelasan, edukasi]}
+  dokumenter:          {mode: A, mesin: narasi, status: TERUJI, bukti: "Orang Tua & Gen Z, Tiga Warga Batam (karya lama)", kata: [dokumenter, liputan]}
+  motion_graphics:     {mode: B, mesin: gerak-grafis, status: EKSPERIMENTAL, bukti: "gambar 21 jenis; projects/uji-grafis", kata: [motion graphics, infografis, visualisasi data, grafik, tipografi, animasi logo, dasbor]}
+  produk:              {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set produk", kata: [iklan produk, animasi produk, kemasan]}
+  arsitektur:          {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set arsitektur", kata: [arsitektur, desain rumah, animasi bangunan, properti dijual]}
+  industri:            {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set pabrik", kata: [industri, animasi pabrik, simulasi pabrik, lini produksi, robot industri]}
+  ilmiah:              {mode: B, mesin: dunia-3d, status: EKSPERIMENTAL, bukti: "set sains belum dilihat dengan bahan baru", kata: [visualisasi sains, atom, dna, sel darah, tata surya]}
+  abstrak:             {mode: B, mesin: gerak-grafis, status: GAMBAR, bukti: "jenis abstrak, partikel, geometri", kata: [abstrak, eksperimental]}
+  prosedural:          {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "laut, kota neon, partikel cuaca", kata: [prosedural, simulasi laut, simulasi]}
+  kartun_2d:           {mode: B, mesin: animasi-2d, status: EKSPERIMENTAL, bukti: "dinilai jelek oleh pemilik 31 Des 2026", hanya_diminta: true, kata: [kartun, cartoon, 2d datar]}
+  cut_out:             {mode: B, mesin: animasi-2d, status: EKSPERIMENTAL, bukti: "gambar diam", hanya_diminta: true, kata: [cut-out, kertas potong]}
+  wayang:              {mode: B, mesin: animasi-2d, status: EKSPERIMENTAL, bukti: "gambar diam", hanya_diminta: true, kata: [wayang, puppet, boneka]}
+  liat:                {mode: B, mesin: dunia-3d, status: EKSPERIMENTAL, bukti: "gaya liat, tahan 3 frame; belum dilihat ulang", hanya_diminta: true, kata: [clay, tanah liat, stop motion]}
+  bergaya_3d:          {mode: B, mesin: dunia-3d, status: EKSPERIMENTAL, bukti: "gaya rendah/kartun 3D", hanya_diminta: true, kata: [low poly, stylized 3d]}
+  frame_by_frame:      {mode: B, mesin: "", status: TIDAK, bukti: "", ganti: "gambar kunci dari pengguna dirangkai sebagai urutan, atau animasi-2d dengan tahan 2 frame", kata: [frame by frame, gambar tangan]}
+  anime:               {mode: B, mesin: "", status: TIDAK, bukti: "", ganti: "tokoh 2.5D dengan tata kamera dan tempo bergaya anime; gambar tokoh anime harus dari ilustrator/pengguna", kata: [anime, manga]}
+  tokoh_3d_realistis:  {mode: B, mesin: "", status: TIDAK, bukti: "rig buatan sendiri ditolak 29 Des 2026", ganti: "model bertulang berlisensi dari pengguna (.blend/.fbx) lalu dibuatkan adaptor; atau sampaikan cerita tanpa memperlihatkan orang", kata: [manusia realistis, karakter 3d, full 3d character, metahuman]}
+  motion_capture:      {mode: B, mesin: "", status: TIDAK, bukti: "", ganti: "berkas .bvh berlisensi dari pengguna; Blender dapat membacanya, adaptornya belum dibuat", kata: [motion capture, mocap]}
+gerak_objek:
+  tokoh_diam_hidup:    {status: TERUJI, bukti: "projects/uji-akting", pakai: "otomatis (film/hidup.py)"}
+  jalan:               {status: TERUJI, bukti: "projects/uji-film adegan 2", pakai: "gerak: [{s, dari, ke, laju}]"}
+  lari:                {status: EKSPERIMENTAL, bukti: "tes otomatis", pakai: "gerak: cara: lari"}
+  duduk_dan_minum:     {status: TERUJI, bukti: "projects/uji-film adegan 1", pakai: "duduk: true, gestur minum"}
+  mengetik_menyetir_benda_lain: {status: EKSPERIMENTAL, bukti: "aksi ada di mode narasi", pakai: "motion_library"}
+  mobil:               {status: TERUJI, bukti: "projects/uji-mobil (draf), Bertahun-Tahun Bersamamu", pakai: "plat: {mobil: m3, jalan, sopir}"}
+  kapal_laut:          {status: GAMBAR, bukti: "set laut", pakai: "dunia: {set: laut}"}
+  pesawat:             {status: EKSPERIMENTAL, bukti: "set udara belum dilihat", pakai: "dunia: {set: udara}"}
+  pintu_dan_tuang:     {status: TERUJI, bukti: "projects/uji-akting (draf)", pakai: "urutan: pintu | tuang"}
+  mesin_dan_robot:     {status: GAMBAR, bukti: "set pabrik", pakai: "dunia: {set: pabrik}"}
+  benda_runtuh:        {status: EKSPERIMENTAL, bukti: "simulasi berjalan, hasil belum dilihat dengan bahan baru", pakai: "dunia: {set: hancur}"}
+  kain:                {status: EKSPERIMENTAL, bukti: "simulasi berjalan, hasil belum dilihat dengan bahan baru", pakai: "dunia: {set: kain}"}
+  rambut_susulan:      {status: TERUJI, bukti: "projects/uji-akting", pakai: "otomatis"}
+  hewan:               {status: TIDAK, bukti: "bentuk metaball tampak mainan", ganti: "aset bertulang berlisensi, atau siluet jauh"}
+  cairan_simulasi:     {status: TIDAK, bukti: "Mantaflow di bpy 4.5.4 gagal (LevelsetGrid.setConst)", ganti: "laut (Ocean modifier) dan urutan tuang yang digerakkan prosedural"}
+efek:
+  cahaya_global_bayangan_pantulan: {status: TERUJI, bukti: "semua plat Cycles", pakai: "bawaan"}
+  kabut_volumetrik:    {status: GAMBAR, bukti: "harbour_old, misty_forest", pakai: "bawaan lingkungan"}
+  hujan_salju:         {status: GAMBAR, bukti: "hujan di badai; salju belum dilihat", pakai: "cuaca: hujan | salju"}
+  api_asap_ledakan:    {status: EKSPERIMENTAL, bukti: "volume prosedural; api malam perlu dilihat ulang", pakai: "dunia: {set: api}"}
+  motion_blur_dof:     {status: TERUJI, bukti: "plat dan dunia-3d", pakai: "bukaan, rana"}
+  gradasi_warna:       {status: TERUJI, bukti: "mode film", pakai: "grade: {ev, warm, sat, con}"}
+suara:
+  suara_pengguna:      {status: TERUJI, bukti: "Bertahun-Tahun Bersamamu", pakai: "rekaman/<adegan>/<ii>.wav"}
+  suara_berbayar:      {status: TERUJI, bukti: "ElevenLabs, Bertahun-Tahun Bersamamu", pakai: "perlu persetujuan"}
+  suara_gratis:        {status: TERUJI, bukti: "MBROLA; sintetis, untuk pratinjau", pakai: "mesin: mbrola"}
+  bibir_per_bunyi:     {status: TERUJI, bukti: "projects/uji-film", pakai: "otomatis"}
+  suasana_foley:       {status: TERUJI, bukti: "projects/uji-film; diukur, tidak didengar", pakai: "suasana, foley"}
+  musik:               {status: EKSPERIMENTAL, bukti: "musik_film.py", pakai: "hanya bila diminta"}
+  audio_spasial:       {status: TIDAK, bukti: "", ganti: "stereo dengan posisi (pan) mengikuti letak tokoh"}

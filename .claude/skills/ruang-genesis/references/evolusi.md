@@ -81,7 +81,9 @@ espresso, pemeriksaan membeku/serempak/berulang. Desain tokoh tidak berubah: tes
 | Suara tokoh | daftar rencana lama | **pilihan pengguna** | 30 Des, `config/suara-tokoh.yaml` |
 | Logo merek | tampil di The Fake Rich atas permintaan pengguna | **tanpa logo** untuk karya lain | aturan umum pengguna; pengecualian hanya film itu |
 | Mobil Genesis | bodi buatan sendiri | **Car Concept** pada film "Pakai Car Concept saja" | 30 Des; model M3 buatan sendiri tetap tersedia |
-| Skill | dua plugin lama + salinan per sesi | **satu skill ini** | permintaan penyatuan |
+| Skill | dua plugin lama, lalu satu skill tanpa modul | **satu pusat + modul terpisah** | 31 Des: "Bangun ekosistem skill modular" |
+| Gaya 2D kartun | modul uji | **tidak dipakai kecuali diminta** | ditolak pengguna 31 Des |
+| Logo di hasil render | tanda air dan kartu penutup | **bersih, tanpa logo** | 31 Des: pengguna memasang logo sendiri |
 
 ## 3. Asal bagian
 
@@ -128,6 +130,36 @@ Untuk melihat karya lama: `git ls-tree -r --name-only origin/<branch>` lalu `git
 - Video "Ucapan Natal", "5 Beban", dan "Semua Hanyalah Sementara": tidak tersimpan; hanya kode dan naskahnya.
 - Audio: diukur, tidak didengar.
 
-## 6. Perubahan berikutnya
+## 6. Ekosistem modular (31 Des 2026)
+
+Versi sebelum perubahan ini tersimpan utuh di riwayat Git (commit `93512b2`). Tidak ada berkas lama yang dihapus.
+
+| Yang berubah | Sebelumnya | Sekarang | Bukti |
+|---|---|---|---|
+| Pemilihan cara kerja | dipilih manual dari tabel | `scripts/studio.py` membaca brief: mode, modul, mesin, genre, waktu, keterbatasan | `tests/test_studio.py` |
+| Dua mode kreatif | tidak dipisah | A signature (2.5D + 3D realistis) dan B universal | arahan pemilik 31 Des |
+| Klaim kemampuan | tersebar di beberapa dokumen | satu registri berbukti `config/kemampuan.yaml` | tes menolak status tanpa bukti |
+| Bahasa genre | 28 genre narasi (topik) | ditambah 27 genre cerita dengan alur, tempo, kamera, cahaya, suara, larangan, akhir | `config/bahasa_genre.yaml`; baru dipakai sebagai panduan, belum diuji lewat 27 film |
+| Tokoh dan dunia | tokoh ditempel di atas plat dengan paralaks | bisa berada di dalam ruang 3D: cahaya, bayangan, halangan, kedalaman, kamera sama | `projects/uji-dunia3d` |
+| Grafis | gambar lepas | plat `grafis` di mesin film: suara, subtitle, audio, QC, tiga format | `projects/uji-grafis` |
+
+**Pelajaran putaran ini**
+- Kartun 2D datar dinilai jelek oleh pemilik; tidak pernah dipilih otomatis.
+- Bahan polos membuat dunia 3D tampak seperti mainan. Yang memperbaikinya: cahaya langit HDRI, bahan hasil pindaian, noda, dan kekasaran tak rata.
+- Simulasi cairan/asap bawaan Blender rusak di paket `bpy` 4.5.4; fisika benda tegar dan kain jalan.
+- Kabut volume menghabiskan separuh waktu render. 8 sampel + penghilang derau sudah layak untuk draf (±9 dtk/frame, dulu ±20).
+- Angka yang berjalan jangan diberi motion blur: angkanya berbayang.
+- Kata tunggal menyesatkan pengatur ("rumah" pada "rumah sakit"); pakai frasa.
+
+**Sumber yang masih tidak tersedia dan cara mengimpornya**
+
+| Sumber | Cara |
+|---|---|
+| Percakapan claude.ai biasa | Setelan akun claude.ai > ekspor data, lalu unggah berkasnya ke sesi ini |
+| The Fake Rich v2, "Enam Tahun" | buka sesi asalnya dan minta ia menyimpan kodenya ke branch GitHub |
+| Video "Ucapan Natal", "5 Beban", "Semua Hanyalah Sementara" | unggah MP4-nya |
+| Logo resmi berbentuk berkas | unggah SVG/PNG bila suatu saat ingin animasi logo |
+
+## 7. Perubahan berikutnya
 
 Tulis di sini: tanggal · aturan/kemampuan · yang diganti · alasan · bukti uji.

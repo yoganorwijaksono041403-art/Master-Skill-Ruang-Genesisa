@@ -13,7 +13,19 @@ bash setup.sh      # sekali per mesin; berakhir "AUDIT: SIAP PRODUKSI"
 
 Lalu di Claude Code: `/ruang-genesis <naskah, narasi, atau ide>`
 
-## Dua mode
+## Satu pusat, dua cara berkarya
+
+- **Mode A, signature (bawaan):** tokoh stickman 2.5D di dunia 3D realistis.
+- **Mode B, universal:** motion graphics, produk, industri, sains, dan bentuk lain bila brief memintanya; tegak, mendatar, atau persegi.
+
+```bash
+python3 .claude/skills/ruang-genesis/scripts/studio.py rencana "film pendek Genesis dan Raka di kafe, 40 detik"
+python3 .claude/skills/ruang-genesis/scripts/studio.py kemampuan     # yang teruji, yang belum, dan buktinya
+```
+
+Modul: `ruang-genesis` (pusat) · `dunia-3d` · `gerak-grafis` · `animasi-2d` (hanya bila diminta).
+
+## Dua mesin utama
 
 | Mode | Untuk | Contoh yang sudah diuji |
 |---|---|---|

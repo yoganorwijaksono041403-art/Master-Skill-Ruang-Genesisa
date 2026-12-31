@@ -1,9 +1,10 @@
 """MODE FILM RUANG GENESIS: film.yaml -> MP4 jadi. Satu perintah:
 
-  python3 buat_film.py <proyek> [suara|rencana|plat|draf|uji|render|rakit|qc|semua] [opsi]
+  python3 buat_film.py <proyek> [suara|rencana|plat|dunia|draf|uji|render|rakit|qc|semua] [opsi]
 
   suara     buat/potong suara tiap kalimat + waktu kata & bunyi        rencana  cetak garis waktu dialog dan daftar shot
   plat      render set 3D (Blender) yang belum ada (--preview = kecil)  draf     lembar kontak: 1 frame per shot + frame bicara
+  dunia     render shot `dunia` (3D penuh, tokoh berada di dalam ruang; bisa dilanjutkan)
   uji       <adegan> <t,t,..>  frame ukuran penuh pada waktu tertentu   render   frame final, dipotong 120 frame, bisa dilanjutkan
   rakit     audio + -14 LUFS / puncak <= -1 dBTP per adegan, gabung, srt  qc     pemeriksaan otomatis + laporan
   semua     suara -> plat -> render -> rakit -> qc
@@ -15,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 
 
 # semua yang memengaruhi gambar: bila salah satunya berubah, frame lama tidak dipakai lagi
-SUMBER_GAMBAR = "adegan mesin naskah layar akting hidup alam fisika_mobil layar_set".split()
+SUMBER_GAMBAR = "dunia_film adegan mesin naskah layar akting hidup alam fisika_mobil layar_set".split()
 SUMBER_TOKOH = "character fonem animate perform shading rambut_lukis rambut_wanita gaya_pria motion_library".split()
 
 def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)
@@ -33,12 +34,12 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); ap.add_argument("proyek"); ap.add_argument("tahap", nargs="?", default="semua"); ap.add_argument("sisa", nargs="*"); ap.add_argument("--adegan"); ap.add_argument("--proses", type=int, default=min(4, os.cpu_count() or 1)); ap.add_argument("--draf", action="store_true"); ap.add_argument("--preview", action="store_true"); ap.add_argument("--ulang-suara", action="store_true"); ap.add_argument("--potong", help=argparse.SUPPRESS); a = ap.parse_args()
     P = Path(a.proyek).resolve(); os.environ["RG_FILM"] = str(P); sys.path.insert(0, str(HERE)); H = P / "hasil"; H.mkdir(parents=True, exist_ok=True)
     import jalur, naskah as N
-    film = N.muat(); D = film["adegan"]; ids = [str(d.get("id", i + 1)) for i, d in enumerate(D)]; pilih = [i for i, x in enumerate(ids) if not a.adegan or x in a.adegan.split(",")]; T = ["suara", "plat", "render", "rakit", "qc"] if a.tahap == "semua" else [a.tahap]; sub = "draf_" if a.draf else ""
+    film = N.muat(); D = film["adegan"]; ids = [str(d.get("id", i + 1)) for i, d in enumerate(D)]; pilih = [i for i, x in enumerate(ids) if not a.adegan or x in a.adegan.split(",")]; T = ["suara", "plat", "dunia", "render", "rakit", "qc"] if a.tahap == "semua" else [a.tahap]; sub = "draf_" if a.draf else ""
     if not (H.exists() and D): raise SystemExit("film.yaml kosong")
 
     def panggung(i):
         import mesin as F, adegan as AD, cv2
-        F.setup(a.draf); return F, AD.Panggung(film, i)
+        F.setup(a.draf, film.get("format", "tegak")); return F, AD.Panggung(film, i)
 
     if a.potong:                 # pekerja render
         import cv2
@@ -56,6 +57,9 @@ def main():
     if "plat" in T:
         import common; r = subprocess.run([common.blender_python(), str(HERE / "plat.py"), *a.sisa, *(["--preview"] if a.preview or a.draf else [])], env=os.environ)
         if r.returncode: raise SystemExit("tahap plat gagal")
+    if "dunia" in T:
+        import dunia_film as DF
+        for i in pilih: DF.render(panggung(i)[1], a.draf, a.proses, a.sisa)
     if "uji" in T or "draf" in T:
         import cv2
         for i in ([ids.index(a.sisa[0])] if "uji" in T else pilih):
@@ -63,7 +67,7 @@ def main():
             if "uji" in T: ts = [s.t(x if re.search("[a-z]", x) else float(x)) for x in a.sisa[1].split(",")]
             else: ts = sorted({round((z["t"] + y["t"]) / 2, 2) for z, y in zip(s.SH, s.SH[1:] + [dict(t=s.END)])})
             I = []
-            for t in ts: q = cv2.resize(g.gambar(t)[:, :, ::-1], (360, 640), interpolation=cv2.INTER_AREA).copy(); cv2.putText(q, f"{ids[i]} {t:.2f} {s.shot_di(t)[1]['plat']}", (6, 14), 0, .42, (0, 255, 255), 1, cv2.LINE_AA); I.append(q)
+            for t in ts: q = cv2.resize(g.gambar(t)[:, :, ::-1], (360 * F.W // min(F.W, F.H), 360 * F.H // min(F.W, F.H)) if F.W != F.H * 9 // 16 else (360, 640), interpolation=cv2.INTER_AREA).copy(); cv2.putText(q, f"{ids[i]} {t:.2f} {s.shot_di(t)[1]['plat']}", (6, 14), 0, .42, (0, 255, 255), 1, cv2.LINE_AA); I.append(q)
             lembar(I, min(6, len(I)), H / f"{a.tahap}_{ids[i]}.jpg"); print("jadi", H / f"{a.tahap}_{ids[i]}.jpg")
     if "render" in T:
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENCV_NUM_THREADS="1", MALLOC_ARENA_MAX="2")

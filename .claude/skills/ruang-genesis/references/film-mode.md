@@ -193,3 +193,17 @@ adegan:
 - Naik-turun kursi, memeluk, dan berjabat tangan belum tersedia di `film.yaml`; potong di antara dua sikap atau pakai mode narasi untuk interaksi.
 - Kamera bergerak pada plat diam (dorong, geser, ayun, ikut dengan paralaks; jarak kecil). Orbit besar perlu urutan Blender.
 - Kerumunan > 6 tokoh memperlambat render; pakai sosok kabur di plat.
+
+## Plat tanpa tokoh dan dunia 3D penuh
+
+```yaml
+format: mendatar            # tegak (bawaan) | mendatar 1920x1080 | persegi; selain tegak hanya untuk plat dunia/grafis
+plat:
+  grafik: {grafis: {jenis: garis, tema: korporat, isi: {judul: ..., seri: [[nama, [angka]]], label: [...], sumber: ...}}}
+  dermaga: {dunia: {set: lingkungan, env: harbour_old, kamera: {jenis: lacak, ikut: G, geser: [.6, 0, 1.25], jarak: 5.2, tinggi: .35, sudut: 14, lensa: 32}}}
+```
+
+- `grafis`: jenis dan contoh isi di skill `gerak-grafis`. Kalimat yang sudah tampil sebagai tipografi (`kinetik`, `ungkap`, `judul`, …) tidak diulang di subtitle. Matikan subtitle satu
+  kalimat dengan `subtitle: false`.
+- `dunia`: tahap `dunia` merender setiap frame di Blender dengan tokoh berada di dalam ruang. Skill `dunia-3d`. `sampel` (final) dan `sampel_draf` mengatur mutu dan waktu.
+- Contoh: `projects/uji-grafis/film.yaml`, `projects/uji-dunia3d/film.yaml`.

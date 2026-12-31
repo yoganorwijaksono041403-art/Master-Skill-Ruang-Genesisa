@@ -32,10 +32,42 @@ hanya memuat instruksi dan rujukan. Bila `$RG/scripts/film/buat_film.py` tidak a
 
 ## 1. Pilih mode dulu
 
+**Mode kreatif.** Mulai setiap proyek dengan pengatur; ia membaca brief lalu mengusulkan mode, modul, mesin, bahasa genre, waktu render, dan keterbatasan:
+
+```bash
+python3 $RG/scripts/studio.py rencana "<permintaan pengguna>"      # atau brief.yaml
+python3 $RG/scripts/studio.py kemampuan <kata>                     # bisa atau tidak, beserta buktinya
+```
+
+| | Mode A: SIGNATURE (bawaan) | Mode B: UNIVERSAL |
+|---|---|---|
+| Kapan | karya beridentitas RUANG GENESIS, ada tokoh tetap, cerita, narasi | brief memang butuh bentuk lain: motion graphics, produk, industri, sains, arsitektur, abstrak |
+| Tampilan | **stickman 2.5D + dunia 3D realistis penuh** | mengikuti brief; realistis kecuali diminta lain |
+| Yang tetap | character bible, integrasi cahaya/bayangan/skala | DNA merek, mutu, QC (`config/merek.yaml`) |
+| Berkas | `film.yaml` / `project.yaml` | `film.yaml` dengan plat `grafis` / `dunia`, `format: tegak, mendatar, persegi` |
+
+Tokoh tetap selalu Mode A walaupun ada sisipan grafis. Kartun/2D/tanah liat hanya bila diminta dengan jelas. Kemampuan berstatus GAMBAR atau EKSPERIMENTAL:
+tunjukkan contoh pendek dulu. Status TIDAK: katakan terus terang dan tawarkan jalan keluarnya. Bertanya hanya yang ditandai `TANYA`.
+
+**Modul.** 16 modul tercatat di `config/modul.yaml` (`studio.py modul <nama>`): karakter, lingkungan, sinematik, gerak_grafis, tipografi, render, kamera, efek, cerita, audio,
+suara, prosedural, fisika, merek_dan_mutu, pipeline, sejarah. Baca hanya yang disebut rencana, jangan semuanya. Bahasa 27 genre: `studio.py genre <nama>`.
+
+**Mesin produksi:**
+
 | Permintaan | Mode | Berkas proyek | Perintah | Baca |
 |---|---|---|---|---|
 | Naskah berisi **dialog antartokoh**, film pendek, episode, adegan bertokoh Genesis & teman-teman | **FILM** | `projects/<id>/film.yaml` | `python3 $RG/scripts/film/buat_film.py projects/<id>` | `references/film-mode.md` |
 | **Satu suara bertutur** (narator), penjelasan, sejarah, iklan, data | **NARASI** | `projects/<id>/project.yaml` | `python3 $RG/scripts/render.py projects/<id>/project.yaml` | `references/mode-narasi.md` |
+
+**Modul pendukung** (skill terpisah, diatur dari sini):
+
+| Modul | Untuk | Bawaan |
+|---|---|---|
+| `dunia-3d` | shot yang seluruhnya 3D dengan kamera sungguhan (tracking, orbit, crane, dolly); tokoh 2.5D berada di dalam ruangnya; laut, kota neon, pabrik, judul 3D | **ya**, untuk adegan penting: `plat: {x: {dunia: {...}}}` |
+| `gerak-grafis` | karya yang memang berupa grafis atau data: `plat: {x: {grafis: {jenis, tema, isi}}}` | bila brief memintanya |
+| `animasi-2d` | gaya 2D/kartun | **tidak**; hanya bila pengguna memintanya dengan jelas |
+
+Gaya mengikuti cerita, tetapi dasar visualnya tetap: **tokoh stickman 2.5D, dunia 3D realistis**. Jangan membuat adegan menjadi kartun, ilustrasi datar, atau 2D.
 
 Campuran: film dengan narator → mode FILM, narator ditulis `s: N` dan suara batin `batin: true` (mulut diam).
 Rekaman pengguna selalu diutamakan di kedua mode. Kedua mode memakai rig tokoh, 72 lingkungan 3D, dan bentuk bibir per bunyi yang sama.
@@ -53,7 +85,7 @@ Hasil koreksi langsung pengguna. Jangan ditawar, jangan "diperbaiki" balik.
 4. **Tangan bulat tanpa jari di semua ukuran shot**, termasuk close-up memegang benda. Versi berjari sudah dua kali ditolak.
 5. Teman-teman memakai **desain v4 yang disetujui** (§5). Raka tanpa topi. Tokoh perempuan cantik, berambut, dan modis.
 6. Tokoh baru: buat pratinjau, tunggu persetujuan, baru dipakai di film.
-7. Tanpa logo/merek nyata pada mobil, gawai, papan nama, dan kemasan.
+7. Hasil render **tanpa logo RUANG GENESIS**: pemilik memasangnya sendiri saat menyunting. Tanpa logo/merek nyata pada mobil, gawai, papan nama, dan kemasan.
 
 **Akting**
 8. **Tokoh selalu hidup, tidak pernah membeku** (31 Des 2026, menggantikan aturan "diam total"). Gerak mikro halus, bertujuan, bergantian, sesuai emosi dan watak (§6). Yang tetap dilarang: bergoyang terus, mengangguk tiap kalimat, gestur yang sama berulang, semua tokoh bergerak bersamaan.
@@ -241,8 +273,9 @@ python3 .claude/skills/ruang-genesis/scripts/validate_package.py --sync   # meny
 python3 -m pytest -q tests
 ```
 
+Status di `config/kemampuan.yaml` hanya dinaikkan bila `bukti` diisi hasil yang benar-benar dirender dan dilihat.
 Koreksi pengguna yang berlaku seterusnya ditulis di §2 dan dicatat di `references/evolusi.md` (tanggal, yang diganti, alasan).
-Jangan membuat skill atau pipeline kedua; tambahkan ke yang ini. Jangan membuang teknik tanpa mencatat alasannya.
+Kemampuan khusus dibuat sebagai modul terpisah yang diatur dari skill ini (arahan pengguna 31 Des 2026); jangan membuat pusat kendali kedua. Jangan membuang teknik tanpa mencatat alasannya.
 
 ---
 
@@ -253,6 +286,8 @@ Jangan membuat skill atau pipeline kedua; tambahkan ke yang ini. Jangan membuang
 | Format `film.yaml`, gestur, plat, 110+ sudut lokasi, layar hidup, suasana, ponsel, mobil, lari, akting hidup, kamera, alam | `references/film-mode.md` |
 | Format `project.yaml`, 28 genre, riset, grafis, tokoh otomatis, peta modul | `references/mode-narasi.md` |
 | Standar mutu, rubrik nilai, kecepatan render, status teruji/eksperimental | `references/kualitas.md` |
+| Status setiap kemampuan dan buktinya · modul · genre · merek | `config/kemampuan.yaml` · `config/modul.yaml` · `config/bahasa_genre.yaml` · `config/merek.yaml` |
+| Shot 3D penuh: set, kamera, status kemampuan | `.claude/skills/dunia-3d/SKILL.md` |
 | Masalah produksi & solusi yang terbukti | `references/pemecahan-masalah.md` |
 | Teknologi, lisensi, kredit wajib | `references/teknologi.md` |
 | Sejarah versi, konflik yang diselesaikan, yang dibuang | `references/evolusi.md` |

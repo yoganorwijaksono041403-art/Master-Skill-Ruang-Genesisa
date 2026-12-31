@@ -48,6 +48,8 @@ REQUIRED = [
                                                                     "plat", "layar", "qc_film", "jalur", "sfx_dasar")],
     ".claude/skills/ruang-genesis/scripts/fonem.py", ".claude/skills/ruang-genesis/scripts/pratinjau_tokoh.py",
     ".claude/skills/ruang-genesis/references/karakter-sahabat.yaml", ".claude/skills/ruang-genesis/config/suara-tokoh.yaml",
+    *[f".claude/skills/ruang-genesis/config/{n}.yaml" for n in ("kemampuan", "modul", "bahasa_genre", "merek")], ".claude/skills/ruang-genesis/scripts/studio.py", "tests/test_studio.py",
+    *[f".claude/skills/{n}/SKILL.md" for n in ("dunia-3d", "gerak-grafis", "animasi-2d")], ".claude/skills/ruang-genesis/scripts/film/dunia_film.py",
     ".claude/skills/ruang-genesis/templates/film.yaml", "projects/uji-film/film.yaml", "tests/test_film.py",
 ]
 

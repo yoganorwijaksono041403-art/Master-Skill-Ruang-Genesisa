@@ -1,0 +1,20 @@
+# Uji MODE B (universal): motion graphics finansial tanpa tokoh, format mendatar. Angka = ilustrasi hitungan, bukan data pasar.
+judul: Harga Sebuah Penundaan
+nama: uji-grafis
+format: mendatar
+tokoh: {N: {suara: {mesin: mbrola, laju: 140, nada: .84}}}
+plat:
+  buka: {grafis: {jenis: kinetik, tema: korporat, isi: {teks: "Menunda *sepuluh tahun*. Berapa harganya?"}}}
+  garis: {grafis: {jenis: garis, tema: korporat, isi: {judul: "Rp500 ribu per bulan, hasil 6% setahun", satuan: " jt", label: ["25", "30", "35", "40", "45", "50", "55"], seri: [["Mulai umur 25", [0, 35, 82, 145, 231, 347, 502]], ["Mulai umur 35", [0, 0, 0, 35, 82, 145, 231]]], sumber: "hitungan bunga majemuk bulanan, ilustrasi"}}}
+  batang: {grafis: {jenis: batang, tema: korporat, isi: {judul: "Nilai di umur 55 (juta rupiah)", data: [["Mulai 25", 502], ["Mulai 35", 231]], satuan: "", sorot: 0, sumber: "hitungan bunga majemuk bulanan, ilustrasi"}}}
+  tutup: {grafis: {jenis: ungkap, tema: korporat, isi: {teks: "Waktu adalah modal yang tidak bisa dipinjam", gaya: topeng}}}
+adegan:
+  - id: 1
+    suasana: ruang
+    tokoh: {}
+    dialog:
+      - {s: N, t: "Menunda sepuluh tahun. Berapa harganya?", jeda: .6, plat: buka}
+      - {s: N, t: "Dua orang menabung jumlah yang sama setiap bulan. Bedanya hanya kapan mereka mulai.", jeda: .9, plat: garis}
+      - {s: N, t: "Yang mulai lebih awal, mendapat lebih dari dua kali lipat.", jeda: .8, plat: batang}
+      - {s: N, t: "Waktu adalah modal yang tidak bisa dipinjam.", jeda: .8, plat: tutup}
+    akhir: 1.6

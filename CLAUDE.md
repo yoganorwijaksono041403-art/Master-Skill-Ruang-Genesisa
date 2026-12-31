@@ -11,7 +11,8 @@ Repositori ini adalah **RUANG GENESIS — ULTIMATE ANIMATION MASTER SKILL**: tok
   dan bertentangan. Skill proyek ini yang berlaku.
 
 - Dua mode, satu skill: **film dialog** (`film.yaml`, `$RG/scripts/film/buat_film.py`) dan **narasi** (`project.yaml`,
-  `$RG/scripts/render.py`), dengan `$RG` = `.claude/skills/ruang-genesis`. Jangan membuat pipeline ketiga.
+  `$RG/scripts/render.py`), dengan `$RG` = `.claude/skills/ruang-genesis`. Modul `dunia-3d`, `gerak-grafis`, dan `animasi-2d`
+  adalah pendukung yang diatur skill utama. Dasar visual: tokoh 2.5D di dunia 3D realistis; `animasi-2d` hanya bila pengguna meminta gaya 2D.
 - Folder `arsip/` hanya riwayat. Jangan mengambil mesin atau aturan dari sana.
 
 ## Saat sesi dimulai

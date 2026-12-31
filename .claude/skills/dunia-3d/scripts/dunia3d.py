@@ -27,7 +27,10 @@ def main():
     isi = json.loads(Path(a.shot).read_text()); e = periksa(isi)
     if e: sys.exit("GAGAL: " + "; ".join(e))
     import alat3d as A, adegan3d as D
-    W, H = map(int, a.ukuran.split("x")); g = isi.get("gaya", "realistis"); d, fps = float(isi.get("dur", 4)), int(isi.get("fps", 30)); A.reset(g); isi.setdefault("fmt", "vertical" if H > W else "horizontal" if W > H else "square"); k = {**D.SET[isi["set"]](isi, d), **(isi.get("kamera") or {})}
+    W, H = map(int, a.ukuran.split("x")); g = isi.get("gaya", "realistis"); d, fps = float(isi.get("dur", 4)), int(isi.get("fps", 30)); A.reset(g); isi.setdefault("fmt", "vertical" if H > W else "horizontal" if W > H else "square"); k = D.SET[isi["set"]](isi, d); TK = isi.get("tokoh_gambar") or {}; asal = A.Vector(k.pop("panggung", (0, 0, 0))) + A.Vector(isi.get("geser_panggung", (0, 0, 0))); [A.tokoh25(n, q, isi["folder"], asal, fps, isi.get("pijar_tokoh", .16)) for n, q in TK.items()]; km = dict(isi.get("kamera") or {})
+    if "sasaran" in km: km["sasaran"] = tuple(A.Vector(km["sasaran"]) + asal)
+    if "tinggi" in km and not km.get("ikut"): km["tinggi"] += asal.z
+    k.update(km)
     if W > H and "lensa" not in (isi.get("kamera") or {}): k["jarak"] *= .80
     tahan = int(isi.get("tahan", 3 if g == "liat" else 2 if g == "kartun" and isi.get("tahan_kartun") else 1)); sp = 8 if g == "kartun" else a.sampel; n = A.siapkan(W, H, sp, d, fps, A.kamera(k, d), tahan, isi.get("rana", .5), isi.get("samar", .45)); q = Path(a.keluar); q.mkdir(parents=True, exist_ok=True); i, m = map(int, a.bagian.split("/")); F = [int(x) for x in a.frame.split(",")] if a.frame else [f for f in range(n) if (f // tahan) % m == i]; A.render([min(n - 1, f) for f in F], q, fps, tahan); print(f"selesai {len(F)} frame -> {q}")
 if __name__ == "__main__": main()

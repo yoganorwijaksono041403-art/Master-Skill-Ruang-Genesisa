@@ -12,9 +12,12 @@ from common import font, clamp
 cv2.setNumThreads(1)
 FPS = 30; BODY = 89.0
 W, H = 1080, 1920; PLATES = P / "plates"; Q = "high"
-def setup(prev):
+FORMAT = dict(tegak=(1080, 1920), mendatar=(1920, 1080), persegi=(1080, 1080))
+def setup(prev, fmt="tegak"):
     global W, H, PLATES, Q
-    if prev: W, H, PLATES, Q = 540, 960, P / "plates_prev", "draft"
+    if fmt not in FORMAT: raise SystemExit(f"format '{fmt}' tidak ada; pilihan: {', '.join(FORMAT)}")
+    W, H = FORMAT[fmt]
+    if prev: W, H, PLATES, Q = W // 2, H // 2, P / "plates_prev", "draft"
 ez = lambda u: (lambda x: x * x * (3 - 2 * x))(clamp(u))
 def eo(u): u = clamp(u); return 1 - (1 - u) ** 3
 def lin(img): return cv2.pow(img, 2.2)
@@ -125,9 +128,8 @@ def _sinar(k, key, amb, kd, rim, vol, rgb, a):
     while len(_C2) > 4: _C2.popitem(False)
     return r
 HOOK = {"peta": {}, "pose": None}      # ganti tokoh (kostum lain) & ubah pose akhir tanpa menyentuh mesin
-def actor(dst, inv, pl, cam, c, t, dur, L, sb):
-    """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
-    if c["ch"] in HOOK["peta"]: c = dict(c, ch=HOOK["peta"][c["ch"]])
+def pose_tokoh(c, t, dur):
+    """pose, letak di tanah, dan parameter tokoh pada waktu t (dipakai komposit plat maupun dunia 3D penuh)"""
     pos = c["pos"]
     if c.get("path"):
         ts = [q[0] for q in c["path"]]; pos = (np.interp(t, ts, [q[1] for q in c["path"]]), np.interp(t, ts, [q[2] for q in c["path"]]))
@@ -158,6 +160,11 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if HOOK["pose"]: p = HOOK["pose"](p, c, t)
     if c.get("jalan"): pos = c["jalan"](t)[:2]
     if p.fingers_L or p.fingers_R: p = _rep(p, fingers_L=None, fingers_R=None)      # keputusan pengguna 30-12-2026: tangan bulat di semua ukuran shot
+    return p, pos, prm
+def actor(dst, inv, pl, cam, c, t, dur, L, sb):
+    """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
+    if c["ch"] in HOOK["peta"]: c = dict(c, ch=HOOK["peta"][c["ch"]])
+    p, pos, prm = pose_tokoh(c, t, dur)
     z0 = c.get("z", 0); X, Y, Z = world(pl, (pos[0], pos[1], z0)); d = Z - cam.tz
     if d < .25: return
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)

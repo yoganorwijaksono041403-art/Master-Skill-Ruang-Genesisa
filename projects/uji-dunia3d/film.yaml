@@ -1,0 +1,31 @@
+# Uji tokoh 2.5D di dunia 3D penuh (tahap `dunia`): kamera bergerak sungguhan di dalam ruang, tokoh ikut cahaya set.
+judul: Sebelum Semua Orang Bangun
+nama: uji-dunia3d
+tokoh:
+  G: {ch: fg_genesis, bukaan: .70, suara: {mesin: mbrola, laju: 140, nada: .84}}
+  N: {suara: {mesin: mbrola, laju: 135, nada: .84}}
+plat:
+  dermaga: {dunia: {set: lingkungan, env: harbour_old, kamera: {jenis: lacak, ikut: G, geser: [.6, 0, 1.25], jarak: 5.2, tinggi: .35, sudut: 14, lensa: 32, bukaan: 2.8}}}
+  hutan: {dunia: {set: lingkungan, env: misty_forest, kamera: {jenis: lacak, ikut: G, geser: [.4, 0, 1.2], jarak: 4.6, tinggi: .1, sudut: -12, lensa: 32, bukaan: 2.8}}}
+  atap: {dunia: {set: lingkungan, env: city_rooftop, kamera: {jenis: dolly_masuk, ikut: G, geser: [.3, 0, 1.45], jarak: 3.6, tinggi: .1, sudut: 10, lensa: 38, bukaan: 2.2}}}
+  atap_lebar: {dunia: {set: lingkungan, env: city_rooftop, kamera: {jenis: crane, ikut: G, geser: [.5, 0, 1.6], jarak: 7.5, tinggi: 1.3, sudut: -14, lensa: 28}}}
+adegan:
+  - id: 1
+    suasana: malam
+    tokoh: {G: {pos: [2.2, 0], hadap: 1, ekspresi: senyum_tipis}}
+    gerak: [{s: G, mulai: 0, dari: [-1.8, 0], ke: [2.2, 0], laju: .95, hadap: 1}]
+    dialog: [{s: N, t: "Sebelum semua orang bangun, ia sudah berjalan.", jeda: .7, batin: true, plat: dermaga}]
+    akhir: .6
+  - id: 2
+    suasana: taman
+    tokoh: {G: {pos: [1.8, 0], hadap: 1, ekspresi: senyum_tipis}}
+    gerak: [{s: G, mulai: 0, dari: [-2.0, 0], ke: [1.8, 0], laju: .95, hadap: 1}]
+    dialog: [{s: N, t: "Tidak ada yang tahu ke mana, dan tidak ada yang bertanya.", jeda: .3, batin: true, plat: hutan}]
+    akhir: .5
+  - id: 3
+    suasana: jalan_malam
+    tokoh: {G: {pos: [0, 0], hadap: -1, saku: kiri, ekspresi: senyum_tipis}}
+    shot: [{mulai: 0, plat: atap_lebar}]
+    dialog: [{s: G, t: "Yang penting, hari ini satu orang lagi bisa pulang dengan tenang.", jeda: 2.4, plat: atap, ekspresi: tersenyum}]
+    akhir: 1.4
+    wajah: [{s: G, mulai: "akhir:0", sampai: tamat, ekspresi: senyum_tipis}]

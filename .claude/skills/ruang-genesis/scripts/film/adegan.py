@@ -48,7 +48,15 @@ def periksa_nama(film, n):
     for w in d.get("wajah") or []: q_("ekspresi", w.get("ekspresi"), CH.EXPRESSIONS)
     for z in d.get("shot") or []: q_("plat", z.get("plat"), film.get("plat") or {})
     for k in (d.get("tokoh") or {}).values(): [q_("gestur", g.get("jenis"), GESTUR) for g in k.get("gestur") or []]
+    for z in {q.get("plat") for q in [*(d.get("dialog") or []), *(d.get("shot") or [])]} & set(film.get("plat") or {}):
+        q = film["plat"][z]
+        if "grafis" in q: q_("jenis grafis", q["grafis"].get("jenis"), GR().JENIS)
+        if film.get("format", "tegak") != "tegak" and not {"grafis", "dunia"} & set(q): X.append(f"plat '{z}': format {film['format']} hanya untuk plat dunia/grafis")
     if X: raise SystemExit(f"adegan {d.get('id', n + 1)}: " + "; ".join(dict.fromkeys(X)))
+
+
+def GR():
+    import sys; from pathlib import Path; p = str(Path(__file__).resolve().parents[3] / "gerak-grafis" / "scripts"); p in sys.path or sys.path.append(p); import grafis; return grafis
 
 
 class Panggung:
@@ -234,9 +242,11 @@ class Panggung:
         a = s.a; k, z, b = paksa or a.shot_di(T)
         if paksa is None and k and z.get("transisi") == "larut" and T - z["t"] < (lr := float(z.get("lama_transisi", .6))):          # larut: dua shot bertumpuk, gerak tetap berjalan di keduanya
             w = ez((T - z["t"]) / lr); x = s.gambar(T, fi, False, (k - 1, a.SH[k - 1], z["t"] + lr)).astype(np.float32); y = s.gambar(T, fi, False, (k, z, b)).astype(np.float32); return s._teks((x + (y - x) * w).astype(np.uint8), T) if teks else (x + (y - x) * w).astype(np.uint8)
-        u = clamp((T - z["t"]) / max(.1, b - z["t"])); d = s.film.get("plat", {}).get(z["plat"], {}); mb = "mobil" in d; pl = None if mb else F.plate(z["plat"]); g_ = lambda n, v: z.get(n, d.get(n, v)); ulang = sum(1 for q in a.SH[:k] if q["plat"] == z["plat"])
+        u = clamp((T - z["t"]) / max(.1, b - z["t"])); d = s.film.get("plat", {}).get(z["plat"], {}); mb = "mobil" in d or "dunia" in d or "grafis" in d; pl = None if mb else F.plate(z["plat"]); g_ = lambda n, v: z.get(n, d.get(n, v)); ulang = sum(1 for q in a.SH[:k] if q["plat"] == z["plat"])
         zoom = float(g_("zoom", 1.0)) + float(g_("dorong", 0)) * (.7 * u + .3 * ez(u)) + (0 if "zoom" in z else (0, .05, .025, .07)[ulang % 4]) * float(g_("variasi", 1))
-        if mb: im = F.cv2.resize(F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))), (F.W, F.H), interpolation=F.cv2.INTER_CUBIC); im = np.clip(im, 0, 1)      # kamera dan tokoh (pengemudi) sudah ada di urutan 3D
+        if "dunia" in d: import dunia_film as DF; im = DF.frame(s, k, T)          # tokoh, cahaya, dan kamera sudah menyatu di ruang 3D
+        elif "grafis" in d: im = s._grafis({**d["grafis"], **(z.get("grafis") or {})}, T - z["t"], b - z["t"])
+        elif mb: im = F.cv2.resize(F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))), (F.W, F.H), interpolation=F.cv2.INTER_CUBIC); im = np.clip(im, 0, 1)      # kamera dan tokoh (pengemudi) sudah ada di urutan 3D
         elif "urutan" in d: q_ = int(clamp((T - z["t"] - float(z.get("tunda", 0))) * FPS + 1e-4, 0, FM.frame(d) - 1)); q_ = FM.frame(d) - 1 - q_ if z.get("balik") else q_; dl = F.urutan_dalam(z["plat"], q_); pl = (F.urutan(z["plat"], q_), dl[0] if dl else pl[1], *pl[2:6], dl[1] if dl else pl[6])
         if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = LS.pasang(im, pl, cam, s.isi_layar.get(z["plat"]), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
         if z.get("layar"):            # shot sisipan ponsel: tanpa tokoh, waktu pesan mengikuti dialog
@@ -247,28 +257,32 @@ class Panggung:
             elif fokus and c["kunci_nama"] != fokus: c["focus"] = 5; c["dim"] = .74
             F.actor(im, inv, pl, cam, c, T, a.END, L, float(s.d.get("bayang", .6)))
         if not mb and not z.get("layar") and al["uap"]: AL.uap(im, inv, pl, cam, al["uap"], T, F)
-        g = dict(sat=1.06, warm=.012, con=1.06, ev=1.0, **{}); g.update(s.d.get("grade") or {}); g.update(g_("grade", {}) or {}); du = float(s.d.get("debu", .4))
+        g = dict(sat=1.06, warm=.012, con=1.06, ev=1.0, **{}); g.update(s.d.get("grade") or {}); g.update(g_("grade", {}) or {}); du = 0 if "dunia" in d or "grafis" in d else float(s.d.get("debu", .4))
         if du: F.dust(im, T, 30, 5, (1, .84, .60), du)
-        if s.d.get("hujan"): F.rain(im, T, k=float(s.d["hujan"]))
-        im = F.grade(im, T, fi=fi, **g); r = min(1, T / float(s.d.get("buka", .5)) if s.d.get("buka", .5) else 1) * min(1, max(0, (a.END - T) / float(s.d.get("tutup", .5))) if s.d.get("tutup", .5) else 1)
+        if s.d.get("hujan") and not {"dunia", "grafis"} & set(d): F.rain(im, T, k=float(s.d["hujan"]))
+        im = im if "grafis" in d else F.grade(im, T, fi=fi, **g); r = min(1, T / float(s.d.get("buka", .5)) if s.d.get("buka", .5) else 1) * min(1, max(0, (a.END - T) / float(s.d.get("tutup", .5))) if s.d.get("tutup", .5) else 1)
         im = (np.clip(im * r, 0, 1) * 255).astype(np.uint8)
         return s._teks(im, T) if teks else im
 
+    def _grafis(s, q, t, d):
+        """plat motion graphics (modul gerak-grafis): {jenis, tema, isi}; masuk dan keluar mengikuti panjang shot"""
+        return GR().gambar(q["jenis"], F.W, F.H, t, d, q.get("isi"), q.get("tema", "emas")).astype(np.float32) / 255
+
     def _teks(s, im, T):
-        im = s.subtitel(im, T); p = Image.fromarray(im); dr = ImageDraw.Draw(p, "RGBA"); m = s.film.get("tanda_air", "RUANG GENESIS")
+        im = s.subtitel(im, T); p = Image.fromarray(im); dr = ImageDraw.Draw(p, "RGBA"); m = s.film.get("tanda_air", "")          # bawaan bersih: pengguna memasang logo sendiri
         if m: dr.text((F.W * .05, F.H * .045), m, font=font("title", int(F.W * .028)), fill=(226, 190, 104, 165))
         return np.asarray(p)
 
     def subtitel(s, im, T):
         L = s.a.L; i = next((k for k, q in enumerate(L) if q["a"] - .05 <= T <= min(q["b"] + .25, L[k + 1]["a"] - .24 if k + 1 < len(L) else 1e9)), None)
-        if i is None or s.film.get("subtitle", True) is False: return im
-        fr = potongan(L[i]["w"]); q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(F.W * .050)); pj = lambda r: d.textlength(" ".join(w[0] for w in r), font=f)
-        ln = [q] if pj(q) <= F.W * .80 or len(q) < 3 else min(([q[:k], q[k:]] for k in range(1, len(q))), key=lambda z: max(pj(z[0]), pj(z[1])) + (F.W * .12 if gantung(z[0][-1][0]) else 0) + (F.W * .3 if len(z[1]) == 1 else 0)); y = int(F.H * (float(s.film.get("subtitle_y", .845)) - .006 * (len(ln) - 1)))
+        if i is None or s.film.get("subtitle", True) is False or L[i]["d"].get("subtitle") is False or (s.film.get("plat", {}).get(s.a.shot_di(T)[1]["plat"], {}).get("grafis") or {}).get("jenis") in ("kinetik", "ungkap", "judul", "ruang", "pembuka", "penutup"): return im          # kalimat yang sudah tampil sebagai grafis tidak diulang
+        fr = potongan(L[i]["w"]); q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(min(F.W, F.H) * .050)); pj = lambda r: d.textlength(" ".join(w[0] for w in r), font=f)
+        ln = [q] if pj(q) <= F.W * .80 or len(q) < 3 else min(([q[:k], q[k:]] for k in range(1, len(q))), key=lambda z: max(pj(z[0]), pj(z[1])) + (F.W * .12 if gantung(z[0][-1][0]) else 0) + (F.W * .3 if len(z[1]) == 1 else 0)); y = int(F.H * (float(s.film.get("subtitle_y", .905 if F.H <= F.W else .89 if "grafis" in s.film.get("plat", {}).get(s.a.shot_di(T)[1]["plat"], {}) else .845)) - .006 * (len(ln) - 1)))
         kini = max((w[1] for w in q if w[1] - .02 <= T), default=None)          # satu kata menyala pada satu waktu
         for r in ln:
             x = (F.W - pj(r)) / 2
-            for w in r: d.text((x, y), w[0], font=f, fill=(247, 206, 110, 255) if w[1] == kini and T <= w[2] + .04 else (250, 247, 240, 255), stroke_width=max(2, F.W // 270), stroke_fill=(10, 8, 6, 235), anchor="lm"); x += d.textlength(w[0] + " ", font=f)
-            y += int(F.H * .040)
+            for w in r: d.text((x, y), w[0], font=f, fill=(247, 206, 110, 255) if w[1] == kini and T <= w[2] + .04 else (250, 247, 240, 255), stroke_width=max(2, min(F.W, F.H) // 270), stroke_fill=(10, 8, 6, 235), anchor="lm"); x += d.textlength(w[0] + " ", font=f)
+            y += int(max(F.H * .040, min(F.W, F.H) * .062))
         return np.asarray(p)
 
 

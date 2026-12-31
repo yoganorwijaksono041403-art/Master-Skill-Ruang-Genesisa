@@ -34,7 +34,7 @@ def kunci(d): return json.dumps({**{k: d.get(k) for k in ("set", "kamera", "exp"
 if __name__ == "__main__":
     M = _pustaka(); arg = _a[1:]
     if "--daftar" in arg: sys.path.append(str(jalur.FILM / "set/kota")); import kota; print("LOKASI KOTA (kota:...):", *sorted(kota.VIEW), sep="\n  "); print("SIAP PAKAI:", *sorted(SIAP), sep="\n  "); print("LINGKUNGAN (env:...):", *sorted(envs.ENVS), sep="\n  "); sys.exit()
-    prev = "--preview" in arg; import naskah; film = naskah.muat(); F = film["plat"]; pakai = [a for a in arg if not a.startswith("--")] or list(F); gagal = []
+    prev = "--preview" in arg; import naskah; film = naskah.muat(); F = {n: q for n, q in (film.get("plat") or {}).items() if not {"dunia", "grafis"} & set(q)}; pakai = [a for a in arg if not a.startswith("--")] or list(F); gagal = []
     import plat_mobil
     sys.path.append(str(jalur.FILM / "set/kota"))
     for n in pakai:

@@ -12,7 +12,7 @@ jepit = lambda x, a=0., b=1.: max(a, min(b, x)); campur = lambda a, b, u: a + (b
 def halus(u): u = jepit(u); return u * u * (3 - 2 * u)
 def rentang(t, a, b): return jepit((t - a) / max(1e-6, b - a))
 def goyang(t, s=0.): return math.sin(t * 1.3 + s) * .5 + math.sin(t * 2.7 + s * 1.7) * .3 + math.sin(t * .6 + s * 3.1) * .2
-def reset(gaya): global GAYA; GAYA = gaya; [q.clear() for q in (GERAK, ANIM, PEMICU, NAMA)]; return K.reset()
+def reset(gaya): global GAYA; GAYA = gaya; [q.clear() for q in (GERAK, ANIM, PEMICU, NAMA, HADAP)]; return K.reset()
 def warna(h): return tuple((int(h.lstrip("#")[i:i + 2], 16) / 255) ** 2.2 for i in (0, 2, 4)) if isinstance(h, str) else tuple(h[:3])
 
 
@@ -164,6 +164,22 @@ def laut(ukuran=90., ombak=1.2, angin=14., warna_=(.004, .022, .032), loc=(0, 0,
     tinggi.t = None; return o, tinggi
 
 
+# ---------------------------------------------------------------- tokoh 2.5D di dalam ruang
+def tokoh25(nama, q, folder, asal, fps, pijar_=.16):
+    """bidang bergambar tokoh yang selalu menghadap kamera; peta normal memberi volume sehingga lampu set membentuk badannya"""
+    lb, tg, al = q["ukuran"]; u = .02 * q["tinggi"]; w, h = lb * u, tg * u; o = jaring("tokoh_" + nama, [(-w / 2, 0, -al * u), (w / 2, 0, -al * u), (w / 2, 0, h - al * u), (-w / 2, 0, h - al * u)], [(0, 1, 2, 3)], bpy.data.materials.new("tokoh_" + nama)); uv = o.data.uv_layers.new(name="UV"); [setattr(uv.data[i], "uv", c) for i, c in enumerate(((0, 0), (1, 0), (1, 1), (0, 1)))]; m = o.data.materials[0]; m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N["Principled BSDF"]; T = {int(i): p for i, p in q["pos"].items()}; i0 = min(T); I = []
+    for akhir, ruang in (("", "sRGB"), ("n", "Non-Color")): t = N.new("ShaderNodeTexImage"); t.image = bpy.data.images.load(f"{folder}/{nama}_{i0:05d}{akhir}.png"); t.image.colorspace_settings.name = ruang; t.extension = "CLIP"; I.append((t, akhir))
+    nm = N.new("ShaderNodeNormalMap"); nm.inputs["Strength"].default_value = 1; L.new(I[1][0].outputs[0], nm.inputs["Color"]); L.new(nm.outputs[0], b.inputs["Normal"]); L.new(I[0][0].outputs[0], b.inputs["Base Color"]); L.new(I[0][0].outputs[1], b.inputs["Alpha"]); L.new(I[0][0].outputs[0], b.inputs["Emission Color"]); b.inputs["Emission Strength"].default_value = pijar_; b.inputs["Roughness"].default_value = .62; b.inputs["Specular IOR Level"].default_value = .35; catat(o, nama); jejak = simpul("jejak_" + nama, None, (0, 0, 0)); NAMA[nama] = jejak
+    def dekat(t): i = int(round(t * fps)); return i if i in T else min(T, key=lambda j: abs(j - i))
+    def letak(t): i = dekat(t); p = Vector(T[i]) + asal; o.location = p; jejak.location = p; o.hide_render = int(round(t * fps)) not in T
+    def hadap(): c = bpy.context.scene.camera; bpy.context.view_layer.update(); v = c.matrix_world.translation - o.location; o.rotation_euler = (0, 0, math.atan2(v.x, -v.y))
+    def ganti(t):
+        i = dekat(t)
+        for tx, ak in I: tx.image.filepath = f"{folder}/{nama}_{i:05d}{ak}.png"; tx.image.reload()
+    GERAK.append(letak); PEMICU.append(ganti); HADAP.append(hadap); return o
+HADAP = []
+
+
 # ---------------------------------------------------------------- kamera
 KAMERA = "diam orbit dolly_masuk dolly_keluar crane drone genggam lacak pov pan tilt dolly_zoom rak_fokus lebar_ke_dekat".split()
 def kamera(k, d):
@@ -200,7 +216,7 @@ def siapkan(W, H, sampel, d, fps, kam, tahan=1, rana=.5, samar=.45):
     elif samar: K.compositor(bloom=samar, bloom_size=.5)
     ANIM.append(kam.c)
     for i in range(n):
-        sc.frame_set(i); t = tangga(i / fps, fps, tahan); [g(t) for g in GERAK]; bpy.context.view_layer.update(); kam(i / fps if tahan == 1 else t)
+        sc.frame_set(i); t = tangga(i / fps, fps, tahan); [g(t) for g in GERAK]; bpy.context.view_layer.update(); kam(i / fps if tahan == 1 else t); [g() for g in HADAP]
         for o in ANIM:
             o.keyframe_insert("location", frame=i); o.keyframe_insert("rotation_quaternion" if o.rotation_mode == "QUATERNION" else "rotation_euler", frame=i); o.keyframe_insert("scale", frame=i)
         kam.c.data.keyframe_insert("lens", frame=i)

@@ -25,3 +25,11 @@ Hanya yang benar-benar dijalankan yang ditulis **Dipakai**. EKSPERIMENTAL = kode
 - **MBROLA `id1`**: syaratnya melarang basis suara dimasukkan ke produk yang dijual tanpa izin pemiliknya, dan tidak menjelaskan status video bermonetisasi. Untuk rilis pakai rekaman sendiri atau suara berlisensi jelas.
 - **`assets-film/sfx/amb_kafe.mp3`** dibuat di akun ElevenLabs pengguna. Periksa paket akun saat berkas itu dibuat.
 - Bodi mobil dari gambar referensi menyerupai model nyata; logo dan nama merek harus tetap dihapus.
+
+## Tambahan modul (31 Des 2026)
+
+| Komponen | Dipakai untuk | Lisensi |
+|---|---|---|
+| skia-python | gambar vektor dan teks motion graphics | BSD-3-Clause |
+| Natural Earth lewat world-atlas | peta (`gerak-grafis/data/`) | domain publik; paket world-atlas ISC |
+| Poly Haven (HDRI, tekstur, model) | dunia 3D | CC0 |

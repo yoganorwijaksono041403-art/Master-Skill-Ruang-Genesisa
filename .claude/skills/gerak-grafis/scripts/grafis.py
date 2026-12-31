@@ -462,7 +462,7 @@ def penutup(k, t, d, isi):
 def gambar(nama, W, H, t, d, isi=None, tema="emas", rana=.5, fps=30):
     if nama not in JENIS:
         import difflib; raise SystemExit(f"jenis grafis '{nama}' tidak ada (mungkin: {', '.join(difflib.get_close_matches(nama, JENIS, 3, .4)) or 'lihat --daftar'})")
-    berat = nama in ("partikel", "abstrak", "peta", "ruang", "hud", "judul", "pasar", "dasbor"); return bingkai(JENIS[nama], W, H, t, d, {**({} if isi else CONTOH[nama]), **(isi or {})}, tema, 0 if berat else rana, fps, dorong=0 if nama in ("ruang", "geometri", "partikel", "kinetik", "identitas") else .035)
+    berat = nama in ("partikel", "abstrak", "peta", "ruang", "hud", "judul", "pasar", "dasbor", "garis", "batang", "donat", "infografis"); return bingkai(JENIS[nama], W, H, t, d, {**({} if isi else CONTOH[nama]), **(isi or {})}, tema, 0 if berat else rana, fps, dorong=0 if nama in ("ruang", "geometri", "partikel", "kinetik", "identitas") else .035)
 
 
 if __name__ == "__main__":

@@ -405,4 +405,4 @@ def lingkungan(isi, d):
     """72 lingkungan realistis skill utama (`env`: nama dari render_env.py --env list) dengan kamera 3D sungguhan, waktu & cuaca"""
     import render_env as RE; q = RE.envs.ENVS[isi["env"]](isi.get("fmt", "vertical")); K.apply_variant(isi.get("waktu"), {"salju": "mendung"}.get(isi.get("cuaca"), isi.get("cuaca"))); c = bpy.context.scene.camera; bpy.context.view_layer.update(); st = Vector(q["stages"].get("center", (0, 0, 0))); p = c.matrix_world.translation.copy(); A.ASAL = (p, c.matrix_world.to_quaternion(), c.data.lens)
     if isi.get("cuaca") in ("hujan", "badai", "salju") and isi.get("luar", True): cuaca("salju" if isi["cuaca"] == "salju" else "hujan", 14, 9, None, (st.x, st.y))
-    v = p - st; return dict(sasaran=(st.x, st.y, st.z + 1.3), jarak=math.hypot(v.x, v.y), tinggi=p.z, sudut=math.degrees(math.atan2(v.x, -v.y)), lensa=c.data.lens, jenis="dolly_masuk", sapu=16)
+    v = p - st; return dict(panggung=tuple(st), sasaran=(st.x, st.y, st.z + 1.3), jarak=math.hypot(v.x, v.y), tinggi=p.z, sudut=math.degrees(math.atan2(v.x, -v.y)), lensa=c.data.lens, jenis="dolly_masuk", sapu=16)
