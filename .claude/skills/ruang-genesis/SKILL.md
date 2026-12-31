@@ -24,6 +24,10 @@ teknis. Bertanya HANYA untuk: (a) biaya/layanan berbayar, (b) bahan milik penggu
 
 Singkatan: `$RG` = `.claude/skills/ruang-genesis` (dari akar repo).
 
+**Letak mesin.** Skrip, aset, dan proyek ada di repositori GitHub `yoganorwijaksono041403-art/Master-Skill-Ruang-Genesisa`. Skill yang terpasang di akun claude.ai
+hanya memuat instruksi dan rujukan. Bila `$RG/scripts/film/buat_film.py` tidak ada di sesi: buka repositori itu; bila branch utamanya belum memuat folder `$RG`, pakai branch
+`claude/kind-galileo-p8jcaq`. Bila repo dan akun berbeda isi, **salinan di repo yang berlaku**. Jangan menulis ulang mesin dari nol dan jangan mengaku sudah merender tanpa mesin ini.
+
 ---
 
 ## 1. Pilih mode dulu
