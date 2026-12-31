@@ -101,7 +101,7 @@ def _q(v):
     return v
 def _kunci(p): k = tuple(_q(getattr(p, f.name)) for f in fields(p)); _PK.clear() if len(_PK) > 200 else None; _PK[repr(k)] = p; return repr(k)
 _C0 = OrderedDict()
-import character as _CHM; _CHM.CEPAT = True
+import character as _CHM; _CHM.CEPAT = True; _CHM.SIMBOL = False
 def _dasar(k, ch, pb):
     """gambar tokoh pada resolusi bertingkat; pose sama = tidak digambar ulang walau kamera bergerak"""
     K_ = (k, ch, pb)

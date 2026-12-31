@@ -48,6 +48,9 @@ def periksa_nama(film, n):
         for g in q.get("gestur") or []: q_("gestur", g.get("jenis"), GESTUR)
     for w in d.get("wajah") or []: q_("ekspresi", w.get("ekspresi"), CH.EXPRESSIONS)
     if d.get("grafis_ruang"): import grafis_ruang; [q_("grafis_ruang", g.get("jenis"), grafis_ruang.JENIS) for g in d["grafis_ruang"]]
+    from animate import ACTIONS as AK_
+    for z in d.get("shot") or []:
+        for k_, m_ in (z.get("main") or {}).items(): q_("tokoh", k_, d.get("tokoh") or {}); q_("aksi", (m_ or {}).get("aksi"), {**AK_, "lari": 1}); [q_("ekspresi", e_, CH.EXPRESSIONS) for e_ in ([(m_ or {}).get("ekspresi")] if not isinstance((m_ or {}).get("ekspresi"), list) else (m_["ekspresi"][0], m_["ekspresi"][2]))]
     for z in d.get("shot") or []: q_("plat", z.get("plat"), film.get("plat") or {})
     for k in (d.get("tokoh") or {}).values(): [q_("gestur", g.get("jenis"), GESTUR) for g in k.get("gestur") or []]
     for q in d.get("dialog") or []:
@@ -125,7 +128,17 @@ class Panggung:
             o.append(dict(g, a=a, b=b, q0=q0, q1=q1, J=J)); awal = q1
         s._gerak[k] = o; return o
 
+    def _main(s, k, T):
+        """blocking per shot: `main: {G: {aksi, di: [x, y], ke: [x, y], hadap, ekspresi, sejak, cepat, benda, dengan}}`. Hanya yang tertulis di `main` yang hadir di shot itu"""
+        i, z, b = s.a.shot_di(T); m = z.get("main"); return None if m is None else (dict(m[k] or {}), z["t"], b) if k in m else ()
+
     def pos(s, k, T):
+        q = s._main(k, T)
+        if q and "di" in q[0]:
+            m, t0, t1 = q; d0 = np.array(m["di"], float)
+            if "ke" in m:
+                a_ = s.a.t(m.get("mulai"), t0); D = math.dist(m["di"], m["ke"]); v = float(m.get("laju", 3.3 if m.get("aksi") == "lari" else .95)); w = max(0.0, T - a_) * v / max(D, .01); w = w if m.get("terus") else min(1.0, w); d0 = d0 + (np.array(m["ke"], float) - d0) * w
+            return tuple(float(v) for v in d0)
         p = np.array(s.d["tokoh"][k]["pos"], float)
         for i, g in enumerate(s.gerak(k)):
             if T < g["a"] and (i or "dari" not in g): break
@@ -135,6 +148,8 @@ class Panggung:
         return tuple(float(v) for v in p)
 
     def hadir(s, k, T):
+        q = s._main(k, T)
+        if q is not None: return bool(q)
         q = s.d["tokoh"][k]; return s.a.t(q.get("masuk"), -1) <= T <= s.a.t(q.get("keluar"), 1e9)
 
     def duduk(s, k, T):
@@ -152,6 +167,34 @@ class Panggung:
 
     # ------------------------------------------------------------ satu tokoh pada waktu T
     def pemeran(s, k, T):
+        q = s._main(k, T); return s._beraksi(k, T, *q) if q and (q[0].get("aksi") or "di" in q[0]) else s._pemeran(k, T)
+
+    def _beraksi(s, k, T, m, t0, t1):
+        """tokoh menjalankan satu aksi dari pustaka gerak (373 aksi) selama shot: sudah bergerak saat gambar dipotong, wajah dan bibir tetap mengikuti naskah"""
+        a, q = s.a, s.d["tokoh"][k]; ch = m.get("ch") or q.get("ch") or s.film["tokoh"][k]["ch"]; pos = s.pos(k, T); K = s.hidup.di(k, T); sd = s._rencana[k]["sd"]; h = int(m.get("hadap", s.hadap(k, T))); nama = m.get("aksi", "still"); v = float(m.get("cepat", 1)); hg = float(m.get("tinggi", q.get("tinggi", 1.0)))
+        ex = m.get("ekspresi"); W = a.wajah(k, T) if not ex else [(-9, ex[0] if isinstance(ex, list) else ex)] + ([(a.t(ex[1]), ex[2])] if isinstance(ex, list) else []); bicara = a.mulut(k, T); eo = s.hidup.buka(k, T)
+        c = dict(ch=ch, pos=pos, z=float(m.get("z", 0)), seed=sd + 3, ex=W, hgt=hg, kunci_nama=k); bd = m.get("benda") or {}
+        if nama == "lari":
+            c0 = {**c, "act": "diam", "t0": -3, "prm": dict(energy=0, in_place=False)}; D = max(.1, math.dist(m["di"], m.get("ke", m["di"]))); laju = float(m.get("laju", 3.3)); f = 1 if m.get("ke", m["di"])[0] >= m["di"][0] else -1; p0 = akting(max(0.0, T), view="three_quarter", facing=f, napas=0, kiri=(REHAT,), kanan=(REHAT,), seed=sd); p0 = lari(p0, (T - t0) * laju * SATUAN / hg / SIKLUS_LARI, arah=f, lelah=float(m.get("lelah", 0)))
+            c0["post"] = lambda p, t: replace(p0, expression=p.expression, expr_from=p.expr_from, expr_k=p.expr_k, eye_open=eo, mouth_shape=bicara, hair_sway=K["rambut"] - .5 * f, coat_wind=-K["kain"] - .6 * f, prop_R=bd.get("kanan"), prop_L=bd.get("kiri"), fx=()); return c0
+        prm = dict(direction=h, energy=float(m.get("energi", .5)), in_place=True, seed=sd + 3)
+        if m.get("dengan"): x2 = s.pos(m["dengan"], T)[0]; prm["partner_dx"] = (x2 - pos[0]) * SATUAN / hg; prm["role"] = m.get("peran", "a")
+        c.update(act=nama, t0=s.a.t(m.get("mulai"), t0) - float(m.get("sejak", .45)), lambat=v, prm=prm); jalan = "ke" in m and nama in ("walk", "walk_tired", "walk_happy", "stroll", "march", "sneak", "limp")
+        if nama == "walk" and "ke" in m: D = math.dist(m["di"], m["ke"]); c["path"] = [(t0, *m["di"]), (t0 + D / float(m.get("laju", .95)), *m["ke"])]
+        if jalan: prm["direction"] = 1 if m["ke"][0] >= m["di"][0] else -1
+        if m.get("lalu"): c["acts"] = [(s.a.t(w), n) for w, n in m["lalu"]]          # aksi berikutnya di shot yang sama
+        kursi = m.get("kursi", True); ly = float(m.get("lirik_y", 0)); tn = float(m.get("tunduk", 0))
+        def post(p, t):
+            u = dict(eye_open=p.eye_open * eo, dada=K["dada"], alis=s.hidup.alis(k, T, K["mikro_k"]), hair_sway=p.hair_sway + K["rambut"], coat_wind=p.coat_wind - K["kain"], fx=(), head_pitch=p.head_pitch + tn, look_y=max(-.9, min(.95, p.look_y + ly)), miring=p.miring - 1.0 * K["miring"], look=max(-.85, min(.85, p.look + .5 * K["lx"])))
+            if bicara is not None or not m.get("mulut"): u["mouth_shape"] = bicara if bicara is not None else p.mouth_shape
+            if bicara is None and p.mouth_open and nama not in ("yawn", "menguap", "eat", "makan", "laugh", "tertawa", "bersorak", "giggle"): u["mouth_open"] = 0
+            if not kursi: u["seat"] = None
+            for sisi, kc in (("kiri", "prop_L"), ("kanan", "prop_R"), ("dua", "prop_both")):
+                if sisi in bd: u[kc] = bd[sisi]
+            return replace(p, **u)
+        c["post"] = post; return c
+
+    def _pemeran(s, k, T):
         a, q, r = s.a, s.d["tokoh"][k], s._rencana[k]; ch = q.get("ch") or s.film["tokoh"][k]["ch"]; x, y = s.pos(k, T); h = s.hadap(k, T); sd = r["sd"]; bd = q.get("benda") or {}
         c = dict(ch=ch, pos=(x, y), z=float(q.get("z", 0)), t0=-3, seed=sd + 3, ex=a.wajah(k, T), prm=dict(energy=0), hgt=float(q.get("tinggi", 1.0)), kunci_nama=k)
         ms = a.mulut(k, T); K = s.hidup.di(k, T); eo = s.hidup.buka(k, T) * (1 + K["mata"])
@@ -248,23 +291,26 @@ class Panggung:
         a = s.a; k, z, b = paksa or a.shot_di(T)
         if paksa is None and k and z.get("transisi") == "larut" and T - z["t"] < (lr := float(z.get("lama_transisi", .6))):          # larut: dua shot bertumpuk, gerak tetap berjalan di keduanya
             w = ez((T - z["t"]) / lr); x = s.gambar(T, fi, False, (k - 1, a.SH[k - 1], z["t"] + lr)).astype(np.float32); y = s.gambar(T, fi, False, (k, z, b)).astype(np.float32); return s._teks((x + (y - x) * w).astype(np.uint8), T) if teks else (x + (y - x) * w).astype(np.uint8)
-        u = clamp((T - z["t"]) / max(.1, b - z["t"])); d = s.film.get("plat", {}).get(z["plat"], {}); mb = "mobil" in d or "dunia" in d or "grafis" in d; pl = None if mb else F.plate(z["plat"]); g_ = lambda n, v: z.get(n, d.get(n, v)); ulang = sum(1 for q in a.SH[:k] if q["plat"] == z["plat"])
+        u = clamp((T - z["t"]) / max(.1, b - z["t"])); d = s.film.get("plat", {}).get(z["plat"], {}); mb = "mobil" in d or "dunia" in d or "grafis" in d; bebas = str(d.get("set", "")).startswith("foto360:"); pl = None if mb or bebas else F.plate(z["plat"]); g_ = lambda n, v: z.get(n, d.get(n, v)); ulang = sum(1 for q in a.SH[:k] if q["plat"] == z["plat"])
         zoom = float(g_("zoom", 1.0)) + float(g_("dorong", 0)) * (.7 * u + .3 * ez(u)) + (0 if "zoom" in z else (0, .05, .025, .07)[ulang % 4]) * float(g_("variasi", 1))
         if "dunia" in d: import dunia_film as DF; im = DF.frame(s, k, T)          # tokoh, cahaya, dan kamera sudah menyatu di ruang 3D
         elif "grafis" in d: im = s._grafis({**d["grafis"], **(z.get("grafis") or {})}, T - z["t"], b - z["t"])
         elif mb: im = F.cv2.resize(F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))), (F.W, F.H), interpolation=F.cv2.INTER_CUBIC); im = np.clip(im, 0, 1)      # kamera dan tokoh (pengemudi) sudah ada di urutan 3D
         elif "urutan" in d: q_ = int(clamp((T - z["t"] - float(z.get("tunda", 0))) * FPS + 1e-4, 0, FM.frame(d) - 1)); q_ = FM.frame(d) - 1 - q_ if z.get("balik") else q_; dl = F.urutan_dalam(z["plat"], q_); pl = (F.urutan(z["plat"], q_), dl[0] if dl else pl[1], *pl[2:6], dl[1] if dl else pl[6])
-        pl0 = pl; as_ = g_("asal", None)
+        if bebas: im, inv, pl, cam, guling, kstate = s._bebas(d, z, u, T, b - z["t"]); al = dict(uap=()); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
+        pl0 = pl; as_ = None if bebas else g_("asal", None)
         if as_ is not None and not mb:          # titik tokoh dipindah ke tengah bingkai: tokoh yang berjalan menembus beberapa lokasi (potongan bersambung) tetap di tempat yang tepat
             if as_ == "otomatis": n_ = g_("fokus", None) or s.urut[0]; as_ = (s.pos(n_, z["t"] + (b - z["t"]) * .55)[0] - float(g_("geser_asal", 0)), 0)
             G_ = np.eye(4); G_[0, 3], G_[1, 3] = float(as_[0]), float(as_[1]); pl = (*pl[:3], G_ @ pl[3], np.linalg.inv(G_ @ pl[3]), *pl[5:])
-        if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = AL.kembang_api(im, inv, pl, cam, [{**q_, "t": s.a.t(q_["pada"])} for q_ in s.d["kembang_api"]], T, F) if s.d.get("kembang_api") and z["plat"] in (s.d.get("langit_plat") or [z["plat"]]) else im; im = LS.pasang(im, pl, cam, (dict(s._papan(T), samar=float(g_("samar_layar", 0))) if s._papan(T) else s.isi_layar.get(z["plat"])), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
+        if not mb and not bebas: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = AL.kembang_api(im, inv, pl, cam, [{**q_, "t": s.a.t(q_["pada"])} for q_ in s.d["kembang_api"]], T, F) if s.d.get("kembang_api") and z["plat"] in (s.d.get("langit_plat") or [z["plat"]]) else im; im = LS.pasang(im, pl, cam, (dict(s._papan(T), samar=float(g_("samar_layar", 0))) if s._papan(T) else s.isi_layar.get(z["plat"])), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
         if z.get("layar"):            # shot sisipan ponsel: tanpa tokoh, waktu pesan mengikuti dialog
             import layar; im = layar.sisipan(im, T, u, s._waktu_layar(z["layar"]))
+        if bebas and s.d.get("kembang_api"): im = AL.kembang_api(im, inv, pl, cam, [{**q_, "t": s.a.t(q_["pada"])} for q_ in s.d["kembang_api"]], T, F)
         C = [] if z.get("layar") or mb else [s.pemeran(q, T) for q in s.urut if s.hadir(q, T) and q not in smb and (hanya is None or q in hanya)]; L = {**s.cahaya, **{a_: tuple(b_) if isinstance(b_, list) else b_ for a_, b_ in (CAHAYA[g_("cahaya", {})] if isinstance(g_("cahaya", {}), str) else g_("cahaya", {}) or {}).items()}}
         RG_ = [] if mb else [{**q_, "t": s.a.t(q_.get("mulai", 0)), "s": s.a.t(q_.get("sampai", "tamat")), **({"nyala_": [s.a.t(v) - s.a.t(q_.get("mulai", 0)) for v in q_["nyala"]]} if q_.get("nyala") else {})} for q_ in s.d.get("grafis_ruang") or [] if not q_.get("plat") or z["plat"] in q_["plat"]]
         if RG_: import grafis_ruang as GX; bt_ = min((F.world(pl, (*c["pos"], 1.0))[2] for c in C), default=None); im = GX.gambar(im, inv, pl0, cam, RG_, T, F, bt_)
-        for c in sorted(C, key=lambda c: -c["pos"][1]):
+        if bebas and (g_("cahaya", None) in (None, "otomatis")): import gaya_sinema as GS; L = {**L, **GS.cahaya_lokasi(d, kstate["arah"])}
+        for c in sorted(C, key=lambda c: -F.world(pl, (*c["pos"], 1.0))[2] if c["pos"] else 0):
             if fokus == "pembicara": w = s._fokus(c["kunci_nama"], k, T); c["focus"] = 5 * w if w > .06 else 0; c["dim"] = 1 - .22 * w
             elif fokus and c["kunci_nama"] != fokus: c["focus"] = 5; c["dim"] = .74
             F.actor(im, inv, pl, cam, c, T, a.END, L, float(s.d.get("bayang", .6)))
@@ -273,9 +319,19 @@ class Panggung:
         g = dict(sat=1.06, warm=.012, con=1.06, ev=1.0, **{}); g.update(s.d.get("grade") or {}); g.update(g_("grade", {}) or {}); du = 0 if "dunia" in d or "grafis" in d else float(s.d.get("debu", .4))
         if du: F.dust(im, T, 30, 5, (1, .84, .60), du)
         if s.d.get("hujan") and not {"dunia", "grafis"} & set(d): F.rain(im, T, k=float(s.d["hujan"]))
-        im = im if "grafis" in d else F.grade(im, T, fi=fi, **g); r = min(1, T / float(s.d.get("buka", .5)) if s.d.get("buka", .5) else 1) * min(1, max(0, (a.END - T) / float(s.d.get("tutup", .5))) if s.d.get("tutup", .5) else 1)
+        im = im if "grafis" in d else F.grade(im, T, fi=fi, **g)
+        if g_("gaya", s.d.get("gaya", s.film.get("gaya"))) and "grafis" not in d: import gaya_sinema as GS; im = GS.terapkan(np.clip(im, 0, 1), g_("gaya", s.d.get("gaya", s.film.get("gaya"))), F.W, F.H)
+        if bebas and abs(guling) > 1e-3: q_ = abs(math.sin(guling)) * F.H / F.W + math.cos(guling); im = F.cv2.warpAffine(im, F.cv2.getRotationMatrix2D((F.W / 2, F.H / 2), math.degrees(guling), q_), (F.W, F.H), flags=F.cv2.INTER_LINEAR, borderMode=F.cv2.BORDER_REFLECT)
+        r = min(1, T / float(s.d.get("buka", .5)) if s.d.get("buka", .5) else 1) * min(1, max(0, (a.END - T) / float(s.d.get("tutup", .5))) if s.d.get("tutup", .5) else 1)
         im = (np.clip(im * r, 0, 1) * 255).astype(np.uint8)
         return s._teks(im, T) if teks else im
+
+    def _bebas(s, d, z, u, T, lama):
+        """kamera bebas di pindaian 360 derajat (foto360.kamera/hidup); sasaran = tokoh yang hadir, diikuti dengan sedikit tertinggal"""
+        import foto360 as Q; t0, t1 = z["t"], z["t"] + lama; N_ = [n for n in ([z["ikuti"]] if z.get("ikuti") else s.urut) if s.hadir(n, clamp(T, t0, t1 - 1e-3))]
+        def ks(T_):
+            T_ = clamp(T_, t0, t1 - 1e-3); X = [np.mean([s.pos(n, clamp(T_ - j, t0, t1 - 1e-3)) for n in N_], 0) if N_ else np.zeros(2) for j in (0, .10, .20, .30)]; return Q.kamera(d, z, clamp((T_ - t0) / max(.1, lama)), T_, lama, tuple(np.mean(X, 0)))
+        k = ks(T); im, inv, M, f = Q.hidup(d, k, F.W, F.H, ks(T - 1 / FPS) if T - 1 / FPS > t0 else ks(T + 1 / FPS) if z.get("sapu_masuk") else None); c = dict(f=f / 1.12, cx=F.W / 2, cy=F.H / 2, w=F.W, wref=F.W, h=F.H); return im, inv, (im, inv, c, M, np.linalg.inv(M), 1 / inv, inv), F.Cam(c), k["guling"], k
 
     def _papan(s, T):
         """grafis di layar studio narator: ditulis pada kalimat (`grafis: {jenis, tema, isi}`), tampil sampai grafis berikutnya, tetap berjalan walau kamera berpindah"""

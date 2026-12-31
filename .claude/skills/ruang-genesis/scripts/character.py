@@ -360,6 +360,7 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     fe = face.get("eye") or {}
     for side, fs in sides:
         spec = ex["L"] if side < 0 else ex["R"]
+        if not SIMBOL and spec.get("kind") in MATA_TENANG: spec = MATA_TENANG[spec["kind"]]
         if fe and spec.get("kind") in MORPHABLE:
             spec = dict(spec, w=spec["w"] * fe.get("w", 1), h=spec["h"] * fe.get("h", 1), slant=spec["slant"] + fe.get("slant", 0), oy=spec["oy"] + fe.get("oy", 0))
         opn = pose.eye_open
@@ -471,7 +472,16 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     return ex["extras"], col
 
 
+SIMBOL = True          # mode film mematikannya: tanpa tanda seru, tanda tanya, mahkota, kilau, urat, atau mata spiral di atas kepala
+SIMBOL_KARTUN = {"exclaim", "exclaim2", "question", "crown_mini", "sparkle", "vein", "steam", "zzz", "bulb", "sweat", "sweat2"}
+
+
+MATA_TENANG = {"spiral": E(-2.2, 3.1), "ring": E(.4, 3.5), "cross": E(-2.6, 1.3, .6)}          # pengganti mata kartun
+
+
 def draw_extras(pen, hc, extras, t_seed=0.0):
+    if not SIMBOL:
+        extras = [e for e in extras if e not in SIMBOL_KARTUN]
     x, y = hc
     blue = (150, 200, 255, 230)
     for e in extras:

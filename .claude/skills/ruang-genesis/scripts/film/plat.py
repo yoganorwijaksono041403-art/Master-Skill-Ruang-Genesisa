@@ -19,6 +19,7 @@ def _pustaka():
     import sets_umur20 as U; SIAP.update({f"umur20:{k}": v for k, v in U.V.items()})
     import sets_umur20b as U2; SIAP.update({f"umur20:{k}": v for k, v in U2.V.items()})
     import sets_narator as NR; SIAP.update({f"narator:{k}": v for k, v in NR.V.items()})
+    import sets_rg as RGS; SIAP.update({f"rg:{k}": v for k, v in RGS.V.items()})
     import sets_bertahun as T; SIAP.update({f"kafe:{k}": v for k, v in T.V.items() if k.startswith("s4")}); SIAP.update({f"parkir:{k}": v for k, v in T.V.items() if not k.startswith("s4")}); return dict(ll=S, umur20=U, kafe=T, parkir=T)
 def pilih(d, M):
     n = d["set"]; km = d.get("kamera"); kw = {k: d[k] for k in ("exp", "bloom") if k in d}
