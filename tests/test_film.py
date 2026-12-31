@@ -190,7 +190,7 @@ def test_shot_mobil_terlalu_panjang_ditolak():
 
 def test_layar_set_semua_jenis():
     import numpy as np, layar_set as L
-    Q = dict(grafik=dict(judul="BITCOIN", akhir=-41.0), kurs=dict(utama=["USD", 16200, 18700], lain=[["SGD", 12500]]), tabel=dict(judul="X", baris=[["14.05", "MEDAN", "TEPAT WAKTU", "DIBATALKAN"]]), peringatan=dict(judul="ATM", besar="TIDAK DAPAT|MELAYANI"), berita=dict(judul="A", sub="B", jalan="C"))
+    Q = dict(grafik=dict(judul="BITCOIN", akhir=-41.0), kurs=dict(utama=["USD", 16200, 18700], lain=[["SGD", 12500]]), tabel=dict(judul="X", baris=[["14.05", "MEDAN", "TEPAT WAKTU", "DIBATALKAN"]]), peringatan=dict(judul="ATM", besar="TIDAK DAPAT|MELAYANI"), berita=dict(judul="A", sub="B", jalan="C"), grafis=dict(dari=0, lama=5, isi=dict(jenis="batang", isi=dict(judul="X", data=[["A", 3], ["B", 5]]))))
     assert set(L.JENIS) == set(Q) | {"gambar"}
     for n, q in Q.items():
         a, b = (np.asarray(L.JENIS[n](t, dict(q, mulai=0), 960, 560)) for t in (0.0, 2.5))
