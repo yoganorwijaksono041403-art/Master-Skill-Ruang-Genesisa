@@ -10,7 +10,7 @@ teknik:
   narasi:              {mode: A, mesin: narasi, status: TERUJI, bukti: "projects/uji-gabungan (draf)", kata: [narasi, narator, voice over]}
   penjelas:            {mode: A, mesin: narasi, status: TERUJI, bukti: "CBDC dan Kehidupan Laki-laki (karya lama)", kata: [explainer, penjelasan, edukasi]}
   dokumenter:          {mode: A, mesin: narasi, status: TERUJI, bukti: "Orang Tua & Gen Z, Tiga Warga Batam (karya lama)", kata: [dokumenter, liputan]}
-  motion_graphics:     {mode: B, mesin: gerak-grafis, status: EKSPERIMENTAL, bukti: "gambar 21 jenis; projects/uji-grafis", kata: [motion graphics, infografis, visualisasi data, grafik, tipografi, animasi logo, dasbor]}
+  motion_graphics:     {mode: B, mesin: gerak-grafis, status: TERUJI, bukti: "projects/uji-grafis: video 19 dtk 1080p, QC 16/16, 4 jenis (kinetik, garis, batang, ungkap); 17 jenis lain baru gambar", kata: [motion graphics, infografis, visualisasi data, grafik, tipografi, animasi logo, dasbor]}
   produk:              {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set produk", kata: [iklan produk, animasi produk, kemasan]}
   arsitektur:          {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set arsitektur", kata: [arsitektur, desain rumah, animasi bangunan, properti dijual]}
   industri:            {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set pabrik", kata: [industri, animasi pabrik, simulasi pabrik, lini produksi, robot industri]}

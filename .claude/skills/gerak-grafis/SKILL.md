@@ -18,5 +18,5 @@ Aturan utama ada di skill `ruang-genesis`. Modul ini untuk karya yang memang ber
 Aturan: angka dan teks berasal dari naskah atau riset, tidak dikarang; grafik tanpa data nyata wajib bertanda SIMULASI; hasil keluar tanpa logo
 RUANG GENESIS karena pemilik memasangnya sendiri. Tujuh tema warna; pilih menurut cerita, tidak harus hitam-emas.
 
-**Status: 21 jenis sudah dilihat sebagai rangkaian gambar diam pada format tegak, sebagian juga mendatar. Belum ada yang dirakit menjadi video bersuara.**
+**Status: 21 jenis sudah dilihat sebagai rangkaian gambar diam pada format tegak, sebagian juga mendatar. Empat (kinetik, garis, batang, ungkap) sudah menjadi video bersuara: `projects/uji-grafis`.**
 Peta memakai Natural Earth (domain publik) lewat world-atlas (ISC); lisensinya di `data/`.

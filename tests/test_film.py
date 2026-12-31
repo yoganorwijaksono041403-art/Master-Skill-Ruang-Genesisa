@@ -226,7 +226,7 @@ def test_nama_salah_ditolak():
 def test_semua_impor_tersedia():
     """modul yang tertinggal di branch lama membuat satu set gagal hanya saat dirender: temukan di sini"""
     import ast, importlib.util, sys
-    D = Path(__file__).resolve().parents[1] / ".claude/skills/ruang-genesis/scripts"; ada = {f.stem for f in D.rglob("*.py")} | {f.name for f in D.rglob("*") if f.is_dir()} | {"bpy", "bpy_extras", "bmesh", "mathutils"}; opsional = {"mido", "sherpa_onnx", "skimage", "onnxruntime"}
+    D = Path(__file__).resolve().parents[1] / ".claude/skills"; ada = {f.stem for f in D.rglob("*.py")} | {f.name for f in D.rglob("*") if f.is_dir()} | {"bpy", "bpy_extras", "bmesh", "mathutils"}; opsional = {"mido", "sherpa_onnx", "skimage", "onnxruntime"}
     X = []
     for f in D.rglob("*.py"):
         for n in ast.walk(ast.parse(f.read_text())):
