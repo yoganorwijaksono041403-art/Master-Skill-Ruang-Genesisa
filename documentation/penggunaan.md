@@ -22,6 +22,20 @@ editing → QC → render final → mengirim MP4 + subtitle `.srt` + thumbnail +
 Default: 9:16 1080×1920, 30 fps, MP4, tanpa musik latar, SFX kontekstual, subtitle sinkron.
 Minta format lain cukup dengan kata-kata: "versi YouTube 16:9", "format kotak".
 
+## Film dengan dialog
+
+Tempel naskah berisi nama tokoh dan ucapannya. Claude memilih **mode film**, menulis `projects/<id>/film.yaml`, lalu
+mengirim frame contoh dulu dan MP4 sesudahnya:
+
+```
+/ruang-genesis
+RAKA: Kursi itu dari tadi kosong. Kita pakai saja buat tas, ya?
+GENESIS: Buat orang yang malam ini pulang kerja, dan tidak punya teman bicara.
+```
+
+Dialog dipakai apa adanya. Musik hanya ditambahkan bila Anda memintanya. Perintah manual:
+`python3 .claude/skills/ruang-genesis/scripts/film/buat_film.py projects/<id>`.
+
 ## Suara
 
 | Pilihan | Cara | Biaya |

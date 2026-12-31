@@ -8,8 +8,8 @@ Hanya yang benar-benar dijalankan yang ditulis **Dipakai**. EKSPERIMENTAL = kode
 | Model, tekstur, HDRI | Poly Haven | CC0 | Dipakai |
 | Tokoh 2.5D, IK, komposit | mesin RUANG GENESIS, NumPy, OpenCV, Pillow | milik proyek / BSD / Apache-2.0 | Dipakai |
 | Suara gratis + fonem | espeak-ng + MBROLA `id1` | GPL-3 / basis suara `id1`: hanya untuk dipakai dengan program MBROLA, tidak boleh dijual atau dimasukkan ke produk yang dijual tanpa izin pemiliknya | Dipakai untuk pratinjau dan uji |
-| Suara gratis lebih alami | Supertonic 3 lewat sherpa-onnx | OpenRAIL-M | EKSPERIMENTAL di sini; dipakai penuh di The Fake Rich |
-| Penyelaras kata | Omnilingual CTC 300M (sherpa-onnx) | Apache-2.0 | EKSPERIMENTAL di sini; dipakai di film sebelumnya |
+| Suara gratis lebih alami | Supertonic 3 lewat sherpa-onnx | OpenRAIL-M | Dipakai di The Fake Rich; diuji ulang di skill gabungan (suara + waktu kata) |
+| Penyelaras kata | Omnilingual CTC 300M (sherpa-onnx) | Apache-2.0 | Dipakai; diuji ulang: selisih awal kata terhadap fonem MBROLA median 52 ms, maks 86 ms |
 | Suara rilis | ElevenLabs | berbayar, akun pengguna | perlu persetujuan |
 | Musik opsional | FluidSynth + FluidR3_GM | LGPL-2.1 / MIT | EKSPERIMENTAL di sini |
 | Video & audio | FFmpeg (libx264, AAC, ebur128) | LGPL/GPL | Dipakai |

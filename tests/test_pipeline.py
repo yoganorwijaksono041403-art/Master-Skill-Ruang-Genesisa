@@ -130,7 +130,7 @@ def test_auto_project_picks_environment_from_script(tmp_path, line, env):
 def test_detect_cli_runs():
     out = subprocess.run([sys.executable, str(SCRIPTS / "render.py"), "--detect", "Sejarah perang Mongol"],
                          capture_output=True, text=True, check=True).stdout
-    assert "warfare_history" in out and "SKILL.md" in out
+    assert "warfare_history" in out and "mode-narasi.md" in out
 
 
 def test_package_validator_passes():

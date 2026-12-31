@@ -96,9 +96,12 @@ gelap), `sembunyi: [D]`, `hanya: [G]`, `cahaya`, `grade`.
 - **Rekaman** (`rekaman/<adegan>/<ii>.wav|mp3|m4a`, `ii` mulai 00) selalu menang. Taruh juga `<ii>.json` berisi
   `[[kata, mulai, selesai], …]` bila penyedia suara memberi waktu kata.
 - **`mbrola`** (gratis, `laju`, `nada`): bibir paling tepat karena fonem berasal dari mesin yang sama. Terdengar sintetis.
-- **`supertonic`** (gratis, lebih alami, EKSPERIMENTAL di skill gabungan ini): setel `RG_SUPERTONIC` ke folder model
-  sherpa-onnx Supertonic 3, `sid` memilih suara. Lisensi OpenRAIL-M. Pernah dipakai penuh di The Fake Rich EP1.
+- **`supertonic`** (gratis, lebih alami; dipakai penuh di The Fake Rich EP1): setel `RG_SUPERTONIC` ke folder model, `sid`
+  memilih suara. Lisensi OpenRAIL-M. Pakai bersama penyelaras CTC.
 - **Penyelaras CTC**: setel `RG_ASR` ke folder model Omnilingual CTC (sherpa-onnx) agar rekaman tanpa waktu kata tetap tepat.
+- Pasang keduanya (gratis): `pip install sherpa-onnx onnxruntime`, lalu unduh dan ekstrak dari rilis GitHub `k2-fsa/sherpa-onnx`:
+  `tts-models/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2` dan
+  `asr-models/sherpa-onnx-omnilingual-asr-1600-languages-300M-ctc-int8-2025-11-12.tar.bz2`.
 - Tanpa keduanya, waktu kata hanya PERKIRAAN dan QC sengaja menggagalkannya.
 - ElevenLabs: ID di `config/suara-tokoh.yaml`; minta izin, rekam setelah animasi siap, simpan ke `rekaman/`, jalankan `suara` lagi.
 

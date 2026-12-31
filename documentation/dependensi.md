@@ -7,6 +7,7 @@ Semua gratis & open source. Tidak ada layanan berbayar yang dipakai tanpa izin. 
 | Linux x86-64 (Ubuntu 24.04) | — | sistem | ya | — |
 | Python | 3.13 (sistem) + 3.11 (venv Blender) | semua skrip | ya | PSF |
 | Pillow · NumPy · PyYAML · jsonschema | 13.0 · 2.5 · 6.0 · 4.26 | renderer 2.5D, config, validasi | ya | open source |
+| OpenCV · SciPy · SoundFile | 5.x · 1.x · 0.1x | mode film: komposit, audio, QC | ya | Apache-2.0 · BSD · BSD |
 | pytest · fonttools | 9.1 · 4.x | uji otomatis, pembuatan font statis | ya (uji/setup) | MIT |
 | Blender `bpy` | 4.5.4 LTS (venv `.venv-blender`) | render lingkungan 3D (Cycles CPU) | ya | GPL |
 | uv | 0.x | membuat venv Python 3.11 + memasang bpy | setup | MIT/Apache |
@@ -29,6 +30,8 @@ pakai rekaman suara Anda sendiri.
 |---|---|---|
 | ElevenLabs (MCP) | berbayar, **hanya dengan persetujuan** | suara natural & transkripsi; hasil disimpan sebagai file lalu dipakai provider `file` |
 | WebSearch/WebFetch Claude | gratis di Claude Code | riset genre faktual |
+
+Lisensi lengkap dan kredit wajib mode film: `.claude/skills/ruang-genesis/references/teknologi.md`.
 
 ## Jaringan (Claude Code Cloud)
 
