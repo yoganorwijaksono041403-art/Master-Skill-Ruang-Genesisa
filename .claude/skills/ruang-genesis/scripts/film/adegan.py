@@ -31,9 +31,24 @@ CAHAYA = dict(
     dingin=dict(key=(.90, .98, 1.15), amb=(.34, .38, .48), rim=(1.0, 1.2, 1.6), dir=(.35, .72, .55), refl=.10))
 
 
+def periksa_nama(film, n):
+    """salah ketik nama harus ditolak: ekspresi tak dikenal dulu diam-diam menjadi wajah marah"""
+    import difflib
+    d = film["adegan"][n]; X = []; q_ = lambda jenis, v, ada: X.append(f"{jenis} '{v}' tidak ada (mungkin: {', '.join(difflib.get_close_matches(str(v), list(ada), 4, .4)) or ', '.join(sorted(ada)[:12])})") if v is not None and v not in ada else None
+    for q in d.get("dialog") or []:
+        q_("ekspresi", q.get("ekspresi"), CH.EXPRESSIONS); [q_("ekspresi", v, CH.EXPRESSIONS) for v in (q.get("reaksi") or {}).values() if isinstance(v, str)]
+        for k in ("plat", "plat2"): q_("plat", q.get(k), film.get("plat") or {})
+        if q["s"] != "N": q_("tokoh", q["s"], d.get("tokoh") or {})
+        for g in q.get("gestur") or []: q_("gestur", g.get("jenis"), GESTUR)
+    for w in d.get("wajah") or []: q_("ekspresi", w.get("ekspresi"), CH.EXPRESSIONS)
+    for z in d.get("shot") or []: q_("plat", z.get("plat"), film.get("plat") or {})
+    for k in (d.get("tokoh") or {}).values(): [q_("gestur", g.get("jenis"), GESTUR) for g in k.get("gestur") or []]
+    if X: raise SystemExit(f"adegan {d.get('id', n + 1)}: " + "; ".join(dict.fromkeys(X)))
+
+
 class Panggung:
     def __init__(s, film, n):
-        s.a = Adegan(film, n); s.film = film; s.d = s.a.d; s.urut = list(s.d["tokoh"]); s._gerak = {}; s._rencana = {k: s._susun(k) for k in s.urut}
+        periksa_nama(film, n); s.a = Adegan(film, n); s.film = film; s.d = s.a.d; s.urut = list(s.d["tokoh"]); s._gerak = {}; s._rencana = {k: s._susun(k) for k in s.urut}
         for z, y in zip(s.a.SH, s.a.SH[1:] + [dict(t=s.a.END)]):
             q = film.get("plat", {}).get(z["plat"], {})
             if "mobil" in q and (y["t"] - z["t"]) * FPS > FM.frame(q) + .5: raise SystemExit(f"adegan {s.a.id}: shot {z['plat']} {y['t'] - z['t']:.2f} dtk, urutan mobilnya hanya {FM.frame(q) / FPS:.2f} dtk; pendekkan shot atau potong ke jalan lain")

@@ -13,6 +13,7 @@ Hanya yang benar-benar dijalankan yang ditulis **Dipakai**. EKSPERIMENTAL = kode
 | Suara rilis | ElevenLabs | berbayar, akun pengguna | perlu persetujuan |
 | Musik opsional | FluidSynth + FluidR3_GM | LGPL-2.1 / MIT | EKSPERIMENTAL di sini |
 | Video & audio | FFmpeg (libx264, AAC, ebur128) | LGPL/GPL | Dipakai |
+| Foto kota malam (`kota:jkt_malam`) | Unsplash lewat Wikimedia Commons | CC0 | Dipakai |
 | Huruf | Cinzel, Oswald, Poppins | SIL OFL | Dipakai |
 
 ## Kredit wajib di deskripsi video

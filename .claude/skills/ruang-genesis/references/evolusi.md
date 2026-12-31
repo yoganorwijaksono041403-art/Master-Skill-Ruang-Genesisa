@@ -28,11 +28,11 @@ dilihat lewat 32 cuplikan merata per video. Satu (versi pertama BLACKOUT, 10,5 M
 | Kehidupan Laki-laki (26–29 Des) | 105 dtk | 73 | 1% | 27 | 5,5 dtk | **metafora 3D**, tempo | pembuka terlalu gelap |
 | CBDC (27–29 Des) | 91 dtk | 71 | 3% | 26 | 4,3 dtk | **properti 3D**, simbol jelas | beberapa kata tertutup |
 | Umur 20-an EP1 v1→v4 | 106 dtk | 51 | 2% | 18→23 | 8,7→6,8 dtk | percakapan kafe; v4 memberi Riki identitas | kafe cokelat seragam |
-| Umur 20-an EP2, EP3 | 78, 88 dtk | 59, – | 3% | 17 | 8,7 dtk | set simbolis (cincin, lintasan) | sudut Genesis berulang |
+| Umur 20-an EP2, EP3 | 78, 88 dtk | 59, 49 | 3% | 17, 23 | 8,7, 8,2 dtk | set simbolis (cincin, lintasan) | sudut Genesis berulang |
 | Paling Sederhana, sampel | 68 dtk | 50 | **16%** | 6 | 13,8 dtk | ide pembayaran tersembunyi | gelap, statis |
 | The Fake Rich EP1 | 400 dtk | 57 | 4% | 26 | 14,7 dtk | **layar ponsel, kabin, perempuan** | garis tepi tebal di kabin |
 | Uji mobil (30 Des) | 13 dtk | 43 | 0% | – | – | **fisika dan suara mobil** | – |
-| BLACKOUT Part 1 (30 Des) | 683 dtk | @T | @G | @P | @S | **ragam lokasi, siang hari, layar hidup** | tangan memegang ponsel |
+| BLACKOUT Part 1 (30 Des) | 683 dtk | **76** | 7% (listrik padam, disengaja) | 16 | 11,8 dtk | **ragam lokasi, siang hari, layar hidup** | tangan memegang ponsel |
 
 **Yang paling menaikkan mutu**, terlihat dari perbandingan di atas:
 1. Tempo: dari 10–13 menjadi 23–27 potongan per menit, dan sudut diam terlama dari 10 menjadi 4–7 detik.
@@ -69,6 +69,7 @@ Penyatuan pertama melewatkan beberapa kemampuan karena dianggap terikat satu epi
 | Panjang shot | ≤ 9 dtk | **≤ 5 dtk tanpa perubahan bermakna** | directive 28 Des |
 | Loudness | −20…−10 LUFS, puncak −0,5 | **−14 LUFS, ≤ −1 dBTP** | directive 28 Des |
 | Suara tokoh | daftar rencana lama | **pilihan pengguna** | 30 Des, `config/suara-tokoh.yaml` |
+| Logo merek | tampil di The Fake Rich atas permintaan pengguna | **tanpa logo** untuk karya lain | aturan umum pengguna; pengecualian hanya film itu |
 | Mobil Genesis | bodi buatan sendiri | **Car Concept** pada film "Pakai Car Concept saja" | 30 Des; model M3 buatan sendiri tetap tersedia |
 | Skill | dua plugin lama + salinan per sesi | **satu skill ini** | permintaan penyatuan |
 

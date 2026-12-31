@@ -151,6 +151,12 @@ Potong di jeda kata atau pada reaksi. Kepala tidak terpotong bingkai dan tidak a
 
 **Dunia.** Skala nyata, material PBR, bekas kehidupan (cangkir setengah penuh, kabel, debu), orang di latar bila tempatnya
 memang ramai. Tiap lokasi punya identitas; jangan memakai satu latar berulang untuk tempat berbeda.
+Sebelum membangun set baru, cek yang sudah ada: `plat.py --daftar` (110+ sudut `kota:` seperti bandara, ATM, rumah sakit,
+kantor, SPBU, pelabuhan), 72 lingkungan `env:`, dan set film. Layar di dalam set (berita, kurs, tabel, grafik) hidup lewat
+`isi_layar`; benda metafora 3D (jam pasir, kompas, gembok, cap) dibuat dengan `set/properti.py`. Cara pakai: `film-mode.md` §3.
+
+**Mobil.** Ditulis di `film.yaml` (`plat: {ngebut: {mobil: m3, jalan: A, sopir: G}}`): roda, rem, dan bodi dihitung dari
+laju, pengemudi selalu ada, dan suara mesin mengikuti laju yang sama. Setiap frame dirender, jadi pakai pratinjau dulu dan shot pendek.
 
 **Cahaya.** Satu sumber utama yang masuk akal di dalam ruang (lampu, jendela, layar), isi lembut, cahaya tepi hangat supaya
 kepala hitam lepas dari latar. Tokoh ikut cahaya set, punya bayangan kontak dan pantulan tipis. Cahaya tidak berkedip cepat.
@@ -189,7 +195,8 @@ punya energi 200–3500 Hz supaya terdengar di speaker HP. Mode film menulis lem
 
 ## 10. QC — gerbang sebelum menyerahkan
 
-1. **Otomatis** (`buat_film.py … qc` atau tahap `qc`): format, jumlah frame, hitam/beku/kedip, lonjakan gambar, loudness, puncak, sinkron dialog, bibir hanya pembicara.
+0. **Rencana** (`buat_film.py … rencana`): nama ekspresi, gestur, plat, atau suasana yang salah ketik langsung ditolak; jangan melewatinya.
+1. **Otomatis** (`buat_film.py … qc` atau tahap `qc`): format, jumlah frame, hitam/beku/kedip, lonjakan gambar, hentakan gerak, loudness, puncak, sinkron dialog, bibir hanya pembicara.
 2. **Mata**: buka lembar shot dan lembar per detik, lalu frame ukuran penuh untuk wajah, kontak tangan, dan langkah. Untuk langkah dan kontak lihat ≥ 10 frame berurutan.
 3. **Nilai 7 kategori** per shot penting, 1–10 dengan alasan: identitas · integrasi dunia 3D · gerak & kontak · ekspresi & bibir · material & cahaya · kamera & kontinuitas · cerita & emosi. **Minimal 8.**
 4. Di bawah 8: perbaiki dan ulangi, maksimal 5 putaran; lalu ubah pementasan; bila tetap gagal laporkan apa adanya. **Jangan menaikkan nilai agar lulus.**
@@ -217,7 +224,7 @@ Jangan membuat skill atau pipeline kedua; tambahkan ke yang ini. Jangan membuang
 
 | Butuh | Baca |
 |---|---|
-| Format `film.yaml`, gestur, plat, suasana, ponsel, mobil | `references/film-mode.md` |
+| Format `film.yaml`, gestur, plat, 110+ sudut lokasi, layar hidup, suasana, ponsel, mobil, lari | `references/film-mode.md` |
 | Format `project.yaml`, 28 genre, riset, grafis, tokoh otomatis, peta modul | `references/mode-narasi.md` |
 | Standar mutu, rubrik nilai, kecepatan render, status teruji/eksperimental | `references/kualitas.md` |
 | Masalah produksi & solusi yang terbukti | `references/pemecahan-masalah.md` |

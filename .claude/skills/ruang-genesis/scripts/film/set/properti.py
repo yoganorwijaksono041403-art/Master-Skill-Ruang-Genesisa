@@ -167,10 +167,10 @@ def tombol():
     shoot("tombol", 8, upd)
 def cctv():
     start(700, 560, cam=(0, -6, -1.4), lens=62); K.import_fit("security_camera_01", (0, 0, -.6), size=2.7, rot=(0, 0, R(150))); shoot("cctv")
+UTAMA = {}
 def shoot(name, n=1, upd=None, i0=0):
-    d = P / "props" / (NAMA if n > 1 or not i0 and NAMA not in ("boleh_tolak", "ikon", "cincin") else name)
-    if NAMA in ("boleh_tolak", "ikon"): d = P / "props" / name
-    d.mkdir(parents=True, exist_ok=True)
+    """gambar pertama tersimpan sebagai <nama>; varian lain dari properti yang sama sebagai <nama>_<varian>"""
+    d = P / "props" / (NAMA if UTAMA.setdefault(NAMA, name) == name else f"{NAMA}_{name}"); d.mkdir(parents=True, exist_ok=True)
     for i in range(n):
         if upd: upd(i, i / max(1, n - 1))
         bpy.context.scene.render.filepath = str(d / f"{i0 + i:03d}.png"); bpy.ops.render.render(write_still=True)

@@ -42,7 +42,7 @@ def render(nama, sudut, o, prev=False, kamera=None, ev=None):
     if v["set"] == "foto":
         if not os.path.exists(TX + "jkt.jpg"): import tekstur; tekstur.jakarta()
         a = cv2.imread(TX + "jkt.jpg"); H_, W_ = a.shape[:2]; cw = H_ * 9 // 16; x0 = int(W_ * .52 - cw / 2); cv2.imwrite(str(o / "plate.png"), cv2.resize(a[:, x0:x0 + cw], (w, h), interpolation=cv2.INTER_CUBIC)); y = np.linspace(0, 1, h)[:, None] * np.ones((1, w))
-        np.save(o / "depth.npy", np.where(y < .30, 900, np.interp(y, [.30, .45, .7, 1], [700, 260, 110, 60])).astype(np.float32)); json.dump(dict(f=v["l"] / 36 * h, cx=w / 2, cy=h / 2, w=w, h=h, wref=w, M=[[1, 0, 0, 0], [0, 0, 1, 0], [0, -1, 0, 0], [0, 0, 0, 1]], layar=None, fokus=100), open(o / "cam.json", "w")); return
+        np.save(o / "depth.npy", np.where(y < .30, 900, np.interp(y, [.30, .45, .7, 1], [700, 260, 110, 60])).astype(np.float32)); json.dump(dict(f=v["l"] / 36 * h, cx=w / 2, cy=h / 2, w=w, h=h, wref=w, M=[[1, 0, 0, 0], [0, 0, -1, 0], [0, 1, 0, 0], [0, 0, 0, 1]], layar=None, fokus=100), open(o / "cam.json", "w")); return
     bpy.ops.wm.read_factory_settings(use_empty=True); import set_bo as SB, dasar, geo; geo._sp.clear(); dasar._c.clear(); SB.LY.clear(); S = bpy.context.scene; pts = None; hd = v["set"] == "hdr"; g = None
     if hd:
         wd = bpy.data.worlds.new("w"); S.world = wd; wd.use_nodes = True; t = wd.node_tree; e = t.nodes.new("ShaderNodeTexEnvironment"); e.image = bpy.data.images.load(unduh.hdri(v["h"])); m = t.nodes.new("ShaderNodeMapping"); c = t.nodes.new("ShaderNodeTexCoord")
@@ -65,4 +65,4 @@ def render(nama, sudut, o, prev=False, kamera=None, ev=None):
         cv2.imwrite(str(o / "plate.png"), np.clip((a[..., :3] * a[..., 3:] + b * (1 - a[..., 3:])) * 255 + .5, 0, 255).astype(np.uint8)); (o / "_a.png").unlink(); (o / "_b.png").unlink(); g.is_shadow_catcher = False
     else: S.render.image_settings.color_mode = "RGB"; S.render.filepath = str(o / "plate.png"); bpy.ops.render.render(write_still=True)
     cam.data.dof.use_dof = False; z = np.clip(_dalam(o, S), .05, max(v["jauh"], 1) if hd else 400); np.save(o / "depth.npy", z); k = v.get("ly"); pts = pts or (SB.LY.get(k) or next(iter(SB.LY.values()), None))
-    json.dump(dict(f=v["l"] / 36 * h, cx=w / 2, cy=h / 2, w=w, h=h, wref=w, M=[list(r) for r in cam.matrix_world.inverted()], layar=pts, fokus=(cam.location - V(v["fk"])).length), open(o / "cam.json", "w"))
+    json.dump(dict(f=v["l"] / 36 * h, cx=w / 2, cy=h / 2, w=w, h=h, wref=w, M=[list(r) for r in cam.matrix_world], layar=pts, fokus=(cam.location - V(v["fk"])).length), open(o / "cam.json", "w"))

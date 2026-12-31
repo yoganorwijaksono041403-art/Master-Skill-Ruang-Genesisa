@@ -46,7 +46,7 @@ def main():
     if "suara" in T: import suara; suara.buat(film, a.ulang_suara)
     if "rencana" in T:
         for i in pilih:
-            s = N.Adegan(film, i); print(f"== adegan {ids[i]}  {s.END:.2f} dtk  suara: {'sudah ada' if s.rekaman else 'PERKIRAAN (belum ada suara)'}")
+            import adegan; s = adegan.Panggung(film, i).a; print(f"== adegan {ids[i]}  {s.END:.2f} dtk  suara: {'sudah ada' if s.rekaman else 'PERKIRAAN (belum ada suara)'}")
             for q in s.L: print(f"  {q['a']:6.2f}-{q['b']:6.2f} {q['s']:>3} [{q['plat']}] {q['ex']}: {q['t']}")
             for z, y in zip(s.SH, s.SH[1:] + [dict(t=s.END)]): print(f"  shot {z['t']:6.2f} {y['t'] - z['t']:5.2f} dtk {z['plat']}{'   <- panjang: beri perubahan bermakna' if y['t'] - z['t'] > 6.5 else ''}")
     if "plat" in T:

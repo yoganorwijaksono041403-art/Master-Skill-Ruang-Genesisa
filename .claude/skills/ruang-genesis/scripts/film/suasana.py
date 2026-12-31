@@ -90,7 +90,9 @@ def buat(pg):
     """pg: Panggung adegan. Menulis hasil/audio_<id>.wav dan lembar isyarat hasil/cue_<id>.md"""
     global M, R
     a, d = pg.a, pg.d; n = int(round(a.END * SR)); M = np.zeros((n + SR * 4, 2)); R = np.random.default_rng(len(a.L) + 7); CUE = []; su = d.get("suasana", "ruang"); su = [[su, None]] if isinstance(su, str) else su
-    for nm, g in su: f, b = SUASANA[nm]; g = b if g is None else g; put(_rms(f(n), g), 0); CUE.append((0, "sepanjang adegan", f"suasana {nm}", f"{g} dB RMS"))
+    for nm, g in su:
+        if nm not in SUASANA: raise SystemExit(f"suasana '{nm}' tidak ada; pilihan: {', '.join(sorted(SUASANA))}")
+        f, b = SUASANA[nm]; g = b if g is None else g; put(_rms(f(n), g), 0); CUE.append((0, "sepanjang adegan", f"suasana {nm}", f"{g} dB RMS"))
     lantai = d.get("lantai", "langkah")
     for k in d["tokoh"]:          # langkah kaki dibunyikan tepat saat telapak yang terlihat mendarat; posisi menentukan stereo
         for g in pg.gerak(k):

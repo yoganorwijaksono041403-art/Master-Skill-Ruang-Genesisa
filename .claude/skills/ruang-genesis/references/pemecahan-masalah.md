@@ -17,6 +17,7 @@ Masalah pemasangan alat: `documentation/pemecahan-masalah.md`.
 | Ekspresi meloncat | keadaan wajah < 0,35 dtk | mode film melewatinya; di mode narasi pakai `expression_to` |
 | Bibir diam saat bicara | id tokoh di dialog tidak sama dengan di adegan | QC "Bibir" menandainya; samakan kunci tokoh |
 | Bibir seperti mengunyah | bukaan mengikuti volume saja | deret bunyi (`fonem.py`) di kedua mode |
+| Wajah marah padahal ditulis sedih | nama ekspresi salah ketik jatuh ke wajah bawaan tanpa peringatan | kini ditolak di tahap `rencana` dengan saran nama yang mirip |
 | Rambut seperti helm atau aneh | satu massa polos / helai vektor kasar | sprite `assets-rambut/v2`; jumput meruncing bergradasi |
 | Tokoh kembar | rambut, mata, badan sama | beda rambut, bentuk mata, proporsi, busana; cek dengan `pratinjau_tokoh.py` |
 
@@ -35,6 +36,10 @@ Masalah pemasangan alat: `documentation/pemecahan-masalah.md`.
 | Perubahan naskah tidak terlihat di hasil | frame/plat lama terpakai | sudah dijaga berkas kunci; bila ragu hapus folder `hasil/frame_<id>` |
 | Video narasi pendek/bisu tetapi tahap render ditandai selesai | render terputus meninggalkan MP4 setengah jadi | kini ditulis ke `*.sebagian.mp4` dan baru diberi nama akhir setelah utuh; `--from render` selalu merender ulang |
 | Posisi/kamera ditolak atau salah | YAML membaca `-.55` sebagai teks | sudah diubah menjadi angka saat dibaca; `-0.55` selalu aman |
+| Tokoh hilang di plat `kota:` | matriks kamera tersimpan terbalik (dunia→kamera) | sudah benar di `kota.py`; `M` di `cam.json` selalu kamera→dunia |
+| Sisa hijau di tepi layar set | ambang kunci hijau terlalu sempit | sudah disetel di `layar_set.py` |
+| Shot mobil membeku di akhir | shot lebih panjang dari urutan mobil | kini ditolak di `rencana`; perpendek shot atau perpanjang urutan |
+| `No module named scipy/skimage` di Blender | `.venv-blender` dipasang sebelum setup diperbarui | `bash setup.sh`; `audit_environment.py` kini memeriksanya |
 
 ## Teks
 

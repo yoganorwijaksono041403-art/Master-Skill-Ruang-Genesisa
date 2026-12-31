@@ -63,8 +63,8 @@ def audit(network: bool = False) -> dict:
     add("tts:mbrola-id1", bool(mb), mb[0] if mb else "suara MBROLA Indonesia tidak ada", required=False,
         fix="apt-get install -y mbrola mbrola-id1 (fallback otomatis ke espeak-ng)")
     if BLENDER_PY.exists():
-        rc, out = _cmd([str(BLENDER_PY), "-c", "import bpy;print(bpy.app.version_string)"], timeout=120)
-        add("blender:bpy", rc == 0, out.splitlines()[-1] if out else "", fix="jalankan bash setup.sh (lihat documentation/instalasi.md)")
+        rc, out = _cmd([str(BLENDER_PY), "-c", "import cv2, scipy, skimage, bpy;print(bpy.app.version_string)"], timeout=120)
+        add("blender:bpy", rc == 0, out.splitlines()[-1] if out else "", fix="Blender atau paketnya (cv2, scipy, skimage) kurang: jalankan bash setup.sh (lihat documentation/instalasi.md)")
     else:
         add("blender:bpy", False, f"{BLENDER_PY} tidak ada", fix="jalankan ./setup.sh (atau set RG_BLENDER_PY ke python yang punya bpy)")
     fonts = studio()["fonts"]

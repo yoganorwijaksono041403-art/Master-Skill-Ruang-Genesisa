@@ -213,3 +213,11 @@ def test_tabel_lokasi_kota():
         for p in v.get("p", ()):
             if isinstance(p, str): assert f"def {p}(" in t, (n, p)
 
+
+def test_nama_salah_ditolak():
+    import adegan
+    dasar = dict(tokoh=dict(R=dict(ch="sb_raka")), plat=dict(a=dict(set="kota:rs")))
+    for salah, cocok in ((dict(ekspresi="sedih_s"), "ekspresi 'sedih_s'.*sedih"), (dict(plat="b"), "plat 'b'"), (dict(gestur=[dict(kata="a", jenis="lambai")]), "gestur 'lambai'"), (dict(reaksi=dict(R="snyum")), "ekspresi 'snyum'")):
+        f = dict(dasar, adegan=[dict(id=1, tokoh=dict(R=dict(pos=[0, 0])), dialog=[dict(dict(s="R", t="Halo.", plat="a"), **salah)])])
+        with pytest.raises(SystemExit, match=cocok): adegan.Panggung(f, 0)
+

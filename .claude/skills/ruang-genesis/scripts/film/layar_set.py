@@ -69,7 +69,7 @@ def pasang(im, pl, cam, isi, t, F_):
     """im float 0..1 sesudah warp; pl = plate(); ganti bidang hijau dengan isi layar"""
     P = pl[2].get("layar")
     if not P: return im
-    M = pl[3]; q = [M @ np.array([*p, 1.0]) for p in P]
+    M = pl[4]; q = [M @ np.array([*p, 1.0]) for p in P]
     if any(-v[2] < .03 for v in q): return im
     D = np.float32([cam.out(v[0], v[1], -v[2])[:2] for v in q]); w, h = (np.linalg.norm(np.array(P[1]) - P[0]), np.linalg.norm(np.array(P[2]) - P[1])); W = 960; H = max(200, int(W * h / max(w, 1e-6)))
     if H > 1400: W, H = int(W * 1400 / H), 1400
