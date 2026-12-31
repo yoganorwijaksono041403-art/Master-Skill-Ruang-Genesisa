@@ -526,7 +526,7 @@ adegan:
     mulai: awal:1-.2
     sampai: tamat
     teks: '2027'
-    pos: [0, 1.3, 2.25]
+    pos: [0.05, 1.3, 2.72]
     r: 0.62
     plat: [ketinggian]
   - jenis: naik
