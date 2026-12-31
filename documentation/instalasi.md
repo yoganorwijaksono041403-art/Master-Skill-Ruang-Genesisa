@@ -31,7 +31,7 @@ Lalu buka folder ini dengan Claude Code (`claude`) dan pakai `/ruang-genesis`.
 
 | Langkah | Isi | Sumber versi |
 |---|---|---|
-| 1 | espeak-ng, mbrola, mbrola-id1 (suara Indonesia), ffmpeg | `apt-packages.txt` |
+| 1 | espeak-ng, mbrola, mbrola-id1 (suara Indonesia), ffmpeg, libegl1 dan libgl1 (grafis) | `apt-packages.txt` |
 | 2 | pillow, numpy, pyyaml, jsonschema, pytest, fonttools | `requirements.txt` |
 | 3 | `.venv-blender` (Python 3.11 via `uv`) + **bpy 4.5.4 LTS** | `requirements-blender.txt` |
 | 4 | Font brand Cinzel Bold, Oswald Bold/Medium (SIL OFL) → `assets/fonts/` (sudah ada di paket; diunduh ulang bila hilang) | Google Fonts |
