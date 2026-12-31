@@ -6,7 +6,7 @@ Bagian ini yang berlaku. Bagian sesudahnya adalah riwayat putaran sebelumnya.
 
 | Area | Status | Bukti |
 |---|---|---|
-| Seluruh uji otomatis | PASS | **1.080 lulus**: 373 gerak, 420 karakter, 283 lainnya, 4 uji berat Blender |
+| Seluruh uji otomatis | PASS | **1.104 lulus** (putaran gerakan bertujuan): 392 gerak, 426 karakter, 286 lainnya. Lima uji berat Blender/HDRI dilewati di putaran ini; terakhir lulus sebelum revisi gerak |
 | Validasi paket dan audit lingkungan | PASS | `VALIDASI PAKET: LULUS`, `AUDIT: SIAP PRODUKSI` |
 | Film utuh `projects/selamat-tinggal-2026` | PASS dengan 2 catatan | 2:45, 1080×1920, 4.961 frame, 20 adegan, 66 shot; −14,1 LUFS, −2,0 dBTP; QC 15/17 |
 | Catatan QC 1: lonjakan gambar di 14,80 dtk | dilihat | transisi sapuan kamera yang disengaja, bukan cacat |

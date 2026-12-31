@@ -37,7 +37,7 @@ def simulate(sh, fps=15):
     for c, prm in RV._cast_setup(sh, plan_, STAGES):
         ts = np.arange(0, dur, 1 / fps)
         ps = [pose_at(c.get("action", "idle"), float(t) + float(c.get("t_offset", 0)), dur, dict(prm)) for t in ts]
-        out.append((c, np.array([[p.hand_R[0], p.hand_R[1], p.hand_L[0], p.hand_L[1], p.head_tilt] for p in ps])))
+        out.append((c, np.array([[*(p.arm3_R or p.hand_R)[:2], *(p.arm3_L or p.hand_L)[:2], p.head_tilt] for p in ps])))
     return out
 
 

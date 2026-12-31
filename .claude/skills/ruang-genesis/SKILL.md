@@ -231,6 +231,7 @@ Tiap shot satu kegiatan yang berbeda dan sesuai kalimatnya; berjalan paling bany
 - Berlari atau mengejar: yang dituju terlihat di layar (`tujuan` wajib diisi; lari tanpa tujuan ditolak mesin). Ragu, pilih berjalan ke tempat yang jelas (`menjauh`, `mendekat`).
 - Perjuangan dan ambisi: `mendaki` di set `gunung:` (lereng, tebing, puncak) dengan puncak berbendera selalu terlihat; pertolongan: `ulur_tangan` + `raih_tangan`; pencapaian: `tancap_bendera`.
 - Berpikir: `berpikir_dagu`, `cari_arah`, `melihat_foto`, `memandang`. Jatuh dan bangkit lewat lutut dan tangan (`jatuh_berlutut`, `bangkit`), tidak rebah seperti papan. Tangan penolong di bahu, bukan di wajah.
+- Tangan dan benda selalu terlihat di depan badan: cangkir sampai ke mulut, payung digenggam, ponsel di telinga, telapak bertemu saat tepuk tangan, siku turun saat bersalaman. Tangan yang hilang di belakang kepala atau siku yang terbalik = cacat; perbaiki aksinya di `motion_library.py`.
 - Dilarang: mondar-mandir, melompat atau menari tanpa sebab, gestur yang sama dua kali berdekatan, memegang alat tanpa benda yang dikerjakan.
 
 **Berdoa** hanya bila narasi menyebut doa atau Tuhan; bila ragu pakai visual lain. Konteks Islam: `doa_berdiri` atau `doa_duduk` (kedua telapak menengadah berdampingan di depan dada, siku dekat badan, kepala tertunduk, mata setengah terpejam, lalu diam). Jangan mencampur gestur agama lain (telapak ditangkupkan, berlutut satu kaki) dan jangan menambah gerak tangan.

@@ -408,3 +408,18 @@ def test_lari_wajib_bertujuan():
     film = dict(tokoh=dict(G=dict(ch="fg_genesis")), plat=dict(a=dict(set="env:office_open")), adegan=[dict(id="x", tokoh=dict(G=dict(pos=[0, 0])), dialog=[], shot=[dict(mulai=0, plat="a", main=dict(G=dict(aksi="lari", di=[0, 0], ke=[2, 0])))])])
     with pytest.raises(SystemExit, match="tanpa tujuan"): AD.periksa_nama(film, 0)
     film["adegan"][0]["shot"][0]["main"]["G"]["tujuan"] = "kereta di peron"; AD.periksa_nama(film, 0)
+
+
+def test_gerak_harian_tangan_di_depan_dan_siku_turun():
+    """minum, telepon, payung, dll.: benda dan tangan di depan badan (tidak hilang di belakang kepala); siku salaman tidak menekuk ke atas"""
+    from animate import pose_at, skeleton
+    import motion_library  # noqa: F401
+    prm = dict(direction=1, energy=.5, in_place=True, seed=3, partner_dx=30)
+    for aksi in ("drink", "telepon", "umbrella", "cover_mouth", "wave", "hand_on_heart", "tepuk_tangan", "bersorak", "meregang", "point_at", "shrug"):
+        p = pose_at(aksi, 1.6, 5, dict(prm))
+        assert max(p.arm3_R[2], (p.arm3_L or (0, 0, 0))[2]) > 3, aksi
+    for aksi in ("handshake", "pat_shoulder", "comfort", "give_item", "receive_item"):
+        k = skeleton(pose_at(aksi, 1.4, 5, dict(prm)))
+        bahu, siku, tangan = k["armR"][:3]
+        lurus = bahu[1] + (tangan[1] - bahu[1]) * (siku[0] - bahu[0]) / ((tangan[0] - bahu[0]) or 1e-6)
+        assert siku[1] > lurus, aksi          # siku di bawah garis bahu-tangan

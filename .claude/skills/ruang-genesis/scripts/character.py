@@ -983,7 +983,7 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
         pen.circle((x, y + 3.5), 3.4, fill=WHITE, outline=(40, 40, 40, 255), width=0.3)
         pen.poly([(x - 1.2, y + 2.4), (x + 1.2, y + 2.4), (x + 1.6, y + 4.2), (x, y + 5.2), (x - 1.6, y + 4.2)], fill=INK)
     elif name == "umbrella":          # payung lebar: delapan bilah kain bertingkat terang, rusuk, gagang kayu
-        tx, ty, rw, rh = x - 9, y - 27, 27.0, 13.0
+        tx, ty, rw, rh = x - 6, y - 40, 27.0, 13.0          # tiang tinggi di samping kepala, digenggam di depan bahu
         pen.line([(x + .4, y + 3), (tx, ty - rh + 1)], (70, 72, 80, 255), 0.9)
         tepi = [(tx + rw * math.cos(math.pi * (1 - q / 6)), ty + (1.3 if q % 2 else 0)) for q in range(7)]
         def lengkung(q, n=9):          # rusuk melengkung dari puncak ke tepi

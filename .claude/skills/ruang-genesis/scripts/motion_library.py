@@ -583,55 +583,55 @@ L["spin"] = act_spin
 # m = titik temu (setengah jarak ke pasangan). Ditulis menghadap kanan, cermin otomatis.
 TQ = dict(view="three_quarter", hands_local=True)
 L["handshake"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="senang")),
-     (0.6, dict(TQ, hand_R=(m, -7), hand_L=(-2, 0.5), lean=-2, bend_R=1)),
-     (2.6, dict(TQ, hand_R=(m, -7), hand_L=(-2, 0.5), lean=-2, bend_R=1)),
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="senang")),
+     (0.6, dict(TQ, hand_R=(m, -7), hand_L=(-2, 0.5), lean=-2)),
+     (2.6, dict(TQ, hand_R=(m, -7), hand_L=(-2, 0.5), lean=-2)),
      (3.1, dict(TQ, hand_R=(2, 0.5), lean=0))], osc=[("hand_R.y", 1.1, 2.2, 0, 0.7)], directional=True, settle=1.9))
 def _hug(m, prm):
     ap = max(0.0, m - 11.0)                 # melangkah mendekat sampai kepala hampir bersentuhan
     return clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="bahagia")),
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="bahagia")),
      (0.5, dict(TQ, hand_L=(4, -14), hand_R=(8, -16), root_dx=ap * 0.6, lean=3)),
-     (1.0, dict(TQ, hand_R=(ap + 16, -21), hand_L=(ap + 9, -19), bend_L=1, bend_R=1, root_dx=ap, lean=6, head_tilt=6)),
-     (3.2, dict(TQ, hand_R=(ap + 16, -21), hand_L=(ap + 9, -19), bend_L=1, bend_R=1, root_dx=ap, lean=6, head_tilt=6))],
+     (1.0, dict(TQ, hand_R=(ap + 16, -21), hand_L=(ap + 9, -19), bend_L=-1, bend_R=-1, root_dx=ap, lean=6, head_tilt=6)),
+     (3.2, dict(TQ, hand_R=(ap + 16, -21), hand_L=(ap + 9, -19), bend_L=-1, bend_R=-1, root_dx=ap, lean=6, head_tilt=6))],
     osc=[("lean", 2.0, 0.5, 0, 0.8), ("head_tilt", 2.5, 0.5, 0.6, 0.8), ("hand_R.y", 1.5, 1.0, 0, 1.0),
          ("root_dx", 1.2, 0.5, 0, 0.8)], directional=True, life=0.3, plant=False)
 
 
 L["hug"] = interaction(_hug)
 L["high_five"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="senang")),
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="senang")),
      (0.5, dict(TQ, hand_R=(m - 6, -44), lean=-2, root_dy=1)),
      (0.75, dict(TQ, hand_R=(m, -40), lean=4, ease="snap", fx=("motion_lines",), expression="bahagia")),
      (1.3, dict(TQ, hand_R=(m - 8, -30), lean=0, fx=())), (1.9, dict(TQ, hand_R=(2, 0.5)))],
     directional=True))
 L["give_item"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(6, -10), prop_R=prm.get("item", "envelope"), expression="tenang")),
-     (0.8, dict(TQ, hand_R=(m - 1, -14), lean=4)), (1.6, dict(TQ, hand_R=(m - 1, -14), lean=4)),
-     (1.7, dict(TQ, hand_R=(m - 1, -14), prop_R=None, lean=3)), (2.4, dict(TQ, hand_R=(2, 0.5), lean=0, expression="senang"))],
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(6, -10), bend_R=-1, prop_R=prm.get("item", "envelope"), expression="tenang")),
+     (0.8, dict(TQ, hand_R=(m - 1, -14), lean=-3)), (1.6, dict(TQ, hand_R=(m - 1, -14), lean=-3)),
+     (1.7, dict(TQ, hand_R=(m - 1, -14), prop_R=None, lean=-3)), (2.4, dict(TQ, hand_R=(2, 0.5), lean=0, expression="senang"))],
     directional=True))
 L["receive_item"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="penuh_harap")),
-     (0.9, dict(TQ, hand_R=(m - 1, -13), lean=3)), (1.65, dict(TQ, hand_R=(m - 1, -13), lean=3)),
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="penuh_harap")),
+     (0.9, dict(TQ, hand_R=(m - 1, -13), lean=-3)), (1.65, dict(TQ, hand_R=(m - 1, -13), lean=-3)),
      (1.75, dict(TQ, hand_R=(m - 1, -13), prop_R=prm.get("item", "envelope"))),
      (2.5, dict(TQ, hand_R=(6, -12), prop_R=prm.get("item", "envelope"), lean=0, head_tilt=8, look_y=0.6,
                 expression="senang"))], directional=True))
 L["pat_shoulder"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="tenang")),
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="tenang")),
      (0.6, dict(TQ, hand_R=(min(2 * m - 9.5, 34), -19), lean=-4, head_tilt=4))],
     osc=[("hand_R.y", 1.4, 2.2, 0, 0.8)], directional=True))
 L["comfort"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="sedih")),
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="sedih")),
      (0.8, dict(TQ, hand_R=(min(2 * m - 9.5, 34), -19), lean=-4, head_tilt=10, look_y=0.4))],
     osc=[("hand_R.x", 0.8, 0.6, 0, 1.0), ("head_tilt", 1.5, 0.5, 0, 1.0)], directional=True))
 L["whisper"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="curiga")),
-     (0.6, dict(TQ, hand_R=(9, -31), bend_R=-1, lean=min(14, m * 0.6), head_tilt=6, look=0.6))],
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="curiga")),
+     (0.6, dict(TQ, hand_R=(9, -31), bend_R=-1, lean=-min(14, m * 0.6), head_tilt=6, look=0.6))],
     osc=[("mouth_open", 0.35, 4.0, 0, 0.8), ("head_tilt", 1.5, 0.8, 0, 0.8), ("hand_R.y", 0.8, 1.6, 0, 0.8),
          ("look", 0.3, 0.4, 0, 0.8)], directional=True))
 L["listen_whisper"] = interaction(lambda m, prm: clip(
-    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="netral")),
-     (0.7, dict(TQ, lean=4, head_tilt=-6, look=0.4, expression="terkejut"))],
+    [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), bend_R=-1, expression="netral")),
+     (0.7, dict(TQ, lean=-4, head_tilt=-6, look=0.4, expression="terkejut"))],
     osc=[("head_tilt", 1.5, 0.7, 0, 1.0)], directional=True))
 L["argue"] = interaction(lambda m, prm: clip(          # menunjuk -> tahan -> turun -> jeda -> menunjuk lagi
     [(0, dict(TQ, pose="berdiri", hand_L=(-1, 1), hand_R=(1, 1), expression="kesal")),
@@ -829,6 +829,105 @@ def _lihat_jam3(t, dur, prm):
     return replace(p, **{"arm3_L" if f > 0 else "arm3_R": a})
 
 
+# ---- gerak harian dengan lengan 3D: siku selalu turun wajar, tangan dan benda terlihat di depan badan/wajah
+def _satu_tangan(p, a, prop=None, pole=None):
+    """tangan kanan (kiri layar bila menghadap kiri dalam tampak samping) memegang benda; tangan lain santai"""
+    s = "L" if p.facing < 0 and p.view != "front" else "R"
+    return replace(p, **{f"arm3_{s}": a, f"prop_{s}": prop, **({f"pole_{s}": pole} if pole is not None else {})})
+
+
+def _minum3(t, dur, prm):
+    """Minum: cangkir dari depan dada naik ke mulut, satu teguk, lalu turun dan ditahan."""
+    c, m = (6.5, -15.0, 13.0), (4.6, -26.5, 15.0)
+    u = t % 5.2
+    a = _lintas(u, [(0, c), (.5, c), (1.25, m), (2.2, m), (3.0, c)])
+    k = _lintas(u, [(.7, 0.0), (1.3, 1.0), (2.1, 1.0), (2.8, 0.0)])
+    p = _badan3(prm, prm.get("view", "front"), head_pitch=-5 * k, eye_open=1 - .45 * k, expression=prm.get("expression", "tenang"))
+    return _satu_tangan(p, a, prm.get("item", "coffee"), 12.0)
+
+
+def _payung3(t, dur, prm):
+    """Berpayung: gagang digenggam di depan bahu, tiangnya di samping kepala, badan nyaris diam."""
+    a = _lintas(t, [(0, (12.0, -10.0, 11.0)), (.7, (15.0, -17.0 + .2 * math.sin(1.4 * t), 11.0))])
+    return replace(_badan3(prm, "front", expression="tenang"), arm3_R=a, prop_R="umbrella", pole_R=14.0)
+
+
+def _telepon3(t, dur, prm):
+    """Menelepon: ponsel menempel di sisi telinga, siku turun, kepala sedikit miring ke ponsel."""
+    k = _mj(t / .8)
+    a = _lintas(t, [(0, _REHAT3), (.45, (15.0, -20.0, 11.0)), (.8, (13.6, -31.0, 9.0))])
+    p = _badan3(prm, prm.get("view", "front"), head_tilt=3.0 * k, expression=prm.get("expression", "serius"))
+    return _satu_tangan(p, a, "phone", -26.0)
+
+
+def _tutup_mulut3(t, dur, prm):
+    """Menutup mulut: satu telapak di depan mulut, bahu menguncup, tangan lain diam di sisi badan."""
+    k = _mj(t / .55)
+    a = _lintas(t, [(0, _REHAT3), (.55, (2.2, -28.0, 16.0))])
+    p = _badan3(prm, prm.get("view", "front"), head_pitch=6 * k, shrug_L=-1.2 * k, shrug_R=-1.2 * k, expression="terkejut")
+    return _satu_tangan(p, a, None, 14.0)
+
+
+def _lambai3(t, dur, prm):
+    """Melambai: lengan terangkat di samping kepala, telapak berayun dari siku, pelan."""
+    k = _mj((t - .1) / .7)
+    y = math.sin(2 * math.pi * 1.25 * max(0, t - .55)) * _mj((t - .5) / .4) * (1 - _mj((t - 3.2) / .8))
+    a = tuple(lerp(i, j, k) for i, j in zip(_REHAT3, (22.5 + 3.2 * y, -37.5 - .5 * abs(y), 8.0)))
+    p = _badan3(prm, prm.get("view", "front"), head_tilt=2.0 * k, expression=prm.get("expression", "senang"))
+    return _satu_tangan(p, a, None, 16.0)
+
+
+def _tangan_dada3(t, dur, prm):
+    """Tangan di dada: telapak ditaruh di dada kiri, napas terlihat, kepala sedikit tunduk."""
+    k = _mj(t / 1.0)
+    a = _lintas(t, [(0, _REHAT3), (1.0, (-1.5, -16.5 - .25 * math.sin(1.4 * t), 12.0))])
+    p = _badan3(prm, prm.get("view", "front"), head_pitch=6 * k, eye_open=1 - .3 * k, expression=prm.get("expression", "tenang"))
+    return _satu_tangan(p, a, None, 12.0)
+
+
+def _tepuk3(t, dur, prm):
+    """Bertepuk tangan: kedua telapak bertemu di depan dada."""
+    k = _mj(t / .5)
+    x = 2.6 + 3.4 * abs(math.sin(math.pi * 1.9 * t))
+    a = tuple(lerp(i, j, k) for i, j in zip(_REHAT3, (x, -18.0, 14.0)))
+    return _badan3(prm, prm.get("view", "front"), arm3_L=a, arm3_R=a, pole_L=12.0, pole_R=12.0, expression=prm.get("expression", "senang"))
+
+
+def _bersorak3(t, dur, prm):
+    """Bersorak: menekuk sebentar, kedua kepalan terangkat lebar di samping kepala, lalu memantul ringan."""
+    k = _lintas(t, [(0, 0.0), (.25, -.12), (.75, 1.0)])
+    b = abs(math.sin(math.pi * 1.35 * max(0, t - .7))) * _mj((t - .6) / .4)
+    tekuk = _lintas(t, [(0, .4), (.28, 3.4), (.75, .2)]) + 1.5 * (1 - b) * _mj((t - .6) / .4)
+    a = (lerp(10.2, 21.5, k), lerp(-.6, -42.0, k) - 2.4 * b, lerp(2.2, 7.0, k))
+    return _badan3(prm, prm.get("view", "front"), arm3_L=a, arm3_R=a, pole_L=18.0, pole_R=18.0, root_dy=tekuk, head_pitch=-6 * max(0, k),
+                   foot_L=(-6.0, GROUND), foot_R=(6.0, GROUND), dada=.6 * max(0, k), expression=prm.get("expression", "bahagia"))
+
+
+def _regang3(t, dur, prm):
+    """Meregang: kedua lengan naik melebar, dada terbuka, ditahan, lalu turun lega."""
+    k = _lintas(t, [(0, 0.0), (1.3, 1.0), (2.4, 1.0), (3.6, 0.0)])
+    a = (lerp(10.2, 18.0, k) + 5.0 * math.sin(math.pi * k), lerp(-.6, -46.0, k), lerp(2.2, 5.0, k))
+    return _badan3(prm, prm.get("view", "front"), arm3_L=a, arm3_R=a, pole_L=16.0, pole_R=16.0, root_dy=.4 - .4 * k, head_pitch=-7 * k, dada=.9 * k,
+                   eye_open=1 - .6 * k, expression=prm.get("expression", "tenang"))
+
+
+def _tunjuk3(t, dur, prm):
+    """Menunjuk seseorang: lengan terulur lurus ke arahnya setinggi bahu, badan ikut condong sedikit."""
+    f = prm.get("direction", 1)
+    k = _mj(t / .55)
+    a = _lintas(t, [(0, _REHAT3), (.3, (11, -14, 9)), (.6, (26.0, -22.5, 9.0))])
+    p = _badan3(prm, "three_quarter", lean=-f * 4 * k, look=f * .6 * k, expression=prm.get("expression", "marah"))
+    return replace(p, **{"arm3_R" if f > 0 else "arm3_L": a, "pole_R" if f > 0 else "pole_L": 10.0})
+
+
+def _bahu3(t, dur, prm):
+    """Mengangkat bahu: bahu naik, kedua telapak terbuka di sisi badan, ditahan sebentar, turun."""
+    k = _lintas(t, [(0, 0.0), (.45, 1.0), (1.5, 1.0), (2.2, 0.0)])
+    a = tuple(lerp(i, j, k) for i, j in zip(_REHAT3, (18.0, -11.0, 13.0)))
+    return _badan3(prm, prm.get("view", "front"), arm3_L=a, arm3_R=a, pole_L=4.0, pole_R=4.0, shrug_L=-1.5 * k, shrug_R=-1.5 * k, head_tilt=4.5 * k,
+                   expression=prm.get("expression", "bingung"))
+
+
 def _pancing3(t, dur, prm):
     """Memancing dengan sabar: joran dipegang dua tangan condong ke air, sesekali diangkat sedikit, pandangan ke ujung senar."""
     f = prm.get("direction", 1)
@@ -975,8 +1074,18 @@ CATEGORIES = {
 }
 
 
+# nama lama yang gerakannya diganti versi lengan 3D (menimpa daftar aksi dasar)
+GANTI = {"drink": _minum3, "minum": _minum3, "umbrella": _payung3, "berpayung": _payung3, "telepon": _telepon3, "cover_mouth": _tutup_mulut3, "tutup_mulut": _tutup_mulut3,
+         "wave": _lambai3, "hand_on_heart": _tangan_dada3, "tangan_di_dada": _tangan_dada3, "clap": _tepuk3, "tepuk_tangan": _tepuk3,
+         "celebrate": _bersorak3, "bersorak": _bersorak3, "stretch": _regang3, "meregang": _regang3, "shrug": _bahu3, "angkat_bahu": _bahu3}
+L["point_at"] = L["menunjuk_lawan"] = _tunjuk3
+LIBRARY.update({k: v for k, v in L.items() if k in LIBRARY})
+
+
 def _register():
     import animate
+    animate.ACTIONS.update(GANTI)
+    LIBRARY.update({k: v for k, v in GANTI.items() if k in LIBRARY})
     for k, v in LIBRARY.items():
         animate.ACTIONS.setdefault(k, v)
 
