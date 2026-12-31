@@ -8,7 +8,7 @@ cv2 = pytest.importorskip("cv2")
 
 @pytest.fixture(scope="module")
 def panggung(tmp_path_factory):
-    d = tmp_path_factory.mktemp("aksi"); lama = os.environ.get("RG_FILM"); os.environ["RG_FILM"] = str(d)
+    d = tmp_path_factory.mktemp("aksi"); lama = os.environ.get("RG_FILM"); from conftest import alih_proyek; alih_proyek(d)
     import adegan, foto360, mesin, naskah
     g = np.zeros((512, 1024, 3), np.uint8); g[:256] = (200, 160, 120); g[256:] = (60, 80, 100); asli = foto360.unduh_gambar; foto360.unduh_gambar = lambda n: g; foto360._P.clear(); mesin.setup(True, "tegak")
     film = dict(judul="u", nama="u", gaya="genesis", tokoh=dict(G=dict(ch="fg_genesis"), D=dict(ch="sb_dimas")), plat=dict(a=dict(set="foto360:uji", jauh=40, kamera=dict(jarak=3.0))),

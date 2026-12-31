@@ -20,7 +20,7 @@ def film():
     """proyek uji tanpa folder suara/plat: garis waktu memakai perkiraan, jadi tes tidak perlu render"""
     import tempfile
     d = Path(tempfile.mkdtemp()); (d / "film.yaml").write_text((ROOT / "projects/uji-film/film.yaml").read_text())
-    os.environ["RG_FILM"] = str(d)
+    from conftest import alih_proyek; alih_proyek(d)
     for q in ("film", "film/set", "."):
         sys.path.insert(0, str(SK / "scripts" / q))
     import adegan, naskah

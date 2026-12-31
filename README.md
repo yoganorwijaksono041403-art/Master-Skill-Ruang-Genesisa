@@ -29,7 +29,7 @@ Modul: `ruang-genesis` (pusat) · `dunia-3d` · `gerak-grafis` · `animasi-2d` (
 
 | Mode | Untuk | Contoh yang sudah diuji |
 |---|---|---|
-| **Film** | dialog antartokoh: Genesis, Dimas, Raka, Riki, Andre, Risky, Clara | `projects/uji-film/film.yaml` |
+| **Film** | dialog antartokoh: Genesis, Dimas, Raka, Riki, Andre, Risky, Clara | `projects/selamat-tinggal-2026/film.yaml`, `projects/uji-film/film.yaml` |
 | **Narasi** | satu suara bertutur: psikologi, bisnis, sejarah, iklan, edukasi (28 genre) | `projects/uji-e2e/project.yaml` |
 
 ## Dokumen

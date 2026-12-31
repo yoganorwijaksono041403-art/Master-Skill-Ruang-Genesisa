@@ -1,4 +1,25 @@
-# Laporan Pengujian — RUANG GENESIS (17-12-2026)
+# Laporan Pengujian — RUANG GENESIS
+
+## KONDISI TERKINI, versi 3.0.0 (31-12-2026)
+
+Bagian ini yang berlaku. Bagian sesudahnya adalah riwayat putaran sebelumnya.
+
+| Area | Status | Bukti |
+|---|---|---|
+| Seluruh uji otomatis | PASS | **1.079 lulus**: 373 gerak, 420 karakter, 282 lainnya, 4 uji berat Blender |
+| Validasi paket dan audit lingkungan | PASS | `VALIDASI PAKET: LULUS`, `AUDIT: SIAP PRODUKSI` |
+| Film utuh `projects/selamat-tinggal-2026` | PASS dengan 2 catatan | 2:45, 1080×1920, 4.961 frame, 20 adegan, 66 shot; −14,1 LUFS, −1,8 dBTP; QC 14/16 |
+| Catatan QC 1: lonjakan gambar di 14,80 dtk | dilihat | transisi sapuan kamera yang disengaja, bukan cacat |
+| Catatan QC 2: shot 8,7 dtk | disengaja | puncak kembang api lebih panjang dari batas 7 dtk |
+| Suara | diukur, tidak didengar | kekerasan, puncak, jeda, dan keselarasan kata diperiksa dengan alat |
+| Layanan berbayar | dengan izin | narasi direkam dengan suara ElevenLabs pilihan pemilik |
+| Set dunia 3D (laut, udara, pabrik, arsitektur, produk, sains, api, kain, runtuh) | GAMBAR | dilihat sebagai frame; belum menjadi video final |
+| Windows, macOS | NOT TESTED | hanya diuji di Ubuntu |
+
+Perbaikan yang lahir dari pemeriksaan film ini: kaki dan bayangan tubuh miring tidak lagi terpotong tanah; benda tidak lagi bertuliskan merek;
+suara ombak dan bunyi lambang ditambahkan; ambang uji gerak dibedakan untuk berlari; isolasi antarberkas uji diperbaiki.
+
+## RIWAYAT
 
 Lingkungan uji: Claude Code Cloud, Ubuntu 24.04, 4 CPU, 15,7 GB RAM, **tanpa GPU**; Python 3.13 + venv 3.11
 (bpy 4.5.4 LTS); FFmpeg 6.1.1; espeak-ng 1.51 + MBROLA id1.

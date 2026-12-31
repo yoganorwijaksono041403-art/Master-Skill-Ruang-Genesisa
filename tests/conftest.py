@@ -32,3 +32,10 @@ def pytest_collection_modifyitems(config, items):
     for it in items:
         if "slow" in it.keywords:
             it.add_marker(skip)
+
+
+def alih_proyek(folder):
+    """proyek film aktif untuk satu berkas uji; modul mesin yang sudah dimuat berkas uji lain ikut dialihkan"""
+    os.environ["RG_FILM"] = str(folder); q = Path(folder).resolve(); lama = getattr(sys.modules.get("jalur"), "P", None)
+    for m in list(sys.modules.values()):
+        if lama is not None and getattr(m, "P", None) is lama: m.P = q

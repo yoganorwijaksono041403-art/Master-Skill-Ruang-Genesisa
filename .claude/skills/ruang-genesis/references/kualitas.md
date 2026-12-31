@@ -57,6 +57,8 @@ di bandara saat papan penerbangan berubah menjadi "DIBATALKAN" satu per satu. Mo
 Cacat yang ditemukan uji ini dan sudah diperbaiki: tokoh hilang di semua lokasi `kota:` (matriks kamera terbalik), nama ekspresi yang salah menjadi wajah
 marah tanpa peringatan, modul ponsel/gelas dan foto keluarga yang tertinggal di branch lama, dan huruf set yang hanya ditemukan bila proyek berada di folder tertentu.
 
+**Film utuh (31 Des)**, `projects/selamat-tinggal-2026` ("Selamat Tinggal, 2026", 2:45, 1080×1920, 4.961 frame, 66 shot): 14 dari 16 butir QC lulus, −14,1 LUFS, −1,8 dBTP. Dua catatan disengaja: transisi sapuan kamera dan shot kembang api 8,7 detik.
+
 **Akting hidup (31 Des)**, `projects/uji-film` dirender ulang 1080×1920 (32,1 detik, 964 frame): 16 dari 16 butir QC lulus, −14,2 LUFS, −2,0 dBTP.
 `projects/uji-akting` (40,2 detik, draf 540×960): enam emosi, pintu didorong, espresso, larut. Cacat yang ditemukan dan diperbaiki lewat uji ini: orang tampak menembus daun pintu, cangkir
 meleleh karena dorongan kamera, kusen melengkung, tangan mendorong terlalu mendadak (tertangkap QC), frame lama terpakai sesudah mesin berubah, memori 3 GB per proses.
