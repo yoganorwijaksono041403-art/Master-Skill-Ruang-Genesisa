@@ -57,6 +57,10 @@ di bandara saat papan penerbangan berubah menjadi "DIBATALKAN" satu per satu. Mo
 Cacat yang ditemukan uji ini dan sudah diperbaiki: tokoh hilang di semua lokasi `kota:` (matriks kamera terbalik), nama ekspresi yang salah menjadi wajah
 marah tanpa peringatan, modul ponsel/gelas dan foto keluarga yang tertinggal di branch lama, dan huruf set yang hanya ditemukan bila proyek berada di folder tertentu.
 
+**Akting hidup (31 Des)**, `projects/uji-film` dirender ulang 1080×1920 (32,1 detik, 964 frame): 16 dari 16 butir QC lulus, −14,2 LUFS, −2,0 dBTP.
+`projects/uji-akting` (40,2 detik, draf 540×960): enam emosi, pintu didorong, espresso, larut. Cacat yang ditemukan dan diperbaiki lewat uji ini: orang tampak menembus daun pintu, cangkir
+meleleh karena dorongan kamera, kusen melengkung, tangan mendorong terlalu mendadak (tertangkap QC), frame lama terpakai sesudah mesin berubah, memori 3 GB per proses.
+
 **Mode narasi**, `projects/uji-gabungan` ("Berani Berkata Tidak", 4 shot, 17,4 detik, draf 540×960): semua butir QC lulus
 kecuali resolusi, karena draf. −14,3 LUFS, −2,0 dBTP. Bibir berubah per bunyi dan menutup di m/b/p. Diperbaiki: judul
 menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
