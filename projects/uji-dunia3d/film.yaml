@@ -18,8 +18,8 @@ adegan:
     akhir: .6
   - id: 2
     suasana: taman
-    tokoh: {G: {pos: [1.8, 0], hadap: 1, ekspresi: senyum_tipis}}
-    gerak: [{s: G, mulai: 0, dari: [-2.0, 0], ke: [1.8, 0], laju: .95, hadap: 1}]
+    tokoh: {G: {pos: [1.8, 2.4], hadap: 1, ekspresi: senyum_tipis}}
+    gerak: [{s: G, mulai: 0, dari: [-2.0, 2.4], ke: [1.8, 2.4], laju: .95, hadap: 1}]
     dialog: [{s: N, t: "Tidak ada yang tahu ke mana, dan tidak ada yang bertanya.", jeda: .3, batin: true, plat: hutan}]
     akhir: .5
   - id: 3

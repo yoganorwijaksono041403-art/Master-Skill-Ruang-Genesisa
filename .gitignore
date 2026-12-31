@@ -21,3 +21,6 @@ dist/
 
 # salinan otomatis auto_project --force
 projects/*/project.yaml.bak
+
+# rekaman suara milik pengguna: jangan masuk repo publik
+projects/selamat-tinggal-2026/rekaman/

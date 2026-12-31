@@ -104,6 +104,13 @@ def buat(pg):
     for nm, g in su:
         if nm not in SUASANA: raise SystemExit(f"suasana '{nm}' tidak ada; pilihan: {', '.join(sorted(SUASANA))}")
         f, b = SUASANA[nm]; g = b if g is None else g; put(_rms(f(n), g), 0); CUE.append((0, "sepanjang adegan", f"suasana {nm}", f"{g} dB RMS"))
+    for i, z in enumerate(a.SH):          # suasana milik plat: tiap lokasi berbunyi sendiri, bersilang halus di potongan
+        q = pg.film.get("plat", {}).get(z["plat"], {}).get("suasana")
+        if not q: continue
+        b = a.SH[i + 1]["t"] if i + 1 < len(a.SH) else a.END; t0 = max(0, z["t"] - .18)
+        for nm, g in ([[q, None]] if isinstance(q, str) else q):
+            if nm not in SUASANA: raise SystemExit(f"suasana '{nm}' tidak ada; pilihan: {', '.join(sorted(SUASANA))}")
+            f, bw = SUASANA[nm]; L_ = b + .18 - t0; y = _rms(f(L_), bw if g is None else g); m = min(len(y) // 2, int(.34 * SR)); e = np.ones(len(y)); e[:m] = np.sin(np.linspace(0, np.pi / 2, m)); e[-m:] = np.cos(np.linspace(0, np.pi / 2, m)); put(y * (e[:, None] if y.ndim == 2 else e), t0); CUE.append((t0, f"lokasi {z['plat']}", f"suasana {nm}", f"{bw if g is None else g} dB RMS"))
     lantai = d.get("lantai", "langkah")
     for k in d["tokoh"]:          # langkah kaki dibunyikan tepat saat telapak yang terlihat mendarat; posisi menentukan stereo
         for g in pg.gerak(k):

@@ -74,7 +74,7 @@ def main():
         for i in pilih:
             n = round(N.Adegan(film, i).END * 30); o = H / f"{sub}frame_{ids[i]}"; o.mkdir(exist_ok=True); t0 = time.time(); gagal = ""
             import hashlib; sd = N.Adegan(film, i); pk_ = sorted({z["plat"] for z in sd.SH}); bk = [*(HERE / f"{q}.py" for q in SUMBER_GAMBAR), *(HERE.parent / f"{q}.py" for q in SUMBER_TOKOH), P / f"suara/{ids[i]}/kata.json", *(P / ("plates_prev" if a.draf else "plates") / q / "cam.json" for q in pk_)]
-            kc = hashlib.sha1((json.dumps([sd.d, film["tokoh"], [film.get("plat", {}).get(q) for q in pk_], film.get("tanda_air"), film.get("subtitle"), film.get("subtitle_y"), film.get("hidup")], sort_keys=True, default=str) + "".join(hashlib.sha1(b.read_bytes()).hexdigest() if b.exists() else "-" for b in bk)).encode()).hexdigest(); kf = o / "kunci.txt"
+            kc = hashlib.sha1((json.dumps([sd.d, film["tokoh"], [film.get("plat", {}).get(q) for q in pk_], film.get("tanda_air"), film.get("subtitle"), film.get("subtitle_y"), film.get("subtitle_ukuran"), film.get("hidup")], sort_keys=True, default=str) + "".join(hashlib.sha1(b.read_bytes()).hexdigest() if b.exists() else "-" for b in bk)).encode()).hexdigest(); kf = o / "kunci.txt"
             if not kf.exists() or kf.read_text() != kc:          # naskah, suara, plat, atau mesin berubah: frame lama tidak boleh tercampur
                 for f in o.glob("[0-9]*.jpg"): f.unlink()
                 kf.write_text(kc)

@@ -253,10 +253,10 @@ class Panggung:
         elif "grafis" in d: im = s._grafis({**d["grafis"], **(z.get("grafis") or {})}, T - z["t"], b - z["t"])
         elif mb: im = F.cv2.resize(F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))), (F.W, F.H), interpolation=F.cv2.INTER_CUBIC); im = np.clip(im, 0, 1)      # kamera dan tokoh (pengemudi) sudah ada di urutan 3D
         elif "urutan" in d: q_ = int(clamp((T - z["t"] - float(z.get("tunda", 0))) * FPS + 1e-4, 0, FM.frame(d) - 1)); q_ = FM.frame(d) - 1 - q_ if z.get("balik") else q_; dl = F.urutan_dalam(z["plat"], q_); pl = (F.urutan(z["plat"], q_), dl[0] if dl else pl[1], *pl[2:6], dl[1] if dl else pl[6])
-        if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = LS.pasang(im, pl, cam, (dict(s._papan(T), samar=float(g_("samar_layar", 0))) if s._papan(T) else s.isi_layar.get(z["plat"])), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
+        if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = AL.kembang_api(im, inv, pl, cam, [{**q_, "t": s.a.t(q_["pada"])} for q_ in s.d["kembang_api"]], T, F) if s.d.get("kembang_api") and z["plat"] in (s.d.get("langit_plat") or [z["plat"]]) else im; im = LS.pasang(im, pl, cam, (dict(s._papan(T), samar=float(g_("samar_layar", 0))) if s._papan(T) else s.isi_layar.get(z["plat"])), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
         if z.get("layar"):            # shot sisipan ponsel: tanpa tokoh, waktu pesan mengikuti dialog
             import layar; im = layar.sisipan(im, T, u, s._waktu_layar(z["layar"]))
-        C = [] if z.get("layar") or mb else [s.pemeran(q, T) for q in s.urut if s.hadir(q, T) and q not in smb and (hanya is None or q in hanya)]; L = {**s.cahaya, **{a_: tuple(b_) if isinstance(b_, list) else b_ for a_, b_ in (g_("cahaya", {}) or {}).items()}}
+        C = [] if z.get("layar") or mb else [s.pemeran(q, T) for q in s.urut if s.hadir(q, T) and q not in smb and (hanya is None or q in hanya)]; L = {**s.cahaya, **{a_: tuple(b_) if isinstance(b_, list) else b_ for a_, b_ in (CAHAYA[g_("cahaya", {})] if isinstance(g_("cahaya", {}), str) else g_("cahaya", {}) or {}).items()}}
         for c in sorted(C, key=lambda c: -c["pos"][1]):
             if fokus == "pembicara": w = s._fokus(c["kunci_nama"], k, T); c["focus"] = 5 * w if w > .06 else 0; c["dim"] = 1 - .22 * w
             elif fokus and c["kunci_nama"] != fokus: c["focus"] = 5; c["dim"] = .74
@@ -286,13 +286,15 @@ class Panggung:
     def subtitel(s, im, T):
         L = s.a.L; i = next((k for k, q in enumerate(L) if q["a"] - .05 <= T <= min(q["b"] + .25, L[k + 1]["a"] - .24 if k + 1 < len(L) else 1e9)), None)
         if i is None or s.film.get("subtitle", True) is False or L[i]["d"].get("subtitle") is False or (s.film.get("plat", {}).get(s.a.shot_di(T)[1]["plat"], {}).get("grafis") or {}).get("jenis") in ("kinetik", "ungkap", "judul", "ruang", "pembuka", "penutup"): return im          # kalimat yang sudah tampil sebagai grafis tidak diulang
-        fr = potongan(L[i]["w"]); q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(min(F.W, F.H) * .050)); pj = lambda r: d.textlength(" ".join(w[0] for w in r), font=f)
+        fr = potongan(L[i]["w"]); q = next((r for r, nx in zip(fr, fr[1:] + [None]) if T < (nx[0][1] - .02 if nx else 1e9)), fr[-1]); 
+        if T > q[-1][2] + .7: return im          # kalimat sudah selesai walau rekamannya masih bergema
+        p = Image.fromarray(im); d = ImageDraw.Draw(p, "RGBA"); f = font("subtitle", int(min(F.W, F.H) * .050 * float(s.film.get("subtitle_ukuran", 1)))); pj = lambda r: d.textlength(" ".join(w[0] for w in r), font=f)
         ln = [q] if pj(q) <= F.W * .80 or len(q) < 3 else min(([q[:k], q[k:]] for k in range(1, len(q))), key=lambda z: max(pj(z[0]), pj(z[1])) + (F.W * .12 if gantung(z[0][-1][0]) else 0) + (F.W * .3 if len(z[1]) == 1 else 0)); y = int(F.H * (float(s.film.get("subtitle_y", .905 if F.H <= F.W else .89 if "grafis" in s.film.get("plat", {}).get(s.a.shot_di(T)[1]["plat"], {}) else .845)) - .006 * (len(ln) - 1)))
         kini = max((w[1] for w in q if w[1] - .02 <= T), default=None)          # satu kata menyala pada satu waktu
         for r in ln:
             x = (F.W - pj(r)) / 2
             for w in r: d.text((x, y), w[0], font=f, fill=(247, 206, 110, 255) if w[1] == kini and T <= w[2] + .04 else (250, 247, 240, 255), stroke_width=max(2, min(F.W, F.H) // 270), stroke_fill=(10, 8, 6, 235), anchor="lm"); x += d.textlength(w[0] + " ", font=f)
-            y += int(max(F.H * .040, min(F.W, F.H) * .062))
+            y += int(max(F.H * .040, min(F.W, F.H) * .062) * float(s.film.get("subtitle_ukuran", 1)))
         return np.asarray(p)
 
 

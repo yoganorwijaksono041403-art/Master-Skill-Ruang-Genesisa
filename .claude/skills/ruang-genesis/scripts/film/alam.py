@@ -87,3 +87,50 @@ def uap(im, inv, pl, cam, titik, T, F, kuat=1.0):
         q = (u - tengah) / lb; P = lambda fu, fv, l: cv2.remap(n, (((q + 3) * .5 * fu + s * 40) % (N - 1)).astype(np.float32), np.broadcast_to((v * fv + T * l + s * 57) % (N - 1), q.shape).astype(np.float32), cv2.INTER_LINEAR)
         a = np.exp(-q * q * 1.7) * np.clip(P(46, 105, 46) * 1.5 - .18 + .35 * P(88, 210, 78), 0, 1) * np.clip(v / .10, 0, 1) * (1 - v) ** 1.25; a = a.astype(np.float32) * .50 * kuat * (k[0] if k else 1) * (.8 + .2 * math.sin(.5 * T + s))
         a = cv2.GaussianBlur(cv2.resize(a, (x1 - x0, y1 - y0), interpolation=cv2.INTER_CUBIC), (0, 0), max(.8, .004 * m)); F.paste(im, np.array((.96, .93, .88), np.float32), np.clip(a, 0, 1), x0, y0, inv, Z + .02)
+
+
+@lru_cache(maxsize=8)
+def _titik_teks(teks, n=520):
+    """titik-titik merata pada bentuk tulisan, satuan tinggi huruf, pusat (0, 0)"""
+    from pathlib import Path
+    from PIL import Image, ImageDraw, ImageFont
+    f = ImageFont.truetype(str(Path(__file__).resolve().parents[5] / "assets/fonts/Poppins-SemiBold.ttf"), 200); b = f.getbbox(teks); g = Image.new("L", (b[2] - b[0] + 20, b[3] - b[1] + 20)); ImageDraw.Draw(g).text((10 - b[0], 10 - b[1]), teks, font=f, fill=255); m = np.asarray(g) > 127; tepi = m & ~cv2.erode(m.astype(np.uint8), np.ones((3, 3)), iterations=9).astype(bool); y, x = np.nonzero(tepi); r = np.random.default_rng(5); P = np.stack([x, y], 1).astype(np.float32)[r.permutation(len(x))]; pilih, jarak = [], math.sqrt(len(x) / n) * .95
+    grid = {}
+    for p in P:          # sebaran berjarak (cakram Poisson): huruf terbaca rapi, bukan gumpalan acak
+        k = (int(p[0] // jarak), int(p[1] // jarak))
+        if any(np.hypot(*(p - q)) < jarak for a in (-1, 0, 1) for b_ in (-1, 0, 1) for q in grid.get((k[0] + a, k[1] + b_), ())): continue
+        grid.setdefault(k, []).append(p); pilih.append(p)
+    P = np.array(pilih); h = m.shape[0] - 20; return np.stack([(P[:, 0] - m.shape[1] / 2) / h, (m.shape[0] / 2 - P[:, 1]) / h], 1)
+
+
+def kembang_api(im, inv, pl, cam, daftar, T, F):
+    """kembang api di langit jauh: [{t, pos: [x, y, z] meter, r: jari-jari meter, warna: [r, g, b], teks, tahan}]. Dihitung di titik dunia dan tertutup gedung/tokoh.
+    `teks`: percikan membentuk tulisan lalu luruh. Terang naik dan turun perlahan; tidak ada kilat layar penuh."""
+    W, H = F.W, F.H; q = 2 if W >= 1000 else 1; w, h = W // q, H // q; K = np.zeros((h, w, 3), np.float32); ada = False; pendar = np.zeros(3, np.float32); sub = 8
+    def pr(X, Y, Z):
+        a, b, c = F.world(pl, (X, Y, Z)); return cam.out(a, b, c)
+    for i, k in enumerate(daftar):
+        t = T - k["t"]; x, y, z = k["pos"]; R_ = float(k.get("r", 9)); c = np.array(k.get("warna", (1, .72, .34)), np.float32); tk = k.get("teks"); tahan = float(k.get("tahan", 2.6)); habis = tahan + 2.2 if tk else 2.7
+        if not -1.1 < t < habis: continue
+        ada = True; ux, uy, m = pr(x, y, z); L = np.zeros((h, w), np.float32); r = np.random.default_rng(100 + i * 7)
+        if t < 0:          # roket naik dengan ekor tipis
+            for j in range(9):
+                s = 1 + (t - j * .022) / 1.1; e = 1 - (1 - max(0, s)) ** 2; px, py = ux + m * .5 * math.sin(s * 5 + i), uy + (1 - e) * m * R_ * 2.6; cv2.circle(L, (int(px / q * sub), int(py / q * sub)), int(max(1, m * .05 / q) * sub), float(.9 * (1 - j / 9)), -1, cv2.LINE_AA, 3)
+            K += L[..., None] * np.array((1, .82, .55), np.float32); continue
+        if tk:
+            P = _titik_teks(tk); n = len(P); sudut = r.random(n) * 6.283; dorong = r.random(n)
+            def letak(t_):
+                e = 1 - math.exp(-3.4 * max(0, t_)); e2 = 1 - (1 - min(1, t_ / 1.15)) ** 3; bl = np.stack([np.cos(sudut), np.sin(sudut)], 1) * (.5 + .9 * dorong)[:, None] * e * 1.1; lp = max(0, t_ - tahan); return bl * (1 - e2) + P * e2 + np.stack([.05 * np.sin(sudut * 3) * lp, -(.10 + .30 * dorong) * lp * lp], 1)
+            A, B = letak(t), letak(t - .05); terang = np.clip(t / .18, 0, 1) * np.clip(1 - (t - tahan - dorong * .8) / 1.2, 0, 1) * (.86 + .14 * np.sin(t * 3.1 + sudut * 5)); tebal = max(1, m * R_ * .020 / q)
+        else:
+            n = int(k.get("n", 110)); f = r.random(n) * 2 - 1; g = r.random(n) * 6.283; s = np.sqrt(1 - f * f); D = np.stack([s * np.cos(g), f], 1) * (.86 + .14 * r.random(n))[:, None]
+            letak = lambda t_: D * (1 - math.exp(-2.6 * max(0, t_))) - np.array((0, .085)) * max(0, t_) ** 2
+            A, B = letak(t), letak(t - .11 - .05 * min(1, t)); terang = np.clip(t / .10, 0, 1) * np.clip(1 - (t - .5 - .7 * r.random(n)) / 1.4, 0, 1) ** 1.3 * (.8 + .2 * np.sin(t * 3.3 + g * 4)); tebal = max(1, m * R_ * .011 / q)
+        pa, pb = (np.stack([(ux + v[:, 0] * m * R_) / q, (uy - v[:, 1] * m * R_) / q], 1) * sub for v in (A, B))
+        for (a0, a1), (b0, b1), v in zip(pa, pb, terang):
+            if v > .02: cv2.line(L, (int(b0), int(b1)), (int(a0), int(a1)), float(v * .55), max(1, int(round(tebal))), cv2.LINE_AA, 3); cv2.circle(L, (int(a0), int(a1)), int(tebal * .62 * sub), float(v), -1, cv2.LINE_AA, 3)
+        K += L[..., None] * (c * 1.25 + .18); pendar += c * float(np.mean(terang)) * (R_ / 14)
+    if not ada: return im
+    s1, s2 = max(1.2, w * .006), w * .035; K = K * 1.05 + cv2.GaussianBlur(K, (0, 0), s1) * 1.1 + cv2.resize(cv2.GaussianBlur(cv2.resize(K, (w // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), s2 / 4), (w, h)) * 1.5
+    K = cv2.resize(K, (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else K; iv = inv if inv.shape[:2] == (H, W) else cv2.resize(inv, (W, H)); langit = cv2.GaussianBlur((iv < 1 / 150).astype(np.float32), (0, 0), 1.0)[..., None]
+    im += K * langit + im * np.minimum(pendar, 1.1) * .42 * (1 - langit); return im
