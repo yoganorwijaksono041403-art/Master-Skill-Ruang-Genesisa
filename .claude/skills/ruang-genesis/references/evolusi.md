@@ -55,6 +55,13 @@ Penyatuan pertama melewatkan beberapa kemampuan karena dianggap terikat satu epi
 | Mobil bergerak di `film.yaml` | Bertahun-Tahun Bersamamu | `scripts/film/plat_mobil.py`, `fisika_mobil.py` |
 | Lari, pengukur hentakan gerak | EP3; ambang dari The Fake Rich v2 | `adegan.py`, `ukur_gerak.py` |
 
+## 1d. Akting sinematik (31 Des)
+
+Audit sebelum perubahan: tokoh duduk hanya bernapas ±3 piksel, berdiri hanya sekali pindah tumpuan, pendengar membeku di antara tolehan, kepala tidak
+bisa miring (nilai miring hanya menggeser 0,08 satuan per derajat), rambut lukis diam, lingkungan diam, kamera hanya zoom lurus 4,5%.
+Ditambahkan: `hidup.py` (jadwal gerak per adegan, emosi, watak, pegas susulan), kepala miring sungguhan, `alam.py`, gerak kamera per isi shot, urutan 3D pintu dan
+espresso, pemeriksaan membeku/serempak/berulang. Desain tokoh tidak berubah: tes kunci desain memakai pose beku dari versi sebelumnya dan lulus.
+
 ## 2. Konflik aturan dan pemenangnya
 
 | Hal | Versi lama | Yang berlaku | Dasar |
@@ -63,7 +70,10 @@ Penyatuan pertama melewatkan beberapa kemampuan karena dianggap terikat satu epi
 | Tokoh | rig 3D penuh | **2.5D** | ditolak 29 Des |
 | Musik | wajib tiap adegan (27 Des) | **hanya bila diminta** | directive 28 Des, diulang di naskah berikutnya |
 | Raka | topi hitam | **tanpa topi** | 29 Des |
-| Pendengar | mengangguk di akhir kalimat | **diam, menoleh** | aturan gerak minimal; anggukan otomatis dihapus dari mesin |
+| Gerak tubuh | seminimal mungkin, tubuh diam total (27–28 Des) | **selalu hidup: gerak mikro bergantian menurut emosi dan watak** | standar ADVANCED CINEMATIC CHARACTER ANIMATION, 31 Des. Yang dipertahankan dari aturan lama: halus, bertujuan, tidak seperti robot |
+| Pendengar | mengangguk di akhir kalimat → lalu diam total | **tetap bergerak halus, sesekali mengangguk** | 31 Des: "tidak boleh terlihat membeku seperti patung" |
+| Gestur tangan | hanya bila ditulis | **otomatis dari makna kata; yang ditulis menang** | 31 Des |
+| Kamera | dorongan kecil seragam | **jenis gerak dipilih dari isi shot** | 31 Des: "Jangan menggunakan kamera statis terus-menerus" |
 | Mulut mode narasi | bukaan dari volume | **bentuk per bunyi** | standar akting; mode narasi kini memakai fonem yang sama |
 | Genesis | dingin, jarang tersenyum | **hangat dan tenang**, tetap minimal | karakter 27 dan 30 Des |
 | Panjang shot | ≤ 9 dtk | **≤ 5 dtk tanpa perubahan bermakna** | directive 28 Des |

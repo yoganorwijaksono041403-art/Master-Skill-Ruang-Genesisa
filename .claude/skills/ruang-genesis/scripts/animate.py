@@ -83,6 +83,9 @@ class Pose:
     pole_R: float = 0.0
     pocket_L: float = 0.0            # >0,5 = tangan di dalam saku celana
     pocket_R: float = 0.0
+    dada: float = 0.0                # tarikan napas: >0 dada mengembang dan memanjang, leher ikut naik
+    miring: float = 0.0              # derajat: kepala (wajah, rambut, topi) benar-benar miring; + = ke kanan layar
+    alis: float = 0.0                # ekspresi mikro: + kelopak dalam turun (tegang), - terangkat (cemas/terbuka)
     lutut_L: float = 1.0             # 0..1 besar tekukan lutut yang tampak (kaki penumpu lurus, kaki bebas santai)
     lutut_R: float = 1.0
     head_yaw: float | None = None    # derajat toleh kepala (mulus); None = ikut view
@@ -269,7 +272,8 @@ def _life(p: Pose, t: float, seed: float, energy: float = 1.0) -> Pose:
     if plant:
         p = _plant(p)
     br_T = 3.4 + _h01(seed, 9) * 1.2
-    b = math.sin(t * 2 * math.pi / br_T + seed)
+    u = (t / br_T + _h01(seed, 6)) % 1; ke = math.floor(t / br_T + _h01(seed, 6)); tarik = lambda x: x * x * (3 - 2 * x)
+    b = ((tarik(u / .40) if u < .40 else 1 - tarik((u - .40) / .46) if u < .86 else 0.0) * 2 - 1) * (.82 + .36 * _h01(ke, seed, 8))          # menarik lebih cepat, menghembus lambat, jeda; tiap napas lain besarnya
     w = _steps(t, seed + 11, 3.2 + _h01(seed, 4) * 2.0, trans=1.1) if plant else 0.0
     look = _steps(t, seed + 21, 1.8 + _h01(seed, 5) * 1.4, trans=0.12, ease=ease_out)
     head = _steps(t - 0.12, seed + 21, 1.8 + _h01(seed, 5) * 1.4, trans=0.5)          # kepala menyusul mata
@@ -281,6 +285,8 @@ def _life(p: Pose, t: float, seed: float, energy: float = 1.0) -> Pose:
         root_dx=p.root_dx + w * 1.4 * e,
         root_dy=p.root_dy + (0.8 + 0.45 * abs(w) if plant else 0) + b * 0.22 * e,
         lean=p.lean - w * 1.1 * e + smooth_noise(t * 0.45, seed) * 0.7 * e,
+        dada=p.dada + b * .42 * min(1.2, .35 + e), miring=p.miring + (w * 1.3 - head * 1.9 + smooth_noise(t * .5, seed + 3) * .8) * e, head_pitch=p.head_pitch + (-b * .45 + _steps(t - .2, seed + 23, 4.1, trans=.7) * 1.1) * e,
+        alis=p.alis + max(0.0, _steps(t, seed + 27, 3.7, trans=.3)) * (.34 if _h01(int(t / 5), seed) > .5 else -.30) * min(1.0, e),
         head_tilt=p.head_tilt + w * 2.0 * e + head * 3.2 * e + smooth_noise(t * 0.8, seed + 2) * 1.0 * e,
         look=clamp(p.look + look * 0.45 * e, -1, 1), look_y=clamp(p.look_y + look_y, -1, 1),
         shrug_L=p.shrug_L - shr + max(0, w) * 0.5, shrug_R=p.shrug_R - shr + max(0, -w) * 0.5,
@@ -343,9 +349,9 @@ NEUTRAL_POSES = {"berdiri", "berdiri_tegak", "tangan_saku", "bersandar", "berkac
 
 
 def act_still(t, dur, prm):
-    """Diam natural: hanya napas, kedip, dan lirikan yang sangat jarang — untuk adegan yang tidak butuh gerak."""
+    """Diam yang tetap hidup: napas, kedip, tumpuan dan lirikan kecil — untuk adegan yang tidak butuh gerak."""
     p = _get_pose(prm.get("base_pose", "berdiri"), prm.get("direction", 1))
-    return _life(p, t, prm.get("seed", 0), 0.18)
+    return _life(p, t, prm.get("seed", 0), 0.45)
 
 
 def act_idle(t, dur, prm):
@@ -1408,10 +1414,12 @@ def skeleton(p: Pose) -> dict:
     def body(x, y):   # titik badan (dikompres sesuai sudut pandang) lalu dicondongkan
         return rot((hip[0] + x * kx, hip[1] + y), lean, hip)
 
-    shL, shR = body(-SHOULDER_W, -TORSO + 1 + p.shrug_L), body(SHOULDER_W, -TORSO + 1 + p.shrug_R)
-    sh_c = body(0, -TORSO)
-    neck = body(0, -TORSO - NECK)
+    dd = p.dada
+    shL, shR = body(-SHOULDER_W - .16 * dd, -TORSO + 1 + p.shrug_L - .22 * dd), body(SHOULDER_W + .16 * dd, -TORSO + 1 + p.shrug_R - .22 * dd)
+    sh_c = body(0, -TORSO - .22 * dd)
+    neck = body(0, -TORSO - NECK - .30 * dd)
     head = rot((neck[0], neck[1] - HEAD_R + 1.5), -p.head_tilt * 0.4, neck)
+    if p.head_pitch: head = (head[0] + p.head_pitch * clamp((p.head_yaw or 0.0) / 26, -1, 1) * .05, head[1] + max(-9.0, min(16.0, p.head_pitch)) * .05)      # menunduk memindah kepala, bukan hanya wajah
 
     def hand_target(h):
         if p.view == "front" or p.hands_local:

@@ -1,27 +1,31 @@
 """ADEGAN mode film: tokoh 2.5D bermain di plat 3D. Semua gerak punya alasan: bicara, menoleh ke pembicara, gestur yang ditulis, berjalan.
 
-Aturan akting yang dikunci di sini (dari revisi pengguna): tubuh diam selain napas; hanya pembicara yang menggerakkan mulut; pendengar
-menoleh ke pembicara sekali dengan jeda alami; tangan hanya bergerak bila ditulis di `gestur`; tangan bulat di semua ukuran shot.
+Aturan akting (standar pengguna 31-12-2026): tokoh yang diam tetap hidup lewat lapisan hidup.py (napas, tumpuan, pandangan, reaksi), tidak serempak dan
+tidak berulang; hanya pembicara yang menggerakkan mulut; gestur otomatis mengikuti makna kata, dan `gestur` di naskah selalu menang; tangan bulat di semua ukuran shot.
 """
 import math, zlib
 from dataclasses import replace
 import numpy as np
 from PIL import Image, ImageDraw
-import mesin as F
+import mesin as F, alam as AL
 import fisika_mobil as FM, layar_set as LS
 import character as CH
-from animate import Pose
+from animate import Pose, rot
 from common import font, clamp
 from jalur import P
 from naskah import FPS, Adegan, ez, gantung, potongan
-from akting import REHAT, SAKU, Jalan, jalur, kedip, ke3d, lari, tokoh as akting
+from akting import REHAT, SAKU, Jalan, jalur, ke3d, lari, mj, tokoh as akting
+from hidup import Hidup
+import hidup as HD
 
 CH.EXPRESSIONS.setdefault("terkejut_s", CH.X(CH.E(h=2.9, kind="round"), mouth="o")); CH.EXPRESSIONS.setdefault("panik_s", CH.X(CH.E(1.5, 4.3, .0, kind="round"), mouth="flat")); CH.EXPRESSIONS.setdefault("bingung_s", CH.X(CH.E(-1.1, 3.2, .0), mouth="flat"))
 CH.EXPRESSIONS.setdefault("sendu", CH.X(CH.E(-1.0, 2.0, .3), mouth="flat")); CH.EXPRESSIONS.setdefault("senyum_tipis", CH.X(CH.E(.4, 2.6, .1), mouth="smile"))
 # target tangan 3D (keluar badan, bawah, depan, siku terangkat): berdiri
-GESTUR = dict(tunjuk=(16.5, -20.0, 9.0, 14), buka=(14.0, -13.5, 10.0, 12), tekan=(9.5, -16.0, 12.0, 10), dada=(1.5, -20.0, 9.5, 14), minum=(-1.6, -25.6, 13.5, 26), angkat=(15.0, -23.0, 8.0, 16), saku=SAKU, rehat=REHAT)
+GESTUR = dict(dorong=(13.0, -19.0, 11.0, 16), tunjuk=(16.5, -20.0, 9.0, 14), buka=(14.0, -13.5, 10.0, 12), tekan=(9.5, -16.0, 12.0, 10), dada=(1.5, -20.0, 9.5, 14), minum=(-1.6, -25.6, 13.5, 26), angkat=(15.0, -23.0, 8.0, 16), saku=SAKU, rehat=REHAT,
+              tawar=(12.8, -12.2, 11.0, 10), tolak=(12.4, -15.0, 11.0, 12), ukur=(7.2, -13.6, 12.6, 8), timbang=(13.8, -9.6, 9.0, 10), dagu=(-.4, -25.0, 11.0, 22))
 # duduk di meja: posisi tangan 2D relatif pinggul (kontak meja tetap)
-GESTUR_DUDUK = dict(tunjuk=(17, -27), buka=(15, -25), tekan=(13, -25), dada=(6, -27), minum=(7, -31), angkat=(15, -28))
+GESTUR_DUDUK = dict(dorong=(16.5, -24), tunjuk=(17, -27), buka=(15, -25), tekan=(13, -25), dada=(6, -27), minum=(7, -31), angkat=(15, -28), tawar=(16.5, -23.6), tolak=(14.5, -26), ukur=(11.5, -24), timbang=(16.5, -22.6), dagu=(6.0, -28.4))
+LUAR = ("taman", "jalan", "pantai", "sawah", "hujan", "parkir", "kota", "atap")
 SATUAN, SIKLUS_LARI = 50.0, 2 * 13.6 / .30           # satuan rig per meter; jarak satu siklus lari (kiri+kanan)
 PEGANG = (3.0, -14.5, 11.5, 8); PONSEL = (-.6, -17.5, 12.0, 12)
 CAHAYA = dict(
@@ -48,7 +52,7 @@ def periksa_nama(film, n):
 
 class Panggung:
     def __init__(s, film, n):
-        periksa_nama(film, n); s.a = Adegan(film, n); s.film = film; s.d = s.a.d; s.urut = list(s.d["tokoh"]); s._gerak = {}; s._rencana = {k: s._susun(k) for k in s.urut}
+        periksa_nama(film, n); s.a = Adegan(film, n); s.film = film; s.d = s.a.d; s.urut = list(s.d["tokoh"]); s._gerak = {}; s._rencana = {k: s._susun(k) for k in s.urut}; s.hidup = s._hidupkan()
         for z, y in zip(s.a.SH, s.a.SH[1:] + [dict(t=s.a.END)]):
             q = film.get("plat", {}).get(z["plat"], {})
             if "mobil" in q and (y["t"] - z["t"]) * FPS > FM.frame(q) + .5: raise SystemExit(f"adegan {s.a.id}: shot {z['plat']} {y['t'] - z['t']:.2f} dtk, urutan mobilnya hanya {FM.frame(q) / FPS:.2f} dtk; pendekkan shot atau potong ke jalan lain")
@@ -72,12 +76,27 @@ class Panggung:
             if lawan is None or lawan not in s.d["tokoh"] or l["batin"]: continue
             dx = s.pos(lawan, l["a"])[0] - s.pos(k, l["a"])[0]; y = 0.0 if abs(dx) < .05 else math.copysign(min(26.0, 10 + 14 * abs(dx)), dx)
             if sebelum is None or abs(y - sebelum) > 7: arah.append((max(0.0, l["a"] + .18 + .055 * sd), y)); sebelum = y
-        return dict(sd=sd, G=G, arah=arah, h0=h0, kedip=s._kedipan(k, sd))
+        return dict(sd=sd, G=G, arah=arah, h0=h0)
 
-    def _kedipan(s, k, sd):
-        r = np.random.default_rng(zlib.crc32(f"{s.a.id}{k}".encode())); t, o = .9 + .8 * r.random(), []
-        while t < s.a.END + 1: o.append(t); t += 2.9 + 2.4 * r.random()
-        return o
+    def _hidupkan(s):
+        """lapisan hidup seluruh adegan: dihitung sekali untuk semua tokoh supaya gerak mereka saling menghindari"""
+        O = {}; su = str(s.d.get("suasana", "")); angin = float(s.d.get("angin", .35 if any(x in su for x in LUAR) or s.d.get("hujan") else 0))
+        for k in s.urut:
+            q, r = s.d["tokoh"][k], s._rencana[k]; bd = q.get("benda") or {}; sibuk = {x for x, n in (("L", "kiri"), ("R", "kanan")) if bd.get(n) or q.get("saku") in (n, "dua")}
+            if q.get("duduk"): sibuk.add("L" if r["h0"] > 0 else "R")          # duduk: tangan jauh tetap bersandar
+            O[k] = dict(ch=q.get("ch") or s.film["tokoh"][k]["ch"], duduk=lambda t, k=k: s.duduk(k, t), hadap=lambda t, k=k: s.hadap(k, t), kadar=float(q.get("hidup", s.d.get("hidup", s.film.get("hidup", 1)))), sibuk=sibuk, jalan=[(g["a"], g["b"]) for g in s.gerak(k)], arah=r["arah"], arah0=16.0 * r["h0"])
+        h = Hidup(s.a.id, O, s.a.L, s.a.END, s.a.ekspresi, angin)
+        for k in s.urut:
+            G = s._rencana[k]["G"]; tulis = [(g[0] - .3, sum(g[:4]) + .3) for z in G.values() for g in z] + [(a - .3, b + .3) for a, b in O[k]["jalan"]] + [(s.a.t(g["mulai"]) - .2, s.a.t(g["sampai"]) + .2) for g in s.d["tokoh"][k].get("lihat") or []]
+            for t, sisi, u, hd, dn, jn, v in h.gestur[k]:
+                if any(t < b and t + u + hd + dn > a for a, b in tulis): continue          # yang ditulis sutradara menang
+                dd = s.duduk(k, t); kecil = jn.endswith("_kecil"); p = np.array((GESTUR_DUDUK if dd else GESTUR)[jn.replace("_kecil", "")], float); n = len(p); p[:min(n, 3)] += np.array(v[:min(n, 3)]) * ((1.3, 1.1) if dd else (1.3, 1.4, 1.2)); d0 = np.array(REHAT, float)
+                if not dd and sisi != ("R" if s.hadap(k, t) > 0 else "L"): p = np.array((18.5 + v[0], -8.4 + 1.6 * v[1], 9.0 + v[2], 4.0))          # lengan sisi jauh: gestur rendah dan terbuka; target tinggi terbaca seperti berkacak pinggang
+                if not dd: p = d0 + (p - d0) * (.60 if kecil else 1) * (.86 + .14 * min(1.2, O[k]["wt"][0]))
+                j_ = float(np.linalg.norm((p - np.array([13.5, -19.5]) if dd else p[:3] - d0[:3]))); u2, dn = max(u, j_ * .043), max(dn, j_ * .044); t -= (u2 - u) * .82; u = u2          # jarak jauh butuh waktu lebih: laju puncak tangan tetap wajar
+                G[sisi].append((t, u, hd, dn, jn, tuple(float(x) for x in p)))
+            for z in G.values(): z.sort(key=lambda g: g[0])
+        return h
 
     def gerak(s, k):
         """perjalanan tokoh k, terurut. J = langkah terencana (telapak terkunci, berangkat dan berhenti dari sikap berdiri); None = berjalan menjauh/mendekat"""
@@ -120,59 +139,121 @@ class Panggung:
     def pemeran(s, k, T):
         a, q, r = s.a, s.d["tokoh"][k], s._rencana[k]; ch = q.get("ch") or s.film["tokoh"][k]["ch"]; x, y = s.pos(k, T); h = s.hadap(k, T); sd = r["sd"]; bd = q.get("benda") or {}
         c = dict(ch=ch, pos=(x, y), z=float(q.get("z", 0)), t0=-3, seed=sd + 3, ex=a.wajah(k, T), prm=dict(energy=0), hgt=float(q.get("tinggi", 1.0)), kunci_nama=k)
-        ms = a.mulut(k, T); eo = kedip(T, r["kedip"]); nyala = lambda t: math.sin(2 * math.pi * T / (3.9 + sd * .23) + sd)
+        ms = a.mulut(k, T); K = s.hidup.di(k, T); eo = s.hidup.buka(k, T) * (1 + K["mata"])
         toleh = [r["arah"][0][1] if r["arah"] and r["arah"][0][0] <= .4 else 16.0 * h] + [(t, .55, v) for t, v in r["arah"]]; yaw = jalur(toleh, T); dulu = jalur(toleh, T + .14); mata = max(-.6, min(.6, (dulu - yaw) * .09 + .10 * h))
         lihat = next((g for g in q.get("lihat") or [] if a.t(g["mulai"]) <= T <= a.t(g["sampai"])), None); tunduk = 0.0; ly = 0.0
         for g in q.get("lihat") or []:        # melihat ponsel/benda/langit: tunduk positif ke bawah
             t0, t1 = a.t(g["mulai"]), a.t(g["sampai"]); w = ez((T - t0) / .45) * (1 - ez((T - t1) / .5)); tunduk += w * float(g.get("tunduk", 14)); ly += w * .05 * float(g.get("tunduk", 14)); yaw += w * (float(g.get("toleh", yaw)) - yaw)
+        yaw = max(-46.0, min(46.0, yaw + K["yaw"])); tunduk += K["tunduk"]; mata = max(-.85, min(.85, mata + K["lx"])); ly = max(-.9, min(.95, ly + K["ly"]))
+        umum = dict(eye_open=eo, mouth_open=0, mouth_shape=ms, dada=K["dada"], miring=-1.25 * K["miring"], alis=s.hidup.alis(k, T, K["mikro_k"]), hair_sway=K["rambut"], coat_wind=-K["kain"])
         jl = next((g for g in s.gerak(k) if not g["J"] and g.get("cara") != "lari" and g["a"] <= T < g["b"]), None); lr = next((g for g in s.gerak(k) if g.get("cara") == "lari" and g["a"] <= T < g["b"]), None); lk = next((g["J"] for g in reversed(s.gerak(k)) if g["J"] and (g["a"] <= T or ("dari" in g and g is s.gerak(k)[0]))), None)
         if jl:
             q0 = tuple(jl["q0"]); t1 = jl["b"]; f = 1 if jl["ke"][0] >= q0[0] else -1; pg = bd.get("kiri") or bd.get("kanan")
-            c.update(act="walk", t0=jl["a"], prm=dict(direction=f, energy=.32), path=[(jl["a"], *q0), (t1, *jl["ke"])], post=lambda p, t: replace(p, mouth_open=0, mouth_shape=ms, eye_open=eo, prop_L=pg if f > 0 else None, prop_R=pg if f < 0 else None)); return c
+            c.update(act="walk", t0=jl["a"], prm=dict(direction=f, energy=.32), path=[(jl["a"], *q0), (t1, *jl["ke"])], post=lambda p, t: replace(p, **umum, prop_L=pg if f > 0 else None, prop_R=pg if f < 0 else None)); return c
         if s.duduk(k, T):
-            mj = float(q.get("meja", -19.5)); ps = q.get("tangan_duduk") or [[5.5, -4.6], [13.5, mj]]; bawah, atas = ps      # tangan jauh di paha, tangan dekat di meja (bukan simetris)
+            ps = q.get("tangan_duduk") or [[5.5, -4.6], [13.5, float(q.get("meja", -19.5))]]; bawah, atas = ps      # tangan jauh di paha, tangan dekat di meja (bukan simetris)
             v = np.array(atas, float); depan = "R" if h > 0 else "L"
             for t, u, hd, dn, jn, ke in r["G"]["R"] + r["G"]["L"]:
-                if t <= T <= t + u + hd + dn: w = ez((T - t) / u) if T < t + u else 1 if T < t + u + hd else 1 - ez((T - t - u - hd) / dn); v = v + (np.array(ke or GESTUR_DUDUK[jn], float) - v) * w
-            maju = max([ez((T - l["a"] + .35) / .55) * ez((l["b"] + .6 - T) / .55) for l in a.L if l["s"] == k and l["a"] - .4 < T < l["b"] + .7] or [0]); bh = .22 * nyala(T); pr = bd.get("kanan") or bd.get("kiri"); near, far = tuple(v), tuple(bawah); L_, R_ = (far, near) if depan == "R" else ((-near[0], near[1]), (-far[0], far[1]))
-            c.update(act="duduk", t0=-20, vol=.95, prm=dict(direction=h, energy=0, secondary=False))
-            c["post"] = lambda p, t: replace(p, seat=None, fx=(), eye_open=eo, mouth_open=0, mouth_shape=ms, head_yaw=yaw, head_pitch=tunduk, look=mata, look_y=ly, lean=(3.2 + 1.6 * maju) * h, head_tilt=1.2 * h, hand_L=L_, hand_R=R_, bend_L=-h, bend_R=-h, arm_over=True, prop_L=pr if depan == "L" else None, prop_R=pr if depan == "R" else None, shrug_L=bh, shrug_R=bh)
+                if t <= T <= t + u + hd + dn: w = mj((T - t) / u) if T < t + u else 1 if T < t + u + hd else 1 - mj((T - t - u - hd) / dn); v = v + (np.array(ke or GESTUR_DUDUK[jn], float) - v) * w + np.array([1.5, .5]) * math.sin(math.pi * w) ** 2          # busur di sekitar siku, bukan garis lurus
+            naik = min(1.0, float(np.hypot(*(v - np.array(atas, float)))) / 5); q_ = "R" if h > 0 else "L"; v = v + np.array([K["tx" + q_] * (.35 + .65 * naik), K["ty" + q_] * naik])          # di meja tangan hanya bergeser, tidak melayang
+            cd = 2.4 * h - h * K["condong"]; dx = K["x"]; pr = bd.get("kanan") or bd.get("kiri"); near, far = tuple(v), tuple(bawah); L_, R_ = (far, near) if depan == "R" else ((-near[0], near[1]), (-far[0], far[1]))
+            def tetap(p): X, Y = rot(p, -2.4 * h); return rot((X - dx, Y), cd)          # titik kontak meja diam walau badan condong atau bergeser
+            L_, R_ = tetap(L_), tetap(R_)
+            c.update(act="duduk", t0=-20, vol=.95, prm=dict(direction=h, energy=0, secondary=False, in_place=False))
+            c["post"] = lambda p, t: replace(p, **umum, seat=None, fx=(), head_yaw=yaw, head_pitch=tunduk, look=mata, look_y=ly, root_dx=dx, lean=cd, head_tilt=K["miring"], hand_L=L_, hand_R=R_, bend_L=-h, bend_R=-h, arm_over=True, prop_L=pr if depan == "L" else None, prop_R=pr if depan == "R" else None, shrug_L=K["bahuL"], shrug_R=K["bahuR"])
             return c
         def lintasan(sisi):
             benda = bd.get({"L": "kiri", "R": "kanan"}[sisi]); saku = q.get("saku", "") in ({"L": "kiri", "R": "kanan"}[sisi], "dua"); d0 = SAKU if saku else PONSEL if benda in ("ponsel", "phone") else PEGANG if benda else REHAT; o = [d0]
             for t, u, hd, dn, jn, ke in r["G"][sisi]: o += [(t, u, tuple(ke) if ke else GESTUR[jn]), (t + u + hd, dn, d0)]
             return o, ((0 if not r["G"][sisi] else -9, 1e9) if saku and not any(g[0] <= T <= g[0] + g[1] + g[2] + g[3] for g in r["G"][sisi]) else None)
-        kr, sl = lintasan("L"); kn, sr = lintasan("R"); berat = [.45 * (1 if sd % 2 else -1)]
-        if a.END > 9: berat.append((4.0 + sd * 1.7, 1.6, -.45 * (1 if sd % 2 else -1)))        # pindah tumpuan satu kali, pelan
+        kr, sl = lintasan("L"); kn, sr = lintasan("R")
         tb = q.get("tampak", "three_quarter"); tb = "front" if tb == "three_quarter" and s.hadap(k, T - .09) != s.hadap(k, T + .09) else tb      # berbalik lewat tampak depan, tidak membalik dalam satu frame
-        p0 = akting(max(0.0, T), view=tb, langkah=lk, facing=h, berat=berat, kiri=kr, kanan=kn, saku_L=sl, saku_R=sr, prop_L=bd.get("kiri"), prop_R=bd.get("kanan"), seed=sd, kedipan=r["kedip"])
+        p0 = akting(max(0.0, T), view=tb, langkah=lk, facing=h, berat=(K["w"],), miring=(K["miring"],), condong=(K["condong"],), napas=0, kiri=kr, kanan=kn, saku_L=sl, saku_R=sr, prop_L=bd.get("kiri"), prop_R=bd.get("kanan"), seed=sd)
+        g3 = lambda a3, q_, pk: a3 if pk else (a3[0] + K["tx" + q_], a3[1] + K["ty" + q_] - .16 * K["dada"], a3[2] + K["tz" + q_])
+        p0 = replace(p0, **umum, shrug_L=p0.shrug_L + K["bahuL"], shrug_R=p0.shrug_R + K["bahuR"], root_dx=p0.root_dx + K["x"], arm3_L=g3(p0.arm3_L, "L", p0.pocket_L), arm3_R=g3(p0.arm3_R, "R", p0.pocket_R))
         if lr:                # laju siklus = laju tanah, jadi telapak tidak meluncur
             D = math.dist(lr["q0"], lr["q1"]); v = D / (lr["b"] - lr["a"]); p0 = lari(p0, (T - lr["a"]) * v * SATUAN / float(q.get("tinggi", 1.0)) / SIKLUS_LARI, arah=h, lelah=float(lr.get("lelah", 0)))
-        c.update(act="diam", post=lambda p, t: replace(p0, head_yaw=None if p0.view == "back" else yaw, head_pitch=tunduk, look=mata, look_y=ly, mouth_open=0, mouth_shape=ms, eye_open=eo, expression=p.expression, expr_from=p.expr_from, expr_k=p.expr_k, foot_L=p0.foot_L, foot_R=p0.foot_R, fx=()))
+        c.update(act="diam", prm=dict(energy=0, in_place=False), post=lambda p, t: replace(p0, head_yaw=None if p0.view == "back" else yaw, head_pitch=tunduk, look=mata, look_y=ly, expression=p.expression, expr_from=p.expr_from, expr_k=p.expr_k, foot_L=p0.foot_L, foot_R=p0.foot_R, fx=()))
         return c
 
     def _waktu_layar(s, q):
         w = lambda v: {**v, "pada": s.a.t(v["pada"])}; return {**q, **{k: [w(v) for v in q[k]] for k in ("pesan", "kartu") if k in q}, **{k: s.a.t(q[k]) for k in ("mulai", "diangkat") if k in q}}
 
     # ------------------------------------------------------------ satu frame
-    def gambar(s, T, fi=0, teks=True):
-        a = s.a; k, z, b = a.shot_di(T); u = clamp((T - z["t"]) / max(.1, b - z["t"])); d = s.film.get("plat", {}).get(z["plat"], {}); mb = "mobil" in d; pl = None if mb else F.plate(z["plat"]); g_ = lambda n, v: z.get(n, d.get(n, v)); ulang = sum(1 for q in a.SH[:k] if q["plat"] == z["plat"])
-        zoom = float(g_("zoom", 1.0)) + float(g_("dorong", .045)) * u + (0 if "zoom" in z else (0, .05, .025, .07)[ulang % 4]) * float(g_("variasi", 1))
+    def kamera(s, k):
+        """gerak kamera shot ke-k. Ditulis (`gerak_kamera`) atau dipilih dari isi shot; arah pada sudut yang sama tidak bolak-balik, jenis tidak sama dengan shot sebelumnya"""
+        if not hasattr(s, "_kam"):
+            s._kam = []; a = s.a
+            for i, z in enumerate(a.SH):
+                b = a.SH[i + 1]["t"] if i + 1 < len(a.SH) else a.END; d = s.film.get("plat", {}).get(z["plat"], {}); m = z.get("gerak_kamera", d.get("gerak_kamera")); r = np.random.default_rng(zlib.crc32(f"kam{a.id}{i}{z['plat']}".encode()))
+                jalan = [g for q in s.urut for g in s.gerak(q) if min(b, g["b"]) - max(z["t"], g["a"]) > .5 and s.hadir(q, max(z["t"], g["a"]))]; L_ = [l for l in a.L if l["b"] > z["t"] and l["a"] < b]; emosi = {HD.kelas(l["ex"]) for l in L_}; lalu = s._kam[-1]["m"] if s._kam else ""
+                if m is None:
+                    if any(n in z or n in d for n in ("dorong", "geser", "maju", "layar")): m = "naskah"
+                    elif jalan: m = "ikut"
+                    elif i == 0 and b - z["t"] > 1.6: m = "pembuka"
+                    elif i == len(a.SH) - 1 and i and b - z["t"] > 1.6: m = "mundur"
+                    elif emosi & {"marah", "sedih", "kecewa", "terkejut", "pikir"}: m = "dorong"
+                    else: m = str(r.choice([q for q in ("dorong", "geser", "ayun") if q != lalu]))
+                sama = next((q for q in reversed(s._kam) if q["plat"] == z["plat"] and q["m"] == m), None); sg = sama["sg"] if sama else int(r.choice((-1, 1))); s._kam.append(dict(m=m, sg=sg, plat=z["plat"], jalan=jalan, a=z["t"], b=b, pegang=float(z.get("pegang", d.get("pegang", s.d.get("pegang", .55 if emosi & {"marah", "gugup"} else 0))))))
+        return s._kam[k]
+
+    def _cam(s, pl, k, u, T, zoom, sx, sy, g_):
+        """kamera virtual pada waktu T: dolly/truck berparalaks, laju hampir tetap, berangkat dan berhenti lembut"""
+        K = s.kamera(k); lama = K["b"] - K["a"]; e = .7 * u + .3 * ez(u); q = min(1.0, .45 + lama / 7); tx, ty, tz = float(g_("geser", 0)) * (u - .5), 0.0, float(g_("maju", 0)) * ez(u); gaib = set(g_("sembunyi", []) or []); hanya = g_("hanya", None); tepi = pl[2].get("wref", pl[2]["w"]) / pl[2]["f"] * .55; Z = [v[2] for v in (F.world(pl, (*s.pos(n, T), 1.2)) for n in s.urut if s.hadir(n, T) and n not in gaib and (not hanya or n in hanya)) if v[2] > .8 and abs(v[0]) < v[2] * tepi]
+        if not Z: h_, w_ = pl[5].shape[:2]; Z = [float(np.clip(np.percentile(pl[5][h_ // 3:2 * h_ // 3:8, w_ // 3:2 * w_ // 3:8], 25), .2, 8.0))]          # shot tanpa tokoh: jarak benda di tengah bingkai
+        Z = min(Z)
+        lebar = F.W / (pl[2]["f"] / Z * F.W / pl[2].get("wref", pl[2]["w"]) * 1.12 * zoom); m = K["m"]          # lebar bidang tokoh dalam meter: gerak kamera sebanding dengan ukuran shot
+        if m == "dorong": tz += .055 * Z * e * q; tx += .012 * lebar * K["sg"] * (e - .5)
+        elif m == "mundur": tz += .05 * Z * (1 - e) * q
+        elif m == "pembuka": tz += .075 * Z * e * q; ty += .030 * lebar * (1 - e); tx += .02 * lebar * K["sg"] * (e - .5)
+        elif m == "geser": tx += .055 * lebar * K["sg"] * (e - .5) * q; tz += .012 * Z * e
+        elif m == "ayun": tx += .032 * lebar * K["sg"] * (e - .5) * q; sx -= .020 * K["sg"] * (e - .5) * q; tz += .022 * Z * e          # memutari tokoh: menggeser sambil membingkai ulang
+        elif m == "ikut":          # mengikuti pejalan, terlambat sedikit seperti operator sungguhan
+            g = K["jalan"][0]; n = g["s"]; X = lambda t: s.pos(n, t)[0]; xs = np.mean([X(T - .30 + .1 * j) for j in range(-3, 4)]); x1 = X(min(K["b"], g["b"])); tx += float(np.clip((xs - x1) * .22, -.050 * lebar, .050 * lebar)); tz += .02 * Z * e
+        if "urutan" in s.film.get("plat", {}).get(s.a.SH[k]["plat"], {}):          # benda 3D yang bergerak punya tepi tajam dekat kamera: paralaks dibatasi 1,4% lebar supaya tidak melengkung; sisa geraknya dari zoom
+            i_ = F.plate(s.a.SH[k]["plat"])[1][::24, ::24]; di = float(np.percentile(i_, 97) - np.percentile(i_, 3)) + 1e-3; w_ = pl[2].get("wref", pl[2]["w"]); lx = .014 * w_ / pl[2]["f"] / di; lz = .028 / di; z0 = tz; tx, ty, tz = lx * math.tanh(tx / lx), lx * math.tanh(ty / lx), lz * math.tanh(tz / lz); zoom *= 1 + .7 * max(0.0, z0 - tz) / Z
+        cam = F.Cam(pl[2], tx=tx, ty=ty, tz=tz, zoom=zoom, sx=sx, sy=sy); c0 = F.Cam(pl[2], zoom=zoom, sx=float(g_("sx", 0)), sy=float(g_("sy", 0))); lo, hi = 1e9, -1e9          # penjaga bingkai: kepala yang utuh di bingkai asli tetap utuh selama kamera bergerak
+        for n in s.urut:
+            if n in set(g_("sembunyi", []) or []) or not s.hadir(n, T): continue
+            q = F.world(pl, (*s.pos(n, T), (1.12 if s.duduk(n, T) else 1.5) * float(s.d["tokoh"][n].get("tinggi", 1)))); r = .27
+            if q[2] < .8: continue
+            a0, _y, m0 = c0.out(*q); a1, _y, m1 = cam.out(*q)
+            if a0 - r * m0 > .015 * F.W and a0 + r * m0 < .985 * F.W: lo, hi = min(lo, a1 - r * m1), max(hi, a1 + r * m1)
+        if hi > 0: sx += (max(0.0, .02 * F.W - lo) - max(0.0, hi - .98 * F.W)) / F.W
+        if K["pegang"]: P = lambda f, n: math.sin(2 * math.pi * f * T + n) * .6 + math.sin(2 * math.pi * f * 1.83 * T + n * 2.3) * .4; sx += .0030 * K["pegang"] * P(.31, 1 + k); sy += .0024 * K["pegang"] * P(.43, 2.7 + k)
+        return F.Cam(pl[2], tx=tx, ty=ty, tz=tz, zoom=zoom, sx=sx, sy=sy)
+
+    def _fokus(s, n, k, T):
+        """fokus: pembicara -> 0 tajam .. 1 kabur, berpindah halus (rack focus) saat pembicara berganti"""
+        L_ = [l for l in s.a.L if l["s"] in s.urut and not l["batin"]]
+        if not L_: return 0.0
+        kunci = [0.0 if L_[0]["s"] == n else 1.0] + [(l["a"] - .15, .55, 0.0 if l["s"] == n else 1.0) for l in L_]; return jalur(kunci, T)
+
+    def gambar(s, T, fi=0, teks=True, paksa=None):
+        a = s.a; k, z, b = paksa or a.shot_di(T)
+        if paksa is None and k and z.get("transisi") == "larut" and T - z["t"] < (lr := float(z.get("lama_transisi", .6))):          # larut: dua shot bertumpuk, gerak tetap berjalan di keduanya
+            w = ez((T - z["t"]) / lr); x = s.gambar(T, fi, False, (k - 1, a.SH[k - 1], z["t"] + lr)).astype(np.float32); y = s.gambar(T, fi, False, (k, z, b)).astype(np.float32); return s._teks((x + (y - x) * w).astype(np.uint8), T) if teks else (x + (y - x) * w).astype(np.uint8)
+        u = clamp((T - z["t"]) / max(.1, b - z["t"])); d = s.film.get("plat", {}).get(z["plat"], {}); mb = "mobil" in d; pl = None if mb else F.plate(z["plat"]); g_ = lambda n, v: z.get(n, d.get(n, v)); ulang = sum(1 for q in a.SH[:k] if q["plat"] == z["plat"])
+        zoom = float(g_("zoom", 1.0)) + float(g_("dorong", 0)) * (.7 * u + .3 * ez(u)) + (0 if "zoom" in z else (0, .05, .025, .07)[ulang % 4]) * float(g_("variasi", 1))
         if mb: im = F.cv2.resize(F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))), (F.W, F.H), interpolation=F.cv2.INTER_CUBIC); im = np.clip(im, 0, 1)      # kamera dan tokoh (pengemudi) sudah ada di urutan 3D
-        elif "urutan" in d: pl = (F.urutan(z["plat"], int(clamp((T - z["t"]) * FPS + 1e-4, 0, FM.frame(d) - 1))),) + tuple(pl[1:])
-        if not mb: cam = F.Cam(pl[2], tx=float(g_("geser", 0)) * (u - .5), tz=float(g_("maju", 0)) * ez(u), zoom=zoom, sx=float(g_("sx", 0)), sy=float(g_("sy", 0))); im, inv = F.warp(pl, cam); im = im.copy(); im = LS.pasang(im, pl, cam, s.isi_layar.get(z["plat"]), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
+        elif "urutan" in d: q_ = int(clamp((T - z["t"] - float(z.get("tunda", 0))) * FPS + 1e-4, 0, FM.frame(d) - 1)); q_ = FM.frame(d) - 1 - q_ if z.get("balik") else q_; dl = F.urutan_dalam(z["plat"], q_); pl = (F.urutan(z["plat"], q_), dl[0] if dl else pl[1], *pl[2:6], dl[1] if dl else pl[6])
+        if not mb: cam = s._cam(pl, k, u, T, zoom, float(g_("sx", 0)), float(g_("sy", 0)), g_); al = AL.bawaan(d); im, inv, p3 = F.warp(pl, cam, AL.geser(z["plat"], al, T), True); im = AL.cahaya(im, p3, z["plat"], al, T, F); im = LS.pasang(im, pl, cam, s.isi_layar.get(z["plat"]), T, F); fokus = g_("fokus", None); smb = set(g_("sembunyi", []) or []); hanya = g_("hanya", None)
         if z.get("layar"):            # shot sisipan ponsel: tanpa tokoh, waktu pesan mengikuti dialog
             import layar; im = layar.sisipan(im, T, u, s._waktu_layar(z["layar"]))
         C = [] if z.get("layar") or mb else [s.pemeran(q, T) for q in s.urut if s.hadir(q, T) and q not in smb and (hanya is None or q in hanya)]; L = {**s.cahaya, **{a_: tuple(b_) if isinstance(b_, list) else b_ for a_, b_ in (g_("cahaya", {}) or {}).items()}}
         for c in sorted(C, key=lambda c: -c["pos"][1]):
-            if fokus and c["kunci_nama"] != fokus: c["focus"] = 5; c["dim"] = .74
+            if fokus == "pembicara": w = s._fokus(c["kunci_nama"], k, T); c["focus"] = 5 * w if w > .06 else 0; c["dim"] = 1 - .22 * w
+            elif fokus and c["kunci_nama"] != fokus: c["focus"] = 5; c["dim"] = .74
             F.actor(im, inv, pl, cam, c, T, a.END, L, float(s.d.get("bayang", .6)))
+        if not mb and not z.get("layar") and al["uap"]: AL.uap(im, inv, pl, cam, al["uap"], T, F)
         g = dict(sat=1.06, warm=.012, con=1.06, ev=1.0, **{}); g.update(s.d.get("grade") or {}); g.update(g_("grade", {}) or {}); du = float(s.d.get("debu", .4))
         if du: F.dust(im, T, 30, 5, (1, .84, .60), du)
         if s.d.get("hujan"): F.rain(im, T, k=float(s.d["hujan"]))
         im = F.grade(im, T, fi=fi, **g); r = min(1, T / float(s.d.get("buka", .5)) if s.d.get("buka", .5) else 1) * min(1, max(0, (a.END - T) / float(s.d.get("tutup", .5))) if s.d.get("tutup", .5) else 1)
         im = (np.clip(im * r, 0, 1) * 255).astype(np.uint8)
-        if not teks: return im
+        return s._teks(im, T) if teks else im
+
+    def _teks(s, im, T):
         im = s.subtitel(im, T); p = Image.fromarray(im); dr = ImageDraw.Draw(p, "RGBA"); m = s.film.get("tanda_air", "RUANG GENESIS")
         if m: dr.text((F.W * .05, F.H * .045), m, font=font("title", int(F.W * .028)), fill=(226, 190, 104, 165))
         return np.asarray(p)

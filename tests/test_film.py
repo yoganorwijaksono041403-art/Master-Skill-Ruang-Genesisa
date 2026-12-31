@@ -238,3 +238,121 @@ def test_semua_impor_tersedia():
 def test_huruf_tidak_bergantung_letak_proyek():
     D = Path(__file__).resolve().parents[1] / ".claude/skills/ruang-genesis/scripts/film"
     assert not [f.name for f in D.rglob("*.py") if "P.parents[1]" in f.read_text()]
+
+
+# ------------------------------------------------------------ standar 31-12-2026: tokoh, alam, dan kamera hidup
+def _orang(**k): return dict(ch="sb_dimas", duduk=lambda t: False, hadap=lambda t: 1, kadar=1.0, sibuk=set(), jalan=[], arah=[(1.0, 18.0)], arah0=16.0, **k)
+
+
+def _obrolan():
+    L = []; t = 1.0
+    for i, (s, q) in enumerate((("A", "Kita semua sudah siap berangkat besok pagi, kan?"), ("B", "Tidak. Gua masih menunggu kabar dari kantor."), ("A", "Baiklah, kita tunggu bersama di sini saja."))):
+        W = [(w, t + j * .35, t + j * .35 + .3) for j, w in enumerate(q.split())]; L.append(dict(s=s, a=t, b=W[-1][2], w=W, batin=False, d={}, ex="tenang")); t = W[-1][2] + .8
+    return L, t + 8
+
+
+def _hidup(nama="x", emosi="tenang", kadar=1.0):
+    from hidup import Hidup
+    L, akhir = _obrolan(); O = {k: _orang() for k in "ABC"}
+    for o in O.values(): o["kadar"] = kadar
+    return Hidup(nama, O, L, akhir, lambda k, t: emosi)
+
+
+def test_pendengar_tidak_membeku_dan_tidak_serempak(film):
+    import ukur_gerak as UG
+    from types import SimpleNamespace as NS
+    for n in ("x", "y", "z"):
+        h = _hidup(n); assert UG.hidup(NS(urut=list("ABC"), hidup=h)) == []
+        assert not h.gestur["C"] and h.gestur["A"], "pendengar tidak bergestur tangan; pembicara ya"
+        assert any(j == "angguk" for q in "ABC" for _, j in h.jadwal[q]) or n != "x"
+
+
+def test_gerak_hidup_berbeda_tiap_adegan_dan_bisa_dimatikan(film):
+    a, b, c = _hidup("a"), _hidup("a"), _hidup("b")
+    assert np.allclose(a.K["A"]["yaw"], b.K["A"]["yaw"]) and not np.allclose(a.K["A"]["yaw"], c.K["A"]["yaw"]) and not np.allclose(a.K["A"]["yaw"], a.K["B"]["yaw"])
+    d = _hidup(kadar=0.0); assert max(np.abs(d.K["C"][k]).max() for k in ("tunduk", "miring", "condong", "w", "dada", "tyL")) < .05
+
+
+def test_bahasa_tubuh_tiap_emosi(film):
+    from hidup import KELAS, EMOSI
+    from character import EXPRESSIONS
+    M = {e: {c: float(np.mean(_hidup(emosi=e).K["C"][c])) for c in ("tunduk", "bahuL", "condong", "miring")} for e in ("tenang", "sedih", "marah", "terkejut", "bingung")}
+    assert M["sedih"]["tunduk"] > M["tenang"]["tunduk"] + 4 and M["sedih"]["bahuL"] > .6 and M["marah"]["bahuL"] < -.4 and M["terkejut"]["condong"] < -1.4 and abs(M["bingung"]["miring"]) > 3
+    assert {"sedih", "marah", "gugup", "pikir", "percaya", "santai", "terkejut", "kecewa", "bingung"} <= set(EMOSI) and not [e for e in KELAS if e not in EXPRESSIONS]
+
+
+def test_gestur_tertulis_menang_atas_otomatis(film):
+    f, _, adegan, G = film
+    for g in G:
+        for k in g.urut:
+            for sisi in "LR":
+                z = g._rencana[k]["G"][sisi]; assert all(a[0] + a[1] + a[2] <= b[0] + .75 for a, b in zip(z, z[1:])), (k, z)
+    assert not [q for i, l in enumerate(G[0].a.L) if "gestur" in l["d"] for q in G[0].hidup.gestur[l["s"]] if l["a"] < q[0] < l["b"]]
+
+
+def test_telapak_dan_tangan_di_meja_tidak_bergeser(film):
+    """badan bernapas dan pindah tumpuan, tetapi titik kontak diam"""
+    from animate import Pose, rot
+    f, _, adegan, G = film; g = G[0]; k = "G"; Y = []
+    for T in np.arange(.3, 5, .1):
+        p = g.pemeran(k, T)["post"](Pose(), T); X, y = rot(p.hand_L, -p.lean); Y.append((X + p.root_dx, y))
+    Y = np.array(Y); assert np.ptp(Y[:, 1]) < .05 and np.ptp(Y[:, 0]) < 1.6, np.ptp(Y, axis=0)
+    c = G[1].pemeran("G", 5.0); assert c["prm"]["in_place"] is False          # berdiri: perpindahan pinggul memindah gambar, bukan telapaknya
+    F_ = {tuple(np.round(G[1].pemeran("G", T)["post"](Pose(), T).foot_L, 4)) for T in np.arange(4, 8, .25)}; assert len(F_) == 1
+
+
+def test_kamera_bergerak_tanpa_bolak_balik(film):
+    f, _, adegan, G = film
+    for g in G:
+        K = [g.kamera(i) for i in range(len(g.a.SH))]; assert all(k["m"] in ("dorong", "mundur", "pembuka", "geser", "ayun", "ikut", "naskah") for k in K)
+        for a in K:
+            for b in K: assert a["plat"] != b["plat"] or a["m"] != b["m"] or a["sg"] == b["sg"]
+
+
+def test_alam_daun_uap_dan_urutan():
+    import alam, fisika_mobil as FM, plat_mobil as PM, suasana as U
+    assert alam.bawaan({"set": "kafe:s4_kiri"})["uap"] and not alam.bawaan({"set": "env:taman_kota"})["uap"] and not alam.bawaan({"set": "kafe:s4_kiri", "alam": 0})["uap"]
+    for n in ("pintu", "tuang"): assert FM.PARKIR[n] > 30 and PM.bergerak({"urutan": n}); y = U.st(np.asarray(U.FOLEY[f"{n}_kafe" if n == "pintu" else "tuang_kopi"]())); assert np.isfinite(y).all() and y.std() > 1e-3
+
+
+def test_rambut_bergoyang_dari_ujung_bukan_pangkal():
+    import rambut_lukis as RB
+    from PIL import Image
+    R = 100; a = RB.rambut_px("comma", (60, 48, 44), 1, R); im = Image.fromarray((np.dstack([a[..., :3] / np.maximum(a[..., 3:], 1e-3), a[..., 3]]).clip(0, 1) * 255).astype(np.uint8))
+    w = RB._bobot(im.width, R, "comma"); n = im.width; assert w[n // 2, int(n / 2 - .97 * R)] < .1 and w[int(n / 2 - 1.25 * R), n // 2] > .5
+    assert (np.asarray(RB.ayun(im, 6, R, "comma")) != np.asarray(im)).any() and np.abs(np.asarray(RB.ayun(im, 0, R, "comma")).astype(int) - np.asarray(im))[..., 3].max() <= 2
+
+
+def test_kepala_miring_memutar_wajah():
+    from character import draw_character
+    from animate import Pose
+    def mata(m):
+        im, (hx, hy) = draw_character(Pose(expression="tenang", miring=m), "fg_genesis", px_per_unit=6, ss=2); q = np.asarray(im)[int(hy - 42 * 6):int(hy - 33 * 6), int(hx - 60):int(hx + 60), :3].min(2); y, x = np.where(q > 200); return y[x > 60].mean() - y[x < 60].mean()
+    assert mata(9) - mata(0) > 4
+
+
+def test_dorongan_kamera_mengikuti_jarak_benda(film):
+    """shot sisipan tanpa tokoh memakai jarak benda, jadi benda dekat tidak didorong sejauh orang"""
+    g = film[3][0]; k = 0; c = dict(M=np.eye(4).tolist(), f=900.0, cx=270.0, cy=480.0, w=540, h=960, wref=540); maju = []
+    for z in (.5, 4.0):
+        pl = (None, None, c, np.eye(4), np.eye(4), np.full((960, 540), z, np.float32), None); K = g.kamera(k); smb = {"sembunyi": list(g.urut)}
+        maju.append(g._cam(pl, k, 1.0, K["b"] - .05, 1.0, 0, 0, lambda n, d: smb.get(n, d)).tz)
+    assert 0 < maju[0] < maju[1] * .2
+
+
+def test_frame_lama_gugur_bila_mesin_gambar_berubah(film):
+    """setiap modul yang ikut menggambar terdaftar di kunci frame"""
+    import re, buat_film as BF
+    F_ = Path(BF.__file__).parent; ada = lambda d: {p.stem for p in d.glob("*.py")}; lihat, antre = set(), ["adegan"]
+    while antre:
+        m = antre.pop(); f = F_ / f"{m}.py"; f = f if f.exists() else F_.parent / f"{m}.py"
+        if m in lihat or not f.exists(): continue
+        lihat.add(m); antre += [x for q in re.findall(r"^(?:from (\w+) import|import ([\w ,]+))", f.read_text(), re.M) for x in re.findall(r"\w+", q[0] or re.sub(r" as \w+", "", q[1])) if x in ada(F_) | ada(F_.parent)]
+    lupa = lihat - set(BF.SUMBER_GAMBAR) - set(BF.SUMBER_TOKOH) - {"jalur", "common"}; assert not lupa and {"hidup", "alam", "character", "animate"} <= lihat, (lupa, lihat)
+
+
+def test_gambar_rambut_tidak_menumpuk_memori_dan_ikut_kepala():
+    """ukuran tokoh berubah halus tiap frame: simpanan gambar harus kecil; sudut rambut tidak dibulatkan kasar"""
+    import gaya_pria as GP, rambut_lukis as RB, mesin as F, inspect
+    assert GP._rambut.cache_info().maxsize <= 6 and GP._sumber.cache_info().maxsize <= 8 and RB.rambut_px.cache_info().maxsize <= 8
+    a, b = (np.asarray(GP._rambut("comma", 120, y, 0.0, None)).astype(int) for y in (10.0, 10.2)); assert 0 < np.abs(a - b).mean() < 3

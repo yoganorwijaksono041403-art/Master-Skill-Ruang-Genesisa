@@ -61,7 +61,7 @@ Angka = detik adegan. Ungkapan lebih baik karena ikut bergeser saat suara digant
 | `jeda` | hening sebelum kalimat (bawaan .45; pertama 1.2). Jeda adalah akting: .15 menyela, .9 berpikir, 1.5+ berat |
 | `plat`, `plat2` | sudut saat bicara; `plat2` dipakai di paruh kedua kalimat panjang |
 | `ekspresi`, `reaksi: {D: tersenyum}` | wajah pembicara; wajah pendengar sesudah maksud kalimat terdengar |
-| `gestur: [{kata: teman, jenis: tekan, tahan: .8}]` | `tunjuk buka tekan dada minum angkat`; `tangan: kiri/kanan`, `ke: [x, y]` |
+| `gestur: [{kata: teman, jenis: tekan, tahan: .8}]` | `tunjuk buka tekan dada minum angkat dorong tawar tolak ukur timbang dagu`. Tanpa kunci ini gestur dipilih otomatis dari makna kata; `gestur: []` = kalimat tanpa gestur. `tangan: kiri/kanan`, `ke: [x, y]` |
 | `kepada` | lawan bicara bila lebih dari dua orang |
 | `batin: true` | suara batin: semua mulut diam |
 
@@ -71,10 +71,20 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 `tampak: back`, `tinggi`, `berbalik: [{mulai, hadap}]`, `lihat: [{mulai, sampai, tunduk: 14, toleh: 0}]`,
 `gestur: [{mulai, jenis}]` (di luar dialog), `ch` (kostum khusus adegan ini).
 
+### Akting hidup (`hidup.py`)
+Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah `ekspresi`: tiap ekspresi masuk ke satu kelas tubuh
+(tenang, santai, senang, percaya, pikir, sedih, kecewa, marah, bingung, gugup, terkejut) yang mengatur postur, napas, tempo, pandangan, dan gestur.
+- `hidup: 0…1.3` pada tokoh, adegan, atau film = takaran (bawaan 1; 0 = patung/manekin). "Kurangi gerakannya" → `hidup: .6`.
+- `angin: .35` pada adegan: rambut dan kain tertiup (otomatis di suasana luar ruang).
+- Watak tetap ada di tabel `WATAK`, emosi di `EMOSI`. Tambah tokoh baru di sana, bukan di naskah.
+- Periksa tanpa render: `python3 …/film/ukur_gerak.py projects/<id>` mencetak gerak patah, tokoh membeku, serempak, atau berulang.
+
 ### Lain-lain per adegan
 - `cara: lari` pada `gerak` = berlari (laju bawaan 3,4 m/dtk). Ekspresi `panik_s` untuk panik yang tetap wajar.
 - `gerak: [{s: R, mulai: 0, dari: [-2.6, .9], ke: [-.55, .55], laju: .95, hadap: 1}]`: berjalan; gerak menyamping memakai langkah terencana: telapak terkunci di tanah, berangkat dan berhenti dari sikap berdiri, bunyi tepat saat telapak mendarat (panjang/tempo langkah dibulatkan, jadi waktu tiba bisa bergeser sedikit dari `laju`).
-- `shot: [{mulai: 0, plat: meja_lebar, dorong: .06}]`: shot tambahan; menang atas shot otomatis yang terlalu dekat.
+- `shot: [{mulai: 0, plat: meja_lebar, gerak_kamera: pembuka}]`: shot tambahan; menang atas shot otomatis yang terlalu dekat.
+  Kunci shot/plat: `gerak_kamera` (`pembuka dorong geser ayun ikut mundur naskah`; `naskah` = hanya angka yang ditulis), `pegang: 0…1` (handheld), `transisi: larut` + `lama_transisi`,
+  `dorong`/`geser`/`maju` (angka sendiri, mematikan pilihan otomatis), `tunda`/`balik` (untuk plat `urutan`).
 - `wajah: [{s: G, mulai: "akhir:1", sampai: tamat, ekspresi: senyum_tipis}]`: ekspresi di luar dialog.
 - `hujan: .8`, `debu: .4`, `buka`/`tutup` (pudar), `bayang`, `grade: {ev, sat, warm, con}`, `gema`.
 
@@ -96,8 +106,18 @@ Sesudah mengubah isi sebuah set, render ulang platnya: `RG_FILM=projects/<id> .v
 
 Kamera untuk tokoh setinggi 1,78 m: jarak 3,8 m dengan `lens: 24, m: 2.0` memberi dua orang utuh; jarak 2,3 m dengan
 `lens: 26` memberi satu orang medium. `dof` = jarak fokus (meter), `f` kecil = latar lebih kabur.
-Di plat: `zoom`, `sx`/`sy` (geser bingkai; sx positif memindahkan gambar ke kanan), `dorong`, `fokus: R` (yang lain kabur dan
-gelap), `sembunyi: [D]`, `hanya: [G]`, `cahaya`, `grade`.
+Di plat: `zoom`, `sx`/`sy` (geser bingkai; sx positif memindahkan gambar ke kanan), `fokus: R` (yang lain kabur dan
+gelap) atau `fokus: pembicara` (fokus berpindah halus saat pembicara berganti), `sembunyi: [D]`, `hanya: [G]`, `cahaya`, `grade`.
+
+### Alam dan benda bergerak (`alam.py`, `set/urutan_benda.py`)
+Di plat: `alam: {daun: 1, uap: [[x, y, z]], lampu: 1, sorot: 1, kain: [[x0, y0, x1, y1, kuat]], air: [[…]], diam: [[…]]}`; `alam: 0` mematikan semuanya. Wilayah memakai
+pecahan 0..1 gambar plat. Otomatis: daun/rumput, uap cangkir set `kafe:`, lampu jauh, sorot kendaraan. Tiang yang ikut bergoyang bersama daun ditahan dengan `diam`.
+| Plat | Isi | Panjang |
+|---|---|---|
+| `{urutan: pintu}` | pintu kaca kafe bata terbuka; kedalaman tiap frame, jadi orang datang dari balik pintu | 42 frame |
+| `{urutan: tuang}` | espresso mengalir ke cangkir, permukaan kopi naik; shot sisipan tanpa tokoh | 96 frame |
+
+Supaya tangan tampak mendorong pintu: `gestur: [{mulai: …, jenis: dorong, tangan: kiri}]` pada tokoh yang masuk. Contoh lengkap keduanya: `projects/uji-akting/film.yaml`. Render sekali per proyek (±5 dtk/frame pratinjau), frame yang sudah ada tidak diulang.
 
 ### Layar hidup di dalam set
 Plat `kota:` yang punya layar (`atm x_kurs bandara st_* lg_* edc spbu k_tv g_tv x_email b_layar p_*`) diisi lewat `isi_layar`; tanpa itu layarnya mati (gelap).
@@ -171,5 +191,5 @@ adegan:
 
 - Tokoh tampak belakang tidak punya wajah; perempuan berambut panjang dari belakang belum rapi. Pilih samping atau depan.
 - Naik-turun kursi, memeluk, dan berjabat tangan belum tersedia di `film.yaml`; potong di antara dua sikap atau pakai mode narasi untuk interaksi.
-- Kamera bergerak pada plat diam (dorongan dan geser kecil dengan paralaks). Orbit besar perlu urutan Blender.
+- Kamera bergerak pada plat diam (dorong, geser, ayun, ikut dengan paralaks; jarak kecil). Orbit besar perlu urutan Blender.
 - Kerumunan > 6 tokoh memperlambat render; pakai sosok kabur di plat.

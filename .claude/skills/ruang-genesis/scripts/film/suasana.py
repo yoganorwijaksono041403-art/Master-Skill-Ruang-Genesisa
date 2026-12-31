@@ -26,6 +26,17 @@ def napas(keluar=True): d = 1.5 if keluar else .8; q = T(d); return verb(norm((b
 def pintu_mobil(tutup):
     if tutup: d = .7; q = T(d); return verb(norm(modes((62, 118, 205, 380), (11, 16, 24, 40), (1.3, 1, .5, .25), d) + bp(nz(d), 160, 1400) * np.exp(-q * 42) * .9 + bp(nz(d), 1500, 4200) * np.exp(-q * 85) * .2, .8), .6, .14)
     return verb(norm(pad((modes((520, 1240, 2300), (55, 70, 90), (1, .6, .3), .18) + bp(nz(.18), 700, 3200) * np.exp(-T(.18) * 75) * .8, 0), (modes((330, 860), (45, 60), (.6, .3), .15), .07), (bp(nz(.5), 140, 620) * np.sin(np.pi * T(.5) / .5) ** 2 * .22, .10)), .6), .5, .12)
+def pintu_kafe():
+    """gagang ditekan, daun pintu kaca mendorong udara, engsel berderit tipis"""
+    d = 1.5; q = T(d); u = np.clip(q / 1.1, 0, 1); hembus = bp(nz(d), 120, 900) * np.sin(np.pi * u) ** 1.6 * .5; f = 340 + 60 * np.sin(q * 5); derit = np.sin(2 * np.pi * np.cumsum(f) / SR) * (.5 + .5 * np.sin(q * 160)) * np.sin(np.pi * u) ** 3 * .05
+    return verb(norm(hembus + derit + np.r_[modes((410, 980, 2150), (48, 62, 80), (1, .5, .25), .2), np.zeros(len(q))][:len(q)] * .25, .5), .6, .16)
+def tuang_kopi():
+    """pompa mesin espresso dan cairan jatuh ke cangkir; nada naik saat cangkir terisi"""
+    d = 3.0; q = T(d); g = np.random.default_rng(6); e = np.interp(q, [0, .2, .4, 2.5, 2.75, 3], [0, 0, 1, 1, .15, 0]); gem = np.zeros(len(q))
+    for t in np.arange(.35, 2.6, .021):
+        i = int((t + g.uniform(0, .012)) * SR); m = int(.03 * SR); f = (650 + 520 * t) * g.uniform(.75, 1.4); w = np.arange(m) / SR; gem[i:i + m] += (np.sin(2 * np.pi * f * w * (1 + 4 * w)) * np.exp(-w * 170) * g.uniform(.2, 1))[:max(0, len(gem) - i)]
+    pompa = (np.sin(2 * np.pi * 100 * q) + .5 * np.sin(2 * np.pi * 200 * q + 1)) * np.interp(q, [0, .1, 2.6, 2.75, 3], [0, 1, 1, 0, 0]) * .10
+    return verb(norm(gem * .9 + bp(nz(d), 1800, 5200) * e * .16 + lp(pompa, 600), .5), .4, .10)
 def bmw_datang(t0, tmati):
     """BMW enam silinder: terdengar dari kejauhan, mendekat, turun gigi + letupan, raungan pendek saat berhenti, langsam, lalu dimatikan.
     Energi utama dipindah ke 200-3500 Hz supaya terdengar di speaker ponsel, bukan hanya dengung bas."""
@@ -76,7 +87,7 @@ LOKASI = dict(bursa=(lambda n: _gumam(n, 200, 3000, .016) + st(_dengung(n, 60, .
     gudang=(lambda n: st(_pita(n, 60, 600, .006) + _dengung(n, 50, .004)), -44), rumah_sakit=(lambda n: st(_pita(n, 80, 500, .004) + _dengung(n, 100, .002) + _bip(n, .95, 980, .02)), -44), bandara=(lambda n: _gumam(n, 150, 2400, .013) + st(_pita(n, 60, 420, .007)), -38), pelabuhan=(lambda n: st(_pita(n, 60, 600, .012) + _dengung(n, 36, .007) + _angin(n) * .5), -38),
     stasiun=(lambda n: _gumam(n, 180, 2600, .012) + st(_pita(n, 60, 350, .006)), -38), koridor=(lambda n: _gumam(n, 150, 1500, .006) + st(_pita(n, 80, 500, .004)), -44))
 SUASANA = dict(kafe=(_kafe, -30), jalan_malam=(_kota, -41), ruang=(lambda n: _ruang(n, .25), -52), kantor=(lambda n: _ruang(n, 1.0), -47), taman=(_dasar("kota"), -42), hujan=(_dasar("rain"), -36), malam=(_dasar("malam"), -44), ramai=(_dasar("ramai"), -36), angin=(_dasar("wind"), -40), hening=(lambda n: _ruang(n, 0), -62), **LOKASI)
-FOLEY = dict(cangkir=cangkir, kursi=geser, napas=lambda: napas(True), tarik_napas=lambda: napas(False), pintu_mobil_buka=lambda: pintu_mobil(False), pintu_mobil_tutup=lambda: pintu_mobil(True))
+FOLEY = dict(cangkir=cangkir, pintu_kafe=pintu_kafe, tuang_kopi=tuang_kopi, kursi=geser, napas=lambda: napas(True), tarik_napas=lambda: napas(False), pintu_mobil_buka=lambda: pintu_mobil(False), pintu_mobil_tutup=lambda: pintu_mobil(True))
 def bunyi(n):
     if n in FOLEY: return FOLEY[n]()
     try: return mk(n)
@@ -106,6 +117,7 @@ def buat(pg):
         if "mobil" in q:
             import suara_mobil as SM; y = SM.suara(q["mobil"], q.get("jalan", "A"), 10 + i)[:int((b - z["t"]) * SR)]; put(_rms(y, float(q.get("suara_db", -21))), z["t"]); CUE.append((z["t"], f"{q['mobil']} melaju", f"mesin {q['mobil']}, ban, angin", "otomatis, laju = gambar"))
         elif q.get("urutan") == "datang" and not any(f["bunyi"] == "mobil_datang" for f in d.get("foley") or []): bmw_datang(z["t"], max(z["t"] + 3.4, b - .3)); CUE.append((z["t"], "BMW datang", "knalpot enam silinder", "otomatis"))
+        elif q.get("urutan") in ("pintu", "tuang"): t = z["t"] + float(z.get("tunda", 0)); nb = dict(pintu="pintu_kafe", tuang="tuang_kopi")[q["urutan"]]; put(FOLEY[nb]()[:int((b - t + .25) * SR)], t, .16); CUE.append((t, f"urutan {q['urutan']}", nb, "otomatis, bersama gambar"))
     for f in d.get("foley") or []:
         t = a.t(f["pada"]); g = float(f.get("gain", .2))
         if f["bunyi"] == "mobil_datang": bmw_datang(t, a.t(f["sampai"]))

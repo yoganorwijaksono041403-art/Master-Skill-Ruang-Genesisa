@@ -3,6 +3,9 @@
 plat:
   m3_ngebut: {mobil: m3, jalan: A, sopir: G}      # mobil: m3 | innova | avanza | agya_gr | agya ; sopir = kunci tokoh (wajib ada orang di dalam mobil)
   m3_datang: {urutan: datang}                     # BMW datang dan berhenti di depan kafe (78 frame, menetap di frame terakhir)
+  pintu_kafe: {urutan: pintu}                     # pintu kaca kafe terbuka (42 frame); tulis tokoh yang masuk supaya pintu tidak terbuka sendiri
+  kopi: {urutan: tuang}                           # espresso mengalir ke cangkir (96 frame), shot sisipan tanpa tokoh
+  Pada shot: tunda: .5 = gerak mulai 0,5 dtk sesudah potongan; balik: true = diputar mundur (pintu menutup).
 jalan: A depan-serong 97-128 km/j | B roda dekat | C melintas 140 km/j | D belakang lalu mengerem | E pelan 61-68 km/j. Panjang shot maks = panjang urutan.
 Fisika laju sama dengan suara (fisika_mobil.py), jadi roda, suspensi, dan knalpot selalu cocok.
 """
@@ -30,6 +33,12 @@ def render(nama, d, film, prev):
     if (o / "kunci.json").exists() and (o / "kunci.json").read_text() == k and len(list(o.glob("f[0-9]*.png"))) == n: return
     if (o / "kunci.json").exists() and (o / "kunci.json").read_text() != k: shutil.rmtree(o)
     o.mkdir(parents=True, exist_ok=True); (o / "kunci.json").write_text(k); D = jalur.FILM / "set"
+    if d.get("urutan") in ("pintu", "tuang"):
+        kerja = [subprocess.Popen([sys.executable, str(D / "urutan_benda.py"), d["urutan"], str(o), str(i), "3", "2", *(["--uji"] if prev else [])]) for i in (0,)]; [q.wait() for q in kerja]          # pekerja pertama menulis plate dan kedalaman
+        kerja = [subprocess.Popen([sys.executable, str(D / "urutan_benda.py"), d["urutan"], str(o), str(i), "3", "2", *(["--uji"] if prev else [])]) for i in (1, 2)]
+        if any(q.wait() for q in kerja): raise SystemExit(f"urutan {d['urutan']} gagal")
+        for i in (1, 2): shutil.rmtree(o / f"_dasar{i}", ignore_errors=True)
+        return
     if "urutan" in d:
         dasar = {"datang": "s1_datang", "turun": "s1_turun"}[d["urutan"]]; b = o.parent / dasar
         if not (b / "plate.png").exists():

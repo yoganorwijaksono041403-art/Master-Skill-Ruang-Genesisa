@@ -22,7 +22,7 @@ SHOT = {   # durasi (dtk), laju awal m/s, percepatan(t), kemudi(t), pengemudi (s
     "C": dict(d=2.4, v0=38, a=lambda t: .6, st=lambda t: 0, sopir=("depan", 0)),
     "E": dict(d=1.6, v0=17, a=lambda t: 1.2, st=lambda t: .5 * math.sin(t * 1.6), sopir=("depan", 0)),
     "D": dict(d=2.2, v0=36, a=lambda t: 1.5 if t < 1.1 else -7.5, st=lambda t: 0, sopir=("belakang", 180))}
-PARKIR = dict(datang=78, turun=30)          # urutan BMW datang ke depan kafe / pintu dibuka (jumlah frame)
+PARKIR = dict(datang=78, turun=30, pintu=42, tuang=96)          # jumlah frame urutan: BMW datang ke depan kafe, pintu mobil dibuka, pintu kafe dibuka, espresso dituang
 
 
 def frame(d):

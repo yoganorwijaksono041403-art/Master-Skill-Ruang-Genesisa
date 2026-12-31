@@ -3,7 +3,7 @@
 Prinsip: satu gerakan satu tujuan. Mata bergerak lebih dulu, lalu kepala, badan, dan tangan.
 Tangan menempuh busur di sekitar bahu (bukan garis lurus) dengan profil kecepatan minimum-jerk;
 siku dihitung IK 3D dengan kutub tetap sehingga tidak pernah membalik. Telapak kaki terkunci di lantai.
-Saat diam: hanya napas dan kedipan.
+Gerak saat diam, emosi, dan reaksi datang dari hidup.py; berkas ini hanya sendi dan lintasan.
 """
 from __future__ import annotations
 import math

@@ -1,0 +1,221 @@
+[
+{
+"lean": 0.9120797186122218,
+"head_tilt": -0.8326418934929294,
+"hand_L": [
+-9.959907460809234,
+1.1030650963821542
+],
+"hand_R": [
+10.13742012850954,
+1.0300694043930745
+],
+"bend_L": -1,
+"bend_R": 1,
+"leg_L": [
+-4.0,
+0.0
+],
+"leg_R": [
+4.0,
+0.0
+],
+"root_dx": -1.1608287327791913,
+"root_dy": 1.1731235212504545,
+"body_rot": 0.0,
+"expression": "netral",
+"eye_open": 1.0,
+"look": 0.06529448888140905,
+"look_y": 0.06460979220209992,
+"coat_flare": 0.0,
+"coat_wind": -0.13903575500987397,
+"facing": 1,
+"view": "front",
+"prop_R": null,
+"prop_L": null,
+"prop_both": null,
+"seat": null,
+"mount_phase": 0.0,
+"mount_gait": "stand",
+"mount_style": "bay",
+"strings": false,
+"fx": [],
+"hands_local": false,
+"hair_sway": 0.12392650166685085,
+"shrug_L": 0.0,
+"shrug_R": 0.4145816902782826,
+"foot_L": [
+-5.971720107300261,
+34.917177708834025
+],
+"foot_R": [
+5.971720107300261,
+34.917177708834025
+],
+"expr_from": null,
+"expr_k": 1.0,
+"fingers_L": null,
+"fingers_R": null,
+"arm_over": false,
+"mouth_shape": null,
+"mouth_open": 0.0,
+"fore_L": 0.0,
+"fore_R": 0.0,
+"arm3_L": null,
+"arm3_R": null,
+"pole_L": 0.0,
+"pole_R": 0.0,
+"pocket_L": 0.0,
+"pocket_R": 0.0,
+"lutut_L": 1.0,
+"lutut_R": 1.0,
+"head_yaw": null,
+"head_pitch": 0.0
+},
+{
+"lean": 0.9120797186122218,
+"head_tilt": -0.8326418934929294,
+"hand_L": [
+-9.959907460809234,
+1.1030650963821542
+],
+"hand_R": [
+10.13742012850954,
+1.0300694043930745
+],
+"bend_L": -1,
+"bend_R": 1,
+"leg_L": [
+-4.0,
+0.0
+],
+"leg_R": [
+4.0,
+0.0
+],
+"root_dx": -1.1608287327791913,
+"root_dy": 1.1731235212504545,
+"body_rot": 0.0,
+"expression": "netral",
+"eye_open": 1.0,
+"look": 0.06529448888140905,
+"look_y": 0.06460979220209992,
+"coat_flare": 0.0,
+"coat_wind": -0.13903575500987397,
+"facing": 1,
+"view": "side",
+"prop_R": null,
+"prop_L": null,
+"prop_both": null,
+"seat": null,
+"mount_phase": 0.0,
+"mount_gait": "stand",
+"mount_style": "bay",
+"strings": false,
+"fx": [],
+"hands_local": false,
+"hair_sway": 0.12392650166685085,
+"shrug_L": 0.0,
+"shrug_R": 0.4145816902782826,
+"foot_L": [
+-5.971720107300261,
+34.917177708834025
+],
+"foot_R": [
+5.971720107300261,
+34.917177708834025
+],
+"expr_from": null,
+"expr_k": 1.0,
+"fingers_L": null,
+"fingers_R": null,
+"arm_over": false,
+"mouth_shape": null,
+"mouth_open": 0.0,
+"fore_L": 0.0,
+"fore_R": 0.0,
+"arm3_L": null,
+"arm3_R": null,
+"pole_L": 0.0,
+"pole_R": 0.0,
+"pocket_L": 0.0,
+"pocket_R": 0.0,
+"lutut_L": 1.0,
+"lutut_R": 1.0,
+"head_yaw": null,
+"head_pitch": 0.0
+},
+{
+"lean": 0.9120797186122218,
+"head_tilt": -0.8326418934929294,
+"hand_L": [
+-9.959907460809234,
+1.1030650963821542
+],
+"hand_R": [
+10.13742012850954,
+1.0300694043930745
+],
+"bend_L": -1,
+"bend_R": 1,
+"leg_L": [
+-4.0,
+0.0
+],
+"leg_R": [
+4.0,
+0.0
+],
+"root_dx": -1.1608287327791913,
+"root_dy": 1.1731235212504545,
+"body_rot": 0.0,
+"expression": "netral",
+"eye_open": 1.0,
+"look": 0.06529448888140905,
+"look_y": 0.06460979220209992,
+"coat_flare": 0.0,
+"coat_wind": -0.13903575500987397,
+"facing": 1,
+"view": "back",
+"prop_R": null,
+"prop_L": null,
+"prop_both": null,
+"seat": null,
+"mount_phase": 0.0,
+"mount_gait": "stand",
+"mount_style": "bay",
+"strings": false,
+"fx": [],
+"hands_local": false,
+"hair_sway": 0.12392650166685085,
+"shrug_L": 0.0,
+"shrug_R": 0.4145816902782826,
+"foot_L": [
+-5.971720107300261,
+34.917177708834025
+],
+"foot_R": [
+5.971720107300261,
+34.917177708834025
+],
+"expr_from": null,
+"expr_k": 1.0,
+"fingers_L": null,
+"fingers_R": null,
+"arm_over": false,
+"mouth_shape": null,
+"mouth_open": 0.0,
+"fore_L": 0.0,
+"fore_R": 0.0,
+"arm3_L": null,
+"arm3_R": null,
+"pole_L": 0.0,
+"pole_R": 0.0,
+"pocket_L": 0.0,
+"pocket_R": 0.0,
+"lutut_L": 1.0,
+"lutut_R": 1.0,
+"head_yaw": null,
+"head_pitch": 0.0
+}
+]

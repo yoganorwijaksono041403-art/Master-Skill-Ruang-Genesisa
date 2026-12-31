@@ -14,6 +14,10 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 
 
+# semua yang memengaruhi gambar: bila salah satunya berubah, frame lama tidak dipakai lagi
+SUMBER_GAMBAR = "adegan mesin naskah layar akting hidup alam fisika_mobil layar_set".split()
+SUMBER_TOKOH = "character fonem animate perform shading rambut_lukis rambut_wanita gaya_pria motion_library".split()
+
 def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)
 def ukur(f):
     e = subprocess.run(["ffmpeg", "-hide_banner", "-nostats", "-i", str(f), "-vn", "-af", "ebur128=peak=true", "-f", "null", "-"], capture_output=True, text=True).stderr; e = e[e.rfind("Summary"):]; return float(re.search(r"I:\s+(-?[\d.]+)", e)[1]), float(re.search(r"Peak:\s+(-?[\d.]+|-inf)", e)[1])
@@ -65,8 +69,8 @@ def main():
         env = dict(os.environ, OMP_NUM_THREADS="1", OPENCV_NUM_THREADS="1", MALLOC_ARENA_MAX="2")
         for i in pilih:
             n = round(N.Adegan(film, i).END * 30); o = H / f"{sub}frame_{ids[i]}"; o.mkdir(exist_ok=True); t0 = time.time(); gagal = ""
-            import hashlib; sd = N.Adegan(film, i); pk_ = sorted({z["plat"] for z in sd.SH}); bk = [HERE / "adegan.py", HERE / "mesin.py", HERE / "naskah.py", HERE / "layar.py", HERE / "akting.py", HERE / "fisika_mobil.py", HERE / "layar_set.py", HERE.parent / "character.py", HERE.parent / "fonem.py", P / f"suara/{ids[i]}/kata.json", *(P / ("plates_prev" if a.draf else "plates") / q / "cam.json" for q in pk_)]
-            kc = hashlib.sha1((json.dumps([sd.d, film["tokoh"], [film.get("plat", {}).get(q) for q in pk_], film.get("tanda_air"), film.get("subtitle"), film.get("subtitle_y")], sort_keys=True, default=str) + "".join(hashlib.sha1(b.read_bytes()).hexdigest() if b.exists() else "-" for b in bk)).encode()).hexdigest(); kf = o / "kunci.txt"
+            import hashlib; sd = N.Adegan(film, i); pk_ = sorted({z["plat"] for z in sd.SH}); bk = [*(HERE / f"{q}.py" for q in SUMBER_GAMBAR), *(HERE.parent / f"{q}.py" for q in SUMBER_TOKOH), P / f"suara/{ids[i]}/kata.json", *(P / ("plates_prev" if a.draf else "plates") / q / "cam.json" for q in pk_)]
+            kc = hashlib.sha1((json.dumps([sd.d, film["tokoh"], [film.get("plat", {}).get(q) for q in pk_], film.get("tanda_air"), film.get("subtitle"), film.get("subtitle_y"), film.get("hidup")], sort_keys=True, default=str) + "".join(hashlib.sha1(b.read_bytes()).hexdigest() if b.exists() else "-" for b in bk)).encode()).hexdigest(); kf = o / "kunci.txt"
             if not kf.exists() or kf.read_text() != kc:          # naskah, suara, plat, atau mesin berubah: frame lama tidak boleh tercampur
                 for f in o.glob("[0-9]*.jpg"): f.unlink()
                 kf.write_text(kc)

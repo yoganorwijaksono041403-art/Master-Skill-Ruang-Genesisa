@@ -13,7 +13,13 @@ Masalah pemasangan alat: `documentation/pemecahan-masalah.md`.
 | Tubuh berputar dalam satu frame saat berhenti | pose jalan (samping) diganti pose berdiri (depan) | satu rencana langkah `Jalan` untuk berangkat, berjalan, dan berhenti |
 | Orang tampak berjalan mundur | sosok tampak belakang tanpa wajah, atau badan samping yang bergerak ke kamera | tampak samping/depan, bergerak ke arah wajah |
 | Motor/mobil jalan sendiri | pengendara tidak dibuat | setiap kendaraan bergerak punya pengendara |
-| Seperti robot atau boneka | gestur dan anggukan otomatis | hapus; satu gestur pada kata penting, pendengar diam |
+| Seperti robot atau boneka | gestur seragam, semua bergerak bersamaan, pola berulang | `hidup.py` menjadwalkan bergantian; turunkan `hidup: .6`; perbaiki `ekspresi`, jangan menambah gestur |
+| Tokoh membeku seperti patung | tidak ada gerak di antara kejadian | jangan pakai `hidup: 0` kecuali manekin; cek `ukur_gerak.py` |
+| Gestur seperti berkacak pinggang | lengan sisi jauh diberi target tinggi | target rendah dan terbuka (sudah otomatis); tulis `tangan:` sisi dekat |
+| Shot benda dekat terdorong berlebihan, bentuknya meleleh | dorongan kamera memakai jarak tokoh yang tidak tampak | `_cam` memakai tokoh yang tampak di bingkai, atau jarak benda di tengah bila tanpa tokoh |
+| Garis-garis melingkar di latar | modulasi cahaya memakai noise halus sebagai fase | satu fase per lampu (komponen terhubung), langit tidak ikut |
+| Tepi pintu/benda bergerak melengkung | kedalaman plat diam dipakai untuk benda yang bergerak | kedalaman per frame (`z####.npy`) seperti `urutan: pintu`, dan paralaks kamera dibatasi untuk plat `urutan` |
+| Telapak bergeser saat pindah tumpuan | pinggul dipusatkan di kanvas tanpa menggeser gambar | `in_place: False` untuk pose berdiri/duduk; sudah benar di `adegan.py` |
 | Ekspresi meloncat | keadaan wajah < 0,35 dtk | mode film melewatinya; di mode narasi pakai `expression_to` |
 | Bibir diam saat bicara | id tokoh di dialog tidak sama dengan di adegan | QC "Bibir" menandainya; samakan kunci tokoh |
 | Bibir seperti mengunyah | bukaan mengikuti volume saja | deret bunyi (`fonem.py`) di kedua mode |

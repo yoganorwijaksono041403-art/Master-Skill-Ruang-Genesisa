@@ -1,22 +1,23 @@
 """Render deterministik untuk kunci desain karakter utama (dipakai test_design_lock.py & make_reference.py)."""
+import json
+
 import numpy as np
 
 from conftest import REPO  # noqa: F401
 
-from animate import pose_at
+from animate import Pose
 from character import draw_character
 
 REF_DIR = REPO / "tests" / "reference"
 LOCKED = ["rg-main", "rg-main-nohat", "rg-main-classic", "rg-main-cloak",
           "rg-partner", "rg-partner-rumah", "rg-partner-kerja", "rg-partner-formal"]
-POSES = [("idle", 0.0, {}), ("idle", 0.0, {"view": "side"}), ("idle", 0.0, {"view": "back"})]
 
 
 def render_locked(char_id: str):
     """-> list gambar RGBA (depan, samping, belakang) pada skala tetap."""
     out = []
-    for action, t, prm in POSES:
-        pose = pose_at(action, t, 3.0, dict(prm, secondary=False))
+    for d in json.loads((REF_DIR / "pose_kunci.json").read_text()):      # pose beku: yang diuji desain, bukan lapisan gerak idle
+        pose = Pose(**{k: tuple(v) if isinstance(v, list) else v for k, v in d.items()})
         img, _ = draw_character(pose, char_id, px_per_unit=7.0, ss=2, glow=True, quality="high")
         out.append(img)
     return out

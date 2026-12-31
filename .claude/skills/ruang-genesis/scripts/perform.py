@@ -9,7 +9,7 @@ Gerak tubuh pembicara DIDORONG oleh naskah + waktu kata terukur + amplitudo audi
   - jeda dalam suara -> tangan kembali ke posisi istirahat; akhir kalimat -> anggukan hanya bila params.angguk; pertanyaan -> kepala miring,
   - kepala mengangguk kecil pada tekanan kata, badan condong saat penekanan,
   - tangan yang memegang properti tetap memegangnya; hanya tangan bebas yang bergestur,
-  - pendengar: menoleh ke pembicara dan diam (mengangguk hanya bila params.angguk).
+  - pendengar: menoleh ke pembicara dan diam (sesekali mengangguk; angguk: false = tidak).
 Semua deterministik dari waktu -> aman untuk render paralel.
 """
 from __future__ import annotations
@@ -101,7 +101,7 @@ def events(words: list[dict], seed: float = 0.0, energy: float = 0.6, mode="key"
         if clamp(energy) < 0.15:
             return []
         dur = words[-1]["end"] - words[0]["start"]
-        quota = 1 if dur < 6 else 2
+        quota = max(1, int(dur / 3.4))          # kira-kira satu gestur bermakna per 3-4 detik
         cands = []
         for i, w in enumerate(words):
             nw = _norm(w["word"])
@@ -114,6 +114,8 @@ def events(words: list[dict], seed: float = 0.0, energy: float = 0.6, mode="key"
                 break
             if any(abs(words[i]["start"] - words[j]["start"]) < 2.5 for j, _ in chosen):
                 continue
+            if any(q == kind and abs(words[i]["start"] - words[j]["start"]) < 8 for j, q in chosen):
+                continue                                      # gestur yang sama tidak diulang berdekatan
             chosen.append((i, kind))
         ev = []
         for i, kind in sorted(chosen):
@@ -272,7 +274,7 @@ def speaker_pose(base, t: float, prm: dict, busy=(False, False)):
         d = t - (q - 0.4)
         if 0 <= d <= 1.4:
             tilt_q = math.sin(clamp(d / 1.4) * math.pi) * 7
-    p = replace(base, lean=base.lean + lean * k * 0.6 + accent * 0.9, head_tilt=base.head_tilt + nod - tilt_q,
+    p = replace(base, lean=base.lean + lean * k * 0.6 + accent * 0.9, head_tilt=base.head_tilt - tilt_q, head_pitch=base.head_pitch + nod * 1.5, miring=base.miring + tilt_q * .75,
                 shrug_L=base.shrug_L - accent * 0.4, shrug_R=base.shrug_R - accent * 0.6, look=base.look * 0.3)
     if tilt_q > 2:      # tanya: bahu sedikit terangkat, telapak terbuka
         q = tilt_q / 7
@@ -294,14 +296,16 @@ def speaker_pose(base, t: float, prm: dict, busy=(False, False)):
 
 
 def listener_pose(base, t: float, prm: dict):
-    """Pendengar: menoleh ke pembicara, dan diam; mengangguk hanya bila params.angguk."""
+    """Pendengar: menoleh ke pembicara, tetap bernapas dan sesekali mengangguk di akhir frasa."""
     lis = prm.get("listen") or {}
     direction = lis.get("dir", 0)
     ends = lis.get("phrase_ends", [])
     nod = 0.0
-    for i, pe in enumerate(ends if prm.get("angguk") else []):      # pendengar diam menatap; tidak mengangguk otomatis
-        if _h(i, prm.get("seed", 0) + 3) < 0.6:
-            d = t - (pe + 0.15)
-            if 0 <= d <= 0.7:
-                nod += math.sin(d / 0.7 * math.pi) * 3.0
-    return replace(base, look=clamp(base.look * 0.4 + direction * 0.7, -1, 1), head_tilt=base.head_tilt + nod)
+    seed = prm.get("seed", 0); lalu = -9.0
+    for i, pe in enumerate(ends if prm.get("angguk", True) else []):      # sesekali, di akhir frasa, tidak pernah tiap kalimat; angguk: false = tanpa angguk
+        if pe - lalu < 4.5 or _h(i, seed + 3) > 0.55:
+            continue
+        lalu = pe; d = t - (pe + 0.12 + 0.25 * _h(i, seed + 5)); lama = 0.62 + 0.25 * _h(i, seed + 6)
+        if 0 <= d <= lama:
+            u = d / lama; nod += (math.sin(math.pi * min(1.0, u / 0.36) / 2) if u < 0.36 else 0.5 + 0.5 * math.cos(math.pi * (u - 0.36) / 0.64)) * (3.2 + 2.4 * _h(i, seed + 7))          # turun cepat, naik lambat
+    return replace(base, look=clamp(base.look * 0.4 + direction * 0.7, -1, 1), head_pitch=base.head_pitch + nod)

@@ -15,8 +15,8 @@ meja, subtitle Poppins satu kata menyala, kepala utuh di dalam bingkai.
 |---|---|---|
 | Identitas | desain, warna, proporsi sama di semua shot | wajah/kostum berubah, tangan berjari, Raka bertopi |
 | Integrasi dunia 3D | kaki menapak, skala benar, tertutup benda di depannya, cahaya searah | tokoh melayang, tampak ditempel, terlalu kecil |
-| Gerak & kontak | setiap gerak beralasan, siku benar, langkah terkunci | goyang, angguk berulang, tangan menembus meja, kaki meluncur |
-| Ekspresi & bibir | bentuk bibir ikut bunyi, m/b/p menutup, pendengar diam | bibir pendengar bergerak, selisih > 1 frame, wajah meloncat |
+| Gerak & kontak | setiap gerak beralasan, siku benar, langkah terkunci | tokoh membeku, goyang terus, angguk berulang, gerak serempak, tangan menembus meja, kaki meluncur |
+| Ekspresi & bibir | bentuk bibir ikut bunyi, m/b/p menutup, mulut pendengar diam | bibir pendengar bergerak, selisih > 1 frame, wajah meloncat |
 | Material & cahaya | PBR, bekas kehidupan, tanpa bagian gosong | bidang polos seperti mainan, cahaya berkedip |
 | Kamera & kontinuitas | bingkai utuh, garis 180°, ≤ 5 dtk atau ada perubahan bermakna | wajah terpotong, sudut sama 3× berturut |
 | Cerita & emosi | niat dan reaksi terbaca tanpa suara | tokoh hanya berdiri berbicara |
@@ -78,6 +78,11 @@ menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
 | Mobil di `film.yaml`: M3 ngebut, melintas, rem + suara mesin | teruji ujung ke ujung sebagai draf |
 | Mobil datang ke kafe (`urutan: datang`) | 51 dari 78 frame pratinjau dirender dan dilihat; benar |
 | Tokoh turun (`urutan: turun`), Innova, Avanza, Agya, Car Concept bergerak | model teruji di film acuan dan set diam; gerakannya belum dirender ulang di sini: EKSPERIMENTAL |
+| Akting hidup (`hidup.py`): gerak mikro, pendengar, 11 kelas emosi, gestur otomatis, kedipan, susulan rambut/kain/kalung | dirender dan dilihat di `projects/uji-akting` dan `uji-film`; tes otomatis dan butir QC "Tokoh tetap hidup" |
+| Kamera otomatis (pembuka, dorong, geser, ayun, ikut, mundur), larut | dirender dan dilihat; `fokus: pembicara` dan `pegang` baru dilihat pada frame lepas |
+| Alam: daun, rumput, uap, lampu jauh, sorot kendaraan | dirender dan dilihat (kafe, taman) |
+| Alam: `kain` (tirai) dan `air` | tes angka saja, belum dilihat pada set yang memilikinya: EKSPERIMENTAL |
+| `urutan: pintu`, `urutan: tuang` | pratinjau penuh dirender dan dilihat; plat final belum |
 | Berlari, ekspresi `panik_s` | tes otomatis; belum dipakai di film utuh |
 | Musik opsional (`musik_film.py`) | EKSPERIMENTAL di skill gabungan |
 | Overlay `photo` layar penuh dan sinar (`story_graphics.py`) | EKSPERIMENTAL: ditulis ulang karena sumber hilang |
@@ -92,6 +97,8 @@ menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
 | Frame film 1080×1920, dua tokoh berdiri | ±1,9 frame/dtk (345 frame: 179 dtk) |
 | Mobil pratinjau, per frame | ±6–8 dtk (satu shot 2,5 dtk ≈ 8–10 menit); mutu final jauh lebih lama |
 | Draf narasi 540×960 | ±13 frame/dtk (521 frame: 40 dtk) |
+| Urutan 3D pratinjau `pintu` (42 frame) / `tuang` (96 frame) | ±5–7 dtk/frame per proses |
 
 Perkiraan kasar: 1 menit film dialog = 15–35 menit render frame + ±2,5 menit per sudut kamera baru.
-Memori: tiap proses render tumbuh sampai ±3 GB per 120 frame, jadi maksimal 4 proses pada 16 GB.
+Memori: ±0,6 GB per proses saat draf dan ±1,3 GB saat 1080p (dulu sampai 3 GB; gambar rambut tiap ukuran tidak lagi ditumpuk). Tetap maksimal 4 proses pada 4 CPU.
+Tokoh yang selalu hidup digambar ulang tiap frame: ±0,64 dtk CPU per frame draf, ±3,2 dtk CPU per frame 1080p dengan tiga tokoh di kafe.

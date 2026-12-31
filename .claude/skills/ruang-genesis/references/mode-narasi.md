@@ -258,14 +258,14 @@ cerah|mendung|hujan|badai}` untuk SEMUA lingkungan (hujan/badai menambah partike
 
 ### 8.5 Takaran gerak (natural, proporsional)
 
-Prinsip: setiap gerak harus mendukung cerita; diam yang disengaja lebih kuat daripada gerak tanpa alasan.
+Prinsip: setiap gerak harus mendukung cerita; tokoh yang diam tetap bernapas, melirik, dan berpindah tumpuan dengan halus (standar 31 Des).
 
 1. Otomatis: energi = dasar genre (`motion`) × beat (hook 0,9 · konflik 1,05 · eskalasi 1,1 · klimaks 1,2 ·
    penutup 0,7) × watak karakter (`motion_energy`; Sang Don 0,45). Pemeran non-pembicara diredam ×0,65.
-2. **Tangan diam natural adalah default.** `cast[].gestures`: `key` (default, ≤1 gestur per kalimat pada kata
-   bermakna) · `none` (khidmat/sedih) · `[{word, type}]` (ditentukan sutradara) · `natural` (presenter ekspresif).
+2. **Tangan diam natural adalah default.** `cast[].gestures`: `key` (default, ±1 gestur per 3–4 dtk pada kata
+   bermakna, jenis yang sama tidak berdekatan) · `none` (khidmat/sedih) · `[{word, type}]` (ditentukan sutradara) · `natural` (presenter ekspresif).
 3. Pose sikap (bersilang, berkacak, memegang benda, duduk, menunjuk) ditahan tanpa gerak tangan otomatis.
-   Pendengar cukup `diam` dan menoleh ke pembicara; anggukan hanya bila bermakna (`params: {angguk: true}`).
+   Pendengar cukup `diam` dan menoleh ke pembicara; sesekali mengangguk di akhir frasa (`params: {angguk: false}` mematikan).
 4. Gerak sekali-jalan (hormat, angkat topi, menghela napas, membungkuk, mendorong) tidak diulang.
 5. Jangan mengulang aksi yang sama di shot berurutan tanpa alasan (validator memperingatkan).
 6. Kendali manual (prioritas): `cast[].energy` > `shot.energy` > `project.motion.energy` > otomatis

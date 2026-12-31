@@ -52,7 +52,7 @@ Hasil koreksi langsung pengguna. Jangan ditawar, jangan "diperbaiki" balik.
 7. Tanpa logo/merek nyata pada mobil, gawai, papan nama, dan kemasan.
 
 **Akting**
-8. **Gerak seminimal mungkin.** "Diam juga ekspresi." Tidak ada goyangan badan, anggukan, atau tangan yang bergerak otomatis.
+8. **Tokoh selalu hidup, tidak pernah membeku** (31 Des 2026, menggantikan aturan "diam total"). Gerak mikro halus, bertujuan, bergantian, sesuai emosi dan watak (§6). Yang tetap dilarang: bergoyang terus, mengangguk tiap kalimat, gestur yang sama berulang, semua tokoh bergerak bersamaan.
 9. **Hanya pembicara yang menggerakkan bibir**, mengikuti bunyi; diam di jeda. Narasi dan suara batin: semua mulut diam.
 10. Orang bergerak **ke arah wajahnya**. Kendaraan bergerak selalu ada pengendaranya.
 
@@ -130,22 +130,40 @@ Innova, Avanza, Agya untuk teman-teman. Model dan kredit lisensi: `references/te
 
 ## 6. Akting
 
-**Satu gerakan, satu tujuan.** Urutan aksi: niat → pandangan → ancang-ancang → kontak → aksi → reaksi → pemulihan.
+Standar pengguna 31 Des 2026: **tokoh yang diam pun terlihat hidup**, dan setiap gerak punya bobot, emosi, momentum, dan tujuan.
+Urutan aksi: niat → pandangan → ancang-ancang → aksi → kontak → reaksi → pemulihan. Mode film mengerjakannya sendiri
+(`film/hidup.py`); sutradara cukup menulis dialog dan `ekspresi` yang tepat, lalu menimpa bila perlu.
 
+- **Diam**: napas (dada, bahu, lalu kepala), pandangan, kepala, pindah tumpuan, bahu, tangan, ekspresi mikro. Satu kejadian satu
+  bagian tubuh, bergantian, tidak pernah semuanya sekaligus. Duduk: badan mencari posisi, titik sentuh meja tetap diam.
+- **Berat dan momentum**: ancang-ancang berlawanan arah, percepatan dan perlambatan, sedikit lewat lalu menetap. Rambut, kain, kalung,
+  dan lengan tertinggal dari badan. Telapak dan tangan yang menyentuh benda tidak bergeser.
+- **Pembicara**: tarik napas sebelum bicara, aksen kepala pada kata bertekanan, gestur dari makna kata (kira-kira satu per 2,5–4 dtk),
+  tangan memuncak tepat saat kata diucapkan lalu turun. Gestur yang ditulis di naskah selalu menang.
+- **Pendengar** tidak membeku: menoleh 0,18–0,35 dtk sesudah pembicara mulai, bernapas, melirik, bergeser, sesekali mengangguk
+  (paling sering ±1 per 4 dtk, di akhir frasa). Tidak bergestur tangan. Reaksi wajah menyusul setelah maksud kalimat terdengar.
+- **Emosi mengubah seluruh tubuh**, bukan hanya wajah: sedih menunduk, bahu turun, lambat · marah tegang, condong, cepat dan tegas · gugup napas
+  pendek, tangan kecil, ganti tumpuan · berpikir pandangan menjauh, gestur minim · percaya diri tegak, hemat gerak · santai bahu rileks ·
+  terkejut badan mundur, bahu naik · kecewa menunduk miring, napas berat · bingung kepala miring, pandangan berpindah.
+- **Tidak berulang, tidak serempak**: jenis gerak tidak sama dengan dua sebelumnya; awal gerak antartokoh dijauhkan; jeda kedipan selalu lain.
+- **Watak tetap**: Genesis paling tenang dan hemat, Dimas santai, Raka dan Risky lebih hidup, Riki paling ekspresif. Halus, jangan seperti boneka.
 - **Bibir** per bunyi: a terbuka, i/e melebar, o/u membulat, **m/b/p menutup penuh**. Bukaan Genesis lebih kecil (`bukaan: .70`).
-- **Mata** mendahului kepala; seluruh mata bergeser ke lawan bicara, bukan ke kamera. Kedipan 3–5 dtk sekali, tidak serempak antartokoh.
-- **Pendengar** menoleh ke pembicara 0,18–0,35 dtk sesudah ia mulai, lalu diam. Reaksi wajah menyusul setelah maksud kalimat terdengar.
-- **Gestur** hanya pada kata yang penting, paling banyak satu per kalimat, lalu kembali ke istirahat. Sebagian besar kalimat tanpa gestur.
-- **Ekspresi** berganti lewat morf ±0,35 dtk; keadaan yang lebih singkat dari itu dilewati agar wajah tidak meloncat.
-- **Badan**: siku di sisi yang benar (IK 3D), telapak terkunci saat menapak, jarak tempuh = panjang langkah, duduk berpinggul, tangan tidak menembus meja.
+- **Mata** mendahului kepala; seluruh mata bergeser ke lawan bicara, bukan ke kamera.
+- **Ekspresi** berganti lewat morf ±0,35 dtk; keadaan yang lebih singkat dilewati agar wajah tidak meloncat.
+- **Badan**: siku di sisi yang benar (IK 3D), telapak terkunci saat menapak, jarak tempuh = panjang langkah, tangan tidak menembus meja.
 - **Kontak**: benda ikut tangan hanya selama dipegang dan tidak melompat saat dilepas. Kedua tangan tidak simetris.
+
+Genesis: pakai `tenang`, `tersenyum`, `senyum_tipis`, `berpikir`; `percaya_diri` membuat matanya tajam dan terbaca sinis.
 
 ---
 
 ## 7. Gambar
 
 **Kamera.** Wide untuk tempat, medium untuk percakapan, close-up untuk emosi, detail untuk benda yang disebut.
-Dorongan pelan yang bertujuan; tanpa zoom bolak-balik. Tidak ada shot > 5 dtk tanpa perubahan bermakna; sudut yang
+Kamera **selalu bergerak pelan dengan alasan**, dipilih otomatis dari isi shot dan bisa ditulis (`gerak_kamera`): `pembuka` (establishing) ·
+`dorong` (emosi) · `geser` · `ayun` (memutari) · `ikut` (mengikuti pejalan) · `mundur` (penutup) · `pegang` (handheld halus untuk tegang).
+Paralaks 3D sungguhan, kepala dijaga tetap utuh di bingkai. Pindah waktu/tempat: `transisi: larut`. Fokus berpindah: `fokus: pembicara`.
+Tanpa zoom bolak-balik. Tidak ada shot > 5 dtk tanpa perubahan bermakna; sudut yang
 sama paling banyak dua kali berturut-turut; jaga garis 180°. Benda yang disebut dialog tampil saat disebut.
 Potong di jeda kata atau pada reaksi. Kepala tidak terpotong bingkai dan tidak ada benda "tumbuh" dari kepala.
 
@@ -154,6 +172,10 @@ memang ramai. Tiap lokasi punya identitas; jangan memakai satu latar berulang un
 Sebelum membangun set baru, cek yang sudah ada: `plat.py --daftar` (110+ sudut `kota:` seperti bandara, ATM, rumah sakit,
 kantor, SPBU, pelabuhan), 72 lingkungan `env:`, dan set film. Layar di dalam set (berita, kurs, tabel, grafik) hidup lewat
 `isi_layar`; benda metafora 3D (jam pasir, kompas, gembok, cap) dibuat dengan `set/properti.py`. Cara pakai: `film-mode.md` §3.
+
+**Dunia bergerak.** Daun dan rumput tertiup angin, uap di cangkir, lampu jauh bernapas, sorot kendaraan lewat di jendela malam: otomatis
+(`film/alam.py`). Tirai/kain dan riak air ditandai wilayahnya (`alam: {kain, air}`). Urutan 3D siap pakai: pintu kafe terbuka (`urutan: pintu`)
+dan espresso mengalir (`urutan: tuang`), lengkap dengan suaranya. Pintu yang terbuka harus ada orangnya.
 
 **Mobil.** Ditulis di `film.yaml` (`plat: {ngebut: {mobil: m3, jalan: A, sopir: G}}`): roda, rem, dan bodi dihitung dari
 laju, pengemudi selalu ada, dan suara mesin mengikuti laju yang sama. Setiap frame dirender, jadi pakai pratinjau dulu dan shot pendek.
@@ -196,7 +218,7 @@ punya energi 200–3500 Hz supaya terdengar di speaker HP. Mode film menulis lem
 ## 10. QC — gerbang sebelum menyerahkan
 
 0. **Rencana** (`buat_film.py … rencana`): nama ekspresi, gestur, plat, atau suasana yang salah ketik langsung ditolak; jangan melewatinya.
-1. **Otomatis** (`buat_film.py … qc` atau tahap `qc`): format, jumlah frame, hitam/beku/kedip, lonjakan gambar, hentakan gerak, loudness, puncak, sinkron dialog, bibir hanya pembicara.
+1. **Otomatis** (`buat_film.py … qc` atau tahap `qc`): format, jumlah frame, hitam/beku/kedip, lonjakan gambar, hentakan gerak, tokoh membeku/serempak/berulang, loudness, puncak, sinkron dialog, bibir hanya pembicara.
 2. **Mata**: buka lembar shot dan lembar per detik, lalu frame ukuran penuh untuk wajah, kontak tangan, dan langkah. Untuk langkah dan kontak lihat ≥ 10 frame berurutan.
 3. **Nilai 7 kategori** per shot penting, 1–10 dengan alasan: identitas · integrasi dunia 3D · gerak & kontak · ekspresi & bibir · material & cahaya · kamera & kontinuitas · cerita & emosi. **Minimal 8.**
 4. Di bawah 8: perbaiki dan ulangi, maksimal 5 putaran; lalu ubah pementasan; bila tetap gagal laporkan apa adanya. **Jangan menaikkan nilai agar lulus.**
@@ -224,7 +246,7 @@ Jangan membuat skill atau pipeline kedua; tambahkan ke yang ini. Jangan membuang
 
 | Butuh | Baca |
 |---|---|
-| Format `film.yaml`, gestur, plat, 110+ sudut lokasi, layar hidup, suasana, ponsel, mobil, lari | `references/film-mode.md` |
+| Format `film.yaml`, gestur, plat, 110+ sudut lokasi, layar hidup, suasana, ponsel, mobil, lari, akting hidup, kamera, alam | `references/film-mode.md` |
 | Format `project.yaml`, 28 genre, riset, grafis, tokoh otomatis, peta modul | `references/mode-narasi.md` |
 | Standar mutu, rubrik nilai, kecepatan render, status teruji/eksperimental | `references/kualitas.md` |
 | Masalah produksi & solusi yang terbukti | `references/pemecahan-masalah.md` |

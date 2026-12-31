@@ -21,14 +21,23 @@ def lin(img): return cv2.pow(img, 2.2)
 @lru_cache(maxsize=3)
 def plate(n):
     d = next(q for q in (PLATES / n, P / 'plates' / n, P / 'plates_prev' / n) if (q / 'cam.json').exists() and (q / 'depth.npy').exists()); im = cv2.imread(str(d / "plate.png"))[:, :, :3][:, :, ::-1].astype(np.float32) / 255
-    z = np.load(d / "depth.npy"); c = json.load(open(d / "cam.json")); iv = 1 / z
+    z = np.load(d / "depth.npy"); c = json.load(open(d / "cam.json")); iv, iw_ = _balik(z, c); M = np.array(c["M"]); return im, iv, c, M, np.linalg.inv(M), z, iw_
+def _balik(z, c):
+    """kedalaman -> kebalikannya yang dirapikan: tajam untuk oklusi, halus untuk paralaks"""
+    iv = 1 / z
     k = max(3, int(c.get('wref', c['w']) / 1252 * 9) | 1); o_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 2, k * 2)); i0 = iv; iv = cv2.morphologyEx(iv, cv2.MORPH_OPEN, o_)
     iv = cv2.dilate(iv, np.ones((k, k), np.uint8)); iv = cv2.GaussianBlur(iv, (3, 3), 0)
-    M = np.array(c["M"]); iw_ = cv2.GaussianBlur(cv2.blur(iv, (k * 2 + 1, k * 2 + 1)), (0, 0), k * 1.3); return im, iv, c, M, np.linalg.inv(M), z, iw_
+    iw_ = cv2.GaussianBlur(cv2.blur(iv, (k * 2 + 1, k * 2 + 1)), (0, 0), k * 1.3); return iv, iw_
 @lru_cache(maxsize=6)
 def urutan(n, k):
     """frame ke-k plat bermobil (setara plate[0])"""
     d = next(q for q in (PLATES / n, P / "plates" / n, P / "plates_prev" / n) if (q / "f0000.png").exists()); return cv2.imread(str(d / f"f{k:04d}.png"))[:, :, 2::-1].astype(np.float32) / 255
+@lru_cache(maxsize=6)
+def urutan_dalam(n, k):
+    """(iv, iw) frame ke-k bila urutan itu punya kedalaman sendiri (pintu terbuka); None = kedalaman plat diam"""
+    d = next(q for q in (PLATES / n, P / "plates" / n, P / "plates_prev" / n) if (q / "f0000.png").exists()); f = d / f"z{k:04d}.npy"
+    if not f.exists(): return None
+    c = json.load(open(d / "cam.json")); return _balik(cv2.resize(np.load(f).astype(np.float32), (c["w"], c["h"]), interpolation=cv2.INTER_NEAREST), c)
 class Cam:
     """kamera virtual: tx kanan, ty atas, tz maju (meter), zoom, roll, shake"""
     def __init__(s, c, tx=0, ty=0, tz=0, zoom=1.0, sx=0, sy=0):
@@ -36,7 +45,8 @@ class Cam:
         s.s = W / s.w * 1.12 * zoom; s.sx, s.sy = sx * W, sy * W
     def out(s, x, y, z):          # titik ruang-kamera (x kanan, y atas, z depan) -> piksel keluaran
         d = max(.05, z - s.tz); return W / 2 + s.f * (x - s.tx) / d * s.s + s.sx, H / 2 - s.f * (y - s.ty) / d * s.s + s.sy, s.f / d * s.s
-def warp(pl, cam):
+def warp(pl, cam, geser=None, peta=False):
+    """geser = (dx, dy, skala) kisi kecil piksel plat: daun, kain, air (alam.py). peta=True: kembalikan juga letak plat tiap piksel (kisi 1/3)"""
     im, iv, c = pl[:3]; iv2 = pl[6] if len(pl) > 6 else iv; ih, iw = im.shape[:2]
     def grid(w_, h_):
         X, Y = np.meshgrid((np.arange(w_, dtype=np.float32) + .5) * W / w_ - .5, (np.arange(h_, dtype=np.float32) + .5) * H / h_ - .5)
@@ -48,8 +58,10 @@ def warp(pl, cam):
     for n_ in range(16): px, py = step(qx, qy, px, py, .5)
     px, py = cv2.resize(px, (W, H), interpolation=cv2.INTER_LINEAR), cv2.resize(py, (W, H), interpolation=cv2.INTER_LINEAR); qx, qy = grid(W, H)
     for n_ in range(3): px, py = step(qx, qy, px, py, .5)
-    a = cv2.remap(im, px, py, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101)
-    i = cv2.remap(iv, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); return np.clip(a, 0, 1), i
+    i = cv2.remap(iv, px, py, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE); p3 = (px[1::3, 1::3], py[1::3, 1::3])
+    if geser is not None:
+        q = geser[2]; g = [cv2.resize(cv2.remap(x, p3[0] / q, p3[1] / q, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE), (W, H), interpolation=cv2.INTER_LINEAR) for x in geser[:2]]; px, py = px - g[0], py - g[1]
+    a = np.clip(cv2.remap(im, px, py, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT_101), 0, 1); return (a, i, p3) if peta else (a, i)
 def world(pl, p):                 # dunia -> ruang kamera
     v = pl[4] @ np.array([*p, 1.0]); return v[0], v[1], -v[2]
 def paste(dst, rgb, a, x, y, inv=None, z=None, soft=.12):
@@ -94,7 +106,7 @@ def _dasar(k, ch, pb):
     im, (hx, hy) = draw_character(_PK[k], ch, px_per_unit=pb, ss=2, quality=Q); bb = im.getchannel("A").getbbox(); r = None
     if bb: ar = np.asarray(im.crop(bb), np.float32) / 255; pa = ar[..., 3:]; r = (ar[..., :3] * pa, pa[..., 0], hx - bb[0], hy, bb[1])
     _C0[K_] = r
-    while len(_C0) > 12: _C0.popitem(False)
+    while len(_C0) > 4: _C0.popitem(False)
     return r
 def _tokoh(k, ch, ppu, buram=False):
     K_ = (k, ch, ppu)
@@ -104,13 +116,13 @@ def _tokoh(k, ch, ppu, buram=False):
         pr, pa, hx, hy, b1 = b; g = ppu / pb; wh = (max(1, round(pa.shape[1] * g)), max(1, round(pa.shape[0] * g))); gx, gy = wh[0] / pa.shape[1], wh[1] / pa.shape[0]; md = cv2.INTER_CUBIC if g > 1 else cv2.INTER_AREA
         p2, a2 = (pr, pa) if g == 1 else (cv2.resize(pr, wh, interpolation=md), cv2.resize(pa, wh, interpolation=md)); al = np.clip((a2 - .5) * 1.25 + .5, 0, 1) if g > 1 else np.clip(a2, 0, 1); r = (np.clip(p2 / np.maximum(a2, .02)[..., None], 0, 1), al, hx * gx, hy * gy + foot_y(ch) * ppu - b1 * gy)
     _C1[K_] = r
-    while len(_C1) > 5: _C1.popitem(False)
+    while len(_C1) > 4: _C1.popitem(False)
     return r
 def _sinar(k, key, amb, kd, rim, vol, rgb, a):
     K_ = (k, tuple(np.round(np.concatenate([np.ravel(key), np.ravel(amb), np.ravel(kd), np.ravel(rim)]), 2)), vol)
     if K_ in _C2: _C2.move_to_end(K_); return _C2[K_]
     r = relight(rgb, a, key, amb, kd, rim, vol); _C2[K_] = r
-    while len(_C2) > 5: _C2.popitem(False)
+    while len(_C2) > 4: _C2.popitem(False)
     return r
 HOOK = {"peta": {}, "pose": None}      # ganti tokoh (kostum lain) & ubah pose akhir tanpa menyentuh mesin
 def actor(dst, inv, pl, cam, c, t, dur, L, sb):
@@ -153,8 +165,8 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if hpx > 3.4 * H: return            # tepat di samping kamera: di luar bingkai
     ppu = hpx / BODY; rd = p.root_dx
     if abs(rd) > 1e-6: p = _shift_walk(p, rd); fx += rd * ppu * legs(c["ch"]) if not prm.get("in_place") else 0
-    ppu = round(ppu * 40) / 40
-    if fx < -.62 * hpx or fx > W + .62 * hpx: return          # sepenuhnya di luar bingkai
+    ppu = round(ppu * 200) / 200          # ukuran ikut dorongan kamera tanpa meloncat
+    if fx < -.48 * hpx or fx > W + .48 * hpx: return          # sepenuhnya di luar bingkai
     r_ = _tokoh(_kunci(p), c["ch"], ppu, bool(c.get("focus")))
     if r_ is None: return
     rgb, a, hx, hy = r_
@@ -179,6 +191,9 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
         rgb = cv2.GaussianBlur(rgb * a[..., None], (0, 0), blur * W / 1080); a2 = cv2.GaussianBlur(a, (0, 0), blur * W / 1080); rgb = rgb / np.maximum(a2, 1e-3)[..., None]; a = a2
     y1 = max(0, int(oy)); amb_px = dst[y1:max(y1 + 1, min(H, int(oy + hh * .7))), max(0, int(ox)):max(1, min(W, int(ox + ww)))]
     if amb_px.size: rgb = rgb * .95 + amb_px.reshape(-1, 3).mean(0) * .05
+    rx, ry = ox - math.floor(ox), oy - math.floor(oy)          # letak pecahan piksel: gerak pelan tidak bergetar per piksel
+    if .04 < rx < .96 or .04 < ry < .96:
+        pm = cv2.warpAffine(np.dstack([rgb * a[..., None], a]), np.float32([[1, 0, rx], [0, 1, ry]]), (a.shape[1] + 1, a.shape[0] + 1), flags=cv2.INTER_LINEAR); a = pm[..., 3]; rgb = pm[..., :3] / np.maximum(a, 1e-3)[..., None]; ox, oy = math.floor(ox), math.floor(oy)
     paste(dst, rgb, a, ox, oy, inv, Z)
 @lru_cache(maxsize=26)
 def spr(name, i):

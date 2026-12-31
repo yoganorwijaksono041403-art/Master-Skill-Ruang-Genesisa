@@ -58,12 +58,17 @@ def yaw_kepala(pose):
     return y if y is not None else 180.0 if pose.view == "back" else YAW.get(pose.view, 0) * pose.facing
 
 
-@lru_cache(maxsize=24)
+@lru_cache(maxsize=8)
+def _sumber(nama, a, px):
+    """satu sudut render rambut pada ukuran px (premultiplied); jangan diubah di tempat"""
+    im = Image.open(RAMBUT / "v2" / f"{nama}_{a}.png").convert("RGBA"); q = np.asarray(im.resize((px, px), Image.LANCZOS), np.float32) / 255; q[..., :3] *= q[..., 3:]; return q
+
+
+@lru_cache(maxsize=3)
 def _rambut(nama, px, yaw, pitch, warna):
     """sprite pada sudut mana pun: dua sudut render terdekat diputar di permukaan bola lalu dicampur -> toleh tanpa lompatan"""
     import cv2
-    def ambil(a):
-        im = Image.open(RAMBUT / "v2" / f"{nama}_{a}.png").convert("RGBA"); q = np.asarray(im.resize((px, px), Image.LANCZOS), np.float32) / 255; q = q.copy(); q[..., :3] *= q[..., 3:]; return q
+    ambil = lambda a: _sumber(nama, a, px)
     if abs(yaw) > 100: q = ambil(180)
     else:
         yaw = max(-58, min(58, yaw)); hi = min(a for a in SUDUT if a >= yaw - 1e-6); lo = max(a for a in SUDUT if a <= yaw + 1e-6); c = (px - 1) / 2; rr = px / 3.6 * 1.16; X, Y = np.meshgrid((np.arange(px) - c) / rr, (np.arange(px) - c) / rr)
@@ -81,7 +86,7 @@ def _rambut(nama, px, yaw, pitch, warna):
 
 
 def draw_hair(pen, hc, g, pose):
-    n = f"{g['rambut']}{'_kupluk' if g.get('kupluk') else ''}"; px = max(8, int(round(3.6 * R * pen.s))); im = _rambut(n, px, round(yaw_kepala(pose) * 2) / 2, round(getattr(pose, "head_pitch", 0) * 2) / 2, g.get("rambut_warna"))
+    n = f"{g['rambut']}{'_kupluk' if g.get('kupluk') else ''}"; px = max(8, int(round(3.6 * R * pen.s))); im = _rambut(n, px, round(yaw_kepala(pose), 1), round(getattr(pose, "head_pitch", 0), 1), g.get("rambut_warna"))
     t = -getattr(pose, "head_tilt", 0) * .6
     if abs(t) > .2: im = im.rotate(-t, resample=Image.BICUBIC)
     x, y = pen.P(hc); x, y = int(round(x - px / 2)), int(round(y - px / 2)); pen.img.alpha_composite(im, (max(0, x), max(0, y)), (max(0, -x), max(0, -y)))
@@ -137,7 +142,7 @@ def _tee_front(pen, sk, pose, col, sh, chain=None):
     arc = lambda rx, ry, o: [(nc[0] + sh + rx * kx ** .3 * math.cos(math.pi * k / 14), nc[1] + o + ry * math.sin(math.pi * k / 14)) for k in range(15)]
     pen.poly(arc(4.1, 3.1, 1.0), fill=(9, 9, 11, 255)); pen.line(arc(4.2, 3.2, 1.0), CH.shade(col, .82), 1.05, caps=False, mat="knit"); pen.line(arc(4.7, 3.75, 1.0), CH.shade(col, .58), .16, caps=False)
     if chain:
-        c = CH.C(chain); q = arc(3.7, 7.2, 1.3); pen.line(q, CH.shade(c, .5), .6, caps=False); pen.line(q, c, .34, caps=False)
+        c = CH.C(chain); q = [(x_ - pose.coat_wind * .22 * math.sin(math.pi * k_ / 14), y_) for k_, (x_, y_) in enumerate(arc(3.7, 7.2, 1.3))]; pen.line(q, CH.shade(c, .5), .6, caps=False); pen.line(q, c, .34, caps=False)
 
 
 def body_front(pen, sk, pose, o, rim):
@@ -195,7 +200,7 @@ def body_front(pen, sk, pose, o, rim):
         sk_c = CH.C(g.get("dalaman")) if g.get("dalaman") else (9, 9, 11, 255); v = (nc[0] + sh, nc[1] + 9.0)
         pen.poly([(nc[0] - 3.5 + sh, nc[1] + .3), (nc[0] + 3.5 + sh, nc[1] + .3), v], fill=sk_c)
         if g.get("kalung"):
-            c = CH.C(g["kalung"]); q = [(nc[0] + sh + 2.7 * math.cos(math.pi * k / 14), nc[1] + 1.2 + 4.6 * math.sin(math.pi * k / 14)) for k in range(15)]; pen.line(q, CH.shade(c, .5), .55, caps=False); pen.line(q, c, .32, caps=False)
+            c = CH.C(g["kalung"]); q = [(nc[0] + sh + 2.7 * math.cos(math.pi * k / 14) - pose.coat_wind * .18 * math.sin(math.pi * k / 14), nc[1] + 1.2 + 4.6 * math.sin(math.pi * k / 14)) for k in range(15)]; pen.line(q, CH.shade(c, .5), .55, caps=False); pen.line(q, c, .32, caps=False)
         pl = [v, B(S, -8), B(S * .9, 3.0)]; pen.fold([CH._add(p, (.9, 0)) for p in pl], .7, 130); pen.line(pl, CH.shade(main, 1.30), 1.5, caps=False, mat=o.get("material")); pen.line([CH._add(p, (.78, 0)) for p in pl], CH.shade(main, .45), .16, caps=False)
         for i in range(5): c = B(S * .95, -T + 11.2 + i * 3.5); pen.circle(c, .36, fill=(150, 152, 160, 255), outline=(40, 40, 46, 255), width=.1)
         for s_ in (-1, 1):

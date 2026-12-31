@@ -34,9 +34,27 @@ def periksa(g):
     return o
 
 
+def hidup(g):
+    """kebalikan dari `periksa`: mencari tokoh yang membeku, serempak, atau berulang -> daftar masalah (kosong = lulus)"""
+    import hidup as HD
+    X = []; h = g.hidup
+    for k in g.urut:
+        if h.o[k]["kadar"] <= 0: continue
+        K = h.K[k]; gab = np.stack([K["yaw"] * .3, K["tunduk"] * .3, K["miring"] * .4, K["condong"] * .5, K["w"] * 1.7, K["dada"] * .8, K["lx"] * 3, K["bahuL"], K["bahuR"], K["tyL"], K["tyR"]]); n = int(1.5 * HD.HZ)
+        beku = [round(i / HD.HZ - 1, 1) for i in range(HD.HZ, h.n - n - HD.HZ, HD.HZ // 2) if np.ptp(gab[:, i:i + n], axis=1).max() < .12]
+        if beku: X.append(f"{k} membeku @{beku[0]} dtk")
+        J = [j for t, j in sorted(h.jadwal[k]) if j in HD.JENIS]; ul = [j for a, j in zip(J, J[1:]) if a == j]
+        if len(J) > 5 and len(ul) > .25 * len(J): X.append(f"{k} mengulang {ul[0]}")
+        bk = np.diff([b for b, _g in h.kedip[k]]); bk = bk[bk > .5]
+        if len(bk) > 5 and bk.std() / bk.mean() < .15: X.append(f"{k} berkedip seperti metronom")
+    B = [(t, k) for k in g.urut for t, j in h.jadwal[k] if j in HD.BADAN]; s = sum(any(q != k and abs(t - u) < .12 for u, q in B) for t, k in B)
+    if len(B) > 8 and s > .2 * len(B): X.append(f"{s} dari {len(B)} gerak badan dimulai serempak antartokoh")
+    return X
+
+
 if __name__ == "__main__":
     os.environ["RG_FILM"] = str(Path(sys.argv[1]).resolve())
     import jalur, naskah as N, adegan as AD
     film = N.muat()
     for i, d in enumerate(film["adegan"]):
-        r = periksa(AD.Panggung(film, i)); print(f"adegan {d.get('id', i + 1)}:", "halus" if not r else ""); [print("  %s %s @%.2f dtk laju %.2f hentakan %.2f" % x) for x in r]
+        g = AD.Panggung(film, i); r = periksa(g); [print("  hidup:", x) for x in hidup(g)]; print(f"adegan {d.get('id', i + 1)}:", "halus" if not r else ""); [print("  %s %s @%.2f dtk laju %.2f hentakan %.2f" % x) for x in r]

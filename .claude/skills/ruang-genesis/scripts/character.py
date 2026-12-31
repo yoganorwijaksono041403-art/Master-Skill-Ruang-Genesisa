@@ -345,12 +345,11 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
     look = pose.look
     cy = hc[1] + pose.look_y * 1.6
     sides = [(-1, 1.0), (1, 1.0)]
-    cx = hc[0]
+    cx = hc[0]; cy += getattr(pose, "head_pitch", 0.0) * 0.21
     hy_ = getattr(pose, "head_yaw", None)
     if hy_ is not None:                      # toleh kepala mulus: posisi & lebar mata mengikuti bola kepala
         a_ = min(abs(hy_), 46.0); g_ = 1 if hy_ >= 0 else -1
         cx += g_ * float(np.interp(a_, (0, 24, 46), (0, 2.4, 4.3))); far = float(np.interp(a_, (0, 24, 46), (1, .78, .50)))
-        cy += getattr(pose, "head_pitch", 0.0) * 0.21
         sides = [(-1, far if g_ > 0 else 1.0), (1, 1.0 if g_ > 0 else far)]
     elif view == "three_quarter":
         cx += facing * 2.4
@@ -372,6 +371,7 @@ def draw_face(pen, eyes_pen, hc, pose, expr, view, facing, eye_rgb, face=None):
         mc_ = face.get("mata_ciri")            # bentuk mata khas tiap tokoh (tanpa mengubah gaya mata putih RG)
         if mc_ and spec.get("kind") == "almond":
             spec = dict(spec, h=spec["h"] * mc_.get("h", 1), slant=spec["slant"] + mc_.get("slant", 0), w=spec.get("w", 1) * mc_.get("w", 1), arch=mc_.get("lentik", 0) * min(1.15, max(.35, spec["h"] / 2.1)))
+        if pose.alis and spec.get("kind") in MORPHABLE: spec = dict(spec, slant=spec["slant"] + pose.alis)
         kind, data = _eye_poly(spec, side, cx, cy, look, opn, fs)
         if face.get("lashes") and kind in ("poly", "arc_up", "arc_down", "line"):
             if kind == "poly":                    # sudut luar atas mata: titik terluar dari 13 titik atas
@@ -2058,9 +2058,9 @@ def draw_front_details(pen, sk, pose, o, rim):
             arc = [(nc[0] + shift + 3.3 * math.cos(math.pi * k / 12), nc[1] + 1.3 + 2.0 * math.sin(math.pi * k / 12)) for k in range(13)]
             pen.line(arc, shade(sc, 0.72), 0.45, caps=False)
             if neck.get("chain", True):
-                ch_ = [(nc[0] + shift + 3.0 * math.cos(math.pi * k / 16), nc[1] + 1.6 + 5.4 * math.sin(math.pi * k / 16)) for k in range(17)]
+                ch_ = [(nc[0] + shift + 3.0 * math.cos(math.pi * k / 16) - pose.coat_wind * .20 * math.sin(math.pi * k / 16), nc[1] + 1.6 + 5.4 * math.sin(math.pi * k / 16)) for k in range(17)]
                 pen.line(ch_, shade(cc, 0.55), 0.62, caps=False); pen.line(ch_, cc, 0.36, caps=False)
-                pen.circle((nc[0] + shift, nc[1] + 7.4), 0.62, fill=cc, outline=shade(cc, 0.5), width=0.15)
+                pen.circle((nc[0] + shift - pose.coat_wind * .22, nc[1] + 7.4), 0.62, fill=cc, outline=shade(cc, 0.5), width=0.15)
         elif nt == "clerical":
             pen.poly([(nc[0] - 3.4 + shift, nc[1] + 1.5), (nc[0] + 3.4 + shift, nc[1] + 1.5), vb], fill=(18, 18, 22, 255),
                      mat="cotton")
@@ -2924,6 +2924,7 @@ def _hw_front(pen, t, hw, col, x, y, R, f, rim, edge, pose):
         d_ = f if pose.view != "front" else (1 if hw.get("part", "kanan") == "kanan" else -1)
         h_ = RB.rambut_px(hw.get("style", "comma"), tuple(C(hw.get("color", (70, 54, 46)))[:3]), d_, max(4, int(round(R * pen.s))))
         im_ = Image.fromarray((np.dstack([h_[..., :3] / np.maximum(h_[..., 3:], 1e-3), h_[..., 3]]).clip(0, 1) * 255).astype(np.uint8))
+        if abs(pose.hair_sway) > .01: h_ = None; im_ = RB.ayun(im_, pose.hair_sway * pen.s, R * pen.s, hw.get("style", "comma"))
         px_, py_ = pen.P((x + (0.9 * d_ if pose.view != "front" else 0), y)); pen.img.alpha_composite(im_, (max(0, int(px_ - im_.width / 2)), max(0, int(py_ - im_.height / 2))))
         if hw.get("dahi"):          # bandana tipis (aksesori)
             pen.line([(x - R * .96, y - 5.2), (x, y - 6.8), (x + R * .96, y - 5.2)], C(hw["dahi"]), 1.5, mat="cotton")
@@ -3472,10 +3473,14 @@ def draw_character(pose: Pose, char: dict | str = "rg-main", px_per_unit: float 
         return _draw_character(bd.adapt(pose), char, px_per_unit, ss, glow, quality)
 
 
+PROP_KECIL = {None, "phone", "ponsel", "coffee", "teacup"}
+
+
 def _draw_character(pose, char, px_per_unit, ss, glow, quality):
     o = char["outfit"]
     s = px_per_unit * ss
     cw, chh, oy = {"chariot": (300, 150, 96), "elephant": (260, 290, 226)}.get(pose.seat, (150, 140, 86))
+    if CEPAT and not pose.seat and not pose.fx and not pose.body_rot and not pose.strings and {pose.prop_L, pose.prop_R, pose.prop_both} <= PROP_KECIL and (o.get("headwear") or {}).get("type") in (None, "rambut_lukis", "cap", "beanie") and not o.get("cape") and pose.root_dy < 24: cw, chh, oy = 104, 112, 62      # kanvas secukupnya: separuh piksel
     W, H = int(cw * s), int(chh * s)
     origin = (W / 2, oy * s)
     img = Image.new("RGBA", (W, H), (0, 0, 0, 0))
@@ -3578,7 +3583,9 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         for ar_, pr_, fg_ in (("armL", pose.prop_L, getattr(pose, "fingers_L", None)), ("armR", pose.prop_R, getattr(pose, "fingers_R", None))):
             if pr_ in ("phone", "coffee", "teacup") and fg_: draw_grip(pen, hands[ar_], f, C(o.get("gloves", (12, 12, 15))), rim)
         draw_coat_drape(pen, sk, pose, o, rim, "cap")
-        # kepala
+        # kepala (digambar di lapisan sendiri lalu diputar bila miring)
+        badan_ = img if abs(pose.miring) > .12 else None
+        if badan_ is not None: img = pen.img = Image.new("RGBA", (W, H), (0, 0, 0, 0)); pen.d = ImageDraw.Draw(img)
         draw_headwear(pen, hc, o, pose, rim, "back")
         pen.circle((hc[0] - 0.8, hc[1] - 0.8), HEAD_R + 0.55, C(o.get("head_rim") or (95, 80, 50)))
         pen.circle(hc, HEAD_R, INK)
@@ -3619,6 +3626,11 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
         if o.get("headwear", {}).get("type") not in CLOSED_HELMS:
             draw_eyewear(pen, hc, o, pose)
         draw_headwear(pen, hc, o, pose, rim, "front")
+        if badan_ is not None:
+            q0, q1 = pen.P((hc[0] - HEAD_R - 12, hc[1] - HEAD_R - 14)), pen.P((hc[0] + HEAD_R + 12, hc[1] + HEAD_R + 12)); kt_ = (max(0, int(q0[0])), max(0, int(q0[1])), min(W, int(q1[0])), min(H, int(q1[1]))); ph_ = pen.P((hc[0], hc[1] + HEAD_R * .75))
+            kp_ = np.asarray(img.crop(kt_)).astype(np.float32); kp_[..., :3] *= kp_[..., 3:] / 255; import cv2 as _cv
+            kp_ = _cv.warpAffine(kp_, _cv.getRotationMatrix2D((ph_[0] - kt_[0], ph_[1] - kt_[1]), -pose.miring, 1), (kp_.shape[1], kp_.shape[0]), flags=_cv.INTER_LINEAR); kp_[..., :3] *= 255 / np.maximum(kp_[..., 3:], 1)
+            img = pen.img = badan_; pen.d = ImageDraw.Draw(img); img.alpha_composite(Image.fromarray(kp_.clip(0, 255).astype(np.uint8)), kt_[:2])
         if o.get("gaya") or sk.get("dalam"):           # tangan menyentuh wajah/kacamata: selalu di depan
             for arm in ("armL", "armR"):
                 hx, hy = sk[arm][2]

@@ -12,8 +12,8 @@ plat:
   meja_raka: {set: "kafe:s4_kiri", fokus: R, grade: {ev: 1.22}}
   meja_dimas: {set: "kafe:s4_dimas", fokus: D, sx: .20, grade: {ev: 1.22}}
   meja_genesis: {set: "kafe:s4_kanan", fokus: G, grade: {ev: 1.22}}
-  taman: {set: "env:taman_kota", kamera: {loc: [0.10, -3.6, 1.35], tgt: [0.05, 0.5, 1.12], lens: 24, dof: 4.2, f: 2.8, m: 2.0}, grade: {ev: 1.22}}
-  taman_dekat: {set: "env:taman_kota", fokus: G, kamera: {loc: [-0.62, -1.75, 1.52], tgt: [0.52, 0.55, 1.42], lens: 26, dof: 2.6, f: 2.0, m: 2.0}, grade: {ev: 1.18}}
+  taman: {set: "env:taman_kota", kamera: {loc: [0.10, -3.6, 1.35], tgt: [0.05, 0.5, 1.12], lens: 24, dof: 4.2, f: 2.8, m: 2.0}, alam: {diam: [[.13, .25, .31, .58], [.64, .44, .70, .54]]}, grade: {ev: 1.22}}
+  taman_dekat: {set: "env:taman_kota", fokus: G, kamera: {loc: [-0.62, -1.75, 1.52], tgt: [0.52, 0.55, 1.42], lens: 26, dof: 2.6, f: 2.0, m: 2.0}, alam: {diam: [[0, .46, .09, .58]]}, grade: {ev: 1.18}}
 adegan:
   - id: 1
     cahaya: interior

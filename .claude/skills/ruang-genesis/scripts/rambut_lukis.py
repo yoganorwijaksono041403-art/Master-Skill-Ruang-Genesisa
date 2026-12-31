@@ -80,13 +80,24 @@ def tengkorak(k,crown=(-.10,-1.02),dahi=.66,samping=.12,cerah=.66,n=420,r=1.055,
         a=math.atan2(y,x);cx,cy=crown;mx,my=(x+cx)/2,(y+cy)/2;q=math.hypot(mx,my);t=1.0+.075*(1-abs(x));f=max(q,.86+.18*min(1,abs(x)));G.append([crown,(mx/q*f*t,my/q*f*t),(x,y)])
     ol=[(r*1.0*math.cos(math.radians(d)),r*1.02*math.sin(math.radians(d))) for d in range(-186,7,4)];k.isi(np.array(ol+[(x,y) for x,y in E_[::-1]]),.36);k.helai(G,n,w,.018,cerah,(.42,.16),.10,False)
 GAYA=dict(two_block=two_block,quiff=quiff,comma=comma,slick=slick,undercut=undercut,messy=messy)
-@lru_cache(maxsize=24)
+@lru_cache(maxsize=12)
 def rambut(gaya,warna,hadap=1):
     k=K(warna,{'slick':.95,'comma':.62}.get(gaya,.50),sum(map(ord,gaya)));GAYA[gaya](k);o=k.hasil();return o if hadap>=0 else o[:,::-1].copy()
-@lru_cache(maxsize=40)
+@lru_cache(maxsize=6)
 def rambut_px(gaya,warna,hadap,R):
     """premultiplied RGBA float, ukuran untuk jari-jari kepala R piksel"""
     o=rambut(gaya,warna,hadap);p=np.dstack([o[...,:3]*o[...,3:],o[...,3]]);n=max(4,int(round(2*EX*R)));return cv2.resize(p,(n,n),interpolation=cv2.INTER_AREA)
+LENTUR=dict(slick=.45,undercut=.8,two_block=.85,quiff=.9,comma=1.0,messy=1.15)
+@lru_cache(maxsize=4)
+def _bobot(n,R,gaya):
+    """seberapa bebas tiap bagian rambut: pangkal di kulit kepala 0, ujung jumput dan poni 1"""
+    v,u=np.mgrid[0:n,0:n].astype(np.float32);u=(u-n/2)/R;v=(v-n/2)/R;r=np.hypot(u,v);S=lambda x:np.clip(x,0,1)**2*(3-2*np.clip(x,0,1))
+    luar=S((r-.98)/.34)*S((-v-.05)/.55);poni=S((v+.95)/.55)*S((.90-np.abs(u))/.35)*.55;return np.maximum(luar,poni)*LENTUR.get(gaya,1.0)
+def ayun(im,px,R,gaya):
+    """goyangan rambut: ujung bergeser px piksel, sedikit melengkung ke bawah; pangkal diam"""
+    from PIL import Image
+    a=np.asarray(im).astype(np.float32);n=a.shape[0];a[...,:3]*=a[...,3:]/255;w=_bobot(n,int(round(R)),gaya);v,u=np.mgrid[0:n,0:n].astype(np.float32)
+    a=cv2.remap(a,u-w*px,v-w*abs(px)*.18,cv2.INTER_LINEAR);a[...,:3]*=255/np.maximum(a[...,3:],1);return Image.fromarray(a.clip(0,255).astype(np.uint8))
 if __name__=='__main__':
     W=[('two_block',(56,46,42)),('quiff',(74,54,42)),('comma',(58,48,46)),('slick',(58,60,70)),('undercut',(86,74,64)),('messy',(66,46,40))];o=[]
     for g,c in W:
