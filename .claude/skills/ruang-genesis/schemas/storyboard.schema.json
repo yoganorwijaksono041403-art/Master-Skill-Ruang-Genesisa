@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ruang-genesis.local/schemas/storyboard.schema.json",
+  "title": "RUANG GENESIS — Storyboard tersinkron (PART 8)",
+  "description": "VOICE SEGMENT -> TIMECODE -> NARRATIVE MEANING -> VISUAL ACTION -> CAMERA -> EFFECT -> TRANSITION. Dibuat otomatis oleh scripts/render.py dari project.yaml + timeline audio terukur.",
+  "type": "object",
+  "required": ["project_id", "total_duration", "rows"],
+  "properties": {
+    "project_id": {"type": "string"},
+    "total_duration": {"type": "number", "exclusiveMinimum": 0},
+    "rows": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["segment", "timecode", "voice", "meaning", "visual_action", "camera", "effect", "transition"],
+        "properties": {
+          "segment": {"type": "string"},
+          "beat": {"type": "string"},
+          "timecode": {"type": "object", "required": ["start", "end"],
+                       "properties": {"start": {"type": "string", "pattern": "^\\d{2}:\\d{2}\\.\\d{2}$"},
+                                      "end": {"type": "string", "pattern": "^\\d{2}:\\d{2}\\.\\d{2}$"},
+                                      "voice_start": {"type": "string"}, "voice_end": {"type": "string"}}},
+          "voice": {"type": "string"},
+          "meaning": {"type": "string"},
+          "visual_action": {"type": "string"},
+          "environment": {"type": "string"},
+          "camera": {"type": "string"},
+          "effect": {"type": "string"},
+          "transition": {"type": "string"}
+        }
+      }
+    }
+  }
+}

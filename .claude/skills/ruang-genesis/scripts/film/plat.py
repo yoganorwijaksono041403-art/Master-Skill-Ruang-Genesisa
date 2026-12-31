@@ -1,0 +1,37 @@
+"""PLAT mode film (Blender/Cycles): set 3D + kamera -> plates/<nama>/{plate.png, depth.npy, cam.json}. Jalankan dengan python Blender.
+film.yaml:
+plat:
+  kafe_lebar: {set: "kafe:s4_lebar"}                          # sudut siap pakai (daftar: python plat.py --daftar)
+  kafe_baru:  {set: "kafe.s4", kamera: {loc: [..], tgt: [..], lens: 30, dof: 4, f: 2.8, m: 1.9}, exp: .9, bloom: .35}
+  kantor:     {set: "env:office_open"}                         # salah satu dari 71 lingkungan mode narasi, kamera bawaan
+"""
+import json, sys, os
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent)); _a = sys.argv; sys.argv = _a[:1]
+import jalur
+import sets_ll as S, envs
+SIAP = {}
+def _pustaka():
+    SIAP.update({f"ll:{k}": v for k, v in S.V.items()})
+    import sets_umur20 as U; SIAP.update({f"umur20:{k}": v for k, v in U.V.items()})
+    import sets_bertahun as T; SIAP.update({f"kafe:{k}": v for k, v in T.V.items() if k.startswith("s4")}); SIAP.update({f"parkir:{k}": v for k, v in T.V.items() if not k.startswith("s4")}); return dict(ll=S, umur20=U, kafe=T, parkir=T)
+def pilih(d, M):
+    n = d["set"]; km = d.get("kamera"); kw = {k: d[k] for k in ("exp", "bloom") if k in d}
+    if n.startswith("env:"):
+        if n[4:] not in envs.ENVS: raise SystemExit(f"lingkungan '{n[4:]}' tidak ada")
+        return (lambda: envs.ENVS[n[4:]]("vertical")), (dict(km) if km else None), kw
+    if ":" in n: f, c, k = SIAP[n]; return f, {**(c or {}), **(km or {})} or None, {**k, **kw}
+    m, f = n.split("."); return getattr(M[m], f), dict(km), kw
+def kunci(d): return json.dumps({k: d.get(k) for k in ("set", "kamera", "exp", "bloom")}, sort_keys=True)      # berubah -> plat dirender ulang
+if __name__ == "__main__":
+    M = _pustaka(); arg = _a[1:]
+    if "--daftar" in arg: print("SIAP PAKAI:", *sorted(SIAP), sep="\n  "); print("LINGKUNGAN (env:...):", *sorted(envs.ENVS), sep="\n  "); sys.exit()
+    prev = "--preview" in arg; import naskah; F = naskah.muat()["plat"]; pakai = [a for a in arg if not a.startswith("--")] or list(F); gagal = []
+    for n in pakai:
+        o = jalur.P / ("plates_prev" if prev else "plates") / n
+        if (o / "cam.json").exists() and (o / "depth.npy").exists() and (o / "plate.png").exists() and ((o / "kunci.json").read_text() if (o / "kunci.json").exists() else kunci(F[n])) == kunci(F[n]): continue
+        S.V.clear(); S.V[n] = pilih(F[n], M)
+        try: S.render(n, prev); (o / "kunci.json").write_text(kunci(F[n]))
+        except Exception as e:
+            import traceback; traceback.print_exc(); gagal.append(n)
+    if gagal: raise SystemExit(f"plat gagal: {gagal}")

@@ -1,0 +1,174 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-korporat/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-korporat/project.yaml
+project:
+  id: uji-korporat
+  title: Uji Pemeran korporat
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Pagi itu, para direksi berkumpul di ruang rapat dengan wajah tegang.
+  meaning: 'hook: [ilustrasi: direktur×3] Pagi itu, para direksi berkumpul di ruang rapat dengan wajah tegang.'
+  shot:
+    env: meeting_room
+    shot: wide
+    cast:
+    - char: pengusaha
+      stage: center
+      action: listen_to
+      speaking: false
+      expression: cemas
+      dx: -0.45
+      partner: 1
+      at_word: berkumpul
+    - char: direktur
+      stage: center
+      action: talk_to
+      speaking: false
+      expression: cemas
+      dx: 0.0
+      partner: 0
+      at_word: berkumpul
+    - char: pengusaha
+      stage: center
+      action: listen_to
+      speaking: false
+      expression: cemas
+      dx: 0.45
+      partner: 1
+      at_word: berkumpul
+      t_offset: 0.35
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    env_variant:
+      waktu: pagi
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konteks
+  text: CEO perusahaan memarahi seorang karyawan di depan semua orang.
+  meaning: 'konteks: [ilustrasi: ceo, karyawan] CEO perusahaan memarahi seorang karyawan di depan semua orang.'
+  shot:
+    env: ceo_office
+    shot: wide
+    cast:
+    - char: ceo
+      stage: center
+      action: point_at
+      speaking: false
+      expression: marah
+      dx: -0.34
+      partner: 1
+      at_word: memarahi
+    - char: pegawai_kantoran
+      stage: center
+      action: menunduk
+      speaking: false
+      expression: takut
+      dx: 0.34
+      partner: 0
+      at_word: memarahi
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: solusi
+  text: Karyawan itu hanya menunduk dan tidak berani menjawab.
+  meaning: 'solusi: [ilustrasi: karyawan] Karyawan itu hanya menunduk dan tidak berani menjawab.'
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: pegawai_kantoran
+      stage: center
+      action: menunduk
+      speaking: false
+      expression: takut
+      at_word: menunduk
+    camera:
+      move: rise
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s4
+  beat: konteks
+  text: Seorang rekan kerja kemudian menghiburnya di depan kantor.
+  meaning: 'konteks: [ilustrasi: karyawan#2, karyawan] Seorang rekan kerja kemudian menghiburnya di depan kantor.'
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: karyawati
+      stage: center
+      action: comfort
+      speaking: false
+      expression: tenang
+      dx: -0.24
+      partner: 1
+      at_word: menghiburnya
+    - char: pegawai_kantoran
+      stage: center
+      action: sigh
+      speaking: false
+      expression: sedih
+      dx: 0.24
+      partner: 0
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+- id: s5
+  beat: penutup
+  text: Kamu perlu ingat, pemimpin yang tenang tidak pernah mempermalukan timnya.
+  meaning: 'penutup: [campuran: pemimpin] Kamu perlu ingat, pemimpin yang tenang tidak pernah mempermalukan timn'
+  shot:
+    env: meeting_room
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+      dx: -0.35
+    - char: direktur
+      stage: center
+      action: diam
+      speaking: false
+      expression: tenang
+      dx: 0.35
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

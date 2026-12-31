@@ -1,0 +1,15 @@
+# Pemeran suara (ElevenLabs, berbayar: perlu persetujuan pengguna tiap produksi; direkam setelah animasi siap; buat sekali).
+# status: pengguna = ditetapkan pengguna; cadangan = pernah dipakai/diusulkan, belum disetujui sebagai suara tetap.
+genesis: {voice_id: j7n5yC6BN3oA2ZIWImty, nama: "Bambang - Grounded and authoritative", status: pengguna}
+dimas:   {voice_id: EdRjgURk0bYsEI1FMHFI, nama: "Fry - Firm Storyteller", status: pengguna}
+andre:   {voice_id: YfJ5oZ4aBgYs5gWJva1W, nama: "Budi - Punchy and Assertive", status: pengguna}
+risky:   {voice_id: YfJ5oZ4aBgYs5gWJva1W, nama: "Budi (sama dengan Andre)", status: pengguna}
+raka:    {voice_id: jOoJSFaRcVyZoevbJ6MQ, nama: "Acelora - Natural Male", status: pengguna}
+clara:   {voice_id: 5l6xLjFwWxPqtJwR4gpT, nama: Aiko, status: cadangan, catatan: "hasil pencocokan warna suara dengan The Fake Rich EP1"}
+riki:    {voice_id: Om57ag5yxmqd8BMDQ4A0, nama: Faw, status: cadangan, catatan: "dipakai di Umur 20-an EP1"}
+narator: {voice_id: c0T7DjFvwmlR60IoRXMa, nama: Raf, status: cadangan, catatan: "dipakai di Umur 20-an EP1; jangan memakai Bambang supaya tidak tertukar dengan Genesis"}
+teman_a: {voice_id: q8qwd1jY2jS3AWOBeq25, nama: Pratama, status: cadangan}
+teman_b: {voice_id: QC3gSHMyKh8m20lGyUNZ, nama: Jonathan Wiratama, status: cadangan}
+barista: {voice_id: HMNyu7lRACFo8FL3ukjz, nama: Ezan, status: cadangan}
+mentor:  {voice_id: MCbAOnEVCtn6noXdBIo0, nama: Pramoedya Chandra, status: cadangan}
+relasi:  {voice_id: eESTQeTcGUli0jYysKtx, nama: Senandika, status: cadangan}

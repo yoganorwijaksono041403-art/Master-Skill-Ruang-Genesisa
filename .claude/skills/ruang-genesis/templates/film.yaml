@@ -1,0 +1,48 @@
+# Titik awal proyek MODE FILM (contoh yang sudah diuji). Salin ke projects/<id>/film.yaml. Format: references/film-mode.md
+#   python3 .claude/skills/ruang-genesis/scripts/film/buat_film.py projects/uji-film
+# Suara contoh memakai MBROLA (gratis). Untuk rilis: taruh rekaman di rekaman/<adegan>/<ii>.wav dan render ulang.
+judul: Kursi yang Disisakan
+nama: uji-film
+tokoh:
+  G: {ch: fg_genesis, bukaan: .70, suara: {mesin: mbrola, laju: 140, nada: .84}}
+  R: {ch: sb_raka, suara: {mesin: mbrola, laju: 160, nada: 1.10}}
+  D: {ch: sb_dimas, suara: {mesin: mbrola, laju: 150, nada: .97}}
+plat:
+  meja_lebar: {set: "kafe:s4_lebar", zoom: 1.42, sx: .10, grade: {ev: 1.22}}
+  meja_raka: {set: "kafe:s4_kiri", fokus: R, grade: {ev: 1.22}}
+  meja_dimas: {set: "kafe:s4_dimas", fokus: D, sx: .20, grade: {ev: 1.22}}
+  meja_genesis: {set: "kafe:s4_kanan", fokus: G, grade: {ev: 1.22}}
+  taman: {set: "env:taman_kota", kamera: {loc: [0.10, -3.6, 1.35], tgt: [0.05, 0.5, 1.12], lens: 24, dof: 4.2, f: 2.8, m: 2.0}, grade: {ev: 1.22}}
+  taman_dekat: {set: "env:taman_kota", fokus: G, kamera: {loc: [-0.62, -1.75, 1.52], tgt: [0.52, 0.55, 1.42], lens: 26, dof: 2.6, f: 2.0, m: 2.0}, grade: {ev: 1.18}}
+adegan:
+  - id: 1
+    cahaya: interior
+    suasana: kafe
+    tokoh:
+      R: {pos: [-1.18, 1.46], hadap: 1, duduk: true}
+      D: {pos: [-.62, 2.34], hadap: -1, duduk: true, tangan_duduk: [[8, -17.5], [12, -18.5]]}
+      G: {pos: [.14, 1.50], hadap: -1, duduk: true}
+    dialog:
+      - {s: R, t: "Kursi itu dari tadi kosong. Kita pakai saja buat tas, ya?", jeda: 2.4, plat: meja_raka, ekspresi: santai, gestur: [{kata: kosong, tahan: 1.1}]}
+      - {s: D, t: "Jangan. Genesis memang selalu menyisakan satu.", jeda: .5, plat: meja_dimas, ekspresi: tenang}
+      - {s: R, t: "Buat siapa? Yang diundang kan sudah datang semua.", jeda: .45, plat: meja_raka, ekspresi: bingung_s, reaksi: {D: tersenyum}}
+      - {s: G, t: "Buat orang yang malam ini pulang kerja, dan tidak punya teman bicara.", jeda: .9, plat: meja_genesis, plat2: meja_lebar, ekspresi: tenang, gestur: [{kata: teman, jenis: tekan, tahan: .8}]}
+    shot:
+      - {mulai: 0, plat: meja_lebar}
+      - {mulai: "akhir:3+0.5", plat: meja_raka}
+    wajah: [{s: R, mulai: "akhir:3+0.7", sampai: tamat, ekspresi: senyum_tipis}]
+    foley: [{pada: .9, bunyi: cangkir, gain: .08, pan: -.2, aksi: cangkir diletakkan}]
+    akhir: 2.4
+  - id: 2
+    cahaya: siang
+    suasana: taman
+    lantai: langkah
+    tokoh:
+      G: {pos: [.62, .55], hadap: -1, saku: kiri}
+      R: {pos: [-.55, .55], hadap: 1}
+    gerak: [{s: R, mulai: 0, dari: [-2.6, .9], ke: [-.55, .55], laju: .95, hadap: 1}]
+    dialog:
+      - {s: R, t: "Gen, kursi yang kemarin itu akhirnya ada yang duduk.", jeda: 2.5, plat: taman, ekspresi: senang}
+      - {s: G, t: "Bagus. Berarti besok kita sisakan satu lagi.", jeda: .7, plat: taman_dekat, ekspresi: tersenyum, reaksi: {R: tersenyum}}
+    akhir: 2.0
+    wajah: [{s: G, mulai: "akhir:1", sampai: tamat, ekspresi: senyum_tipis}]

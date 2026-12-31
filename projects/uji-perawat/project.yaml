@@ -1,0 +1,121 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-perawat/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-perawat/project.yaml
+project:
+  id: uji-perawat
+  title: Uji Pemeran perawat
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Saya seorang perawat di rumah sakit daerah.
+  meaning: 'hook: [ilustrasi: aku] Saya seorang perawat di rumah sakit daerah.'
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast:
+    - char: perawat
+      stage: center
+      action: first_aid
+      speaking: false
+      expression: tenang
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: konflik
+  text: Malam itu, saya menangis di ruang perawatan setelah kehilangan pasien pertama.
+  meaning: 'konflik: [ilustrasi: aku] Malam itu, saya menangis di ruang perawatan setelah kehilangan pasien '
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast:
+    - char: perawat
+      stage: center
+      action: cry
+      speaking: false
+      expression: menangis
+      at_word: menangis
+      dx: 0.35
+    camera:
+      move: orbit_left
+      amount: 0.06
+    transition: whip
+    env_variant:
+      waktu: malam
+- id: s3
+  beat: konteks
+  text: Seorang dokter senior menepuk bahu saya dengan lembut.
+  meaning: 'konteks: [ilustrasi: dokter, aku] Seorang dokter senior menepuk bahu saya dengan lembut.'
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast:
+    - char: dokter
+      stage: center
+      action: pat_shoulder
+      speaking: false
+      expression: tersenyum
+      dx: -0.24
+      partner: 1
+      at_word: menepuk
+    - char: perawat
+      stage: center
+      action: nod
+      speaking: false
+      expression: senang
+      dx: 0.24
+      partner: 0
+      at_word: menepuk
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+    env_variant:
+      waktu: malam
+- id: s4
+  beat: penutup
+  text: Sejak malam itu, saya belajar bahwa merawat juga berarti merelakan.
+  meaning: 'penutup: [ilustrasi: aku] Sejak malam itu, saya belajar bahwa merawat juga berarti merelakan.'
+  shot:
+    env: hospital_ward
+    shot: medium
+    cast:
+    - char: perawat
+      stage: center
+      action: first_aid
+      speaking: false
+      expression: tenang
+      at_word: merawat
+      dx: 0.35
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    env_variant:
+      waktu: malam
+    light:
+      type: pulse
+      strength: 0.25

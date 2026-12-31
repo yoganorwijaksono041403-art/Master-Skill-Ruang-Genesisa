@@ -1,0 +1,193 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-psiko/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-psiko/project.yaml
+project:
+  id: uji-psiko
+  title: Uji Pemeran psiko
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Pernahkah kamu merasa bersalah padahal tidak melakukan kesalahan apa pun?
+  meaning: 'hook: Pernahkah kamu merasa bersalah padahal tidak melakukan kesalahan apa p'
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: menunjuk
+      speaking: true
+      expression: tajam
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: pelajaran
+  text: Rina, seorang karyawati muda, selalu meminta maaf kepada atasannya.
+  meaning: 'pelajaran: [campuran: name:Rina, direktur] Rina, seorang karyawati muda, selalu meminta maaf kepada
+    atasannya.'
+  shot:
+    env: office_open
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: bijaksana
+      gestures: none
+      dx: -0.35
+    - char: karyawati
+      stage: center
+      action: menunduk
+      speaking: false
+      expression: fokus
+      dx: 0.35
+      at_word: meminta
+    camera:
+      move: orbit_right
+      amount: 0.05
+    transition: dip
+    overlay:
+    - type: kinetic
+      text: Seorang Karyawati Muda
+      position: top
+      at_word: seorang
+      emphasis:
+      - muda
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: konteks
+  text: Suatu hari, manajernya membentak Rina di depan rekan-rekan kerjanya.
+  meaning: 'konteks: [ilustrasi: direktur, name:Rina] Suatu hari, manajernya membentak Rina di depan rekan-rekan
+    kerjanya.'
+  shot:
+    env: office_open
+    shot: wide
+    cast:
+    - char: direktur
+      stage: center
+      action: point_at
+      speaking: false
+      expression: marah
+      dx: -0.34
+      partner: 1
+      at_word: membentak
+    - char: karyawati
+      stage: center
+      action: sigh
+      speaking: false
+      expression: takut
+      dx: 0.34
+      partner: 0
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+- id: s4
+  beat: konteks
+  text: Rina hanya menunduk dan menahan air mata.
+  meaning: 'konteks: [ilustrasi: name:Rina] Rina hanya menunduk dan menahan air mata.'
+  shot:
+    env: office_open
+    shot: medium
+    cast:
+    - char: karyawati
+      stage: center
+      action: menunduk
+      speaking: false
+      expression: sedih
+      at_word: menunduk
+    camera:
+      move: drift
+      amount: 0.04
+    transition: cut
+- id: s5
+  beat: konteks
+  text: Psikolog menyebut pola ini sebagai rasa bersalah yang dipelajari.
+  meaning: 'konteks: [ilustrasi: psikolog] Psikolog menyebut pola ini sebagai rasa bersalah yang dipelajari.'
+  shot:
+    env: psych_lab
+    shot: medium
+    cast:
+    - char: psikolog
+      stage: center
+      action: menulis
+      speaking: false
+      expression: tenang
+    camera:
+      move: orbit_left
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s6
+  beat: konteks
+  text: Otak manusia belajar dari hukuman yang berulang.
+  meaning: 'konteks: Otak manusia belajar dari hukuman yang berulang.'
+  shot:
+    env: psych_lab
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+      dx: 0.35
+    camera:
+      move: pan_left
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s7
+  beat: penutup
+  text: Mulailah dengan berani berkata tidak pada hal kecil.
+  meaning: 'penutup: Mulailah dengan berani berkata tidak pada hal kecil.'
+  shot:
+    env: ruang_keluarga
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

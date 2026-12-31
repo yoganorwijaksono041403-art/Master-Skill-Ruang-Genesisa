@@ -1,0 +1,133 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-lingkungan/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-lingkungan/project.yaml
+project:
+  id: uji-lingkungan
+  title: Keputusan di Ruang Rapat
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Pagi itu, para direksi berkumpul di ruang rapat dengan wajah tegang.
+  meaning: 'hook: Pagi itu, para direksi berkumpul di ruang rapat dengan wajah tegang.'
+  shot:
+    env: meeting_room
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    env_variant:
+      waktu: pagi
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: solusi
+  text: Mereka harus memutuskan nasib galangan kapal yang sudah berdiri puluhan tahun.
+  meaning: 'solusi: Mereka harus memutuskan nasib galangan kapal yang sudah berdiri puluha'
+  shot:
+    env: shipyard
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: explain
+      speaking: true
+      expression: yakin
+    camera:
+      move: rise
+      amount: 0.05
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+- id: s3
+  beat: konteks
+  text: Di galangan kapal, para pekerja masih menyelesaikan lambung kapal baru.
+  meaning: 'konteks: Di galangan kapal, para pekerja masih menyelesaikan lambung kapal baru'
+  shot:
+    env: shipyard
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+      dx: 0.35
+    camera:
+      move: pan_right
+      amount: 0.05
+    transition: cut
+- id: s4
+  beat: solusi
+  text: Sementara itu, proyek konstruksi gedung baru menunggu keputusan yang sama.
+  meaning: 'solusi: Sementara itu, proyek konstruksi gedung baru menunggu keputusan yang s'
+  shot:
+    env: construction_site
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: berbicara
+      speaking: true
+      expression: yakin
+    camera:
+      move: rise
+      amount: 0.05
+    transition: fade
+    overlay:
+    - type: kinetic
+      text: Sementara Itu
+      position: top
+      at_word: sementara
+      emphasis:
+      - itu
+    particles:
+      type: dust
+      density: 0.8
+- id: s5
+  beat: penutup
+  text: Keputusan besar selalu menguji ketenangan seorang pemimpin.
+  meaning: 'penutup: Keputusan besar selalu menguji ketenangan seorang pemimpin.'
+  shot:
+    env: meeting_room
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
