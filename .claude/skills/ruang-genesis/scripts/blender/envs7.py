@@ -260,34 +260,73 @@ def kafe_kencan(fmt):
 
 
 # ============================================================ A6. TAMAN KOTA
+def rumput_helai(coll, bidang, seed=3, rapat=900, tinggi=(.035, .085)):
+    """Rumput helai 3D: satu petak 2x2 m berisi helai melengkung, diulang sebagai instans tertaut (hemat memori). bidang = [(x0, x1, y0, y1), ...]"""
+    import bpy
+    import numpy as np
+    r = np.random.default_rng(seed)
+    m = K.mat_basic(f"helai{seed}", (0.105, 0.20, 0.035), 0.55)
+    nt = m.node_tree
+    b = next(n for n in nt.nodes if n.type == "BSDF_PRINCIPLED")
+    inf = nt.nodes.new("ShaderNodeNewGeometry")                       # tiap helai sedikit berbeda warna
+    ramp = nt.nodes.new("ShaderNodeValToRGB")
+    ramp.color_ramp.elements[0].color = (0.060, 0.135, 0.022, 1)
+    ramp.color_ramp.elements[1].color = (0.235, 0.330, 0.075, 1)
+    nt.links.new(inf.outputs["Random Per Island"], ramp.inputs["Fac"])
+    nt.links.new(ramp.outputs["Color"], b.inputs["Base Color"])
+    if "Transmission Weight" in b.inputs:
+        b.inputs["Subsurface Weight"].default_value = 0.0
+    petak = []
+    for v in range(3):
+        n = rapat * 4
+        xy = r.uniform(-1.02, 1.02, (n, 2)); h = r.uniform(*tinggi, n); a = r.uniform(0, 6.283, n); w = r.uniform(.0022, .0042, n); c = r.uniform(.25, .9, n) * h
+        sx, sy = np.cos(a), np.sin(a); V = np.zeros((n, 5, 3))
+        for q, (z, lb, md) in enumerate([(0, 1, 0), (0, -1, 0), (.55, .8, .3), (.55, -.8, .3), (1, 0, 1)]):
+            V[:, q, 0] = xy[:, 0] + sx * w * lb - sy * c * md; V[:, q, 1] = xy[:, 1] + sy * w * lb + sx * c * md; V[:, q, 2] = h * z * (1 - .15 * md)
+        k = np.arange(n)[:, None] * 5
+        F = np.concatenate([k + np.array([[0, 1, 3]]), k + np.array([[0, 3, 2]]), k + np.array([[2, 3, 4]])])
+        me = bpy.data.meshes.new(f"petak{seed}_{v}"); me.from_pydata(V.reshape(-1, 3).tolist(), [], F.tolist()); me.materials.append(m); petak.append(me)
+    for x0, x1, y0, y1 in bidang:
+        for x in np.arange(x0 + 1, x1, 2.0):
+            for y in np.arange(y0 + 1, y1, 2.0):
+                o = bpy.data.objects.new("rumput", petak[int(r.integers(3))]); o.location = (x, y, 0.0); o.rotation_euler = (0, 0, int(r.integers(4)) * math.pi / 2); coll.objects.link(o)
+
+
 def taman_kota(fmt):
-    """Taman kota: jalan setapak, bangku taman, lampu taman, pohon jacaranda, air mancur, gedung kota di kejauhan."""
+    """Taman kota siang: jalan setapak berpembatas, rumput helai 3D, bangku kayu, lampu bertiang, pohon rindang, langit terbuka."""
     K.world_hdri("kloofendal_48d_partly_cloudy_puresky", strength=1.0, rot_deg=80, res="2k")
     land, fg = K.collection("PARK"), K.collection("FG")
     K.terrain("lawn", size=260, res=100, height=0.2, noise_scale=0.8, mat=K.mat_pbr("pgrass", "grass_path_2", scale=3.0,
-              tint=(0.42, 0.6, 0.3)), coll=land, seed=9, flatten_center=1.0, flat_radius=20)
+              tint=(0.40, 0.62, 0.26)), coll=land, seed=9, flatten_center=1.0, flat_radius=26)
+    rumput_helai(land, [(-9.55, -1.55, -4, 18), (1.55, 9.55, -4, 18)])
     K.box("path", (0, 14, 0.03), (3.0, 40, 0.05), K.mat_pbr("ppath", "concrete_pavers", scale=1.0, tint=(0.85, 0.82, 0.78)), coll=land)
-    bench = _fit("modular_street_seating", (-2.6, 4.0, 0), land, size=2.0, rot=(0, 0, math.pi / 2))
-    _dup(bench, (2.6, 9.0, 0), land, rot=(0, 0, -math.pi / 2))
-    lamp = _fit("street_lamp_02", (-2.0, 7.0, 0), land, height=3.6)
-    _dup(lamp, (2.0, 15.0, 0), land)
+    tepi = K.mat_pbr("pkerb", "stone_tiles", scale=0.6, tint=(0.70, 0.69, 0.66))
+    for x in (-1.55, 1.55):
+        K.box(f"kerb{x}", (x, 14, 0.055), (0.10, 40, 0.11), tepi, coll=land)
+    bench = _fit("painted_wooden_bench", (-2.35, 4.0, 0), land, size=1.7, rot=(0, 0, math.pi / 2))
+    _dup(bench, (2.35, 8.5, 0), land, rot=(0, 0, math.pi))
+    lamp = _fit("street_lamp_01", (-1.95, 6.6, 0), land, height=3.8)
+    _dup(lamp, (1.95, 13.0, 0), land)
     rnd = random.Random(5)
     jac = _fit("jacaranda_tree", (-6.5, 12, 0), land, height=7)
-    _dup(jac, (7, 18, 0), land, rot=(0, 0, 1.2))
+    _dup(jac, (6.4, 17, 0), land, rot=(0, 0, 1.2))
     t2 = _fit("island_tree_01", (-9, 24, 0), land, height=8)
-    _dup(t2, (10, 30, 0), land, rot=(0, 0, 2.0))
-    K.cylinder("fountain", (0, 24, 0.3), 2.2, 0.6, K.mat_pbr("pfstone", "stone_tiles", scale=1.0), verts=48, coll=land)
-    K.cylinder("fountain_water", (0, 24, 0.55), 2.0, 0.05, K.mat_basic("pfwater", (0.2, 0.35, 0.45), 0.05), verts=48, coll=land)
-    K.cylinder("fountain_col", (0, 24, 1.0), 0.18, 1.2, K.mat_pbr("pfstone2", "stone_tiles", scale=1.0), verts=16, coll=land)
+    for i in range(16):                                       # barisan pohon menutup kaki kota, langit tetap terbuka
+        _dup(t2 if i % 3 else jac, (-34 + i * 4.6 + rnd.uniform(-1, 1), 38 + rnd.uniform(0, 14), 0), land, rot=(0, 0, rnd.uniform(0, 6.2)))
+    sm = _fit("shrub_02", (-3.6, 9.5, 0), land, size=1.1)
+    for x, y in ((3.5, 5.6), (-4.2, 14.5), (3.9, 12.2), (-3.4, 19), (3.4, 20.5)):
+        _dup(sm, (x, y, 0), land, rot=(0, 0, rnd.uniform(0, 6.2)))
+    K.cylinder("fountain", (0, 26, 0.3), 2.2, 0.6, K.mat_pbr("pfstone", "stone_tiles", scale=1.0), verts=48, coll=land)
+    K.cylinder("fountain_water", (0, 26, 0.55), 2.0, 0.05, K.mat_basic("pfwater", (0.2, 0.35, 0.45), 0.05), verts=48, coll=land)
+    K.cylinder("fountain_col", (0, 26, 1.0), 0.18, 1.2, K.mat_pbr("pfstone2", "stone_tiles", scale=1.0), verts=16, coll=land)
     from envs import city_blocks
-    city_blocks(land, origin=(0, 70, 0), span=(200, 60), n=40, hmin=14, hmax=60, seed=11, clear_radius=0, wmin=8, wmax=16, terang=0.12)
-    K.light_sun((45, 0, 210), energy=3.0, color=(1.0, 0.92, 0.8), angle=2)
-    K.fog(density=0.002, color=(0.88, 0.9, 0.95), size=(700, 700, 120), loc=(0, 300, 50), collection=land)
+    city_blocks(land, origin=(0, 190, 0), span=(260, 60), n=26, hmin=16, hmax=44, seed=11, clear_radius=0, wmin=10, wmax=18, terang=0.04)
+    K.light_sun((48, 0, 215), energy=4.2, color=(1.0, 0.90, 0.74), angle=1.2)
+    K.fog(density=0.0022, color=(0.86, 0.91, 0.98), size=(700, 700, 120), loc=(0, 300, 50), collection=land)
     _key((-3, -7, 3), (0, -1, 1.2), size=2, energy=80, color=(1.0, 0.9, 0.8), coll=land)
-    _fit("planter_box_02", (-3.4, -4.0, 0), fg, size=1.4)
     _finish(fmt, (0.3, -9.0, 1.6), (0, 8, 2.2), exposure=0.0, bloom=0.3)
     return dict(stages={"center": (0, -1.5, 0), "left": (-2.0, -1.0, 0), "right": (2.0, -1.0, 0), "bangku": (-2.0, 4.0, 0)},
-                fg=fg, notes="Taman kota: jalan setapak, bangku taman, lampu taman, pohon jacaranda, air mancur, gedung di kejauhan.")
+                fg=fg, notes="Taman kota: jalan setapak berpembatas, rumput helai 3D, bangku kayu, lampu bertiang, pohon rindang, air mancur, kota di kejauhan.")
 
 
 ENVS7 = {"kamar_tidur": kamar_tidur, "dapur_makan": dapur_makan, "ruang_keluarga": ruang_keluarga,

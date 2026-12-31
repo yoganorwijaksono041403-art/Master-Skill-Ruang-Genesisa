@@ -513,3 +513,12 @@ QC ulang. Contoh: "gerakannya kurangi" → `project.motion.energy: 0.35`; "shot 
 Dokumentasi pengguna (root repo): `README.md`, `documentation/instalasi.md`, `penggunaan.md`,
 `dependensi.md`, `pemecahan-masalah.md`, `laporan-pengujian.md`.
 
+## Properti metafora 3D
+
+Benda Blender berlatar transparan (jam pasir, tombol merah, kompas, alat ukur, cap, papan, gembok, koin, raja catur, CCTV, kaca pembesar, berkas):
+
+```bash
+RG_FILM=projects/<id> .venv-blender/bin/python .claude/skills/ruang-genesis/scripts/film/set/properti.py jam_pasir "cap:DITOLAK" "papan:HARGA|NAIK"
+```
+
+Lalu di `project.yaml`: `{type: sequence, path: props/jam_pasir, mode: object, fps: 15}` (tahan di frame terakhir bila tidak `loop`).

@@ -8,6 +8,7 @@ Langkah kaki dibuat otomatis dari `gerak`, jadi selalu selaras dengan orang yang
 """
 import math, subprocess
 import numpy as np, soundfile as sf
+from scipy.signal import butter, sosfilt
 import jalur
 from jalur import P, ASET
 from sfx_dasar import SR, T, bp, lp, hp, nz, verb, norm, modes, pad, mk
@@ -57,7 +58,24 @@ def _kota(n):
     tk = np.arange(0, n / SR + 5, 4.0); k = np.interp(np.arange(n) / SR, tk, R.uniform(.55, 1.2, len(tk))); return np.stack([lp(R.standard_normal(n), 320) + .25 * bp(R.standard_normal(n), 400, 1400) for _ in (0, 1)], 1) * k[:, None]
 def _ruang(n, ac=.5): q = np.arange(n) / SR; return np.stack([lp(R.standard_normal(n), 420) + ac * .25 * bp(R.standard_normal(n), 700, 2600) for _ in (0, 1)], 1) + ac * .02 * np.sin(2 * np.pi * 100 * q)[:, None]
 def _dasar(k): return lambda n: st(np.interp(np.arange(n) / SR, np.arange(int(n / SR * AS.SR) + 2) / AS.SR, np.r_[AS.ambience(k, n / SR + .1), np.zeros(int(n / SR * AS.SR) + 2)][:int(n / SR * AS.SR) + 2]))
-SUASANA = dict(kafe=(_kafe, -30), jalan_malam=(_kota, -41), ruang=(lambda n: _ruang(n, .25), -52), kantor=(lambda n: _ruang(n, 1.0), -47), taman=(_dasar("kota"), -42), hujan=(_dasar("rain"), -36), malam=(_dasar("malam"), -44), ramai=(_dasar("ramai"), -36), angin=(_dasar("wind"), -40), hening=(lambda n: _ruang(n, 0), -62))
+def _pita(n, lo, hi, v): y = sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), R.standard_normal(n + SR // 2))[SR // 2:]; return y / (np.sqrt((y ** 2).mean()) + 1e-9) * v
+def _dengung(n, f, v): t_ = np.arange(n) / SR; y = sum(np.sin(2 * np.pi * f * k * t_ + k) * a for k, a in ((1, 1), (2, .6), (3, .25), (4, .3))); return y / np.sqrt((y ** 2).mean()) * v + _pita(n, 80, 900, v * .4)
+def _gumam(n, lo, hi, v): x = _kafe(n)[:n]; y = sosfilt(butter(2, [lo, hi], "band", fs=SR, output="sos"), x, axis=0); return y / (np.sqrt((y ** 2).mean()) + 1e-9) * v
+def _klik(n, rate, v):
+    y = np.zeros(n + 2400)
+    for _ in range(int(n / SR * rate)): m = 700; t_ = np.arange(m) / SR; j = int(R.uniform(0, n)); y[j:j + m] += np.sin(2 * np.pi * R.uniform(1700, 3400) * t_) * np.exp(-t_ * 420) * R.uniform(.3, 1)
+    return y[:n] * v
+def _bip(n, jeda, f, v):
+    y = np.zeros(n + SR); m = int(.1 * SR); t_ = np.arange(m) / SR; c = np.sin(2 * np.pi * f * t_) * np.minimum(1, np.minimum(t_ / .008, (.1 - t_) / .02)) * v
+    for k in range(int(n / SR / jeda) + 1): j = int(k * jeda * SR); y[j:j + m] += c
+    return y[:n]
+def _angin(n): return _pita(n, 70, 700, .013) * (.6 + .6 * np.sin(np.arange(n) / SR * .8) ** 2)
+# suasana per lokasi (asal: BLACKOUT), dipakai bersama plat `kota:`
+LOKASI = dict(bursa=(lambda n: _gumam(n, 200, 3000, .016) + st(_dengung(n, 60, .004) + _klik(n, 9, .045)), -34), brankas=(lambda n: st(_dengung(n, 50, .006)), -48), studio=(lambda n: st(_pita(n, 90, 700, .0035)), -50), toko=(lambda n: _gumam(n, 200, 2200, .006) + st(_dengung(n, 100, .0035)), -40),
+    pabrik=(lambda n: st(_dengung(n, 48, .010) + _pita(n, 200, 1800, .004)), -36), kantor_ramai=(lambda n: _gumam(n, 200, 2200, .003) + st(_pita(n, 70, 520, .005) + _klik(n, 5, .03)), -42), bank=(lambda n: _gumam(n, 160, 3200, .014) + st(_pita(n, 60, 600, .006)), -38), server=(lambda n: st(_dengung(n, 118, .012) + _pita(n, 300, 3500, .010)), -36),
+    gudang=(lambda n: st(_pita(n, 60, 600, .006) + _dengung(n, 50, .004)), -44), rumah_sakit=(lambda n: st(_pita(n, 80, 500, .004) + _dengung(n, 100, .002) + _bip(n, .95, 980, .02)), -44), bandara=(lambda n: _gumam(n, 150, 2400, .013) + st(_pita(n, 60, 420, .007)), -38), pelabuhan=(lambda n: st(_pita(n, 60, 600, .012) + _dengung(n, 36, .007) + _angin(n) * .5), -38),
+    stasiun=(lambda n: _gumam(n, 180, 2600, .012) + st(_pita(n, 60, 350, .006)), -38), koridor=(lambda n: _gumam(n, 150, 1500, .006) + st(_pita(n, 80, 500, .004)), -44))
+SUASANA = dict(kafe=(_kafe, -30), jalan_malam=(_kota, -41), ruang=(lambda n: _ruang(n, .25), -52), kantor=(lambda n: _ruang(n, 1.0), -47), taman=(_dasar("kota"), -42), hujan=(_dasar("rain"), -36), malam=(_dasar("malam"), -44), ramai=(_dasar("ramai"), -36), angin=(_dasar("wind"), -40), hening=(lambda n: _ruang(n, 0), -62), **LOKASI)
 FOLEY = dict(cangkir=cangkir, kursi=geser, napas=lambda: napas(True), tarik_napas=lambda: napas(False), pintu_mobil_buka=lambda: pintu_mobil(False), pintu_mobil_tutup=lambda: pintu_mobil(True))
 def bunyi(n):
     if n in FOLEY: return FOLEY[n]()
@@ -77,10 +95,15 @@ def buat(pg):
     for k in d["tokoh"]:          # langkah kaki dibunyikan tepat saat telapak yang terlihat mendarat; posisi menentukan stereo
         for g in pg.gerak(k):
             if g["J"]: W = [z[0] for z in g["J"].S[2:]]
-            else: v = float(g.get("laju", 1.0)); W = list(np.arange(g["a"] + .2, g["b"] - .05, .72 / v / 1.36))
+            else: v = float(g.get("laju", 1.0)); lr = g.get("cara") == "lari"; v = math.dist(g["q0"], g["q1"]) / (g["b"] - g["a"]); W = list(np.arange(g["a"] + (.1 if lr else .2), g["b"] - .05, 90.67 / 50 * float(d["tokoh"][k].get("tinggi", 1)) / v / 2 if lr else .72 / v / 1.36))
             W = [t for t in W if 0 <= t < a.END]
             for t in W: put(mk(lantai), t, float(g.get("gain_langkah", .15)) * R.uniform(.8, 1.1), float(np.clip(pg.pos(k, t)[0] / 3, -.7, .7)))
             CUE.append((g["a"], f"{k} berjalan", f"{len(W)} langkah ({lantai})", "otomatis, saat telapak mendarat"))
+    for i, z in enumerate(a.SH):          # mobil: suara dari laju yang sama dengan gambar, otomatis
+        q = pg.film.get("plat", {}).get(z["plat"], {}); b = a.SH[i + 1]["t"] if i + 1 < len(a.SH) else a.END
+        if "mobil" in q:
+            import suara_mobil as SM; y = SM.suara(q["mobil"], q.get("jalan", "A"), 10 + i)[:int((b - z["t"]) * SR)]; put(_rms(y, float(q.get("suara_db", -21))), z["t"]); CUE.append((z["t"], f"{q['mobil']} melaju", f"mesin {q['mobil']}, ban, angin", "otomatis, laju = gambar"))
+        elif q.get("urutan") == "datang" and not any(f["bunyi"] == "mobil_datang" for f in d.get("foley") or []): bmw_datang(z["t"], max(z["t"] + 3.4, b - .3)); CUE.append((z["t"], "BMW datang", "knalpot enam silinder", "otomatis"))
     for f in d.get("foley") or []:
         t = a.t(f["pada"]); g = float(f.get("gain", .2))
         if f["bunyi"] == "mobil_datang": bmw_datang(t, a.t(f["sampai"]))

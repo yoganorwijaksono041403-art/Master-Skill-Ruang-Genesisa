@@ -31,7 +31,7 @@ def knalpot_bmw(t, rpm, beban, dop, rng, lepas=None):
 
 
 def suara(n, sh, seed):
-    import jalur, uji_jalan as U      # perlu Blender (bpy): lintasan & laju yang sama dengan gambar
+    import fisika_mobil as U      # lintasan & laju yang sama dengan gambar
     q = U.SHOT[sh]; NF = int(q["d"] * FPS) + 1; P = U.fisika(NF + 2, q["v0"], q["a"], 2, q["st"]); t = np.arange(int(NF / FPS * SR)) / SR; ti = np.arange(NF + 2) / FPS; v = np.interp(t, ti, P["v"]); s = np.interp(t, ti, P["s"]); a = np.gradient(v, t); m = MESIN[n]; rng = np.random.default_rng(seed)
     g = np.searchsorted(np.array(m["gigi"][:-1]) * .80, v); vg = np.array(m["gigi"])[g]; rpm = np.maximum(m["idle"], m["naik"] * v / vg); k = int(.09 * SR); rpm = np.convolve(np.pad(rpm, k // 2, "edge"), np.ones(k) / k, "valid")[:len(t)]
     # pendengar: di mobil kamera (A,B,D,E) atau di pinggir jalan (C) dengan Doppler

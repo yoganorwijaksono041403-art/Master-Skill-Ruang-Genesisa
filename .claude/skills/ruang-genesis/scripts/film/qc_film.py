@@ -35,6 +35,7 @@ def periksa(film):
                 if lain or max((b[1] for b in buka if b), default=0) < .15: bibir.append(f"{s.id}/{i}")
         t0 += s.END
     if dl: cat("Sinkron dialog", max(dl) <= 34, f"{len(dl)} kalimat, selisih maks {max(dl):.0f} ms, kemiripan min {min(mir):.2f}"); cat("Bibir: hanya pembicara", not bibir, "semua kalimat" if not bibir else f"salah di {bibir}")
+    import adegan as AD, ukur_gerak as UG; kasar = [(s.id, *x) for s in S for x in UG.periksa(AD.Panggung(film, idx[s.id]))]; cat("Gerak halus", not kasar, "tangan, kepala, badan di bawah ambang" if not kasar else "; ".join(f"adegan {x[0]} {x[1]} {x[2]} dtk {x[3]:.1f} hentakan {x[5]}" for x in kasar[:6]))
     cara = sorted({q["cara"] for s in S for q in (json.loads((P / f"suara/{s.id}/kata.json").read_text()) if s.L else [])}); cat("Sumber waktu bibir", not any("PERKIRAAN" in c for c in cara), ", ".join(cara) or "tanpa dialog")
     lama = [(s.id, round(z["t"], 1), round(y["t"] - z["t"], 1)) for s in S for z, y in zip(s.SH, s.SH[1:] + [dict(t=s.END)]) if y["t"] - z["t"] > 7]; cat("Panjang shot", not lama, "semua <= 7 dtk" if not lama else f"terlalu lama: {lama}")
     seri = [(s.id, round(a["t"], 1)) for s in S for a, b, c in zip(s.SH, s.SH[1:], s.SH[2:]) if a["plat"] == b["plat"] == c["plat"]]; cat("Komposisi berulang", not seri, "tidak ada sudut sama 3x berturut" if not seri else str(seri))

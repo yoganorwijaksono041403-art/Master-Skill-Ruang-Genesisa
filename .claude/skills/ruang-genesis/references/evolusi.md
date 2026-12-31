@@ -14,6 +14,47 @@ Catatan penyatuan 31 Desember 2026: dari mana kemampuan ini berasal, konflik apa
 | The Fake Rich EP1 29–30 Des | 161 shot, ponsel, mobil | layar ponsel, tokoh perempuan, penyelarasan per huruf, pelat fiksi |
 | Bertahun-Tahun Bersamamu 29–30 Des | 5 adegan, BMW, kafe | desain v4, rambut lukis, suara mobil terdengar di HP, limiter 192 kHz, pergantian ekspresi halus. **Standar mutu saat ini** |
 
+## 1b. Audit semua video yang tersimpan (31 Des 2026)
+
+31 versi video ditemukan di 6 branch, termasuk yang sudah digantikan. 30 dapat dibuka dan diperiksa: diukur seluruhnya, dan 25 karya yang isinya berbeda
+dilihat lewat 32 cuplikan merata per video. Satu (versi pertama BLACKOUT, 10,5 MB) berkasnya terpotong sejak diunggah; penggantinya utuh.
+"Terang" = rata-rata 0–255, "gelap" = bagian video yang nyaris hitam, "potongan" = lompatan gambar per menit yang terdeteksi (perkiraan, 6 cuplikan/dtk).
+
+| Karya | Durasi | Terang | Gelap | Potongan/mnt | Sudut terlama | Terbaik di | Kelemahan yang terlihat |
+|---|---|---|---|---|---|---|---|
+| Sandera Pajak (17 Des) | 83 dtk | 50 | 2% | 13 | 9,7 dtk | kait cerita, jeruji depan | tokoh berdiri diam, sudut lama, teks menimpa |
+| Orang Tua & Gen Z (22 Des) | 133 dtk | 77 | 0% | 10 | 10,0 dtk | ruang rumah beragam | potongan paling jarang, tokoh pajangan |
+| Tiga Warga Batam (23 Des) | 109 dtk | 63 | 1% | 21 | 5,5 dtk | kostum warga, kerumunan | garis tepi tokoh terlalu menyala |
+| Kehidupan Laki-laki (26–29 Des) | 105 dtk | 73 | 1% | 27 | 5,5 dtk | **metafora 3D**, tempo | pembuka terlalu gelap |
+| CBDC (27–29 Des) | 91 dtk | 71 | 3% | 26 | 4,3 dtk | **properti 3D**, simbol jelas | beberapa kata tertutup |
+| Umur 20-an EP1 v1→v4 | 106 dtk | 51 | 2% | 18→23 | 8,7→6,8 dtk | percakapan kafe; v4 memberi Riki identitas | kafe cokelat seragam |
+| Umur 20-an EP2, EP3 | 78, 88 dtk | 59, – | 3% | 17 | 8,7 dtk | set simbolis (cincin, lintasan) | sudut Genesis berulang |
+| Paling Sederhana, sampel | 68 dtk | 50 | **16%** | 6 | 13,8 dtk | ide pembayaran tersembunyi | gelap, statis |
+| The Fake Rich EP1 | 400 dtk | 57 | 4% | 26 | 14,7 dtk | **layar ponsel, kabin, perempuan** | garis tepi tebal di kabin |
+| Uji mobil (30 Des) | 13 dtk | 43 | 0% | – | – | **fisika dan suara mobil** | – |
+| BLACKOUT Part 1 (30 Des) | 683 dtk | @T | @G | @P | @S | **ragam lokasi, siang hari, layar hidup** | tangan memegang ponsel |
+
+**Yang paling menaikkan mutu**, terlihat dari perbandingan di atas:
+1. Tempo: dari 10–13 menjadi 23–27 potongan per menit, dan sudut diam terlama dari 10 menjadi 4–7 detik.
+2. Lokasi: dari satu ruang per adegan menjadi puluhan tempat nyata (HDRI + properti berskala nyata).
+3. Identitas: rambut, busana, dan bentuk mata berbeda per tokoh, sehingga tokoh dikenali tanpa teks.
+4. Cahaya: adegan gelap tetap punya satu sumber cahaya di wajah. Video dengan 16% frame nyaris hitam terasa kosong.
+Video terbaru tidak otomatis terbaik: metafora 3D terbaik ada di "Laki-laki" dan CBDC, layar ponsel di The Fake Rich, lokasi di BLACKOUT.
+
+## 1c. Dipulihkan pada putaran kedua (31 Des)
+
+Penyatuan pertama melewatkan beberapa kemampuan karena dianggap terikat satu episode. Setelah semua kode di 7 branch dibandingkan per berkas, ini yang dibawa masuk:
+
+| Kemampuan | Asal | Tempat sekarang |
+|---|---|---|
+| Lebih dari 110 sudut lokasi (`kota:`) | BLACKOUT, The Fake Rich | `scripts/film/set/kota/` |
+| Layar hidup di dalam set | BLACKOUT | `scripts/film/layar_set.py` |
+| 14 suasana suara lokasi | BLACKOUT | `scripts/film/suasana.py` |
+| Lintasan lari, podium, ladang, cincin, daftar periksa | Umur 20-an EP2–EP3 | `scripts/film/set/sets_umur20b.py` |
+| Properti metafora 3D | CBDC, "Laki-laki" | `scripts/film/set/properti.py` |
+| Mobil bergerak di `film.yaml` | Bertahun-Tahun Bersamamu | `scripts/film/plat_mobil.py`, `fisika_mobil.py` |
+| Lari, pengukur hentakan gerak | EP3; ambang dari The Fake Rich v2 | `adegan.py`, `ukur_gerak.py` |
+
 ## 2. Konflik aturan dan pemenangnya
 
 | Hal | Versi lama | Yang berlaku | Dasar |
@@ -50,7 +91,8 @@ Catatan penyatuan 31 Desember 2026: dari mana kemampuan ini berasal, konflik apa
 | Tangan berjari | ditolak dua kali; komposit selalu membuangnya |
 | `burden.py` (metafora beban) | berkas sumber tidak ditemukan di repo mana pun |
 | `story_graphics.py` asli | sumber hilang; `clip` dipulihkan dari patch, `photo` dan sinar **ditulis ulang**, jadi bisa berbeda dari aslinya |
-| Set khusus satu film (ladang, lomba, papan) | terikat adegan dan skrip episodenya; masih ada di branch asal |
+| Kabin mobil The Fake Rich, properti uang/dompet/ponsel CBDC | model kabin (BHP3D) dan sebagian gambarnya tidak lengkap di repo; `layar.py` dan kabin tampak depan `parkir:` menggantikan |
+| Kode The Fake Rich v2 dan "Enam Tahun" (menyetir, tampak belakang Genesis, gelas kaca, cermin) | hanya ada di kontainer sesi masing-masing, belum pernah masuk GitHub |
 | Rhubarb Lip Sync | digantikan fonem MBROLA dan CTC yang lebih tepat untuk bahasa Indonesia; bisa dipasang lagi bila perlu |
 | Skrip per episode (`film.py`, `episode.py`, …) | digantikan `film.yaml` + mesin umum |
 
@@ -58,7 +100,8 @@ Catatan penyatuan 31 Desember 2026: dari mana kemampuan ini berasal, konflik apa
 
 - Isi percakapan claude.ai biasa: tidak tersedia; yang terbaca hanya catatan memori.
 - Transkrip sesi lain hanya terbaca sebagian. Penyatuan ini bersandar pada berkas di semua branch repo dan catatan memori proyek.
-- Beberapa video jadi lama tidak tersimpan di repo, sehingga mutunya dinilai dari laporan dan kode, bukan dari videonya.
+- Video "Ucapan Natal", "5 Beban", dan "Semua Hanyalah Sementara" tidak tersimpan di repo; hanya kode dan naskahnya yang diperiksa.
+- Audio diperiksa dengan pengukuran, tidak didengar.
 
 ## 6. Perubahan berikutnya
 

@@ -137,3 +137,79 @@ def test_tokoh_tetap_tergambar_dan_kepala_tidak_bolong(ch):
     a = np.asarray(draw_character(tokoh(1.0), ch, px_per_unit=4.0)[0])[..., 3]; y, x = np.where(a > 128); h = y.max() - y.min(); y0 = y.min()
     baris = a[y0 + int(h * .15)]; q = np.where(baris > 128)[0]
     assert h > 250 and (baris[q[0] + 3:q[-1] - 3] > 200).all()          # tidak ada lubang di dahi/kepala
+
+
+def _ubah(film, n, f):
+    import copy
+    d = copy.deepcopy(film[0]); f(d["adegan"][n]); return film[2].Panggung(d, n)
+
+
+def test_ukur_gerak_menangkap_hentakan(film):
+    import ukur_gerak as U
+    assert all(U.periksa(g) == [] for g in film[3])
+    g = _ubah(film, 1, lambda d: d["tokoh"]["G"].update(gestur=[dict(mulai=5.0, jenis="buka", naik=.07, tahan=.3, turun=.07)]))
+    assert any(x[0] == "G" and x[1].startswith("tangan") for x in U.periksa(g))
+
+
+def test_lari_telapak_tidak_meluncur(film):
+    """saat menapak, telapak diam di dunia: gerak mundur telapak = gerak maju badan"""
+    from animate import Pose
+    g = _ubah(film, 1, lambda d: d.update(gerak=[dict(s="R", mulai=0, dari=[-3.2, .8], ke=[3.2, .8], cara="lari", laju=3.4)]))
+    q = g.gerak("R")[0]; assert q["J"] is None and q["b"] == pytest.approx(6.4 / 3.4)
+    tinggi = float(g.d["tokoh"]["R"].get("tinggi", 1.0)); X = []
+    for T in np.arange(.1, 1.6, 1 / 120):
+        c = g.pemeran("R", T); p = c["post"](Pose(), T); X.append((c["pos"][0] * 50 / tinggi + p.foot_L[0], p.foot_L[1]))
+    X = np.array(X); tapak = X[:, 1] >= X[:, 1].max() - 1e-6; dua = tapak[1:] & tapak[:-1]
+    assert dua.sum() > 20 and np.abs(np.diff(X[:, 0]))[dua].max() < .12 and (~tapak).sum() > 40
+
+
+def test_tokoh_kabur_tidak_terpotong(film):
+    """tepi tokoh di luar fokus memudar sampai habis, tidak terpotong lurus di batas gambarnya"""
+    import mesin as F
+    pl = (None, None, dict(f=1000, cx=540, cy=960, w=1080, h=1920), None, np.linalg.inv(np.array([[1, 0, 0, 0], [0, 0, -1, -6], [0, 1, 0, 1], [0, 0, 0, 1]], float)))
+    d = np.ones((F.H, F.W, 3), np.float32); kosong = np.full((F.H, F.W), 1e-3, np.float32)
+    F.actor(d, kosong, pl, F.Cam(pl[2]), dict(ch="fg_genesis", pos=(0, 0), act="idle", focus=14, prm=dict(energy=0)), 0, 5, dict(key=(1, 1, 1)), 0.0)
+    a = np.abs(1 - d.mean(2)); assert a.max() > .5
+    kol = np.where(a[: F.H // 2].max(0) > .02)[0]; assert a[: F.H // 2, kol[0]].max() < .06 and a[: F.H // 2, kol[-1]].max() < .06
+
+
+def test_mobil_fisika_dan_suara_selaras():
+    """panjang suara = panjang urutan gambar; tiap jalan bersuara; laju wajar"""
+    import numpy as np, fisika_mobil as FM, suara_mobil as SM
+    for j in FM.SHOT:
+        d = dict(mobil="m3", jalan=j); n = FM.frame(d); y = np.asarray(SM.suara("m3", j, 1))
+        assert n > 30 and np.isfinite(y).all() and np.abs(y).max() > 1e-3
+        assert abs(len(y) / 48000 - n / 30) < .6, (j, len(y) / 48000, n / 30)
+
+
+def test_shot_mobil_terlalu_panjang_ditolak():
+    import adegan, naskah
+    f = dict(tokoh={}, plat=dict(a=dict(mobil="m3", jalan="B")), adegan=[dict(id=1, tokoh={}, shot=[dict(mulai=0, plat="a")], akhir=6)])
+    with pytest.raises(SystemExit, match="urutan mobilnya hanya"): adegan.Panggung(f, 0) if hasattr(adegan, "Panggung") else None
+
+
+def test_layar_set_semua_jenis():
+    import numpy as np, layar_set as L
+    Q = dict(grafik=dict(judul="BITCOIN", akhir=-41.0), kurs=dict(utama=["USD", 16200, 18700], lain=[["SGD", 12500]]), tabel=dict(judul="X", baris=[["14.05", "MEDAN", "TEPAT WAKTU", "DIBATALKAN"]]), peringatan=dict(judul="ATM", besar="TIDAK DAPAT|MELAYANI"), berita=dict(judul="A", sub="B", jalan="C"))
+    assert set(L.JENIS) == set(Q) | {"gambar"}
+    for n, q in Q.items():
+        a, b = (np.asarray(L.JENIS[n](t, dict(q, mulai=0), 960, 560)) for t in (0.0, 2.5))
+        assert a.shape == (560, 960, 3) and a.std() > 5, n
+        if n != "peringatan": assert (a != b).any(), f"{n} tidak bergerak"
+
+
+def test_suasana_lokasi_bersuara():
+    import numpy as np, suasana as U
+    for n, (f, _) in U.LOKASI.items():
+        y = U.st(np.asarray(f(U.SR))); assert y.shape[1] == 2 and np.isfinite(y).all() and y.std() > 1e-5, n
+
+
+def test_tabel_lokasi_kota():
+    import sys, jalur
+    sys.path.append(str(jalur.FILM / "set/kota")); import view_bo, view_fr
+    assert len(view_bo.VIEW) + len(view_fr.VIEW) > 110 and all(len(v) == 7 for v in view_fr.VIEW.values())
+    t = (jalur.FILM / "set/kota/set_bo.py").read_text(); assert "/home/user" not in t
+    for n, v in view_bo.VIEW.items():
+        for p in v.get("p", ()):
+            if isinstance(p, str): assert f"def {p}(" in t, (n, p)
+

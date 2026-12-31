@@ -72,6 +72,7 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 `gestur: [{mulai, jenis}]` (di luar dialog), `ch` (kostum khusus adegan ini).
 
 ### Lain-lain per adegan
+- `cara: lari` pada `gerak` = berlari (laju bawaan 3,4 m/dtk). Ekspresi `panik_s` untuk panik yang tetap wajar.
 - `gerak: [{s: R, mulai: 0, dari: [-2.6, .9], ke: [-.55, .55], laju: .95, hadap: 1}]`: berjalan; gerak menyamping memakai langkah terencana: telapak terkunci di tanah, berangkat dan berhenti dari sikap berdiri, bunyi tepat saat telapak mendarat (panjang/tempo langkah dibulatkan, jadi waktu tiba bisa bergeser sedikit dari `laju`).
 - `shot: [{mulai: 0, plat: meja_lebar, dorong: .06}]`: shot tambahan; menang atas shot otomatis yang terlalu dekat.
 - `wajah: [{s: G, mulai: "akhir:1", sampai: tamat, ekspresi: senyum_tipis}]`: ekspresi di luar dialog.
@@ -79,10 +80,15 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 
 ## 3. Plat (sudut kamera)
 
-`set` menerima tiga bentuk:
+`set` menerima empat bentuk:
 1. **Siap pakai**: `kafe:… parkir:… umur20:… ll:…`. Sudut ini sudah dipakai di film jadi, jadi pilihan pertama.
-2. **`env:<lingkungan>`**: salah satu dari 72 lingkungan. **Beri `kamera` sendiri**; kamera bawaannya untuk mode narasi dan membuat tokoh terlalu kecil.
-3. **`<modul>.<fungsi>`** set sendiri di `scripts/film/set/`, wajib dengan `kamera`.
+   `umur20:` juga berisi `start kosong` (lintasan lari), `podium`, `ladang`, `keluarga`, `janji` (cincin), `cek0…cek5` (daftar periksa).
+2. **`kota:<sudut>`**: lebih dari 110 sudut lokasi nyata dari BLACKOUT dan The Fake Rich, diunduh sendiri (Poly Haven, CC0) saat pertama dipakai:
+   bank `bk_lebar atm`, bursa `b_lebar`, studio TV `st_lebar`, rapat `rp_lebar`, kantor `teknologi`, RS `rs rs_ops`, `bandara`, `pelabuhan`, `pabrik otomotif`,
+   `gerbang`, `spbu spbu_m`, `toserba`, gudang `lg_lebar`, `server`, `tambang`, `konstruksi`, `podium`, rumah `rumah c_lebar g_lebar`, kafe bata `k_wide k_gen l_parkir`,
+   restoran `r_lebar`, `jkt_pagi jkt_malam`. Titik (0, 0) adalah tempat tokoh utama. `kamera: {loc, tgt, lens, f, fokus}` dan `ev` (terang ±) boleh ditimpa.
+3. **`env:<lingkungan>`**: salah satu dari 72 lingkungan. **Beri `kamera` sendiri**; kamera bawaannya untuk mode narasi dan membuat tokoh terlalu kecil.
+4. **`<modul>.<fungsi>`** set sendiri di `scripts/film/set/`, wajib dengan `kamera`.
 
 Daftar: `.venv-blender/bin/python .claude/skills/ruang-genesis/scripts/film/plat.py --daftar`
 
@@ -90,6 +96,12 @@ Kamera untuk tokoh setinggi 1,78 m: jarak 3,8 m dengan `lens: 24, m: 2.0` member
 `lens: 26` memberi satu orang medium. `dof` = jarak fokus (meter), `f` kecil = latar lebih kabur.
 Di plat: `zoom`, `sx`/`sy` (geser bingkai; sx positif memindahkan gambar ke kanan), `dorong`, `fokus: R` (yang lain kabur dan
 gelap), `sembunyi: [D]`, `hanya: [G]`, `cahaya`, `grade`.
+
+### Layar hidup di dalam set
+Plat `kota:` yang punya layar (`atm x_kurs bandara st_* lg_* edc spbu k_tv g_tv x_email b_layar p_*`) diisi lewat `isi_layar`; tanpa itu layarnya mati (gelap).
+`isi_layar: {jenis: tabel, judul: KEBERANGKATAN, mulai: "awal:0", baris: [["14.05", SINGAPURA, TEPAT WAKTU, DIBATALKAN]]}`.
+`jenis`: `grafik` {judul, sub, akhir: -9.8} · `kurs` {utama: [USD, dari, ke], lain} · `tabel` · `peringatan` {judul, besar: "BARIS|BARIS", kecil} ·
+`berita` {judul, sub, jalan} · `gambar` {berkas}. Angka hanya dari naskah atau riset.
 
 ## 4. Suara
 
@@ -105,7 +117,8 @@ gelap), `sembunyi: [D]`, `hanya: [G]`, `cahaya`, `grade`.
 - Tanpa keduanya, waktu kata hanya PERKIRAAN dan QC sengaja menggagalkannya.
 - ElevenLabs: ID di `config/suara-tokoh.yaml`; minta izin, rekam setelah animasi siap, simpan ke `rekaman/`, jalankan `suara` lagi.
 
-**Suasana:** `kafe jalan_malam ruang kantor taman hujan malam ramai angin hening`, bisa digabung `[[kafe, -38], [hujan, -44]]`.
+**Suasana:** `kafe jalan_malam ruang kantor taman hujan malam ramai angin hening` dan suasana lokasi
+`bursa brankas studio toko pabrik kantor_ramai bank server gudang rumah_sakit bandara pelabuhan stasiun koridor`, bisa digabung `[[kafe, -38], [hujan, -44]]`.
 **Foley:** `foley: [{pada: "kata:2:kopi", bunyi: cangkir, gain: .1, pan: .2, aksi: cangkir diletakkan}]`. Bunyi: `cangkir kursi
 napas tarik_napas pintu_mobil_buka pintu_mobil_tutup` dan semua efek mode narasi.
 **Mobil datang:** `{pada: "awal:0-6", bunyi: mobil_datang, sampai: "awal:0-1"}`: mendekat, letupan, langsam, lalu mati di waktu `sampai`.
@@ -129,8 +142,28 @@ shot:
 
 - Genesis: `scripts/film/set/mobil_glb.py` memakai model Car Concept. Unduh dulu: `python3 .claude/skills/ruang-genesis/scripts/film/unduh_aset.py mobil`. **Kredit wajib**, lihat `references/teknologi.md`.
 - Bodi menyerupai referensi pengguna (M3, Innova, Avanza, Agya): `scripts/film/set/mobil2.py`, `scripts/film/set/kendaraan.py`; tanpa logo.
-- Sudut parkir siap pakai: `parkir:…`. Shot mobil bergerak dirender sebagai urutan Blender; rujukan fisika jalan, roda, dan suspensi:
-  `scripts/film/set/uji_jalan.py`. Urutan mobil belum terhubung ke `film.yaml`: render terpisah lalu sambung dengan `edit_video.py concat`.
+- Sudut parkir siap pakai: `parkir:…`.
+- **Mobil bergerak langsung di `film.yaml`** (pengemudi 2.5D wajib ada dan digambar otomatis dari `sopir`):
+
+```yaml
+plat:
+  ngebut: {mobil: m3, jalan: A, sopir: G}     # mobil: m3 innova avanza agya_gr agya
+  datang: {urutan: datang}                     # BMW datang lalu berhenti di depan kafe
+adegan:
+  - {id: 1, suasana: jalan_malam, shot: [{mulai: 0, plat: ngebut}], akhir: 2.5}
+```
+
+| `jalan` | Gambar | Laju | Maks |
+|---|---|---|---|
+| A | depan serong | 97–128 km/j | 2,6 dtk |
+| B | samping, roda dekat | 94–107 km/j | 1,9 dtk |
+| C | melintas | 140 km/j | 2,4 dtk |
+| D | belakang lalu mengerem | 122→83 km/j | 2,2 dtk |
+| E | pelan | 61–68 km/j | 1,6 dtk |
+
+  Suara mesin, ban, dan angin dibuat otomatis dari laju yang sama (`fisika_mobil.py`), jadi tidak perlu `foley`. Shot yang lebih panjang dari urutannya ditolak saat `rencana`.
+  Setiap frame dirender 3D sungguhan: pratinjau ±4 dtk/frame, final jauh lebih lama. Render di latar; frame yang sudah ada tidak diulang.
+  Bodi tiap mobil dipahat sekali (±1 menit), lalu tersimpan di `assets/cache/mobil`.
 
 ## 7. Batas yang diketahui
 

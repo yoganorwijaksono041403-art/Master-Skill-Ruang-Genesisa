@@ -25,6 +25,10 @@ def plate(n):
     k = max(3, int(c.get('wref', c['w']) / 1252 * 9) | 1); o_ = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k * 2, k * 2)); i0 = iv; iv = cv2.morphologyEx(iv, cv2.MORPH_OPEN, o_)
     iv = cv2.dilate(iv, np.ones((k, k), np.uint8)); iv = cv2.GaussianBlur(iv, (3, 3), 0)
     M = np.array(c["M"]); iw_ = cv2.GaussianBlur(cv2.blur(iv, (k * 2 + 1, k * 2 + 1)), (0, 0), k * 1.3); return im, iv, c, M, np.linalg.inv(M), z, iw_
+@lru_cache(maxsize=6)
+def urutan(n, k):
+    """frame ke-k plat bermobil (setara plate[0])"""
+    d = next(q for q in (PLATES / n, P / "plates" / n, P / "plates_prev" / n) if (q / "f0000.png").exists()); return cv2.imread(str(d / f"f{k:04d}.png"))[:, :, 2::-1].astype(np.float32) / 255
 class Cam:
     """kamera virtual: tx kanan, ty atas, tz maju (meter), zoom, roll, shake"""
     def __init__(s, c, tx=0, ty=0, tz=0, zoom=1.0, sx=0, sy=0):
@@ -170,7 +174,9 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if c.get("refl") or L.get("refl"):
         rr = L.get("refl", c.get("refl", 0)); fl = rgb[::-1]; fa = a[::-1] * np.linspace(1, 0, hh, dtype=np.float32)[:, None] ** 1.5 * rr
         paste(dst, cv2.GaussianBlur(fl, (0, 0), hpx * .008 + 1), cv2.GaussianBlur(fa, (0, 0), hpx * .008 + 1), ox, fy - (hh - hy))
-    if blur: rgb = cv2.GaussianBlur(rgb * a[..., None], (0, 0), blur * W / 1080); a2 = cv2.GaussianBlur(a, (0, 0), blur * W / 1080); rgb = rgb / np.maximum(a2, 1e-3)[..., None]; a = a2
+    if blur:                            # ruang kosong di sekeliling dulu: tanpa ini tepi kabur terpotong lurus di batas gambar tokoh
+        q_ = int(3 * blur * W / 1080) + 2; rgb = np.pad(rgb, ((q_, q_), (q_, q_), (0, 0))); a = np.pad(a, q_); ox -= q_; oy -= q_; hh += 2 * q_; ww += 2 * q_
+        rgb = cv2.GaussianBlur(rgb * a[..., None], (0, 0), blur * W / 1080); a2 = cv2.GaussianBlur(a, (0, 0), blur * W / 1080); rgb = rgb / np.maximum(a2, 1e-3)[..., None]; a = a2
     y1 = max(0, int(oy)); amb_px = dst[y1:max(y1 + 1, min(H, int(oy + hh * .7))), max(0, int(ox)):max(1, min(W, int(ox + ww)))]
     if amb_px.size: rgb = rgb * .95 + amb_px.reshape(-1, 3).mean(0) * .05
     paste(dst, rgb, a, ox, oy, inv, Z)
