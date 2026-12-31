@@ -189,6 +189,7 @@ class Panggung:
             if bicara is not None or not m.get("mulut"): u["mouth_shape"] = bicara if bicara is not None else p.mouth_shape
             if bicara is None and p.mouth_open and nama not in ("yawn", "menguap", "eat", "makan", "laugh", "tertawa", "bersorak", "giggle"): u["mouth_open"] = 0
             if not kursi: u["seat"] = None
+            if not jalan: u["root_dx"] = max(-7.0, min(7.0, p.root_dx))          # aksi di tempat tidak hanyut keluar bingkai
             for sisi, kc in (("kiri", "prop_L"), ("kanan", "prop_R"), ("dua", "prop_both")):
                 if sisi in bd: u[kc] = bd[sisi]
             return replace(p, **u)
@@ -307,7 +308,7 @@ class Panggung:
             import layar; im = layar.sisipan(im, T, u, s._waktu_layar(z["layar"]))
         if bebas and s.d.get("kembang_api"): im = AL.kembang_api(im, inv, pl, cam, [{**q_, "t": s.a.t(q_["pada"])} for q_ in s.d["kembang_api"]], T, F)
         C = [] if z.get("layar") or mb else [s.pemeran(q, T) for q in s.urut if s.hadir(q, T) and q not in smb and (hanya is None or q in hanya)]; L = {**s.cahaya, **{a_: tuple(b_) if isinstance(b_, list) else b_ for a_, b_ in (CAHAYA[g_("cahaya", {})] if isinstance(g_("cahaya", {}), str) else g_("cahaya", {}) or {}).items()}}
-        RG_ = [] if mb else [{**q_, "t": s.a.t(q_.get("mulai", 0)), "s": s.a.t(q_.get("sampai", "tamat")), **({"nyala_": [s.a.t(v) - s.a.t(q_.get("mulai", 0)) for v in q_["nyala"]]} if q_.get("nyala") else {})} for q_ in s.d.get("grafis_ruang") or [] if not q_.get("plat") or z["plat"] in q_["plat"]]
+        RG_ = [] if mb else [{**q_, "t": s.a.t(q_.get("mulai", 0)), "s": s.a.t(q_.get("sampai", "tamat")), **({"nyala_": [s.a.t(v) - s.a.t(q_.get("mulai", 0)) for v in q_["nyala"]]} if q_.get("nyala") else {}), **{w_ + "_": s.a.t(q_[w_]) - s.a.t(q_.get("mulai", 0)) for w_ in ("putus", "belah") if q_.get(w_) is not None}} for q_ in s.d.get("grafis_ruang") or [] if not q_.get("plat") or z["plat"] in q_["plat"]]
         if RG_: import grafis_ruang as GX; bt_ = min((F.world(pl, (*c["pos"], 1.0))[2] for c in C), default=None); im = GX.gambar(im, inv, pl0, cam, RG_, T, F, bt_)
         if bebas and (g_("cahaya", None) in (None, "otomatis")): import gaya_sinema as GS; L = {**L, **GS.cahaya_lokasi(d, kstate["arah"])}
         for c in sorted(C, key=lambda c: -F.world(pl, (*c["pos"], 1.0))[2] if c["pos"] else 0):

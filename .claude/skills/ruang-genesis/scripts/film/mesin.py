@@ -164,7 +164,7 @@ def pose_tokoh(c, t, dur):
 def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     """c: ch, pos(x,y) dunia, act, ex, prm, t0 (mulai aksi), hgt, path=[(t,x,y),...] pergerakan"""
     if c["ch"] in HOOK["peta"]: c = dict(c, ch=HOOK["peta"][c["ch"]])
-    p, pos, prm = pose_tokoh(c, t, dur)
+    p, pos, prm = pose_tokoh(c, t, dur); lift = max(0.0, -p.root_dy - 6); p = _rep(p, root_dy=p.root_dy + lift) if lift else p          # melompat: seluruh gambar naik, bayangan tetap di tanah, kepala tidak terpotong kanvas
     z0 = c.get("z", 0); X, Y, Z = world(pl, (pos[0], pos[1], z0)); d = Z - cam.tz
     if d < .25: return
     fx, fy, ppm = cam.out(X, Y, Z); up = world(pl, (pos[0], pos[1], z0 + 1)); ux, uy, _ = cam.out(*up); hpx = (fy - uy) * 1.78 * c.get("hgt", 1.0)
@@ -196,6 +196,7 @@ def actor(dst, inv, pl, cam, c, t, dur, L, sb):
     if blur:                            # ruang kosong di sekeliling dulu: tanpa ini tepi kabur terpotong lurus di batas gambar tokoh
         q_ = int(3 * blur * W / 1080) + 2; rgb = np.pad(rgb, ((q_, q_), (q_, q_), (0, 0))); a = np.pad(a, q_); ox -= q_; oy -= q_; hh += 2 * q_; ww += 2 * q_
         rgb = cv2.GaussianBlur(rgb * a[..., None], (0, 0), blur * W / 1080); a2 = cv2.GaussianBlur(a, (0, 0), blur * W / 1080); rgb = rgb / np.maximum(a2, 1e-3)[..., None]; a = a2
+    oy -= (lift + 12.5 * math.sin(math.radians(p.body_rot or 0)) ** 2) * ppu;          # terbaring: kepala bertumpu di tanah, tidak tenggelam
     y1 = max(0, int(oy)); amb_px = dst[y1:max(y1 + 1, min(H, int(oy + hh * .7))), max(0, int(ox)):max(1, min(W, int(ox + ww)))]
     if amb_px.size: rgb = rgb * .95 + amb_px.reshape(-1, 3).mean(0) * .05
     rx, ry = ox - math.floor(ox), oy - math.floor(oy)          # letak pecahan piksel: gerak pelan tidak bergetar per piksel

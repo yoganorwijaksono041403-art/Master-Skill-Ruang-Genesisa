@@ -94,7 +94,7 @@ plat:
   hutan:
     set: foto360:misty_pines
     arah: 0.38
-    jauh: 30
+    jauh: 9
     kamera: {jarak: 3.2}
     suasana: angin
     kabut: 0.5
@@ -227,7 +227,7 @@ plat:
     jauh: 14
     kamera: {jarak: 3.0}
     suasana: hening
-  spbu: {set: 'kota:spbu_m', cahaya: malam, suasana: jalan_malam}
+  spbu: {set: 'kota:spbu_m', cahaya: malam, suasana: jalan_malam, zoom: 1.25}
   tol:
     set: foto360:highway_bridge_sunset
     arah: 0.83
@@ -412,13 +412,6 @@ plat:
     suasana: hening
     kabut: 0.5
     warna_kabut: [0.74, 0.76, 0.82]
-  ak_museum:
-    set: foto360:sculpture_exhibition
-    arah: 0.8
-    jauh: 9
-    kamera: {jarak: 3.0}
-    suasana: hening
-    ev: -0.3
   ak_jalan:
     set: foto360:farm_road
     arah: 0.36
@@ -456,8 +449,11 @@ plat:
     jauh: 70
     kamera: {jarak: 3.1}
     suasana: taman
-  ruang_rg: {set: 'rg:ruang', cahaya: interior, suasana: kantor}
-  kerja_rg: {set: 'rg:kerja', cahaya: interior, suasana: kantor_ramai}
+  ruang_rg: {set: 'rg:ruang_dekat', cahaya: interior, suasana: kantor}
+  catur_rg: {set: 'rg:catur', cahaya: interior, suasana: kantor}
+  kerja_rg: {set: 'rg:kerja_samping', cahaya: interior, suasana: kantor}
+  kerja_lebar: {set: 'rg:kerja', cahaya: interior, suasana: kantor}
+  papan_rg: {set: 'rg:papan', cahaya: interior, suasana: kantor}
 adegan:
 - id: pembuka
   suasana: hening
@@ -526,12 +522,19 @@ adegan:
     urai: 1.5
     pantul: 0.35
     plat: [kota_malam]
+  - jenis: kata
+    mulai: awal:1-.2
+    sampai: tamat
+    teks: '2027'
+    pos: [0, 1.3, 2.25]
+    r: 0.62
+    plat: [ketinggian]
   - jenis: naik
     mulai: awal:1-.35
     sampai: tamat
     pos: [0, 0.6, 0]
     r: 1.3
-    n: 110
+    n: 70
     plat: [ketinggian]
   akhir: 0.7
 - id: kamar
@@ -682,9 +685,21 @@ adegan:
     main:
       G:
         aksi: laptop
-        di: [0, 0]
-        ekspresi: stres
-        kursi: false
+        di: [-0.85, 1.0]
+        z: -0.17
+        ekspresi: lelah
+        tunduk: 4
+        benda: {dua: null}
+      A:
+        aksi: telepon
+        di: [1.15, 1.45]
+        ekspresi: kesal
+      R:
+        aksi: laptop
+        di: [-1.6, 3.2]
+        z: -0.17
+        ekspresi: fokus
+        benda: {dua: null}
   - mulai: kata:1:terkadang
     plat: gedung
     kam: [rendah]
@@ -704,13 +719,46 @@ adegan:
         ekspresi: frustrasi
   shot_maks: 99
   grafis_ruang:
+  - jenis: kata
+    mulai: 0.15
+    sampai: kata:0:perubahan-.1
+    teks: TANTANGAN
+    pos: [0, 1.5, 2.35]
+    r: 0.34
+    lebar: 2.3
+    plat: [galangan]
+  - jenis: kata
+    mulai: kata:0:perubahan-.05
+    sampai: kata:0:perjuangan-.1
+    teks: PERUBAHAN
+    pos: [0, 1.3, 2.35]
+    r: 0.34
+    lebar: 2.3
+    plat: [stasiun]
+  - jenis: kata
+    mulai: kata:0:perjuangan-.05
+    sampai: awal:1-.2
+    teks: PERJUANGAN
+    pos: [-0.1, 1.5, 2.4]
+    r: 0.34
+    lebar: 2.3
+    warna: merah
+    plat: [bengkel]
+  - jenis: pasar
+    mulai: kata:1:terkadang
+    sampai: kata:1:cara
+    pos: [0, 1.3, 1.35]
+    r: 1.25
+    lebar: 2.8
+    arah: -0.06
+    plat: [gedung]
   - jenis: tanjakan
-    mulai: 0.1
+    mulai: kata:1:cara-.1
     sampai: tamat
     pos: [0, 1.3, 1.35]
     r: 1.35
     lebar: 2.5
-    plat: [galangan, gedung, ruang_kerja]
+    plat: [ruang_kerja]
   akhir: 0.35
 - id: koridor
   suasana: hening
@@ -745,17 +793,17 @@ adegan:
     plat: koridor
     main:
       G:
-        aksi: putus_asa
-        di: [0, 0]
-        ekspresi: putus_asa
-        tunduk: 8
-        sejak: 1.0
+        aksi: telepon
+        di: [0.2, 0]
+        ekspresi: [serius, 'kata:0:hidup', sedih]
+        lalu:
+        - ['kata:0:berubah-.2', cover_mouth]
       D:
         aksi: comfort
         di: [-0.62, 0.18]
         hadap: 1
         ekspresi: khawatir
-        mulai: kata:0:berubah
+        mulai: kata:0:sekejap
         sejak: 0
   shot_maks: 99
   grafis_ruang:
@@ -846,6 +894,14 @@ adegan:
         sejak: 0.6
   shot_maks: 99
   grafis_ruang:
+  - jenis: kata
+    mulai: kata:0:percaya-.1
+    sampai: kata:0:tentu-.1
+    teks: PERCAYA
+    pos: [0, 1.6, 2.3]
+    r: 0.4
+    lebar: 2.1
+    plat: [hutan]
   - jenis: naik
     mulai: kata:0:tentu-.1
     sampai: awal:1
@@ -894,38 +950,28 @@ adegan:
     plat: narator
     ekspresi: tenang
     gestur:
-    - {kata: fisik, jenis: buka, tahan: 1.4}
-    grafis:
-      jenis: diagram
-      tema: emas
-      isi:
-        judul: Yang paling berharga
-        simpul:
-        - [t, Tenang, 0.5, 0.36]
-        - [f, Fisik, 0.24, 0.62]
-        - [e, Emosi, 0.5, 0.8]
-        - [m, Mental, 0.76, 0.62]
-        panah:
-        - [t, f]
-        - [t, e]
-        - [t, m]
+    - {kata: ketenangan, jenis: buka, tahan: 0.8}
+    - {kata: fisik, jenis: angkat, tahan: 0.6}
+    - {kata: mental, jenis: buka, tahan: 0.7}
+    grafis: {jenis: abstrak, tema: emas}
   - {s: G, t: adalah sesuatu yang jauh lebih berharga daripada yang selama ini kusadari., jeda: 0.2, plat: danau, ekspresi: senyum_tipis, batin: true}
   shot:
   - mulai: 0
     plat: taman
     main:
       G:
-        aksi: jongkok
-        di: [0.25, 0.2]
+        aksi: give_item
+        di: [0.42, 0.1]
+        hadap: -1
         ekspresi: tersenyum
-        tunduk: 10
+        dengan: D
       D:
         aksi: receive_item
-        di: [-0.55, 0.2]
+        di: [-0.42, 0.1]
         hadap: 1
         ekspresi: bahagia
         dengan: G
-        tinggi: 0.62
+        peran: b
   - mulai: kata:0:kau-.1
     plat: kenangan
     kam:
@@ -940,8 +986,7 @@ adegan:
   - mulai: awal:1-.22
     plat: narator
     main:
-      S:
-        di: [0, 0]
+      S: {}
   - mulai: awal:2-.22
     plat: danau
     kam:
@@ -968,9 +1013,66 @@ adegan:
         aksi: lompat_bintang
         di: [0.55, 0.35]
         ekspresi: tertawa
+        lalu:
+        - ['kata:2:selama', bersorak]
     sapu_masuk: 1
   shot_maks: 99
   grafis_ruang:
+  - jenis: kata
+    mulai: kata:1:ketenangan-.1
+    sampai: kata:1:kesehatan-.1
+    teks: TENANG
+    pos: [0.02, 2.15, 3.62]
+    r: 0.66
+    lebar: 2.75
+    warna: perak
+    terang: 1.15
+    pantul: 0
+    plat: [narator]
+  - jenis: kata
+    mulai: kata:1:kesehatan-.1
+    sampai: kata:1:fisik-.1
+    teks: SEHAT
+    pos: [0.02, 2.15, 3.62]
+    r: 0.66
+    lebar: 2.75
+    warna: perak
+    terang: 1.15
+    pantul: 0
+    plat: [narator]
+  - jenis: kata
+    mulai: kata:1:fisik-.1
+    sampai: kata:1:emosional-.1
+    teks: FISIK
+    pos: [0.02, 2.15, 3.62]
+    r: 0.66
+    lebar: 2.75
+    warna: perak
+    terang: 1.15
+    pantul: 0
+    plat: [narator]
+  - jenis: kata
+    mulai: kata:1:emosional-.1
+    sampai: kata:1:maupun-.1
+    teks: EMOSI
+    pos: [0.02, 2.15, 3.62]
+    r: 0.66
+    lebar: 2.75
+    warna: merah
+    terang: 1.15
+    pantul: 0
+    plat: [narator]
+  - jenis: kata
+    mulai: kata:1:maupun-.1
+    sampai: awal:2-.2
+    teks: MENTAL
+    pos: [0.02, 2.15, 3.62]
+    r: 0.66
+    lebar: 2.75
+    warna: perak
+    terang: 1.15
+    pantul: 0
+    plat: [narator]
   - jenis: daun
     mulai: 0
     sampai: awal:1
@@ -1034,8 +1136,8 @@ adegan:
     kam: [masuk]
     main:
       G:
-        aksi: unlock
-        di: [-0.35, 0]
+        aksi: meneropong
+        di: [0, 0]
         ekspresi: penuh_harap
     sapu_masuk: -1
   - mulai: awal:1-.22
@@ -1046,11 +1148,11 @@ adegan:
       tinggi: [1.0, 1.6]
     main:
       G:
-        aksi: throw
+        aksi: lepas_beban
         di: [0, 0]
         ekspresi: tenang
         sejak: 0
-        cepat: 0.85
+        cepat: 0.8
   shot_maks: 99
   grafis_ruang:
   - jenis: tanya
@@ -1100,14 +1202,24 @@ adegan:
   - {s: G, t: 'menyusun kembali kekuatan, dan mempersiapkan sesuatu yang baru.', jeda: 0.2, plat: studio, ekspresi: senyum_tipis, batin: true}
   shot:
   - mulai: 0
-    plat: ruang_rg
+    plat: catur_rg
     main:
       G:
         aksi: duduk
-        di: [0, 0]
-        ekspresi: strategis
+        di: [-0.66, 0.3]
+        hadap: 1
         kursi: false
-        tunduk: 6
+        ekspresi: strategis
+        tunduk: 8
+        lirik_y: 0.5
+      A:
+        aksi: duduk
+        di: [0.66, 0.3]
+        hadap: -1
+        kursi: false
+        ekspresi: bingung
+        tunduk: 8
+        lirik_y: 0.5
   - mulai: kata:0:bukan-.1
     plat: restoran
     kam: [vertigo]
@@ -1146,7 +1258,25 @@ adegan:
         di: [0, 0]
         ekspresi: fokus
     sapu_masuk: 1
-  - mulai: kata:2:mempersiapkan-.1
+  - mulai: kata:2:kekuatan-.1
+    plat: papan_rg
+    main:
+      G:
+        aksi: explain
+        di: [-0.74, 0.95]
+        hadap: 1
+        ekspresi: percaya_diri
+      R:
+        aksi: nod
+        di: [0.42, 0.55]
+        hadap: -1
+        ekspresi: tersenyum
+      D:
+        aksi: menulis
+        di: [1.0, 1.15]
+        hadap: -1
+        ekspresi: fokus
+  - mulai: kata:2:sesuatu-.15
     plat: museum
     kam:
     - masuk
@@ -1165,6 +1295,14 @@ adegan:
     r: 0.7
     plat: [jendela, refleksi]
     pantul: 0
+  - jenis: raja
+    mulai: 0.1
+    sampai: kata:0:bukan
+    pos: [0, 1.5, 0.9]
+    r: 1.1
+    terang: 0.5
+    pantul: 0
+    plat: [catur_rg]
   - jenis: susun
     mulai: awal:2-.2
     sampai: tamat
@@ -1248,6 +1386,14 @@ adegan:
         terus: true
   shot_maks: 99
   grafis_ruang:
+  - jenis: topeng
+    mulai: 0
+    sampai: kata:0:aku-.15
+    pos: [0, 0.8, 2.35]
+    r: 0.72
+    belah: 0.85
+    pantul: 0
+    plat: [teater]
   - jenis: jalur
     mulai: awal:1-.2
     sampai: tamat
@@ -1423,6 +1569,7 @@ adegan:
       putar: [-30, 10]
       jarak: [1.3, 1.0]
       tinggi: [2.3, 1.2]
+      geser_x: [0.6, 0]
     main:
       G:
         aksi: get_up
@@ -1489,21 +1636,23 @@ adegan:
     kam:
     - crane
     - jarak: [1.6, 1.05]
+      geser_x: [-0.1, 1.05]
     main:
       G:
         aksi: fall
-        di: [0, 0]
+        di: [-0.35, 0]
         ekspresi: kaget_berat
         sejak: 0
-        mulai: kata:0:tidak
-        lalu: []
+        mulai: awal:0+.15
   - mulai: kata:0:berat-.4
     plat: airterjun
-    kam: rendah
+    kam:
+    - rendah
+    - geser_x: [0.75, 0.1]
     main:
       G:
         aksi: get_up
-        di: [0, 0]
+        di: [-0.5, 0]
         ekspresi: determinasi
         sejak: 0
   - mulai: awal:1-.22
@@ -1617,13 +1766,25 @@ adegan:
         peran: b
   shot_maks: 99
   grafis_ruang:
-  - jenis: orbit
+  - jenis: timbangan
     mulai: 0
     sampai: kata:0:semua-.1
-    pos: [0, 0, 1.05]
-    r: 0.62
-    nyala: [0.1, 0.4, 0.7]
+    pos: [-0.3, 1.1, 0.9]
+    r: 1.45
+    terang: 0.8
     plat: [mal]
+  - jenis: benang
+    mulai: kata:0:semua-.1
+    sampai: tamat
+    pos: [-0.42, -0.02, 0]
+    titik:
+    - [-0.28, 0.95]
+    - [0.25, 1.1]
+    - [0, 1.8]
+    putus: kata:0:kuinginkan+.25
+    warna: [1, 0.34, 0.28]
+    pantul: 0
+    plat: [hotel]
   akhir: 0.3
 - id: sahabat2
   suasana: hening
@@ -1735,17 +1896,24 @@ adegan:
   - mulai: awal:2-.22
     plat: rumput
     kam:
-    - atas
-    - tinggi: [2.6, 3.4]
-      jarak: [0.75, 0.85]
-      bidik: [0.15, 0.15]
-      putar: [-14, 12]
+      putar: [-34, 22]
+      tinggi: [0.7, 1.1]
+      bidik: [1.05, 1.1]
+      jarak: [1.15, 0.9]
     main:
       G:
-        aksi: lie_down
-        di: [0, 0]
-        ekspresi: tenang
-        sejak: 3.0
+        aksi: hug
+        di: [-0.24, 0]
+        hadap: 1
+        ekspresi: terharu
+        dengan: D
+      D:
+        aksi: hug
+        di: [0.24, 0.02]
+        hadap: -1
+        ekspresi: bahagia
+        dengan: G
+        peran: b
   shot_maks: 99
   grafis_ruang:
   - jenis: salju
@@ -1824,6 +1992,30 @@ adegan:
         aksi: telepon
         di: [-1.0, 1.2]
         ekspresi: serius
+  - mulai: kata:1:belajar-.1
+    plat: kerja_lebar
+    main:
+      G:
+        aksi: explain
+        di: [-0.85, 1.0]
+        ekspresi: tersenyum
+      D:
+        aksi: laptop
+        di: [1.0, 1.2]
+        z: -0.17
+        ekspresi: fokus
+        benda: {dua: null}
+      R:
+        aksi: menulis
+        di: [0.1, 1.75]
+        hadap: -1
+        ekspresi: tersenyum
+      A:
+        aksi: laptop
+        di: [-1.75, 3.2]
+        z: -0.17
+        ekspresi: serius
+        benda: {dua: null}
   - mulai: kata:1:kembali-.5
     plat: ketinggian2
     kam: rendah
@@ -1836,12 +2028,13 @@ adegan:
     sapu_masuk: 1
   shot_maks: 99
   grafis_ruang:
-  - jenis: naik
-    mulai: 0
-    sampai: awal:1
-    pos: [0, 0.6, 0]
-    r: 1.4
-    n: 110
+  - jenis: kata
+    mulai: kata:0:kekuatan-.1
+    sampai: awal:1-.2
+    teks: KEKUATAN
+    pos: [0, 1.4, 2.35]
+    r: 0.36
+    lebar: 2.3
     plat: [pesisir]
   - jenis: tanjakan
     mulai: awal:1-.2
@@ -1903,14 +2096,14 @@ adegan:
       G:
         aksi: point_up
         di: [0, 0]
-        ekspresi: penuh_harap
+        ekspresi: [tenang, 'akhir:1+.6', bahagia]
         lalu:
         - ['akhir:1+.7', tepuk_tangan]
         - ['akhir:2+.3', acung_tinju]
       R:
         aksi: look_up
         di: [-0.95, 0.3]
-        ekspresi: terkejut
+        ekspresi: [terkejut, 'akhir:1+.5', tertawa]
         lalu:
         - ['akhir:1+.5', bersorak]
         - ['akhir:2+.8', high_five]
@@ -1956,7 +2149,14 @@ adegan:
     sampai: awal:1
     pos: [0, 0.6, 0]
     r: 1.2
-    n: 120
+    n: 90
+    plat: [atap_dekat]
+  - jenis: kata
+    mulai: kata:0:memiliki
+    sampai: awal:1-.3
+    teks: BERARTI
+    pos: [0, 1.2, 2.25]
+    r: 0.36
     plat: [atap_dekat]
   - jenis: konfeti
     mulai: akhir:1+.9
@@ -2021,15 +2221,12 @@ adegan:
         di: [0, 0]
         ekspresi: tenang
   - mulai: awal:0+3.55
-    plat: ak_museum
-    kam:
-      putar: [22, -12]
-      jarak: [1.15, 0.9]
+    plat: ruang_rg
     main:
       G:
-        aksi: merenung
-        di: [0, 0]
-        ekspresi: renung
+        aksi: memegang_raja
+        di: [0, 0.2]
+        ekspresi: strategis
         lalu:
         - ['awal:0+5.3', adjust_tie]
   - mulai: awal:0+6.75
@@ -2066,6 +2263,7 @@ adegan:
         laju: 2.8
         ekspresi: panik
         terus: true
+    ikuti: G
   - mulai: awal:0+12.0
     plat: ak_kota
     kam: [masuk]
@@ -2150,12 +2348,13 @@ adegan:
     r: 0.7
     plat: [ak_menara, ak_danau]
     pantul: 0
-  - jenis: susun
+  - jenis: raja
     mulai: awal:0+3.6
-    sampai: awal:0+6.85
-    pos: [0, 0.9, 2.2]
-    r: 0.46
-    plat: [ak_museum]
+    sampai: awal:0+6.75
+    pos: [1.05, 1.1, 0]
+    r: 1.5
+    terang: 0.55
+    plat: [ruang_rg]
   - jenis: jalur
     mulai: awal:0+6.75
     sampai: awal:0+8.95
@@ -2186,6 +2385,14 @@ adegan:
     pos: [0, 1.4, 1.75]
     r: 0.95
     plat: [ak_malam]
+  - jenis: kata
+    mulai: awal:0+20.6
+    sampai: tamat
+    teks: '2027'
+    pos: [1.3, 3.4, 2.75]
+    r: 0.9
+    lebar: 2.5
+    plat: [kota_fajar]
   - jenis: naik
     mulai: awal:0+16.65
     sampai: awal:0+20

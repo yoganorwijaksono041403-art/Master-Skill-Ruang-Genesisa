@@ -558,11 +558,12 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
     along = lambda d: (x + ca * d, y + sa * d)                 # sepanjang arah lengan
     perp = lambda d, base=H: (base[0] - sa * d, base[1] + ca * d)
     dark = (24, 22, 20, 255)
-    if name == "book":
-        pen.poly([(x - 6, y - 4), (x, y - 3), (x + 6, y - 4), (x + 6, y + 2), (x, y + 3), (x - 6, y + 2)],
-                 fill=(46, 30, 16, 255), outline=GOLD, width=0.4)
-        pen.line([(x, y - 3), (x, y + 3)], GOLD, 0.3)
-        pen.text((x + 3, y - 0.5), "RG", 2.2, GOLD)
+    if name == "book":          # buku terbuka: sampul kulit, lembar krem melengkung, baris tulisan
+        for sg in (-1, 1):
+            pen.poly([(x, y - 3.6), (x + sg * 8.6, y - 5.4), (x + sg * 8.6, y + 3.4), (x, y + 4.4)], fill=(96, 46, 26, 255), outline=(150, 98, 50, 255), width=0.35)
+            pen.poly([(x, y - 3.4), (x + sg * 3.4, y - 5.0), (x + sg * 7.9, y - 5.0), (x + sg * 7.9, y + 2.5), (x + sg * 3.4, y + 2.4), (x, y + 3.6)], fill=(240, 231, 208, 255) if sg > 0 else (224, 213, 188, 255))
+            for q in range(5): pen.line([(x + sg * 1.6, y - 2.5 + q * 1.15), (x + sg * 6.9, y - 3.3 + q * 1.15)], (128, 114, 96, 255), 0.22, caps=False)
+        pen.line([(x, y - 3.5), (x, y + 4.2)], (150, 130, 104, 255), 0.4)
     elif name == "notepad":
         pen.poly([(x - 4, y - 5), (x + 4, y - 5), (x + 4, y + 3), (x - 4, y + 3)], fill=(236, 230, 214, 255),
                  outline=rim, width=0.3)
@@ -576,7 +577,7 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
     elif name == "laptop":
         pen.poly([(x - 8, y - 9), (x + 8, y - 9), (x + 7, y - 1), (x - 7, y - 1)], fill=(20, 20, 24, 255),
                  outline=(120, 120, 128, 255), width=0.4)
-        pen.text((x, y - 5), "RG", 2.6, GOLD)
+        pen.circle((x, y - 5), 1.0, fill=(150, 154, 166, 255))
         pen.poly([(x - 9, y - 1), (x + 9, y - 1), (x + 10, y + 1), (x - 10, y + 1)], fill=(70, 70, 76, 255))
     elif name == "phone":
         pen.poly([(x - 1.4, y - 4), (x + 1.4, y - 4), (x + 1.4, y + 1), (x - 1.4, y + 1)], fill=(20, 20, 26, 255),
@@ -930,8 +931,10 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
         pen.line([(x + facing * 5, y - 6), (x + facing * 8, y - 9), (x + facing * 11, y - 7), (x + facing * 14, y - 12)],
                  (190, 235, 255, 255), 0.35)
     elif name == "coffee":
-        pen.poly([(x - 1.8, y - 3), (x + 1.8, y - 3), (x + 1.5, y + 1.5), (x - 1.5, y + 1.5)], fill=(14, 14, 16, 255),
-                 outline=GOLD, width=0.3)
+        pen.arc((x + facing * 3.4, y - 1.6), 1.7, 1.9, 0, 360, (206, 200, 188, 255), 0.8)
+        pen.poly([(x - 3.1, y - 5), (x + 3.1, y - 5), (x + 2.7, y + 2.2), (x - 2.7, y + 2.2)], fill=(232, 226, 212, 255), outline=(150, 142, 126, 255), width=0.25)
+        pen.poly([(x - 3.1, y - 5), (x - 1.2, y - 5), (x - 1.1, y + 2.2), (x - 2.7, y + 2.2)], fill=(196, 188, 172, 255))
+        pen.ellipse((x, y - 5), 3.1, .8, fill=(52, 28, 14, 255), outline=(232, 226, 212, 255), width=0.3)
     elif name == "pointer":
         pen.line([H, along(16)], (180, 140, 60, 255), 0.45)
     elif name == "trophy":
@@ -978,11 +981,18 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
     elif name == "ball":
         pen.circle((x, y + 3.5), 3.4, fill=WHITE, outline=(40, 40, 40, 255), width=0.3)
         pen.poly([(x - 1.2, y + 2.4), (x + 1.2, y + 2.4), (x + 1.6, y + 4.2), (x, y + 5.2), (x - 1.6, y + 4.2)], fill=INK)
-    elif name == "umbrella":
-        top = (x, y - 18)
-        pen.line([(x, y + 2), top], (40, 40, 44, 255), 0.6)
-        pen.chord((x - 13, top[1] - 6), (x + 13, top[1] + 6), 180, 360, fill=C(("#1C1C22")), outline=GOLD, width=0.4)
-        pen.arc((x + 1, y + 2), 1.2, 1.2, 0, 180, (40, 40, 44, 255), 0.6)
+    elif name == "umbrella":          # payung lebar: delapan bilah kain bertingkat terang, rusuk, gagang kayu
+        tx, ty, rw, rh = x - 9, y - 27, 27.0, 13.0
+        pen.line([(x + .4, y + 3), (tx, ty - rh + 1)], (70, 72, 80, 255), 0.9)
+        tepi = [(tx + rw * math.cos(math.pi * (1 - q / 6)), ty + (1.3 if q % 2 else 0)) for q in range(7)]
+        def lengkung(q, n=9):          # rusuk melengkung dari puncak ke tepi
+            ex = tepi[q][0] - tx; return [(tx + ex * math.sin(u / n * math.pi / 2), ty - rh * math.cos(u / n * math.pi / 2)) for u in range(n + 1)]
+        for q in range(6):
+            a, b = lengkung(q), lengkung(q + 1); mx = (tepi[q][0] + tepi[q + 1][0]) / 2; k = (.62, .86, 1.12, 1.28, 1.0, .74)[q]
+            pen.poly(a + [(mx, ty - 1.6)] + b[::-1], fill=tuple(int(min(255, v * k)) for v in (132, 26, 34)) + (255,), outline=(70, 12, 18, 255), width=0.25)
+        for q in range(1, 6): pen.line(lengkung(q), (196, 92, 88, 255), 0.22)
+        pen.line([(tx, ty - rh - 2.2), (tx, ty - rh + .4)], (190, 160, 96, 255), 0.8)
+        pen.line([(x + .4, y + 1), (x + .6, y + 6)], (120, 76, 40, 255), 1.6); pen.arc((x + 2.2, y + 6), 1.7, 1.9, 0, 180, (120, 76, 40, 255), 1.3)
     elif name == "lantern":
         pen.line([H, (x, y + 2)], (60, 50, 30, 255), 0.4)
         pen.poly([(x - 2.4, y + 2), (x + 2.4, y + 2), (x + 3, y + 8), (x - 3, y + 8)], fill=(255, 200, 90, 230),
@@ -1049,9 +1059,9 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
         for k in range(4):
             pen.line([(x - 0.7, y - 12 + k * 4), (x + 0.7, y - 12 + k * 4)], (40, 80, 170, 255), 1.2, caps=False)
     elif name == "hammer":
-        hd = along(8)
-        pen.line([H, hd], (120, 85, 45, 255), 0.8)
-        pen.line([perp(2.4, hd), perp(-1.6, hd)], (110, 110, 118, 255), 1.8, mat="metal")
+        hd = along(13)
+        pen.line([along(-2.5), hd], (150, 100, 52, 255), 1.5)
+        pen.line([perp(3.8, hd), perp(-2.6, hd)], (150, 152, 162, 255), 3.0, mat="metal")
     elif name == "shovel":
         pen.line([(x, y - 8), (x, y + 16)], (120, 85, 45, 255), 0.8)
         pen.poly([(x - 2.4, y + 16), (x + 2.4, y + 16), (x + 2.0, y + 21), (x, y + 22.5), (x - 2.0, y + 21)],
@@ -3490,6 +3500,7 @@ def _draw_character(pose, char, px_per_unit, ss, glow, quality):
     o = char["outfit"]
     s = px_per_unit * ss
     cw, chh, oy = {"chariot": (300, 150, 96), "elephant": (260, 290, 226)}.get(pose.seat, (150, 140, 86))
+    if pose.body_rot: cw, chh = max(cw, 250), max(chh, 165)          # terbaring atau terjatuh: kepala tidak terpotong tepi kanvas
     if CEPAT and not pose.seat and not pose.fx and not pose.body_rot and not pose.strings and {pose.prop_L, pose.prop_R, pose.prop_both} <= PROP_KECIL and (o.get("headwear") or {}).get("type") in (None, "rambut_lukis", "cap", "beanie") and not o.get("cape") and pose.root_dy < 24: cw, chh, oy = 104, 112, 62      # kanvas secukupnya: separuh piksel
     W, H = int(cw * s), int(chh * s)
     origin = (W / 2, oy * s)

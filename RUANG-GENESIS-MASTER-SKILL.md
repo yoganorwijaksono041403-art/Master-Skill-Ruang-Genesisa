@@ -224,6 +224,12 @@ Sebelum membangun set baru, cek yang sudah ada: `plat.py --daftar` (110+ sudut `
 kantor, SPBU, pelabuhan), 72 lingkungan `env:`, dan set film. Layar di dalam set (berita, kurs, tabel, grafik) hidup lewat
 `isi_layar`; benda metafora 3D (jam pasir, kompas, gembok, cap) dibuat dengan `set/properti.py`. Cara pakai: `film-mode.md` §3.
 
+**Aksi, bukan jalan terus** (`main` pada tiap shot): 373 aksi siap pakai (duduk, membaca, mengetik, minum kopi, menelepon, melukis, memancing, berdoa, bangkit dari jatuh, berpelukan, berjabat tangan, …).
+Tiap shot satu kegiatan yang berbeda dan sesuai kalimatnya; berjalan paling banyak satu dari sepuluh shot; tokoh lain bereaksi. Kamera bebas `kam` (orbit, crane, rendah, vertigo, whip pan) tidak diulang dua kali berturut-turut.
+
+**Ruangan RUANG GENESIS** (`rg:ruang rg:catur rg:kerja rg:papan`): ruang utama berdinding enam pilar, meja catur, area kerja kantor dengan tim, papan strategi. **Lambang pilar** sebagai grafis di dalam lokasi:
+`raja` strategi dan kekuasaan · `benang` manipulasi · `topeng` sisi tersembunyi · `jaringan` pengaruh · `pasar` finansial · `timbangan` nilai · `kata` tipografi logam 3D. Gaya warna: `gaya: genesis`.
+
 **Banyak lokasi dalam satu film.** Pindaian 360° tempat nyata (`foto360:`, lebih dari 1.000 lokasi CC0) siap dalam ±2 detik per sudut dan dipakai lebih dulu
 bila naskah berpindah-pindah tempat; set 3D penuh untuk lokasi yang butuh benda disentuh, orang duduk, atau kamera bebas. Tiap lokasi punya bunyinya sendiri.
 

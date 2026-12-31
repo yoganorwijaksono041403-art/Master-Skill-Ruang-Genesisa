@@ -71,6 +71,37 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 `tampak: back`, `tinggi`, `berbalik: [{mulai, hadap}]`, `lihat: [{mulai, sampai, tunduk: 14, toleh: 0}]`,
 `gestur: [{mulai, jenis}]` (di luar dialog), `ch` (kostum khusus adegan ini).
 
+### Aksi per shot (`main`): cara utama supaya film tidak monoton
+Pustaka 373 aksi (`python3 …/scripts/motion_library.py`) dapat dipakai langsung di tiap shot. Hanya tokoh yang tertulis di `main` yang hadir di shot itu.
+```yaml
+shot:
+  - mulai: "awal:0"
+    plat: dermaga
+    kam: {putar: [30, 8], jarak: [1.5, 1.15], tinggi: [1.9, 1.4]}
+    main:
+      G: {aksi: memancing, di: [-.35, .1], ekspresi: tenang}
+      D: {aksi: give_item, di: [.42, .1], hadap: -1, dengan: G, lalu: [["kata:0:kasih", laugh]]}
+```
+| Kunci | Arti |
+|---|---|
+| `aksi` | nama di pustaka, atau `lari` (dengan `ke` dan `laju`); salah nama ditolak beserta saran |
+| `di` / `ke` | letak meter; `ke` = berpindah selama shot (`terus: true` tidak berhenti di tujuan) |
+| `ekspresi` | satu nama, atau `[awal, waktu, sesudah]` |
+| `lalu` | aksi berikutnya di shot yang sama, dicampur .28 dtk |
+| `dengan`, `peran: b` | interaksi berpasangan: `handshake hug give_item receive_item pat_shoulder comfort high_five`; jarak tangan dihitung ke pasangannya |
+| `sejak`, `cepat`, `mulai` | detik aksi yang sudah berjalan saat gambar dipotong (.45), kecepatan, waktu mulai |
+| `benda: {dua: book, kanan: briefcase}` / `null` | menambah atau membuang benda di tangan |
+| `kursi: false`, `z: -.17`, `tunduk`, `lirik_y` | memakai kursi nyata di set; menurunkan tokoh yang duduk di balik meja; arah kepala |
+
+**Aturan:** setiap shot satu kegiatan yang berbeda dan bertujuan; berjalan paling banyak satu dari sepuluh shot; tiap adegan punya reaksi (tokoh kedua menanggapi).
+Aksi yang nyaris tidak terbaca sebagai gambar dan jangan diandalkan sendirian: `double_take look_around cough sigh menghela_napas shake_head`. `take_photo` belum berfungsi.
+
+### Kamera bebas (`kam`, khusus plat `foto360:`)
+`orbit orbit_balik crane crane_naik rendah atas masuk keluar vertigo geser geser_balik miring genggam dekat diam`, dapat digabung dan ditimpa:
+`kam: [rendah, {jarak: [1.15, 1.0], putar: [-30, 10]}]`. Kunci: `putar` (derajat), `jarak`/`lensa` (kali), `tinggi`/`bidik` (meter), `samping`, `geser_x`, `guling`, `goyang`.
+`sapu_masuk: 1` / `sapu_keluar: -1` = kamera menyapu cepat di potongan (whip pan). `ikuti: G` bila ada tokoh lain yang bergerak jauh. Jangan memakai gerak kamera yang sama dua shot berturut-turut.
+`gaya: genesis | dingin | hangat` pada film = tampilan merek (bayangan teal, cahaya emas, berkas cahaya). Cahaya tokoh diambil otomatis dari pindaian lokasinya.
+
 ### Akting hidup (`hidup.py`)
 Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah `ekspresi`: tiap ekspresi masuk ke satu kelas tubuh
 (tenang, santai, senang, percaya, pikir, sedih, kecewa, marah, bingung, gugup, terkejut) yang mengatur postur, napas, tempo, pandangan, dan gestur.
@@ -90,7 +121,7 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
 
 ## 3. Plat (sudut kamera)
 
-`set` menerima enam bentuk:
+`set` menerima tujuh bentuk:
 1. **Siap pakai**: `kafe:… parkir:… umur20:… ll:…`. Sudut ini sudah dipakai di film jadi, jadi pilihan pertama.
    `umur20:` juga berisi `start kosong` (lintasan lari), `podium`, `ladang`, `keluarga`, `janji` (cincin), `cek0…cek5` (daftar periksa).
 2. **`kota:<sudut>`**: lebih dari 110 sudut lokasi nyata dari BLACKOUT dan The Fake Rich, diunduh sendiri (Poly Haven, CC0) saat pertama dipakai:
@@ -103,7 +134,10 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
    terowongan, gurun, air terjun, museum, …; daftar: `https://api.polyhaven.com/assets?t=hdris`). `arah: 0..1` = letak tengah bingkai, `kamera: {jarak: 3, naik: -8}`
    (jarak 1.6 = medium, 3 = utuh, 4.4 = lebar; `naik` negatif menunduk), `jauh` = jarak dinding/kaki langit, `ev`, `kabut`, `warna_kabut`, `basah: .9` (genangan memantul), `malam: .75`, `kabur`, `warna`.
    Contoh 48 lokasi: `projects/selamat-tinggal-2026/film.yaml`. Lihat dulu tempat kakinya: jangan berdiri di air, di kursi, atau di rel; hindari papan iklan yang terbaca.
-6. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
+6. **`rg:<ruangan>`** ruangan RUANG GENESIS dan area kerja kantornya: `ruang ruang_dekat` (dinding enam pilar, rak buku, jam lantai), `catur` (pemain duduk di
+   `[∓.66, .30]` dengan `aksi: duduk, kursi: false`), `kerja kerja_samping` (pekerja di balik meja: `[-.85, 1.0]`, `[1.0, 1.2]`, `[-1.75, 3.2]` dengan `aksi: laptop, z: -.17, benda: {dua: null}`),
+   `papan` (papan strategi; penjelas `[-.74, .95]`). Tanpa logo.
+7. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
 
 Kunci plat lain: `suasana` (bunyi lokasi, bersilang halus di potongan), `cahaya` (nama), `subtitle_y`, `asal: [x, 0]` (menggeser tokoh di bingkai) atau `asal: otomatis`
 (tokoh yang berjalan lewat beberapa lokasi berturut-turut selalu melintas di tengah; laju ±.6–.7 dan shot < 3 dtk supaya tidak keluar bingkai).
@@ -140,6 +174,10 @@ grafis_ruang:
 | `jalur` / `gelombang` | tujuan, perjalanan / ketenangan |
 | `nadi` (`henti: dtk`) / `orbit` (`nyala: [..]`) | hidup dan mati / hal yang mengelilingi seseorang |
 | `tanya` / `susun` / `naik` | pertanyaan / pikiran yang tersusun / doa, harapan |
+| `kata` (`warna: emas/perak/merah`, `lebar`) | tipografi logam 3D yang bangkit huruf demi huruf; samakan `mulai` dengan `kata:<dialog>:<kata>` |
+| `raja` / `timbangan` (`berat: [.9, 0]`) | strategi, kekuasaan / nilai, keputusan |
+| `benang` (`titik`, `putus`) / `topeng` (`belah`) | manipulasi lalu lepas / sisi tersembunyi manusia |
+| `jaringan` (`simpul`) / `pasar` (`arah: -.06`) | pengaruh antarorang / finansial (lambang, bukan data) |
 | `daun salju kertas konfeti` | benda jatuh dengan hambatan udara, ayunan, putaran, lalu mendarat |
 
 Satu grafis per gagasan, letakkan di atas atau di belakang tokoh, jangan menutup wajah. Bunyi halusnya otomatis. Karya yang memuat motion graphics tetap menampilkan Sang Don minimal di satu adegan.
