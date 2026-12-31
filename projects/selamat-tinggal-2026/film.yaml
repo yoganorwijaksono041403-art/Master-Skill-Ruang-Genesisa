@@ -449,11 +449,11 @@ plat:
     jauh: 70
     kamera: {jarak: 3.1}
     suasana: taman
-  ruang_rg: {set: 'rg:ruang_dekat', cahaya: interior, suasana: kantor}
-  catur_rg: {set: 'rg:catur', cahaya: interior, suasana: kantor}
-  kerja_rg: {set: 'rg:kerja_samping', cahaya: interior, suasana: kantor}
-  kerja_lebar: {set: 'rg:kerja', cahaya: interior, suasana: kantor}
-  papan_rg: {set: 'rg:papan', cahaya: interior, suasana: kantor}
+  ruang_rg: {set: 'rg:ruang_dekat', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
+  catur_rg: {set: 'rg:catur', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
+  kerja_rg: {set: 'rg:kerja_samping', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
+  kerja_lebar: {set: 'rg:kerja', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
+  papan_rg: {set: 'rg:papan', cahaya: interior, suasana: kantor, subtitle_y: 0.585}
 adegan:
 - id: pembuka
   suasana: hening
@@ -1206,7 +1206,7 @@ adegan:
     main:
       G:
         aksi: duduk
-        di: [-0.66, 0.3]
+        di: [-0.7, -0.08]
         hadap: 1
         kursi: false
         ekspresi: strategis
@@ -1214,7 +1214,7 @@ adegan:
         lirik_y: 0.5
       A:
         aksi: duduk
-        di: [0.66, 0.3]
+        di: [0.7, -0.08]
         hadap: -1
         kursi: false
         ekspresi: bingung
@@ -1265,7 +1265,7 @@ adegan:
         aksi: explain
         di: [-0.74, 0.95]
         hadap: 1
-        ekspresi: percaya_diri
+        ekspresi: tersenyum
       R:
         aksi: nod
         di: [0.42, 0.55]
@@ -2225,8 +2225,8 @@ adegan:
     main:
       G:
         aksi: memegang_raja
-        di: [0, 0.2]
-        ekspresi: strategis
+        di: [-0.1, 0.2]
+        ekspresi: tenang
         lalu:
         - ['awal:0+5.3', adjust_tie]
   - mulai: awal:0+6.75
@@ -2351,8 +2351,8 @@ adegan:
   - jenis: raja
     mulai: awal:0+3.6
     sampai: awal:0+6.75
-    pos: [1.05, 1.1, 0]
-    r: 1.5
+    pos: [0.8, 1.1, 0]
+    r: 1.4
     terang: 0.55
     plat: [ruang_rg]
   - jenis: jalur

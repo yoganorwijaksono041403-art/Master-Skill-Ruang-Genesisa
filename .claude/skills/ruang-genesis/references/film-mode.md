@@ -135,7 +135,7 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
    (jarak 1.6 = medium, 3 = utuh, 4.4 = lebar; `naik` negatif menunduk), `jauh` = jarak dinding/kaki langit, `ev`, `kabut`, `warna_kabut`, `basah: .9` (genangan memantul), `malam: .75`, `kabur`, `warna`.
    Contoh 48 lokasi: `projects/selamat-tinggal-2026/film.yaml`. Lihat dulu tempat kakinya: jangan berdiri di air, di kursi, atau di rel; hindari papan iklan yang terbaca.
 6. **`rg:<ruangan>`** ruangan RUANG GENESIS dan area kerja kantornya: `ruang ruang_dekat` (dinding enam pilar, rak buku, jam lantai), `catur` (pemain duduk di
-   `[∓.66, .30]` dengan `aksi: duduk, kursi: false`), `kerja kerja_samping` (pekerja di balik meja: `[-.85, 1.0]`, `[1.0, 1.2]`, `[-1.75, 3.2]` dengan `aksi: laptop, z: -.17, benda: {dua: null}`),
+   `[∓.70, -.08]` dengan `aksi: duduk, kursi: false`), `kerja kerja_samping` (pekerja di balik meja: `[-.85, 1.0]`, `[1.0, 1.2]`, `[-1.75, 3.2]` dengan `aksi: laptop, z: -.17, benda: {dua: null}`),
    `papan` (papan strategi; penjelas `[-.74, .95]`). Tanpa logo.
 7. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
 

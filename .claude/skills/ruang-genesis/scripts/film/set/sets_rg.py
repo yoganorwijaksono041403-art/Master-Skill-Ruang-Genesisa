@@ -1,6 +1,6 @@
 """RUANGAN RUANG GENESIS dan AREA KERJA KANTORNYA (3D realistis, tanpa logo).
 rg:ruang / rg:ruang_dekat   ruang utama: dinding pilar (psikologi, strategi, ambisi, kekuasaan, pengaruh, finansial), rak buku, meja catur, jam lantai
-rg:catur                    meja catur di tengah, dua kursi berhadapan. Pemain berdiri/duduk di x = -.66 dan .66, y = .30
+rg:catur                    meja catur di tengah, dua kursi berhadapan. Pemain berdiri/duduk di x = -.70 dan .70, y = -.08
 rg:kerja / rg:kerja_samping area kerja: meja depan y = .55 (x = -.85 dan .95), meja tengah y = 2.5; tokoh yang bekerja berada di BELAKANG meja (y meja + .45)
 rg:papan                    sudut rapat dengan papan strategi; tokoh yang menjelaskan di (-.75, .4), pendengar di (.75, .1)"""
 import bpy, math, random
