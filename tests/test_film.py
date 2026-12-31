@@ -193,7 +193,7 @@ def test_layar_set_semua_jenis():
     Q = dict(grafik=dict(judul="BITCOIN", akhir=-41.0), kurs=dict(utama=["USD", 16200, 18700], lain=[["SGD", 12500]]), tabel=dict(judul="X", baris=[["14.05", "MEDAN", "TEPAT WAKTU", "DIBATALKAN"]]), peringatan=dict(judul="ATM", besar="TIDAK DAPAT|MELAYANI"), berita=dict(judul="A", sub="B", jalan="C"), grafis=dict(dari=0, lama=5, isi=dict(jenis="batang", isi=dict(judul="X", data=[["A", 3], ["B", 5]]))))
     assert set(L.JENIS) == set(Q) | {"gambar"}
     for n, q in Q.items():
-        a, b = (np.asarray(L.JENIS[n](t, dict(q, mulai=0), 960, 560)) for t in (0.0, 2.5))
+        a, b = (np.asarray(L.JENIS[n](t, dict(q, mulai=0), 960, 560)) for t in (.9 if n == "grafis" else 0.0, 2.5))          # papan grafis memang kosong pada t=0
         assert a.shape == (560, 960, 3) and a.std() > 5, n
         if n != "peringatan": assert (a != b).any(), f"{n} tidak bergerak"
 
