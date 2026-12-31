@@ -102,7 +102,8 @@ def main():
                 if abs(I + 14) < .1: break
                 gn += -14 - I
             y = sf.read(m)[0]; L = n * 1600; Y.append(np.pad(y, ((0, max(0, L - len(y))), (0, 0)))[:L]); print(f"[rakit] {x}: {I} LUFS, puncak {pk} dBTP")
-            ff("-framerate", 30, "-i", o / "%05d.jpg", "-c:v", "libx264", "-preset", "medium", "-crf", 19, "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", H / f"{sub}gambar_{x}.mp4")
+            vg = H / f"{sub}gambar_{x}.mp4"
+            if not vg.exists() or vg.stat().st_mtime < max(q.stat().st_mtime for q in o.glob("[0-9]*.jpg")): ff("-framerate", 30, "-i", o / "%05d.jpg", "-c:v", "libx264", "-preset", "medium", "-crf", 19, "-pix_fmt", "yuv420p", "-vf", "scale=out_color_matrix=bt709:out_range=tv", "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", vg)          # frame tidak berubah: hanya suara yang dirakit ulang
         sf.write(H / "master.wav", np.concatenate(Y), 48000, subtype="PCM_24"); (H / "daftar.txt").write_text("".join(f"file '{sub}gambar_{ids[i]}.mp4'\n" for i in pilih)); nm = sub + film.get("nama", P.name) + ("" if len(pilih) == len(D) else "-" + "-".join(ids[i] for i in pilih))
         ff("-f", "concat", "-safe", 0, "-i", H / "daftar.txt", "-i", H / "master.wav", "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-movflags", "+faststart", H / f"{nm}.mp4"); (H / f"{nm}.srt").write_text(N.srt([N.Adegan(film, i) for i in pilih]), encoding="utf-8"); (H / "terakhir.txt").write_text(json.dumps(dict(mp4=f"{nm}.mp4", adegan=[ids[i] for i in pilih], sub=sub))); print("JADI", H / f"{nm}.mp4", ukur(H / f"{nm}.mp4"))
     if "qc" in T: import qc_film; sys.exit(0 if qc_film.periksa(film) else 1)

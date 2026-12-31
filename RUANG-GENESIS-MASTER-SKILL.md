@@ -278,6 +278,7 @@ penyelaras CTC → perkiraan suku kata. Mode film melaporkan cara yang dipakai; 
 **"Bila terjadi di layar, pertimbangkan suaranya."** Tiap tempat punya ambience; langkah, cangkir, kursi, pintu, dan mesin
 selaras dengan gambar, jarak, dan posisi stereo. Tidak ada bunyi tanpa sumber. Efek diredam saat orang bicara. Mobil harus
 punya energi 200–3500 Hz supaya terdengar di speaker HP. Mode film menulis lembar isyarat suara otomatis.
+Film narasi memakai `bunyi_latar: bersih`: suara latar sintetis yang tidak jelas asalnya dinilai berisik oleh pemilik (31 Des 2026).
 
 ---
 

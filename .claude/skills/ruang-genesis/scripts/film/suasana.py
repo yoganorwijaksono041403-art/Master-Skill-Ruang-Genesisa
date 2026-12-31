@@ -162,7 +162,12 @@ def buat(pg):
         if f["bunyi"] == "mobil_datang": bmw_datang(t, a.t(f["sampai"]))
         else: put(bunyi(f["bunyi"]), t, g, float(f.get("pan", 0)))
         CUE.append((t, f.get("aksi", "-"), f["bunyi"], f"gain {g}"))
-    EF = M; M = np.zeros_like(EF); redam = np.ones(len(M)); rv = float(d.get("gema", .07))
+    if pg.film.get("bunyi_latar", "penuh") == "bersih":          # hanya narasi, ditambah bunyi nada yang jelas asalnya; tanpa suasana dan bunyi berbahan desis
+        M = np.zeros_like(M); CUE = [q for q in CUE if False]
+        for q in d.get("grafis_ruang") or []:
+            if q["jenis"] == "jantung": t0 = a.t(q.get("mulai", 0)); L = a.t(q.get("sampai", "tamat")) - t0; [put(_jantung(), t0 + (n + .08) / 1.15, .55) for n in range(int((L - .2) * 1.15) + 1)]; CUE.append((t0, "lambang jantung", "detak jantung", "lembut"))
+        for q in d.get("kembang_api") or []: t0 = a.t(q["pada"]); put(lp(_ledak(q.get("r", 9)).mean(1), 160), t0 + .32, .16); CUE.append((t0, "kembang api", "dentum jauh", "lembut, tanpa gemeretak"))
+    EF = M; M = np.zeros_like(EF); redam = np.ones(len(M)); rv = float(d.get("gema", 0 if pg.film.get("bunyi_latar") == "bersih" else .07))
     for i, q in enumerate(a.L):
         f = P / "suara" / a.id / f"{i:02d}.wav"
         if not f.exists(): raise SystemExit(f"suara belum ada: {f} (jalankan tahap suara)")

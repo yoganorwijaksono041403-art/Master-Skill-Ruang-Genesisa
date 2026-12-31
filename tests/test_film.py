@@ -365,3 +365,12 @@ def test_layar_hijau_tidak_tertiup_angin(monkeypatch):
     c = dict(f=200, cx=120, cy=200, w=w, h=h, wref=w); L = [[(x - 120) / 40, 5, 1.5 - (y - 200) / 40] for x, y in ((60, 80), (180, 80), (180, 200), (60, 200))]
     for layar, ada in ((None, True), (L, False)):
         monkeypatch.setattr(F, "plate", lambda n: (im, iv, dict(c, layar=layar), M, np.linalg.inv(M), 1 / iv, iv)); f = getattr(alam.medan, "__wrapped__", alam.medan); assert (f("uji", str(ada))["daun"].max() > 0) == ada
+
+
+def test_qc_menangkap_desis_di_jeda(film, tmp_path):
+    """derau latar di antara kalimat ditolak, jeda hening lulus"""
+    from types import SimpleNamespace as NS
+    import soundfile as sf, qc_film as Q
+    r = np.random.default_rng(1); y = np.zeros(48000 * 3); S = [NS(id="tidak_ada", L=[dict(a=1.0, b=2.0)], END=3.0)]
+    sf.write(tmp_path / "a.wav", y, 48000); assert Q.desis(tmp_path / "a.wav", S) == []
+    sf.write(tmp_path / "b.wav", y + r.normal(size=len(y)) * .02, 48000); assert Q.desis(tmp_path / "b.wav", S)

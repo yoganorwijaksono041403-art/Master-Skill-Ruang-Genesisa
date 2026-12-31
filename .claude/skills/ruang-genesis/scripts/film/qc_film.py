@@ -7,6 +7,22 @@ from mesin import FORMAT
 H = P / "hasil"
 
 
+def desis(f, S, batas=-48):
+    """derau di atas 2,5 kHz pada jeda antarkalimat -> [(detik, dB)]; latar sintetis yang terlalu keras terdengar sebagai desis. Rekaman pengguna tidak dinilai."""
+    import soundfile as sf
+    from scipy.signal import butter, sosfilt
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "48000", "-f", "f32le", "-"], capture_output=True).stdout; y = sosfilt(butter(4, 2500, "high", fs=48000, output="sos"), np.frombuffer(raw, np.float32)); isi = np.zeros(len(y), bool); t0 = 0; O = []
+    for s in S:
+        for i, q in enumerate(s.L):
+            w = N.P / f"suara/{s.id}/{i:02d}.wav"; b = q["a"] + sf.info(str(w)).duration if w.exists() else q["b"]; isi[int(max(0, t0 + q["a"] - .1) * 48000):int((t0 + max(b, q["b"]) + .12) * 48000)] = True
+        t0 += s.END
+    for j in range(0, len(y) - 9600, 9600):
+        if not isi[j:j + 9600].any():
+            v = 20 * np.log10(np.sqrt((y[j:j + 9600] ** 2).mean()) + 1e-9)
+            if v > batas and (not O or j / 48000 - O[-1][0] > 1): O.append((j / 48000, v))
+    return O
+
+
 def periksa(film):
     if not (H / "terakhir.txt").exists(): raise SystemExit("belum ada film untuk diperiksa; jalankan tahap render lalu rakit")
     J = json.loads((H / "terakhir.txt").read_text()); f = H / J["mp4"]; B = []; cat = lambda n, ok, ket: B.append((n, ok, ket)); idx = {str(d.get("id", i + 1)): i for i, d in enumerate(film["adegan"])}; S = [N.Adegan(film, idx[x]) for x in J["adegan"]]; draf = bool(J["sub"])
@@ -28,7 +44,7 @@ def periksa(film):
     lon = [k for k in range(3, len(gb) - 4) if not {k, k + 1} & (cut | tepi) and gb[k] > max(1.4, 4 * np.median(gb[max(0, k - 6):k + 7]))]; cat("Lonjakan gambar di luar potongan", not lon, ("tidak ada" + (" (plat grafis tidak dinilai di butir ini)" if any("grafis" in q for q in film.get("plat", {}).values()) else "")) if not lon else "detik " + ", ".join(f"{k / 30:.2f}" for k in lon[:12]))
     lum = g.mean((1, 2)); dalam = [k for k in range(len(lum)) if k not in tepi]; cat("Frame hitam", not [k for k in dalam if lum[k] < 3], f"{sum(lum[k] < 3 for k in dalam)} di luar pudar"); beku = max((sum(1 for _ in q) for q in _runtun(d < .02)), default=0); cat("Frame beku", beku < 20, f"terpanjang {beku} frame")
     fl = [k for k in range(1, len(lum) - 1) if k not in cut | tepi and abs(lum[k] - lum[k - 1]) > 6 and (lum[k] - lum[k - 1]) * (lum[k] - lum[k + 1]) > 0]; cat("Kedip cahaya", len(fl) < 3, f"{len(fl)} frame")
-    from buat_film import ukur; I, pk = ukur(f); cat("Loudness", abs(I + 14) <= .7, f"{I} LUFS (target -14)"); cat("Puncak sejati", pk <= -1, f"{pk} dBTP (maks -1)")
+    from buat_film import ukur; I, pk = ukur(f); cat("Loudness", abs(I + 14) <= .7, f"{I} LUFS (target -14)"); cat("Puncak sejati", pk <= -1, f"{pk} dBTP (maks -1)"); ds = desis(f, S); cat("Desis latar", not ds, "jeda antarkalimat bersih" if not ds else "terdengar berisik di detik " + ", ".join(f"{t:.1f} ({v:.0f} dB)" for t, v in ds[:8]) + "; pakai `bunyi_latar: bersih` atau turunkan suasana")
     # sinkron: tiap kalimat asli dicari lagi di audio film jadi
     from scipy.signal import correlate, resample_poly; import soundfile as sf
     A = np.frombuffer(subprocess.run(["ffmpeg", "-v", "error", "-i", str(f), "-ac", "1", "-ar", "8000", "-f", "f32le", "-"], capture_output=True).stdout, np.float32); t0 = 0; dl = []; mir = []; bibir = []

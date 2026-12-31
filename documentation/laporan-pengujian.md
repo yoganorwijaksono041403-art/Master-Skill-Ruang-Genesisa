@@ -6,9 +6,9 @@ Bagian ini yang berlaku. Bagian sesudahnya adalah riwayat putaran sebelumnya.
 
 | Area | Status | Bukti |
 |---|---|---|
-| Seluruh uji otomatis | PASS | **1.079 lulus**: 373 gerak, 420 karakter, 282 lainnya, 4 uji berat Blender |
+| Seluruh uji otomatis | PASS | **1.080 lulus**: 373 gerak, 420 karakter, 283 lainnya, 4 uji berat Blender |
 | Validasi paket dan audit lingkungan | PASS | `VALIDASI PAKET: LULUS`, `AUDIT: SIAP PRODUKSI` |
-| Film utuh `projects/selamat-tinggal-2026` | PASS dengan 2 catatan | 2:45, 1080×1920, 4.961 frame, 20 adegan, 66 shot; −14,1 LUFS, −1,8 dBTP; QC 14/16 |
+| Film utuh `projects/selamat-tinggal-2026` | PASS dengan 2 catatan | 2:45, 1080×1920, 4.961 frame, 20 adegan, 66 shot; −14,1 LUFS, −2,0 dBTP; QC 15/17 |
 | Catatan QC 1: lonjakan gambar di 14,80 dtk | dilihat | transisi sapuan kamera yang disengaja, bukan cacat |
 | Catatan QC 2: shot 8,7 dtk | disengaja | puncak kembang api lebih panjang dari batas 7 dtk |
 | Suara | diukur, tidak didengar | kekerasan, puncak, jeda, dan keselarasan kata diperiksa dengan alat |
@@ -17,7 +17,7 @@ Bagian ini yang berlaku. Bagian sesudahnya adalah riwayat putaran sebelumnya.
 | Windows, macOS | NOT TESTED | hanya diuji di Ubuntu |
 
 Perbaikan yang lahir dari pemeriksaan film ini: kaki dan bayangan tubuh miring tidak lagi terpotong tanah; benda tidak lagi bertuliskan merek;
-suara ombak dan bunyi lambang ditambahkan; ambang uji gerak dibedakan untuk berlari; isolasi antarberkas uji diperbaiki.
+suara latar sintetis yang terdengar sebagai desis dibuang (`bunyi_latar: bersih`) dan kini diperiksa QC; ambang uji gerak dibedakan untuk berlari; isolasi antarberkas uji diperbaiki.
 
 ## RIWAYAT
 

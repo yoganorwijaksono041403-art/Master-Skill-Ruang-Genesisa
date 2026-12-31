@@ -210,6 +210,8 @@ Plat `kota:` yang punya layar (`atm x_kurs bandara st_* lg_* edc spbu k_tv g_tv 
 **Foley:** `foley: [{pada: "kata:2:kopi", bunyi: cangkir, gain: .1, pan: .2, aksi: cangkir diletakkan}]`. Bunyi: `cangkir kursi
 napas tarik_napas pintu_mobil_buka pintu_mobil_tutup` dan semua efek mode narasi.
 **Mobil datang:** `{pada: "awal:0-6", bunyi: mobil_datang, sampai: "awal:0-1"}`: mendekat, letupan, langsam, lalu mati di waktu `sampai`.
+**`bunyi_latar: bersih`** (tingkat film): hanya suara bicara, ditambah bunyi nada yang jelas asalnya (detak jantung, dentum jauh). Pakai untuk film narasi: suasana sintetis (angin, ramai, pasir, ombak) terdengar sebagai desis di HP. QC "Desis latar" menolak derau di jeda kalimat.
+
 **Musik** hanya bila diminta: `musik: [{mulai: 0, suasana: sedih}]` (perlu `fluidsynth` + soundfont FluidR3_GM).
 
 ## 5. Layar ponsel
