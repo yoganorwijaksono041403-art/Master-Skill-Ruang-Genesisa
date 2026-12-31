@@ -9,9 +9,9 @@
 - Tipografi: Cinzel Bold (judul, serif elegan berhuruf kapital), Oswald Bold (subtitle), Oswald Medium (teks).
 
 ## Elemen layar (render_video.py & overlays.py)
-- Kartu judul di shot pertama (Cinzel, emas) · watermark kiri-atas "RUANG GENESIS" (emas 65%).
+- Kartu judul di shot pertama (Cinzel, emas) · **tanpa watermark**: logo dipasang manual oleh pemilik.
 - Subtitle kata-per-kata maks 4 kata/baris, huruf kapital, kata aktif emas terang, di atas zona aman bawah 22%.
-- Panel overlay: kaca gelap, list emas tipis, sudut membulat. End card: logo mahkota RG + tagline.
+- Panel overlay: kaca gelap, list emas tipis, sudut membulat. Penutup polos (ruang kosong di tengah untuk logo yang dipasang manual).
 
 ## Karakter
 Semua karakter: kepala bulat hitam, mata putih tajam tanpa pupil, rim light tipis (lihat character-bible.md).

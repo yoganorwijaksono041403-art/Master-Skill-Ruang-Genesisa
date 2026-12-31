@@ -65,7 +65,8 @@ class Adegan:
         for i, q in enumerate(s.L):
             if q["plat"]: O.append(dict(t=q["a"] - .22, plat=q["plat"], auto=True))
             alt = q["d"].get("plat2"); lama = q["b"] - q["a"]
-            if alt and lama > mx: c = min((w[1] for w in q["w"][1:]), key=lambda x: abs(x - q["a"] - lama * .52)); O.append(dict(t=c - .06, plat=alt, auto=True))
+            sampai = (s.L[i + 1]["a"] if i + 1 < len(s.L) else s.END) - q["a"]          # plat2 yang ditulis juga dipakai bila kalimat + jedanya yang membuat shot kepanjangan
+            if alt and lama > 2.4 and max(lama, sampai) > mx: c = min((w[1] for w in q["w"][1:]), key=lambda x: abs(x - q["a"] - lama * .52)); O.append(dict(t=c - .06, plat=alt, auto=True))
         for z in s.d.get("shot") or []: O.append(dict(z, t=s.t(z["mulai"])))
         O.sort(key=lambda z: (z["t"], z.get("auto", False)))
         if not O: raise SystemExit(f"adegan {s.id}: tidak ada shot (isi 'plat' pada dialog atau daftar 'shot')")

@@ -1,0 +1,97 @@
+# Uji FILM PANJANG (> 3 menit) dengan akting hidup, tirai (`alam.kain`), dan ombak (`alam.air`). Jalankan:
+#   python3 .claude/skills/ruang-genesis/scripts/film/buat_film.py projects/uji-panjang --draf
+# Tanpa gestur dan tanpa gerak_kamera tertulis: semuanya dipilih mesin.
+judul: Percobaan Keempat
+nama: uji-panjang
+tokoh:
+  G: {ch: fg_genesis, bukaan: .70, suara: {mesin: mbrola, laju: 138, nada: .84}}
+  R: {ch: sb_raka, suara: {mesin: mbrola, laju: 154, nada: 1.10}}
+  D: {ch: sb_dimas, suara: {mesin: mbrola, laju: 148, nada: .97}}
+plat:
+  kamar: {set: "kota:c_lebar", kamera: {loc: [-1.15, -3.0, 1.45], tgt: [.95, .2, 1.18], lens: 24, f: 3.5, fokus: [.5, -.2, 1.2]}, alam: {kain: [[.545, .32, .635, .64, .8], [.895, .27, 1.0, .70, .8]]}}
+  kamar_r: {set: "kota:c_lebar", kamera: {loc: [-.55, -2.2, 1.45], tgt: [1.05, -.05, 1.28], lens: 30, f: 2.4, fokus: [.75, -.35, 1.3]}, alam: {kain: [[.465, .24, .60, .73, .8]]}}
+  kopi: {urutan: tuang}
+  lebar: {set: "kota:k_wide", zoom: .84, grade: {ev: 1.15}}
+  dimas: {set: "kota:k_dim", grade: {ev: 1.15}}
+  genesis: {set: "kota:k_gen", sembunyi: [R], grade: {ev: 1.15}}
+  raka: {set: "kota:k_raka", grade: {ev: 1.15}}
+  taman: {set: "env:taman_kota", kamera: {loc: [0.10, -3.6, 1.35], tgt: [0.05, 0.5, 1.12], lens: 24, dof: 4.2, f: 2.8, m: 2.0}, alam: {diam: [[.13, .25, .31, .58], [.64, .44, .70, .54]]}, grade: {ev: 1.22}}
+  taman_dekat: {set: "env:taman_kota", fokus: G, kamera: {loc: [-0.62, -1.75, 1.52], tgt: [0.52, 0.55, 1.42], lens: 26, dof: 2.6, f: 2.0, m: 2.0}, alam: {diam: [[0, .46, .09, .58]]}, grade: {ev: 1.18}}
+  pantai: {set: "env:beach_sunset", kamera: {loc: [0.10, -4.6, 1.45], tgt: [0.0, 0.4, 1.22], lens: 24, dof: 4.0, f: 3.2, m: 2.0}, alam: {air: [[0, .485, 1, .575, .8]]}}
+  pantai_r: {set: "env:beach_sunset", kamera: {loc: [0.35, -2.7, 1.50], tgt: [-0.42, 0.6, 1.36], lens: 28, dof: 2.4, f: 2.4, m: 2.0}, sembunyi: [G], alam: {air: [[0, .485, 1, .63, .8]]}}
+  pantai_g: {set: "env:beach_sunset", kamera: {loc: [-0.35, -2.7, 1.50], tgt: [0.42, 0.6, 1.36], lens: 28, dof: 2.4, f: 2.4, m: 2.0}, sembunyi: [R], alam: {air: [[0, .485, 1, .63, .8]]}}
+adegan:
+  - id: 1
+    cahaya: siang
+    suasana: kamar
+    angin: .2
+    tokoh:
+      R: {pos: [.72, -.30], hadap: 1, ekspresi: sedih}
+      D: {pos: [-.05, -.10], hadap: 1, masuk: "akhir:2"}
+    gerak: [{s: D, mulai: "akhir:2+0.1", dari: [-1.55, -.10], ke: [-.05, -.10], laju: .95}]
+    dialog:
+      - {s: R, t: "Tiga kali. Tiga kali gua gagal di tempat yang sama.", jeda: 2.2, plat: kamar_r, ekspresi: sedih, batin: true}
+      - {s: R, t: "Orang lain sudah jalan jauh. Gua masih berdiri di depan jendela yang sama.", jeda: .8, plat: kamar, ekspresi: sendu, batin: true}
+      - {s: R, t: "Mungkin memang bukan jalan gua.", jeda: .8, plat: kamar_r, ekspresi: kecewa}
+      - {s: D, t: "Pintunya tidak dikunci. Gua masuk, ya.", jeda: 1.6, plat: kamar, ekspresi: santai}
+      - {s: R, t: "Lu sudah masuk, baru bilang.", jeda: .5, plat: kamar_r, ekspresi: kesal}
+      - {s: D, t: "Genesis menunggu di kafe. Katanya ada kursi yang belum terisi.", jeda: .6, plat: kamar, ekspresi: tersenyum}
+      - {s: R, t: "Gua lagi tidak ingin bertemu siapa-siapa.", jeda: .9, plat: kamar_r, ekspresi: lelah}
+      - {s: D, t: "Tidak perlu bicara. Cukup duduk saja.", jeda: .8, plat: kamar, ekspresi: tenang, reaksi: {R: berpikir}}
+    akhir: 2.2
+  - id: 2
+    cahaya: interior
+    suasana: kafe
+    tokoh:
+      G: {pos: [-.93, -.05], hadap: 1, duduk: true, tangan_duduk: [[5.5, -4.6], [17.5, -19]]}
+      D: {pos: [.93, -.05], hadap: -1, duduk: true, tangan_duduk: [[5.5, -4.6], [17.5, -19]]}
+      R: {pos: [-.40, .90], hadap: 1, duduk: true, ekspresi: sendu}
+    dialog:
+      - {s: G, t: "Kopinya masih panas. Pelan-pelan saja.", jeda: 4.2, plat: lebar, ekspresi: tenang}
+      - {s: R, t: "Kalian tidak mau tanya, kenapa gua gagal lagi?", jeda: 1.2, plat: raka, ekspresi: cemas, reaksi: {D: berpikir}}
+      - {s: G, t: "Kalau lu mau cerita, kita dengar. Kalau tidak, kita tetap di sini.", jeda: 1.0, plat: genesis, ekspresi: tenang, reaksi: {R: sendu}}
+      - {s: R, t: "Gua sudah belajar tiap malam. Tetap saja tidak cukup.", jeda: 1.2, plat: raka, ekspresi: sedih}
+      - {s: D, t: "Tiap malam sampai jam berapa?", jeda: .5, plat: dimas, ekspresi: bingung_s}
+      - {s: R, t: "Sampai pagi. Kadang tidak tidur sama sekali.", jeda: .6, plat: raka, ekspresi: lelah, reaksi: {D: terkejut}}
+      - {s: D, t: "Pantas! Lu datang ke ujian seperti orang habis pindahan rumah.", jeda: .5, plat: dimas, ekspresi: kesal}
+      - {s: R, t: "Terus gua harus bagaimana?", jeda: .7, plat: raka, ekspresi: bingung_s}
+      - {s: G, t: "Lu bukan kurang keras. Lu cuma sendirian terlalu lama.", jeda: 1.3, plat: genesis, ekspresi: berpikir, reaksi: {R: terkejut_s, D: tenang}}
+      - {s: G, t: "Mulai besok, kita bertiga. Satu jam saja, tetapi setiap hari.", jeda: .8, plat: lebar, plat2: raka, ekspresi: tersenyum, reaksi: {R: senang, D: tersenyum}}
+    shot:
+      - {mulai: 0, plat: kopi}
+      - {mulai: 2.6, plat: lebar, transisi: larut}
+    akhir: 2.2
+  - id: 3
+    cahaya: siang
+    suasana: taman
+    lantai: langkah
+    tokoh:
+      G: {pos: [.52, .55], hadap: -1}
+      R: {pos: [-.55, .55], hadap: 1}
+    gerak: [{s: R, mulai: 0, dari: [-2.6, .9], ke: [-.55, .55], laju: .95, hadap: 1}]
+    dialog:
+      - {s: R, t: "Hari kedua puluh. Gua hampir tidak datang.", jeda: 2.8, plat: taman, ekspresi: lelah}
+      - {s: G, t: "Tetapi lu datang.", jeda: .7, plat: taman_dekat, ekspresi: tersenyum}
+      - {s: R, t: "Kalau nanti gagal lagi, bagaimana?", jeda: 1.0, plat: taman, ekspresi: cemas}
+      - {s: G, t: "Berarti kita tahu satu cara lagi yang belum tepat.", jeda: 1.1, plat: taman_dekat, ekspresi: tenang}
+      - {s: R, t: "Lu tidak pernah takut gagal, ya?", jeda: .8, plat: taman, ekspresi: bingung_s}
+      - {s: G, t: "Sering. Gua cuma tidak membiarkan takut yang memutuskan.", jeda: 1.2, plat: taman_dekat, ekspresi: berpikir}
+      - {s: R, t: "Baik. Ayo, kita ulang dari soal pertama.", jeda: 1.1, plat: taman, ekspresi: percaya_diri}
+    akhir: 1.8
+  - id: 4
+    cahaya: senja
+    suasana: pantai
+    angin: .5
+    tokoh:
+      R: {pos: [-.50, -.10], hadap: 1}
+      G: {pos: [.50, -.10], hadap: -1}
+    dialog:
+      - {s: R, t: "Gen. Pengumumannya sudah keluar.", jeda: 2.8, plat: pantai, ekspresi: gugup}
+      - {s: G, t: "Sudah lu buka?", jeda: .7, plat: pantai_g, ekspresi: tenang}
+      - {s: R, t: "Belum. Aneh, tangan gua tidak gemetar kali ini.", jeda: 1.0, plat: pantai_r, ekspresi: tenang}
+      - {s: G, t: "Buka saja. Apa pun isinya, sore ini tetap bagus.", jeda: .9, plat: pantai_g, ekspresi: tersenyum}
+      - {s: R, t: "Gua lolos. Gen, gua lolos!", jeda: 2.0, plat: pantai_r, ekspresi: terkejut_s, reaksi: {G: tersenyum}}
+      - {s: G, t: "Percobaan keempat. Hafal tanggalnya.", jeda: .9, plat: pantai_g, ekspresi: tersenyum}
+      - {s: R, t: "Terima kasih. Karena waktu itu kalian tidak pulang.", jeda: 1.2, plat: pantai_r, ekspresi: terharu}
+      - {s: G, t: "Ayo. Dimas sudah pesan kopi. Seperti biasa, dia lupa bayar.", jeda: 1.1, plat: pantai_g, plat2: pantai, ekspresi: tersenyum, reaksi: {R: senang}}
+    akhir: 3.0

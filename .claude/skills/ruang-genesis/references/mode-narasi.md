@@ -65,7 +65,7 @@ dtk/frame). Jangan menjalankan Blender dan render video bersamaan bila RAM terba
 
 9:16 **1080×1920** · **30 fps** · MP4 H.264 (yuv420p, CRF 20) · AAC 48 kHz 192 kbps · loudness **−14 LUFS**,
 puncak < −1 dBTP · subtitle Bahasa Indonesia kata-per-kata (+ `.srt`) · **tanpa musik latar** · SFX kontekstual ·
-watermark "RUANG GENESIS" · end card brand. Format lain: `project.format: horizontal` (1920×1080) | `square`
+**tanpa logo & watermark** (dipasang manual oleh pemilik; `studio.yaml` → `logo`, `watermark`) · penutup polos. Format lain: `project.format: horizontal` (1920×1080) | `square`
 (1080×1080) — kamera Blender per format; `edit_video.py reformat` hanya jalan pintas.
 Konfigurasi: `$RG/config/render.yaml`, `studio.yaml` (palet, font, watermark), `providers.yaml`.
 
@@ -200,7 +200,7 @@ yang monoton dan gambar yang tidak berhubungan dengan narasi.
 | Lapisan | Teknologi | Gerak nyata |
 |---|---|---|
 | Lingkungan | Blender bpy 4.5 LTS / Cycles CPU, 72 lingkungan, aset Poly Haven CC0; plate + lapisan depan | parallax lapisan depan, kamera 2.5D pada plate overscan 12% |
-| Karakter | rig vektor prosedural (`character.py`, `animate.py`, `motion_library.py`), supersampling 2× | tubuh, kepala, mata, 64 ekspresi (morph), mulut per bunyi (fonem MBROLA atau ejaan pada waktu kata; m/b/p menutup), IK tangan & kaki, jalan/lari, napas, kain mantel |
+| Karakter | rig vektor prosedural (`character.py`, `animate.py`, `motion_library.py`), supersampling 2× | tubuh, kepala, mata, 65 ekspresi (morph), mulut per bunyi (fonem MBROLA atau ejaan pada waktu kata; m/b/p menutup), IK tangan & kaki, jalan/lari, napas, kain mantel |
 | Kamera | crop/zoom sub-piksel | drift, push_in, pull_out, pan_left/right, rise, lower, orbit_left/right (+ handheld) |
 | Grafis | `overlays.py`, `mograph.py` | caption, kinetic, chapter, list, icons, icon, swap, versus, chat, stat (angka menghitung), timeline, image |
 | Efek | `fx.py` | partikel 3 lapis (dust, rain, embers, snow, stars, sparks, smoke); cahaya (flicker, pulse, sweep, blast, lightning) |
@@ -401,7 +401,7 @@ tip_hat…), kepala & wajah (laugh, sigh, double_take…), aktivitas (eat, cook,
 carry_box, count_money, vote…), kompleks (dance, kick, catch, peek, lift_heavy…), interaksi 2 karakter
 (jabat_tangan, berpelukan, tos, memberi_barang ↔ menerima_barang, berdebat, berbisik ↔ mendengar_bisikan,
 mendorong ↔ terdorong, talk_to ↔ listen_to). Interaksi: dua pemeran di panggung sama dengan `dx` ±0,2…0,3
-(`partner: <indeks>` bila > 2 pemeran). 64 ekspresi (`character.EXPRESSIONS`): netral, serius, yakin,
+(`partner: <indeks>` bila > 2 pemeran). 65 ekspresi (`character.EXPRESSIONS`): netral, serius, yakin,
 misterius, tajam, bijaksana, curiga, licik, dominan, panik, sedih, … Galeri: `action_gallery.py`.
 Gerak baru = klip keyframe di `motion_library.py` (lihat docstring) + `tests/test_motion.py`.
 
@@ -478,7 +478,7 @@ mystery|tense|emotional|romantic|uplifting, bpm, volume}` — sintetis, di-duck 
 ## 12. Editing & pascaproduksi
 
 `render_video.py`: urutan shot dari timeline audio, kamera, transisi, kartu judul, subtitle aman-UI (22% bawah
-kosong untuk UI TikTok/Reels/Shorts), watermark, end card. 16:9 & 1:1 memakai "kolom UI" (`common.ui_unit`).
+kosong untuk UI TikTok/Reels/Shorts), penutup polos tanpa logo. 16:9 & 1:1 memakai "kolom UI" (`common.ui_unit`).
 Alat tambahan `edit_video.py`: `srt`, `reformat` (9:16 → 16:9/1:1, latar blur), `concat` (serial), `trim`
 (klip promosi), `thumbnail`, `normalize` (loudness tanpa encode ulang gambar).
 

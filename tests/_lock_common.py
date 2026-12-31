@@ -18,6 +18,7 @@ def render_locked(char_id: str):
     out = []
     for d in json.loads((REF_DIR / "pose_kunci.json").read_text()):      # pose beku: yang diuji desain, bukan lapisan gerak idle
         pose = Pose(**{k: tuple(v) if isinstance(v, list) else v for k, v in d.items()})
+        import character as _C; _C.CEPAT = False          # mesin film menyalakan kanvas kecil; acuan memakai kanvas penuh
         img, _ = draw_character(pose, char_id, px_per_unit=7.0, ss=2, glow=True, quality="high")
         out.append(img)
     return out

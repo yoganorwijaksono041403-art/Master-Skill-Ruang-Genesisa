@@ -2,3 +2,5 @@ espeak-ng
 mbrola
 mbrola-id1
 ffmpeg
+libegl1
+libgl1

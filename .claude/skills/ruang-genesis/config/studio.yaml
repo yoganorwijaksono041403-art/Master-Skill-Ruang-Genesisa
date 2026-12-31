@@ -23,6 +23,11 @@ fonts:
 
 main_character: rg-main   # lihat references/character-bible.md
 
+# Logo & watermark dipasang MANUAL oleh pemilik studio saat menyunting: hasil render selalu bersih.
+# Nyalakan hanya bila diminta untuk satu proyek.
+logo:
+  enabled: false
+
 watermark:
-  enabled: true
+  enabled: false
   text: "RUANG GENESIS"

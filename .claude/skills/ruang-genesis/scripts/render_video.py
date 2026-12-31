@@ -978,6 +978,8 @@ def _subtitle(img, words, t, W, H, sh=None):
 
 
 def _watermark(img, W, H):
+    if not studio().get("watermark", {}).get("enabled"):      # pemilik studio memasang logo sendiri saat menyunting
+        return img
     d = ImageDraw.Draw(img, "RGBA")
     from common import ui_unit
     d.text((W * 0.05 if W <= H else H * 0.05, H * 0.045), "RUANG GENESIS", font=font("title", int(ui_unit(W, H) * 0.03)),
@@ -1016,10 +1018,11 @@ def _title_card(img, text, k, W, H):
 def _endcard(last: Image.Image, k: float, W, H, notes=()):
     bg = last.filter(ImageFilter.GaussianBlur(18))
     bg = Image.blend(bg, Image.new("RGB", (W, H), (6, 6, 8)), 0.55 + 0.35 * k)
-    card = logo_card(W, H)
-    card.putalpha(card.split()[3].point(lambda v: int(v * clamp(k * 1.6))))
     out = bg.convert("RGBA")
-    out.alpha_composite(card)
+    if studio().get("logo", {}).get("enabled"):          # bawaan: penutup polos, logo dipasang manual
+        card = logo_card(W, H)
+        card.putalpha(card.split()[3].point(lambda v: int(v * clamp(k * 1.6))))
+        out.alpha_composite(card)
     d = ImageDraw.Draw(out)
     for i, ln in enumerate(notes):
         f = font("subtitle", int(W * (0.036 if i else 0.04)))

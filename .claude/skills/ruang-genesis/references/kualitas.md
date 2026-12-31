@@ -73,7 +73,7 @@ menyentuh topi, jendela kafe berupa siluet kotak datar, anggukan otomatis.
 | Mode narasi: naskah → tokoh otomatis → suara → bibir per bunyi → grafis → QC | teruji ujung ke ujung (draf) |
 | Suara Supertonic + penyelaras CTC | teruji sampai waktu kata |
 | Layar ponsel (4 jenis) | teruji sebagai gambar; belum dipakai di film utuh |
-| 304 karakter, 373 aksi, 64 ekspresi | tes otomatis; tokoh tetap dan perempuan juga dilihat mata |
+| 304 karakter, 373 aksi, 65 ekspresi | tes otomatis; tokoh tetap dan perempuan juga dilihat mata |
 | 72 lingkungan `env:` | terdaftar dan dipakai di karya sebelumnya; di mode film diuji pada `taman_kota` |
 | 110+ sudut lokasi `kota:` | 48 sudut, mewakili setiap set dan lokasi utama, dirender pratinjau dan dilihat; ATM dan bandara teruji di video. Sisanya variasi sudut dari set yang sama |
 | Set simbolis `umur20:` (lintasan, podium, ladang, cincin, keluarga, daftar periksa) | 7 set baru dirender pratinjau dan dilihat |

@@ -39,7 +39,7 @@ plat:                            # sudut kamera
   taman: {set: "env:taman_kota", kamera: {loc: [.1, -3.6, 1.35], tgt: [.05, .5, 1.12], lens: 24, dof: 4.2, f: 2.8, m: 2.0}}
 adegan:
   - id: 1
-    cahaya: interior             # interior | malam | siang | dingin, atau {dasar: malam, key: [..]}
+    cahaya: interior             # interior | malam | siang | senja | dingin, atau {dasar: malam, key: [..]}
     suasana: kafe
     tokoh:
       R: {pos: [-1.18, 1.46], hadap: 1, duduk: true}
@@ -59,7 +59,7 @@ Angka = detik adegan. Ungkapan lebih baik karena ikut bergeser saat suara digant
 |---|---|
 | `s`, `t` | tokoh dan kalimat. `s: N` = narator tak terlihat |
 | `jeda` | hening sebelum kalimat (bawaan .45; pertama 1.2). Jeda adalah akting: .15 menyela, .9 berpikir, 1.5+ berat |
-| `plat`, `plat2` | sudut saat bicara; `plat2` dipakai di paruh kedua kalimat panjang |
+| `plat`, `plat2` | sudut saat bicara; `plat2` dipakai di paruh kedua bila shot itu lebih dari ±5 dtk |
 | `ekspresi`, `reaksi: {D: tersenyum}` | wajah pembicara; wajah pendengar sesudah maksud kalimat terdengar |
 | `gestur: [{kata: teman, jenis: tekan, tahan: .8}]` | `tunjuk buka tekan dada minum angkat dorong tawar tolak ukur timbang dagu`. Tanpa kunci ini gestur dipilih otomatis dari makna kata; `gestur: []` = kalimat tanpa gestur. `tangan: kiri/kanan`, `ke: [x, y]` |
 | `kepada` | lawan bicara bila lebih dari dua orang |

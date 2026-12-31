@@ -32,6 +32,7 @@ CAHAYA = dict(
     interior=dict(key=(1.42, 1.12, .84), amb=(.44, .41, .43), rim=(1.75, 1.22, .68), dir=(-.25, .75, .6), refl=.10),
     malam=dict(key=(1.10, .88, .64), amb=(.36, .34, .36), rim=(1.45, .98, .55), dir=(-.35, .70, .62), refl=.16),
     siang=dict(key=(1.55, 1.45, 1.30), amb=(.62, .66, .74), rim=(1.6, 1.5, 1.3), dir=(-.45, .80, .45)),
+    senja=dict(key=(1.35, .92, .62), amb=(.50, .42, .44), rim=(2.0, 1.12, .52), dir=(.30, .42, -.25), refl=.10),          # matahari rendah di belakang tokoh
     dingin=dict(key=(.90, .98, 1.15), amb=(.34, .38, .48), rim=(1.0, 1.2, 1.6), dir=(.35, .72, .55), refl=.10))
 
 

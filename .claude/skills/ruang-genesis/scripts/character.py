@@ -81,7 +81,7 @@ EXPRESSIONS = {
     "licik": X(E(3.2, 1.4, .3), mouth="grin_sly", extras=["shadow"]), "bijaksana": X(E(kind="arc_down", h=1.4), mouth="smile"),
     "percaya_diri": X(E(2.2, 2.2), mouth="smirk_small"), "dominan": X(E(3.4, 2.2, .2), extras=["shadow"]),
     "misterius": X(E(2.0, 1.6, .2), extras=["shadow"]), "tenang": X(E(0.6, 1.8, .4)),
-    "frustrasi": X(E(kind="spiral", h=2.6), mouth="wavy", extras=["vein"]), "cemas": X(E(-1.8, 2.6), mouth="wavy",
+    "frustrasi": X(E(kind="spiral", h=2.6), mouth="wavy", extras=["vein"]), "gugup": X(E(-1.0, 2.7), mouth="wavy"), "cemas": X(E(-1.8, 2.6), mouth="wavy",
                                                                                      extras=["sweat"]),
     "stres": X(E(-1.2, 1.4, .4), mouth="wavy", extras=["sweat", "shadow"]), "putus_asa": X(E(-3.0, 1.6, .7), mouth="frown"),
     "iri": X(E(3.0, 1.5, .3), mouth="flat", extras=["vein"]), "khawatir": X(E(-2.0, 2.6), mouth="flat", extras=["sweat"]),

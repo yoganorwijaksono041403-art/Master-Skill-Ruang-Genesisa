@@ -10,3 +10,5 @@ opencv-python-headless>=4.9
 scipy>=1.11
 soundfile>=0.12
 # opsional (tidak dipasang otomatis): sherpa-onnx + onnxruntime (Supertonic, penyelaras CTC), mido (musik), scikit-image
+# modul gerak-grafis & animasi-2d (perlu libegl1, libgl1)
+skia-python>=138

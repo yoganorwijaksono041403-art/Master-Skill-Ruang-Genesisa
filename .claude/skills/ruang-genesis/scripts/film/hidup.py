@@ -31,7 +31,7 @@ EMOSI = dict(
 _kelas = dict(
     santai="santai", senang="senang tertawa bahagia tersenyum senyum_tipis terharu jatuh_cinta bangga penuh_harap ide", percaya="percaya_diri yakin dominan strategis determinasi bijaksana bijak licik manipulatif menyindir sinis menyala",
     pikir="berpikir renung penuh_hitung misterius menilai rindu fokus curiga skeptis", sedih="sedih sendu menangis putus_asa sakit_hati lelah mengantuk malu", kecewa="kecewa kalah merajuk",
-    marah="marah marah_besar kesal dendam sangar intimidasi tajam frustrasi iri cemburu", bingung="bingung bingung_s", gugup="cemas khawatir takut stres was_was panik panik_s", terkejut="terkejut terkejut_s kaget_berat")
+    marah="marah marah_besar kesal dendam sangar intimidasi tajam frustrasi iri cemburu", bingung="bingung bingung_s", gugup="gugup cemas khawatir takut stres was_was panik panik_s", terkejut="terkejut terkejut_s kaget_berat")
 KELAS = {e: k for k, v in _kelas.items() for e in v.split()}
 kelas = lambda e: KELAS.get(e, "tenang")
 # watak tetap: (besar, tempo, laju, gestur)
