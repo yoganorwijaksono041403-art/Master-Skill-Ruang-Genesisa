@@ -70,7 +70,10 @@ class Kanvas:
     def busur(s, x, y, r, a0, sapu, cat): s.c.drawArc(skia.Rect.MakeXYWH(x - r, y - r, 2 * r, 2 * r), a0, sapu, False, cat)
     def jalur(s, P, tutup=False, lembut=False):
         q = skia.Path(); P = [tuple(map(float, p)) for p in P]; q.moveTo(*P[0])
-        if lembut:
+        if lembut == "data" and len(P) > 1:          # kurva grafik: halus tetapi tidak pernah melewati nilai datanya
+            D = [(d[1] - c[1]) / (d[0] - c[0]) for c, d in zip(P, P[1:])]; m = [D[0], *(0.0 if a * b <= 0 else 2 * a * b / (a + b) for a, b in zip(D, D[1:])), D[-1]]
+            for (b, c, u, v) in zip(P, P[1:], m, m[1:]): h = (c[0] - b[0]) / 3; q.cubicTo(b[0] + h, b[1] + u * h, c[0] - h, c[1] - v * h, *c)
+        elif lembut:
             n = len(P); at = (lambda i: P[i % n]) if tutup else (lambda i: P[max(0, min(n - 1, i))])
             for i in range(n if tutup else n - 1): a, b, c, e = at(i - 1), at(i), at(i + 1), at(i + 2); q.cubicTo(b[0] + (c[0] - a[0]) / 6, b[1] + (c[1] - a[1]) / 6, c[0] - (e[0] - b[0]) / 6, c[1] - (e[1] - b[1]) / 6, *c)
         else: [q.lineTo(*p) for p in P[1:]]

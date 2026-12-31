@@ -78,3 +78,13 @@ def test_motion_graphics_selalu_bernarator():
     with pytest.raises(SystemExit, match="narator utama"): AD.periksa_nama(f, 0)
     AD.periksa_nama({**f, "tanpa_narator": True}, 0)
     AD.periksa_nama({**f, "tokoh": {"S": {"ch": "rg-main"}}, "adegan": [dict(id=1, tokoh={"S": {}}, dialog=[dict(s="S", t="a", plat="x")])]}, 0)
+
+
+def test_label_garis_tidak_bertumpuk():
+    pytest.importorskip("skia"); sys.path.insert(0, str(SK / "gerak-grafis/scripts")); import grafis
+    for Y in ([500, 500, 500], [100, 400], [398, 400]): r = sorted(grafis._renggang(Y, 76, 500)); assert all(b - a >= 76 for a, b in zip(r, r[1:])) and max(r) <= 500
+
+
+def test_kurva_data_tidak_melewati_nilai():
+    pytest.importorskip("skia"); sys.path.insert(0, str(RG / "scripts/studio")); from kanvas import Kanvas
+    b = Kanvas(100, 100).jalur([(0, 0), (10, 0), (20, 0), (30, 90), (40, 90)], lembut="data").computeTightBounds(); assert b.top() > -.01 and b.bottom() < 90.01

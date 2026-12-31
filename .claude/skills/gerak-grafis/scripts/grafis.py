@@ -182,13 +182,21 @@ def batang(k, t, d, isi):
         k.kotak(x, y1 - h, w * .66, h, k.cat(c, a, gradasi=((x, y1 - h), (x, y1), [c, (c, .62)])), min(14, w * .1)); k.teks(nm, x + w * .33, y1 + 48, min(34, w * .3), "teks" if i == so else "redup"); k.teks(angka(v * jepit(q), 0 if float(v).is_integer() else 1) + isi.get("satuan", ""), x + w * .33, y1 - h - 22, min(48, w * .32) * (1 + .14 * f * (i == so)), "teks", "tebal", a=jepit(q * 2) * a)
 
 
+def _renggang(Y, jarak, bawah):
+    """letak label ujung garis: dekat titiknya, tetapi tidak pernah bertumpuk"""
+    o = sorted(range(len(Y)), key=lambda i: -Y[i]); r = list(Y); batas = bawah
+    for i in o: r[i] = min(Y[i], batas); batas = r[i] - jarak
+    return r
+
+
 @jenis("garis", judul="Contoh grafik garis", seri=[["A", [12, 18, 15, 26, 31, 29, 44]], ["B", [20, 22, 21, 19, 17, 18, 15]]], label=["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"], satuan="")
 def garis(k, t, d, isi):
     _judul(k, t, isi); S = isi["seri"]; N = len(S[0][1]); al = [v for _, q in S for v in q]; lo, hi = min(0, min(al)), _bulat(max(al) * 1.08); x0, x1, y0, y1 = k.W * .11, k.W * .86, k.H * .25, k.H * .80; X = lambda i: campur(x0, x1, i / (N - 1)); Y = lambda v: campur(y1, y0, (v - lo) / (hi - lo)); u = bolak(rentang(t, .5, max(1.6, d * .62)), 2)
     for i in range(5): v = campur(lo, hi, i / 4); q = keluar(rentang(t, .2 + i * .05, .8)); k.kotak(x0, Y(v), (x1 - x0) * q, 2, k.cat("garis")); k.teks(angka(v, 0), x0 - 14, Y(v) + 9, 26, "redup", rata="kanan", a=q)
     for i, l in enumerate(isi.get("label", [])): k.teks(l, X(i), y1 + 48, 28, "redup", a=rentang(u * (N - 1), i - .6, i))
+    LB = []
     for j, (nm, V) in enumerate(S):
-        c = ("aksen", "aksen2", "teks")[j % 3]; p = k.jalur([(X(i), Y(v)) for i, v in enumerate(V)], lembut=True); xu = campur(x0, x1, u)
+        c = ("aksen", "aksen2", "teks")[j % 3]; p = k.jalur([(X(i), Y(v)) for i, v in enumerate(V)], lembut="data"); xu = campur(x0, x1, u)
         with k.potong(x0, y0 - 60, xu - x0, y1 - y0 + 60):
             q = skia.Path(p); q.lineTo(x1, y1); q.lineTo(x0, y1); q.close()
             if j == 0: k.gambar(q, k.cat(c, .9, gradasi=((0, y0), (0, y1), [(c, .34), (c, 0)])))
@@ -197,7 +205,8 @@ def garis(k, t, d, isi):
         for z in np.linspace(0, 1, 60):          # titik ujung menempel tepat di kurva lembut
             (xx, yq), _ = k.titik_jalur(p, z)
             if xx >= xu - 6: yy = yq; break
-        k.bulat(xu, yy, 24 + 5 * math.sin(t * 5), k.cat(c, .25)); k.bulat(xu, yy, 11, k.cat(c)); k.teks(angka(v) + isi.get("satuan", ""), xu + 26, yy + 4, 40, c, "tebal", "kiri"); k.teks(nm, xu + 26, yy + 38, 25, "redup", rata="kiri")
+        k.bulat(xu, yy, 24 + 5 * math.sin(t * 5), k.cat(c, .25)); k.bulat(xu, yy, 11, k.cat(c)); LB.append([yy, c, angka(v) + isi.get("satuan", ""), nm])
+    for y, (_, c, v, nm) in zip(_renggang([q[0] for q in LB], 76, y1 - 34), LB): k.teks(v, xu + 26, y + 4, 40, c, "tebal", "kiri"); k.teks(nm, xu + 26, y + 38, 25, "redup", rata="kiri")
 
 
 @jenis("donat", judul="Contoh komposisi", data=[["Kebutuhan", 50], ["Tabungan", 30], ["Keinginan", 20]], satuan="%")
@@ -246,7 +255,7 @@ def dasbor(k, t, d, isi):
         panel(m + (i % kol) * (ww + 24), y + (i // kol) * (hK + 24), ww, hK, i, f)
     y += math.ceil(n / kol) * (hK + 24); hB = k.H * .92 - y; T = isi["tren"]
     def tren(w_, h_, u):
-        k.teks("Tren", 32, 56, 30, "redup", rata="kiri"); hi = max(T) * 1.1; P = [(40 + i * (w_ - 80) / (len(T) - 1), h_ - 40 - (h_ - 130) * v / hi) for i, v in enumerate(T)]; p = k.jalur(P, lembut=True)
+        k.teks("Tren", 32, 56, 30, "redup", rata="kiri"); hi = max(T) * 1.1; P = [(40 + i * (w_ - 80) / (len(T) - 1), h_ - 40 - (h_ - 130) * v / hi) for i, v in enumerate(T)]; p = k.jalur(P, lembut="data")
         with k.potong(0, 0, 40 + (w_ - 80) * bolak(u, 2), h_): q = skia.Path(p); q.lineTo(P[-1][0], h_ - 40); q.lineTo(P[0][0], h_ - 40); q.close(); k.gambar(q, k.cat("aksen", gradasi=((0, 60), (0, h_), [("aksen", .45), ("aksen", 0)]))); k.gambar(p, k.cat("aksen", garis=6))
     def bagian(w_, h_, u):
         B = isi["bagian"]; k.teks("Bagian", 32, 56, 30, "redup", rata="kiri"); r = min(w_ * .17, h_ * .30); a0 = -90; tot = sum(v for _, v in B)
