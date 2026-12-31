@@ -72,7 +72,7 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 `gestur: [{mulai, jenis}]` (di luar dialog), `ch` (kostum khusus adegan ini).
 
 ### Aksi per shot (`main`): cara utama supaya film tidak monoton
-Pustaka 373 aksi (daftar: `cd …/scripts && python3 -c "from animate import ACTIONS; print(*sorted(ACTIONS))"`) dapat dipakai langsung di tiap shot. Hanya tokoh yang tertulis di `main` yang hadir di shot itu.
+Pustaka 392 aksi (daftar: `cd …/scripts && python3 -c "from animate import ACTIONS; print(*sorted(ACTIONS))"`) dapat dipakai langsung di tiap shot. Hanya tokoh yang tertulis di `main` yang hadir di shot itu.
 ```yaml
 shot:
   - mulai: "awal:0"
@@ -95,6 +95,17 @@ shot:
 
 **Aturan:** setiap shot satu kegiatan yang berbeda dan bertujuan; berjalan paling banyak satu dari sepuluh shot; tiap adegan punya reaksi (tokoh kedua menanggapi).
 Aksi yang nyaris tidak terbaca sebagai gambar dan jangan diandalkan sendirian: `double_take look_around cough sigh menghela_napas shake_head`. `take_photo` belum berfungsi.
+
+**Gerak yang menuju sesuatu.** `di` dan `ke` boleh bertiga angka `[x, y, z]` untuk medan miring. `pindah` = saat mulai berpindah bila aksinya sudah berjalan lebih dulu.
+```yaml
+main: {G: {aksi: mendaki, di: [-.75, 0, -.41], ke: [1.6, 0, .88], laju: .62, berat: .6}}      # telapak menapak di lereng, tongkat tertancap; berat 0..1 = kelelahan
+main: {G: {aksi: menjauh, di: [0, -.4], ke: [0, 3.2], laju: 1.1}}                             # punggung ke kamera, menuju cahaya; `mendekat` = ke arah kamera
+main: {G: {aksi: lari, di: [-2, 0], ke: [2, 0], tujuan: "kereta di peron"}}                   # tanpa `tujuan` ditolak
+main:
+  G: {aksi: raih_tangan, di: [-.34, 0, 0], ke: [.36, 0, .62], pindah: "awal:2+1.35", laju: .52, dengan: D}
+  D: {aksi: ulur_tangan, di: [.55, 0, .62], ke: [1.22, 0, .62], pindah: "awal:2+1.35", laju: .38, hadap: -1, dengan: G}
+```
+Aksi bertujuan lain: `doa_berdiri doa_duduk tangan_terbuka melihat_foto melihat_foto_duduk berlutut_bunga bangkit jatuh_berlutut tahan_badai tancap_bendera cari_arah berpikir_dagu lihat_jam_tangan memancing_sabar memandang makan_duduk menyapu_lantai`. `barang: coffee` mengganti benda pada `give_item`/`receive_item`.
 
 ### Kamera bebas (`kam`, khusus plat `foto360:`)
 `orbit orbit_balik crane crane_naik rendah atas masuk keluar vertigo geser geser_balik miring genggam dekat diam`, dapat digabung dan ditimpa:
@@ -137,7 +148,9 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
 6. **`rg:<ruangan>`** ruangan RUANG GENESIS dan area kerja kantornya: `ruang ruang_dekat` (karya relief emas tanpa tulisan, rak buku, jam lantai), `catur` (pemain duduk di
    `[∓.70, -.08]` dengan `aksi: duduk, kursi: false`), `kerja kerja_samping` (pekerja di balik meja: `[-.85, 1.0]`, `[1.0, 1.2]`, `[-1.75, 3.2]` dengan `aksi: laptop, z: -.17, benda: {dua: null}`),
    `papan` (papan strategi; penjelas `[-.74, .95]`). Tanpa logo.
-7. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
+7. **`gunung:<sudut>`** satu gunung dari bawah sampai puncak: `lereng lereng_jauh lereng_dekat` (jalur menanjak ke kanan, tinggi pijakan `z = 0,55 x`, puncak berbendera di latar), `tebing` (undakan 0,62 m di x = 0,25: penolong di `z = .62`, pendaki di `z = 0`), `puncak puncak_dekat` (dataran di atas awan saat fajar).
+
+8. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
 
 Kunci plat lain: `suasana` (bunyi lokasi, bersilang halus di potongan), `cahaya` (nama), `subtitle_y`, `asal: [x, 0]` (menggeser tokoh di bingkai) atau `asal: otomatis`
 (tokoh yang berjalan lewat beberapa lokasi berturut-turut selalu melintas di tengah; laju ±.6–.7 dan shot < 3 dtk supaya tidak keluar bingkai).

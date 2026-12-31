@@ -44,6 +44,7 @@ plat:
     jauh: 6
     kamera: {jarak: 3.0}
     suasana: ruang
+    subtitle_y: 0.45
   balkon:
     set: foto360:hotel_rooftop_balcony
     arah: 0.1
@@ -78,12 +79,6 @@ plat:
     kamera: {jarak: 3.0}
     suasana: stasiun
     kabur: 1.6
-  bengkel:
-    set: foto360:autoshop_01
-    arah: 0.1
-    jauh: 14
-    kamera: {jarak: 3.0}
-    suasana: pabrik
   gedung:
     set: foto360:docklands_01
     arah: 0.45
@@ -111,6 +106,7 @@ plat:
       f: 3.2
       m: 2.0
     grade: {ev: 1.55}
+    subtitle_y: 0.475
   terminal:
     set: foto360:old_bus_depot
     arah: 0.45
@@ -249,12 +245,6 @@ plat:
     cahaya: dingin
     suasana: hujan
     grade: {ev: 1.15}
-  pelabuhan:
-    set: foto360:simons_town_harbour
-    arah: 0.25
-    jauh: 80
-    kamera: {jarak: 3.0}
-    suasana: pelabuhan
   kapal:
     set: dunia3d:laut
     cahaya: dingin
@@ -344,12 +334,7 @@ plat:
     jauh: 150
     kamera: {jarak: 3.0}
     suasana: angin
-  rumput:
-    set: foto360:grasslands_sunset
-    arah: 0.4
-    jauh: 150
-    kamera: {jarak: 3.0}
-    suasana: taman
+    subtitle_y: 0.565
   pesisir:
     set: foto360:red_hill_curve
     arah: 0.62
@@ -413,13 +398,6 @@ plat:
     suasana: hening
     kabut: 0.5
     warna_kabut: [0.74, 0.76, 0.82]
-  ak_jalan:
-    set: foto360:farm_road
-    arah: 0.36
-    jauh: 150
-    kamera: {jarak: 3.0}
-    suasana: hening
-    ev: 0.3
   ak_stasiun:
     set: foto360:dresden_station_night
     arah: 0.82
@@ -444,12 +422,12 @@ plat:
     jauh: 150
     kamera: {jarak: 3.0}
     suasana: hening
-  ketinggian2:
-    set: foto360:canary_wharf
-    arah: 0.55
-    jauh: 70
-    kamera: {jarak: 3.1}
-    suasana: taman
+    subtitle_y: 0.6
+  lereng: {set: 'gunung:lereng', cahaya: siang}
+  lereng_jauh: {set: 'gunung:lereng_jauh', cahaya: siang, subtitle_y: 0.46}
+  lereng_dekat: {set: 'gunung:lereng_dekat', cahaya: siang, subtitle_y: 0.385}
+  tebing: {set: 'gunung:tebing', cahaya: siang, subtitle_y: 0.7}
+  puncak: {set: 'gunung:puncak', cahaya: senja, subtitle_y: 0.62}
   ruang_rg: {set: 'rg:ruang_dekat', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
   catur_rg: {set: 'rg:catur', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
   kerja_rg: {set: 'rg:kerja_samping', cahaya: interior, suasana: kantor, subtitle_y: 0.6}
@@ -506,11 +484,10 @@ adegan:
       jarak: [1.0, 0.86]
     main:
       G:
-        aksi: welcome_arms
+        aksi: tangan_terbuka
         di: [0, 0]
         ekspresi: penuh_harap
         sejak: 0
-        cepat: 0.8
     sapu_masuk: 1
   shot_maks: 99
   grafis_ruang:
@@ -569,11 +546,10 @@ adegan:
     kam: atas
     main:
       G:
-        aksi: bersila
+        aksi: melihat_foto_duduk
         di: [0, 0]
-        ekspresi: renung
-        tunduk: 12
-        benda: {dua: book}
+        ekspresi: rindu
+        sejak: 0.8
   - mulai: awal:1-.22
     plat: balkon
     kam:
@@ -596,13 +572,12 @@ adegan:
     sapu_masuk: -1
   shot_maks: 99
   grafis_ruang:
-  - jenis: kertas
+  - jenis: naik
     mulai: 0
     sampai: awal:1
-    pos: [0.1, 0.5, 2.9]
-    r: 1.1
-    n: 14
-    sebar: 1.3
+    pos: [0, 0.45, 0]
+    r: 0.6
+    n: 46
     plat: [apartemen]
   hujan_plat: [basah]
   akhir: 0.35
@@ -645,38 +620,36 @@ adegan:
         ekspresi: determinasi
         sejak: 0.5
       A:
-        aksi: carry_box
-        di: [0.95, 1.1]
-        hadap: -1
+        aksi: walk
+        di: [2.1, 1.2]
+        ke: [0.7, 1.1]
+        laju: 0.75
         ekspresi: fokus
+        benda: {dua: box}
   - mulai: kata:0:perubahan-.1
     plat: stasiun
     kam:
-    - tinggi: [0.8, 0.8]
-      jarak: [1.15, 1.15]
+    - tinggi: [1.3, 1.1]
+      jarak: [1.15, 1.0]
     main:
       G:
-        aksi: lari
-        di: [-2.6, 0]
-        ke: [3, 0]
-        laju: 3.4
-        ekspresi: panik
+        aksi: menjauh
+        di: [-0.1, -0.5]
+        ke: [0.35, 1.9]
+        laju: 1.0
+        ekspresi: determinasi
         benda: {kanan: briefcase}
-        terus: true
     sapu_masuk: 1
   - mulai: kata:0:perjuangan-.1
-    plat: bengkel
-    kam: [miring]
+    plat: lereng
     main:
       G:
-        aksi: hammer
-        di: [0, 0]
+        aksi: mendaki
+        di: [-0.75, 0, -0.41]
+        ke: [1.6, 0, 0.88]
+        laju: 0.62
+        berat: 0.6
         ekspresi: determinasi
-        cepat: 1.3
-      R:
-        aksi: wipe_sweat
-        di: [-0.95, 0.7]
-        ekspresi: lelah
   - mulai: awal:1-.22
     plat: kerja_rg
     main:
@@ -702,10 +675,12 @@ adegan:
     kam: [rendah]
     main:
       G:
-        aksi: stumble
+        aksi: look_up
         di: [0, 0]
         ekspresi: kaget_berat
-        sejak: 0.2
+        sejak: 0.3
+        lalu:
+        - ['kata:1:dengan', look_down]
     sapu_masuk: -1
   - mulai: kata:1:cara-.1
     plat: ruang_kerja
@@ -729,13 +704,6 @@ adegan:
     pos: [0, 1.1, 2.45]
     r: 0.62
     plat: [stasiun]
-  - jenis: roda
-    mulai: kata:0:perjuangan-.1
-    sampai: awal:1-.1
-    tumbuh: 1.8
-    pos: [-0.1, 1.5, 2.35]
-    r: 0.95
-    plat: [bengkel]
   - jenis: pasar
     mulai: kata:1:terkadang
     sampai: kata:1:cara
@@ -848,18 +816,18 @@ adegan:
       G:
         aksi: look_around
         di: [0, 0]
-        ekspresi: bingung
+        ekspresi: [bingung, 'kata:0:diri', yakin]
         lalu:
-        - ['kata:0:lebih', cek_kompas]
-        - ['kata:0:sendiri-.3', tegas]
+        - ['kata:0:lebih-.2', cari_arah]
+        - ['kata:0:sendiri+.1', nod]
   - mulai: kata:0:tentu-.1
     plat: masjid
     main:
       G:
-        aksi: berdoa_duduk_terbuka
+        aksi: doa_duduk
         di: [0, 0]
         ekspresi: tenang
-        tunduk: 10
+        sejak: 0.7
   - mulai: awal:1-.22
     plat: terminal
     kam:
@@ -867,11 +835,11 @@ adegan:
     - tinggi: [1.0, 2.2]
     main:
       G:
-        aksi: lari
-        di: [-2.0, 0]
-        ke: [0, 0]
-        laju: 3.2
-        ekspresi: panik
+        aksi: check_watch
+        di: [0, 0]
+        ekspresi: cemas
+        sejak: 0.2
+        benda: {kanan: briefcase}
     sapu_masuk: 1
   - mulai: kata:1:tidak
     plat: terminal
@@ -880,10 +848,11 @@ adegan:
     - jarak: [0.95, 0.8]
     main:
       G:
-        aksi: exhausted
+        aksi: sigh
         di: [0, 0]
         ekspresi: kecewa
         sejak: 0.6
+        benda: {kanan: briefcase}
   shot_maks: 99
   grafis_ruang:
   - jenis: kompas
@@ -954,6 +923,7 @@ adegan:
         hadap: -1
         ekspresi: tersenyum
         dengan: D
+        barang: coffee
       D:
         aksi: receive_item
         di: [-0.42, 0.1]
@@ -961,6 +931,7 @@ adegan:
         ekspresi: bahagia
         dengan: G
         peran: b
+        barang: coffee
   - mulai: kata:0:kau-.1
     plat: kenangan
     kam:
@@ -999,11 +970,10 @@ adegan:
         di: [-0.55, 0]
         ekspresi: bahagia
       R:
-        aksi: lompat_bintang
+        aksi: meregang
         di: [0.55, 0.35]
-        ekspresi: tertawa
-        lalu:
-        - ['kata:2:selama', bersorak]
+        ekspresi: bahagia
+        sejak: 0.2
     sapu_masuk: 1
   shot_maks: 99
   grafis_ruang:
@@ -1110,7 +1080,7 @@ adegan:
         di: [0.05, 0]
         ekspresi: bingung
         lalu:
-        - ['kata:0:pertanyaan-.2', scratch_head]
+        - ['kata:0:pertanyaan-.2', look_up]
       A:
         aksi: baca_koran
         di: [-0.95, 1.0]
@@ -1120,9 +1090,9 @@ adegan:
     kam: [masuk]
     main:
       G:
-        aksi: meneropong
+        aksi: memandang
         di: [0, 0]
-        ekspresi: penuh_harap
+        ekspresi: tenang
     sapu_masuk: -1
   - mulai: awal:1-.22
     plat: pantai
@@ -1132,11 +1102,11 @@ adegan:
       tinggi: [1.0, 1.6]
     main:
       G:
-        aksi: lepas_beban
-        di: [0, 0]
+        aksi: menjauh
+        di: [0, -0.5]
+        ke: [0.1, 1.6]
+        laju: 0.7
         ekspresi: tenang
-        sejak: 0
-        cepat: 0.8
   shot_maks: 99
   grafis_ruang:
   - jenis: otak
@@ -1208,8 +1178,8 @@ adegan:
     kam: [vertigo]
     main:
       G:
-        aksi: eat
-        di: [0, 0]
+        aksi: makan_duduk
+        di: [0.2, -0.95]
         ekspresi: renung
   - mulai: awal:1-.22
     plat: jendela
@@ -1219,9 +1189,10 @@ adegan:
       tinggi: [2.0, 1.3]
     main:
       G:
-        aksi: merenung
+        aksi: berpikir_dagu
         di: [0, 0]
         ekspresi: renung
+        sejak: 0.6
   - mulai: kata:1:memahami-.1
     plat: refleksi
     kam:
@@ -1237,9 +1208,11 @@ adegan:
     kam: geser_balik
     main:
       G:
-        aksi: melukis
+        aksi: bangkit
         di: [0, 0]
-        ekspresi: fokus
+        ekspresi: determinasi
+        sejak: 0.35
+        cepat: 2.1
     sapu_masuk: 1
   - mulai: kata:2:kekuatan-.1
     plat: papan_rg
@@ -1349,24 +1322,25 @@ adegan:
     - tinggi: [0.7, 1.6]
     main:
       G:
-        aksi: mendorong
-        di: [-0.3, 0]
+        aksi: menjauh
+        di: [0, -0.4]
+        ke: [0, 3.2]
+        laju: 1.15
         ekspresi: determinasi
     sapu_masuk: 1
   - mulai: kata:1:kenyataan-.1
     plat: terowongan
     kam:
-    - tinggi: [0.6, 0.9]
-      jarak: [1.2, 0.95]
-      putar: [-28, -14]
+    - tinggi: [0.7, 0.9]
+      jarak: [1.25, 1.1]
+      putar: [-22, -10]
     main:
       G:
-        aksi: lari
-        di: [-2.4, 0.4]
-        ke: [3.0, 0.4]
-        laju: 3.4
+        aksi: mendekat
+        di: [0, 2.0]
+        ke: [0, -0.4]
+        laju: 1.05
         ekspresi: determinasi
-        terus: true
   shot_maks: 99
   grafis_ruang:
   - jenis: topeng
@@ -1418,13 +1392,12 @@ adegan:
     plat: makam
     main:
       G:
-        aksi: kneel_down
-        di: [-0.55, 0.1]
+        aksi: berlutut_bunga
+        di: [-0.62, 0.1]
         hadap: 1
         ekspresi: menangis
-        sejak: 0.2
-        tunduk: 10
-        cepat: 0.8
+        sejak: 0.35
+        cepat: 1.15
   shot_maks: 99
   hujan: 0.35
   grafis_ruang:
@@ -1463,23 +1436,19 @@ adegan:
       hadap: 1
       ekspresi: tenang
   dialog:
-  - {s: G, t: 'perjuangan yang menguras tenaga,', jeda: 0.25, plat: pelabuhan, ekspresi: lelah, batin: true}
+  - {s: G, t: 'perjuangan yang menguras tenaga,', jeda: 0.25, plat: lereng_jauh, ekspresi: lelah, batin: true}
   shot:
   - mulai: 0
-    plat: pelabuhan
-    kam:
-    - rendah
-    - putar: [20, -6]
+    plat: lereng_jauh
     main:
       G:
-        aksi: pikul_beban
-        di: [-0.3, 0]
+        aksi: mendaki
+        di: [-1.0, 0, -0.55]
+        ke: [1.6, 0, 0.88]
+        laju: 0.42
+        berat: 1.0
+        fase: 0.3
         ekspresi: lelah
-        benda: {dua: box}
-      D:
-        aksi: mendorong
-        di: [0.9, 0.8]
-        ekspresi: determinasi
   shot_maks: 99
   akhir: 0.3
 - id: runtuh
@@ -1555,10 +1524,10 @@ adegan:
       geser_x: [0.6, 0]
     main:
       G:
-        aksi: get_up
+        aksi: membaca_peta
         di: [0, 0]
-        ekspresi: determinasi
-        sejak: 0.3
+        ekspresi: fokus
+        sejak: 0.5
   - mulai: kata:0:itulah-.1
     plat: jembatan
     kam:
@@ -1622,11 +1591,12 @@ adegan:
       geser_x: [-0.1, 1.05]
     main:
       G:
-        aksi: fall
-        di: [-0.35, 0]
-        ekspresi: kaget_berat
-        sejak: 0
-        mulai: awal:0+.15
+        aksi: tahan_badai
+        di: [-0.2, 0]
+        ekspresi: determinasi
+        sejak: 0.3
+        lalu:
+        - ['awal:0+1.25', jatuh_berlutut]
   - mulai: kata:0:berat-.4
     plat: airterjun
     kam:
@@ -1634,8 +1604,8 @@ adegan:
     - geser_x: [0.75, 0.1]
     main:
       G:
-        aksi: get_up
-        di: [-0.5, 0]
+        aksi: bangkit
+        di: [-0.3, 0]
         ekspresi: determinasi
         sejak: 0
   - mulai: awal:1-.22
@@ -1647,13 +1617,17 @@ adegan:
         di: [0, 0]
         ekspresi: serius
       A:
-        aksi: berkoper
-        di: [-1.3, 1.6]
+        aksi: walk
+        di: [-2.6, 1.6]
+        ke: [2.4, 1.7]
+        laju: 1.15
         ekspresi: fokus
+        benda: {kanan: briefcase}
       R:
-        aksi: scroll_phone
-        di: [1.35, 1.9]
-        hadap: -1
+        aksi: walk
+        di: [2.7, 2.3]
+        ke: [-2.4, 2.2]
+        laju: 1.0
         ekspresi: santai
     sapu_masuk: -1
   - mulai: kata:1:hidup-.1
@@ -1664,19 +1638,17 @@ adegan:
       tinggi: [1.0, 1.2]
     main:
       G:
-        aksi: lari
-        di: [-1.5, 0]
-        ke: [1.6, 0]
-        laju: 2.6
-        ekspresi: tertawa
-        terus: true
+        aksi: walk
+        di: [-0.9, 0]
+        ke: [1.9, 0.1]
+        laju: 1.05
+        ekspresi: tersenyum
       D:
-        aksi: lari
-        di: [-2.3, 0.5]
-        ke: [0.8, 0.5]
-        laju: 2.6
+        aksi: walk
+        di: [-1.6, 0.45]
+        ke: [1.2, 0.55]
+        laju: 1.05
         ekspresi: bahagia
-        terus: true
   shot_maks: 99
   grafis_ruang:
   - jenis: jam
@@ -1834,7 +1806,7 @@ adegan:
   dialog:
   - {s: G, t: 'Terima kasih, 2026.', jeda: 0.6, plat: perumahan, ekspresi: senyum_tipis, batin: true}
   - {s: G, t: 'Terima kasih, Tuhan, atas segala hal yang telah Engkau izinkan terjadi', jeda: 0.9, plat: gunung, ekspresi: tenang, batin: true}
-  - {s: G, t: dan atas pertolongan-Mu selama aku melewati tahun ini., jeda: 0.2, plat: rumput, ekspresi: tenang, batin: true}
+  - {s: G, t: dan atas pertolongan-Mu selama aku melewati tahun ini., jeda: 0.2, plat: tebing, ekspresi: tenang, batin: true}
   shot:
   - mulai: 0
     plat: perumahan
@@ -1845,10 +1817,11 @@ adegan:
         di: [-0.45, 0]
         ekspresi: tersenyum
       R:
-        aksi: catch
-        di: [0.6, 0.3]
+        aksi: sweep
+        di: [0.62, 0.5]
         hadap: -1
         ekspresi: tertawa
+        sejak: 1.2
   - mulai: kata:0:kasih+.5
     plat: dermaga
     kam:
@@ -1859,6 +1832,7 @@ adegan:
       G:
         aksi: memancing
         di: [-0.35, 0.1]
+        hadap: -1
         ekspresi: tenang
       D:
         aksi: bersila
@@ -1873,30 +1847,33 @@ adegan:
       jarak: [1.15, 0.85]
     main:
       G:
-        aksi: berdoa_terbuka
+        aksi: doa_berdiri
         di: [0, 0]
-        ekspresi: terharu
+        ekspresi: tenang
+        sejak: 0.5
   - mulai: awal:2-.22
-    plat: rumput
-    kam:
-      putar: [-34, 22]
-      tinggi: [0.7, 1.1]
-      bidik: [1.05, 1.1]
-      jarak: [1.15, 0.9]
+    plat: tebing
     main:
       G:
-        aksi: hug
-        di: [-0.24, 0]
+        aksi: raih_tangan
+        di: [-0.34, 0, 0]
+        ke: [0.36, 0, 0.62]
+        pindah: awal:2+1.35
+        laju: 0.52
         hadap: 1
-        ekspresi: terharu
+        ekspresi: penuh_harap
         dengan: D
+        sejak: 0.1
       D:
-        aksi: hug
-        di: [0.24, 0.02]
+        aksi: ulur_tangan
+        di: [0.55, 0.02, 0.62]
+        ke: [1.22, 0.02, 0.62]
+        pindah: awal:2+1.35
+        laju: 0.38
         hadap: -1
-        ekspresi: bahagia
+        ekspresi: yakin
         dengan: G
-        peran: b
+        sejak: 0.3
   shot_maks: 99
   grafis_ruang:
   - jenis: salju
@@ -1912,7 +1889,7 @@ adegan:
     pos: [0, 0.6, 0]
     r: 1.3
     n: 150
-    plat: [gunung, rumput]
+    plat: [gunung]
   akhir: 0.6
 - id: langkah
   suasana: hening
@@ -1951,9 +1928,9 @@ adegan:
     - tinggi: [0.6, 1.1]
     main:
       G:
-        aksi: acung_tinju
+        aksi: nod
         di: [0, 0]
-        ekspresi: determinasi
+        ekspresi: [tenang, 'kata:0:kekuatan', yakin]
       D:
         aksi: pat_shoulder
         di: [-0.75, 0.15]
@@ -2000,15 +1977,13 @@ adegan:
         ekspresi: serius
         benda: {dua: null}
   - mulai: kata:1:kembali-.5
-    plat: ketinggian2
-    kam: rendah
+    plat: puncak
     main:
       G:
-        aksi: jump_forward
-        di: [0, 0]
-        ekspresi: bahagia
+        aksi: tancap_bendera
+        di: [0.05, 0]
+        ekspresi: bangga
         sejak: 0
-    sapu_masuk: 1
   shot_maks: 99
   grafis_ruang:
   - jenis: sayap
@@ -2026,13 +2001,13 @@ adegan:
     lebar: 2.1
     plat: [tunggu]
     isi: [0.16, 0.22, 0.2, 0.3, 0.36, 0.34, 0.46, 0.55, 0.6, 0.72, 0.84, 1.0]
-  - jenis: jalur
+  - jenis: naik
     mulai: kata:1:kembali-.5
     sampai: tamat
-    pos: [0, 0.4, 0]
-    r: 2.3
-    plat: [ketinggian2]
-    pantul: 0
+    pos: [0, 0.6, 0]
+    r: 1.3
+    n: 70
+    plat: [puncak]
   akhir: 0.45
 - id: tahunbaru
   suasana: hening
@@ -2076,27 +2051,26 @@ adegan:
     plat: atap
     main:
       G:
-        aksi: point_up
+        aksi: look_up
         di: [0, 0]
         ekspresi: [tenang, 'akhir:1+.6', bahagia]
         lalu:
-        - ['akhir:1+.7', tepuk_tangan]
-        - ['akhir:2+.3', acung_tinju]
+        - ['akhir:2+.3', hand_on_heart]
       R:
         aksi: look_up
         di: [-0.95, 0.3]
         ekspresi: [terkejut, 'akhir:1+.5', tertawa]
         lalu:
         - ['akhir:1+.5', bersorak]
-        - ['akhir:2+.8', high_five]
+        - ['akhir:2+.8', look_up]
       D:
         aksi: look_up
         di: [0.95, 0.3]
         hadap: -1
         ekspresi: bahagia
         lalu:
-        - ['akhir:1+.8', selfie]
-        - ['akhir:2+.5', bersorak]
+        - ['akhir:1+.8', tepuk_tangan]
+        - ['akhir:2+1.0', look_up]
   shot_maks: 99
   kembang_api:
   - pada: awal:1
@@ -2208,23 +2182,16 @@ adegan:
         aksi: memegang_raja
         di: [-0.1, 0.2]
         ekspresi: tenang
-        lalu:
-        - ['awal:0+5.3', adjust_tie]
   - mulai: awal:0+6.75
-    plat: ak_jalan
-    kam:
-    - putar: [-34, -16]
-      jarak: [1.35, 1.05]
-      tinggi: [0.7, 1.1]
+    plat: lereng_dekat
     main:
       G:
-        aksi: lari
-        di: [-2.2, 0]
-        ke: [4.5, 0]
-        laju: 3.4
+        aksi: mendaki
+        di: [-0.85, 0, -0.47]
+        ke: [1.8, 0, 0.99]
+        laju: 0.68
+        berat: 0.35
         ekspresi: determinasi
-        terus: true
-    sapu_masuk: 1
   - mulai: awal:0+8.95
     plat: ak_stasiun
     kam:
@@ -2235,23 +2202,26 @@ adegan:
         aksi: berkoper
         di: [-0.3, 0]
         ekspresi: yakin
+        benda: {kanan: briefcase}
         lalu:
         - ['awal:0+10.9', nod]
       A:
-        aksi: lari
+        aksi: walk
         di: [1.9, 1.6]
         ke: [-3, 1.6]
-        laju: 2.8
-        ekspresi: panik
-        terus: true
+        laju: 1.2
+        ekspresi: fokus
+        benda: {kiri: briefcase}
     ikuti: G
   - mulai: awal:0+12.0
     plat: ak_kota
     kam: [masuk]
     main:
       G:
-        aksi: stop_hand
-        di: [0, 0]
+        aksi: mendekat
+        di: [0, 1.7]
+        ke: [0, -0.2]
+        laju: 1.1
         ekspresi: dingin
       R:
         aksi: shoo
@@ -2276,12 +2246,16 @@ adegan:
         di: [0, 0]
         ekspresi: tenang
       D:
-        aksi: selfie
-        di: [-1.5, 1.7]
+        aksi: walk
+        di: [-2.4, 1.5]
+        ke: [2.4, 1.7]
+        laju: 1.0
         ekspresi: bahagia
       R:
-        aksi: dance
-        di: [1.45, 1.9]
+        aksi: walk
+        di: [2.6, 2.2]
+        ke: [-2.4, 2.1]
+        laju: 1.1
         ekspresi: tertawa
   - mulai: awal:0+16.65
     plat: ak_gunung
@@ -2290,10 +2264,10 @@ adegan:
     - putar: [-24, 14]
     main:
       G:
-        aksi: berlutut_doa
+        aksi: doa_berdiri
         di: [0, 0]
-        ekspresi: terharu
-        sejak: 1.0
+        ekspresi: tenang
+        sejak: 0.4
   - mulai: awal:0+20.0
     plat: kota_fajar
     kam:
@@ -2303,21 +2277,21 @@ adegan:
       putar: [10, -8]
     main:
       G:
-        aksi: walk
-        di: [-0.6, 0]
-        ke: [3.2, 0]
+        aksi: menjauh
+        di: [0, -0.2]
+        ke: [0.15, 6.6]
         laju: 0.95
         ekspresi: tersenyum
       R:
-        aksi: walk
-        di: [-1.45, 0.35]
-        ke: [2.35, 0.35]
+        aksi: menjauh
+        di: [-0.72, 0.1]
+        ke: [-0.5, 6.9]
         laju: 0.95
         ekspresi: tertawa
       D:
-        aksi: walk
-        di: [0.15, 0.4]
-        ke: [3.95, 0.4]
+        aksi: menjauh
+        di: [0.74, 0.05]
+        ke: [0.85, 6.85]
         laju: 0.95
         ekspresi: bahagia
   shot_maks: 99
@@ -2336,13 +2310,6 @@ adegan:
     r: 1.4
     terang: 0.55
     plat: [ruang_rg]
-  - jenis: jalur
-    mulai: awal:0+6.75
-    sampai: awal:0+8.95
-    pos: [0, 0.4, 0]
-    r: 2.3
-    plat: [ak_jalan]
-    pantul: 0
   - jenis: tanjakan
     mulai: awal:0+8.95
     sampai: awal:0+12.0

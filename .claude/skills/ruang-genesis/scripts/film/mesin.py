@@ -44,8 +44,8 @@ def urutan_dalam(n, k):
 class Cam:
     """kamera virtual: tx kanan, ty atas, tz maju (meter), zoom, roll, shake"""
     def __init__(s, c, tx=0, ty=0, tz=0, zoom=1.0, sx=0, sy=0):
-        s.f, s.cx, s.cy, s.w, s.h = c["f"], c["cx"], c["cy"], c.get("wref", c["w"]), c["h"]; s.tx, s.ty, s.tz = tx, ty, tz
-        s.s = W / s.w * 1.12 * zoom; s.sx, s.sy = sx * W, sy * W
+        s.f, s.cx, s.cy, s.w, s.h = c["f"], c["cx"], c["cy"], c.get("wref", c["w"]), c["h"]; s.tx, s.ty, s.tz = float(tx), float(ty), float(tz)          # numpy 2: skalar float64 mengubah kisi float32
+        s.s = float(W / s.w * 1.12 * zoom); s.sx, s.sy = float(sx * W), float(sy * W)
     def out(s, x, y, z):          # titik ruang-kamera (x kanan, y atas, z depan) -> piksel keluaran
         d = max(.05, z - s.tz); return W / 2 + s.f * (x - s.tx) / d * s.s + s.sx, H / 2 - s.f * (y - s.ty) / d * s.s + s.sy, s.f / d * s.s
 def warp(pl, cam, geser=None, peta=False):
@@ -153,7 +153,9 @@ def pose_tokoh(c, t, dur):
             prev = ch_t[-2] if len(ch_t) > 1 else (c.get("t0", 0), c["act"]); q = pose_at(prev[1], max(0, t - prev[0]), dur, prm); u = ez((t - ch_t[-1][0]) / .28)
             from dataclasses import replace
             mx = lambda a, b: a + (b - a) * u if not isinstance(a, tuple) else tuple(x + (y - x) * u for x, y in zip(a, b))
-            if p.view == q.view: p = replace(p, **{k: mx(getattr(q, k), getattr(p, k)) for k in ("lean", "head_tilt", "hand_L", "hand_R", "leg_L", "leg_R", "root_dx", "root_dy", "look", "body_rot")})
+            if p.arm3_L is not None or q.arm3_L is not None:          # lengan 3D dan 2D dicampur di ruang yang sama, tidak meloncat
+                from akting import ke3d; p, q = ke3d(p), ke3d(q)
+            if p.view == q.view: p = replace(p, **{k: mx(getattr(q, k), getattr(p, k)) for k in ("lean", "head_tilt", "hand_L", "hand_R", "leg_L", "leg_R", "root_dx", "root_dy", "look", "body_rot") + (("arm3_L", "arm3_R", "pole_L", "pole_R", "head_pitch") if p.arm3_L is not None and q.arm3_L is not None else ()) + (("foot_L", "foot_R") if p.foot_L and q.foot_L and p.foot_R and q.foot_R else ())})
     if c.get("fx0", True):
         from dataclasses import replace; p = replace(p, fx=())
     if c.get("post"): p = c["post"](p, t)

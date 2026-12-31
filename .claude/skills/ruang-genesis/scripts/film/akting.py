@@ -144,3 +144,34 @@ def lari(p, fase, arah=1, a=13.6, s=.30, vx=1.0, lelah=0.0):
     (lx, ly), (rx, ry) = kaki_(fase), kaki_(fase + .5); dy = 3.3 + .95 * math.cos(4 * math.pi * (fase - s / 2)); q = math.cos(2 * math.pi * (fase - .06))
     dep, blk = np.array((5.2, -17.5, 13.0)), np.array((9.2, -8.5, -3.5)); T = lambda k: tuple(float(v) for v in blk + (dep - blk) * (.5 + .5 * k))
     return replace(p, root_dx=0.0, root_dy=dy, lean=-arah * (6.5 + 2 * lelah), foot_L=(arah * lx * vx - 1.2, GROUND - ly), foot_R=(arah * rx * vx + 1.2, GROUND - ry), lutut_L=1.0, lutut_R=1.0, arm3_L=T(-q), arm3_R=T(q), pole_L=16.0, pole_R=16.0, shrug_L=-.5 * q, shrug_R=.5 * q, coat_wind=-arah * 2.0)
+
+
+# ------------------------------------------------------------------ berjalan ke tujuan: mendaki, menjauh, mendekat (laju siklus = laju tanah)
+SIKLUS_DAKI, SIKLUS_LURUS = 2 * 10.5 / .62, 40.0
+
+
+def _tapak(f, a, s, angkat):
+    u = f - math.floor(f)
+    if u < s: return a - 2 * a * u / s, 0.0
+    w = (u - s) / (1 - s); return -a + 2 * a * mj(w), angkat * math.sin(math.pi * w) ** 1.15
+
+
+def mendaki(p, fase, arah=1, miring=.55, berat=.5, tongkat=True):
+    """menanjak: telapak menapak di garis lereng, badan condong ke lereng, lutut depan mendorong, tongkat ditancapkan di depan lalu ditinggal di belakang. berat 0..1 = kelelahan"""
+    (lx, ly), (rx, ry) = _tapak(fase, 10.5, .62, 7.5), _tapak(fase + .5, 10.5, .62, 7.5); y = lambda x, h: GROUND - miring * x - h
+    q = math.cos(2 * math.pi * (fase - .06)); dy = 3.2 + 1.5 * math.cos(4 * math.pi * (fase - .10)) + 1.2 * berat
+    fL, fR = (arah * (lx + 1.5), y(lx + 1.5, ly)), (arah * (rx + 1.5), y(rx + 1.5, ry)); lean = -arah * (12 + 6 * berat + 1.6 * math.cos(4 * math.pi * fase))
+    dekat = "R" if arah > 0 else "L"; jauh = "L" if arah > 0 else "R"; tx, th = _tapak(fase + .42, 11.0, .62, 5.0); tx += 15.0
+    a_t, a_j = (5.0, -14.0 - .35 * th, 13.0 + .28 * (tx - 15)), (8.5, -4.0 - 1.5 * q, 6.0 + 7.0 * q)
+    p = replace(p, view="side", facing=arah, root_dx=0.0, root_dy=dy, lean=lean, foot_L=fL, foot_R=fR, lutut_L=1.0, lutut_R=1.0, head_yaw=None, **{f"arm3_{dekat}": a_t, f"arm3_{jauh}": a_j, f"pole_{dekat}": 10.0, f"pole_{jauh}": 12.0}, coat_wind=-arah * 1.4)
+    if not tongkat: return replace(p, **{f"arm3_{dekat}": (8.5, -4.0 + 1.5 * q, 6.0 - 7.0 * q)})
+    h = skeleton(p)["arm" + dekat][2]; return replace(p, **{f"prop_{dekat}": f"tongkat:{arah * tx - h[0]:.1f}:{y(tx, th) - h[1]:.1f}"})
+
+
+def lurus(p, fase, menjauh=True):
+    """berjalan lurus ke arah tujuan (membelakangi kamera) atau ke arah kamera: lutut terangkat bergantian, pinggul berpindah, lengan berlawanan"""
+    s = 1 if menjauh else -1; q = math.cos(2 * math.pi * fase); a = lambda u: max(0.0, math.sin(2 * math.pi * u)) ** 1.2
+    l, r = a(fase), a(fase + .5); dy = .9 + .55 * math.cos(4 * math.pi * fase)
+    T = lambda k: (7.4 if menjauh else 9.6, -1.4 - .8 * abs(k), 1.2 + 6.5 * k)
+    return replace(p, view="back" if menjauh else "front", facing=1, root_dx=1.1 * (r - l), root_dy=dy, lean=.9 * (l - r), head_yaw=None, head_tilt=.5 * (l - r), foot_L=(-3.9, GROUND - 5.2 * l - (0.8 if menjauh else -.6) * q * .8), foot_R=(3.9, GROUND - 5.2 * r + (0.8 if menjauh else -.6) * q * .8),
+                   lutut_L=.45, lutut_R=.45, arm3_L=T(s * q), arm3_R=T(-s * q), pole_L=8.0, pole_R=8.0, shrug_L=.4 * q, shrug_R=-.4 * q)

@@ -224,8 +224,16 @@ Sebelum membangun set baru, cek yang sudah ada: `plat.py --daftar` (110+ sudut `
 kantor, SPBU, pelabuhan), 72 lingkungan `env:`, dan set film. Layar di dalam set (berita, kurs, tabel, grafik) hidup lewat
 `isi_layar`; benda metafora 3D (jam pasir, kompas, gembok, cap) dibuat dengan `set/properti.py`. Cara pakai: `film-mode.md` §3.
 
-**Aksi, bukan jalan terus** (`main` pada tiap shot): 373 aksi siap pakai (duduk, membaca, mengetik, minum kopi, menelepon, melukis, memancing, berdoa, bangkit dari jatuh, berpelukan, berjabat tangan, …).
+**Aksi, bukan jalan terus** (`main` pada tiap shot): 392 aksi siap pakai (duduk, membaca, mengetik, minum kopi, menelepon, mendaki, memancing, berdoa, bangkit dari jatuh, berpelukan, berjabat tangan, …).
 Tiap shot satu kegiatan yang berbeda dan sesuai kalimatnya; berjalan paling banyak satu dari sepuluh shot; tokoh lain bereaksi. Kamera bebas `kam` (orbit, crane, rendah, vertigo, whip pan) tidak diulang dua kali berturut-turut.
+
+**Setiap gerakan punya tujuan** (arahan pengguna 31 Des 2026). Sebelum menulis `main`, jawab tiga pertanyaan untuk tiap shot: *ke mana atau untuk apa tokoh bergerak, masuk akalkah, apakah menceritakan kalimatnya?* Satu jawaban "tidak" = ganti aksinya, walau animasinya sudah jadi.
+- Berlari atau mengejar: yang dituju terlihat di layar (`tujuan` wajib diisi; lari tanpa tujuan ditolak mesin). Ragu, pilih berjalan ke tempat yang jelas (`menjauh`, `mendekat`).
+- Perjuangan dan ambisi: `mendaki` di set `gunung:` (lereng, tebing, puncak) dengan puncak berbendera selalu terlihat; pertolongan: `ulur_tangan` + `raih_tangan`; pencapaian: `tancap_bendera`.
+- Berpikir: `berpikir_dagu`, `cari_arah`, `melihat_foto`, `memandang`. Jatuh dan bangkit lewat lutut dan tangan (`jatuh_berlutut`, `bangkit`), tidak rebah seperti papan. Tangan penolong di bahu, bukan di wajah.
+- Dilarang: mondar-mandir, melompat atau menari tanpa sebab, gestur yang sama dua kali berdekatan, memegang alat tanpa benda yang dikerjakan.
+
+**Berdoa** hanya bila narasi menyebut doa atau Tuhan; bila ragu pakai visual lain. Konteks Islam: `doa_berdiri` atau `doa_duduk` (kedua telapak menengadah berdampingan di depan dada, siku dekat badan, kepala tertunduk, mata setengah terpejam, lalu diam). Jangan mencampur gestur agama lain (telapak ditangkupkan, berlutut satu kaki) dan jangan menambah gerak tangan.
 
 **Ruangan RUANG GENESIS** (`rg:ruang rg:catur rg:kerja rg:papan`): ruang utama dengan karya relief emas, meja catur, area kerja kantor dengan tim, papan strategi. **Pilar merek (psikologi, strategi, ambisi, kekuasaan, pengaruh, finansial) adalah konsep: tampilkan lewat aksi, gaya, dan lambang, jangan ditulis di layar.** Lambang sebagai grafis di dalam lokasi:
 `raja` strategi dan kekuasaan · `benang` manipulasi · `topeng` sisi tersembunyi · `jaringan` pengaruh · `pasar` finansial · `timbangan` nilai.

@@ -255,7 +255,7 @@ class Pen:
                    width=max(1, int(width * self.s)))
 
     def text(self, c, txt, size, fill, kind="title"):
-        if txt == "RG" and size >= 4 and not SIMBOL: return          # mode film: tanpa logo di benda (pengguna memasang logo sendiri)
+        if txt == "RG" and not SIMBOL: return          # mode film: tanpa logo di benda (pengguna memasang logo sendiri)
         self.d.text(self.P(c), txt, font=font(kind, max(6, int(size * self.s))), fill=fill, anchor="mm")
 
     # lipatan & bayangan lembut
@@ -999,6 +999,34 @@ def _draw_prop_raw(pen, name, H, ang, facing, rim):
         pen.poly([(x - 2.4, y + 2), (x + 2.4, y + 2), (x + 3, y + 8), (x - 3, y + 8)], fill=(255, 200, 90, 230),
                  outline=GOLD, width=0.5)
         pen.line([(x - 3.2, y + 8.2), (x + 3.2, y + 8.2)], GOLD, 0.8)
+    elif name == "photo":          # foto cetak berbingkai putih: dua orang di bawah matahari sore
+        pen.poly([(x - 7.2, y - 7.4), (x + 7.2, y - 7.4), (x + 7.2, y + 4.2), (x - 7.2, y + 4.2)], fill=(244, 240, 230, 255), outline=(150, 140, 124, 255), width=0.3)
+        pen.poly([(x - 6.2, y - 6.4), (x + 6.2, y - 6.4), (x + 6.2, y + 2.2), (x - 6.2, y + 2.2)], fill=(226, 150, 88, 255))
+        pen.poly([(x - 6.2, y - 0.6), (x + 6.2, y - 1.2), (x + 6.2, y + 2.2), (x - 6.2, y + 2.2)], fill=(92, 74, 62, 255))
+        pen.circle((x + 3.2, y - 3.9), 1.3, fill=(255, 226, 160, 255))
+        for q, k in ((-2.4, 1.0), (0.4, 1.12)):
+            pen.circle((x + q, y - 3.0 * k), 1.15, fill=(30, 26, 26, 255)); pen.line([(x + q, y - 1.8 * k), (x + q, y + 1.4)], (30, 26, 26, 255), 1.5)
+    elif name == "flower":          # setangkai bunga putih
+        a_, b_ = (x - 1.0 * facing, y + 4.5), (x + 1.6 * facing, y - 7.0)
+        pen.line([a_, b_], (74, 112, 62, 255), 0.7); pen.line([(x + .3 * facing, y - 1.0), (x + 3.0 * facing, y - 2.6)], (86, 128, 70, 255), 0.9)
+        for q in range(6): pen.circle((b_[0] + 1.7 * math.cos(q * math.pi / 3), b_[1] + 1.7 * math.sin(q * math.pi / 3)), 1.25, fill=(246, 243, 236, 255))
+        pen.circle(b_, 1.0, fill=(236, 190, 84, 255))
+    elif name.startswith("bendera_puncak"):          # tiang sampai ke tanah, kain merah berkibar (fase di belakang titik dua); tanpa tulisan
+        fz = int(name.split(":")[1]) / 12 * 2 * math.pi if ":" in name else 0.0; top = (x, y - 31); N_ = 14
+        pen.line([(x, y + 46), top], (176, 170, 158, 255), 1.0); pen.circle((x, top[1] - 1), 1.1, fill=GOLD)
+        at = [(x + facing * 24 * q / N_, top[1] + 1 + 2.2 * (q / N_) * math.sin(fz - q * .62)) for q in range(N_ + 1)]
+        pen.poly(at + [(a_[0], a_[1] + 14 - 1.2 * q / N_) for q, a_ in reversed(list(enumerate(at)))], fill=(188, 32, 24, 255), outline=(120, 16, 12, 255), width=0.35)
+        for q in (4, 8, 11): pen.line([(at[q][0], at[q][1] + 1), (at[q][0] + .8 * facing, at[q][1] + 12.4)], (150, 22, 18, 150), 0.8)
+    elif name == "joran":          # joran melengkung ke arah air, senar turun ke permukaan
+        J = [(x + facing * (-7 + 39 * q / 12), y + 5 - 30 * (q / 12) ** .85) for q in range(13)]; pen.line(J, (122, 84, 44, 255), 1.0); pen.line([J[0], J[3]], (44, 34, 28, 255), 1.7); pen.circle((x + facing * 1.5, y + 1.6), 1.5, fill=(170, 172, 180, 255))
+        pen.line([J[-1], (J[-1][0] + facing * 1.5, y + 40)], (236, 238, 242, 170), 0.3, caps=False); pen.circle((J[-1][0] + facing * 1.5, y + 40), 1.2, fill=(206, 44, 34, 255))
+    elif name.startswith("tongkat"):          # tongkat pendaki: ujungnya di titik tanah (dx, dy) dari tangan
+        dx_, dy_ = (float(q) for q in name.split(":")[1:3]) if ":" in name else (2.0 * facing, 44.0); L_ = math.hypot(dx_, dy_) or 1.0; ux_, uy_ = dx_ / L_, dy_ / L_
+        pen.line([(x + dx_, y + dy_), (x - ux_ * 7, y - uy_ * 7)], (118, 80, 44, 255), 1.15); pen.line([(x + ux_ * 1.5, y + uy_ * 1.5), (x - ux_ * 6, y - uy_ * 6)], (40, 34, 30, 255), 1.5)
+    elif name.startswith("sapu_lantai"):          # gagang dari dua tangan ke lantai, ijuk mengikuti ayunan
+        q_ = float(name.split(":")[1]) if ":" in name else 0.0; b_ = (x + facing * (8 + q_ * .8), y + 36); t_ = (x - facing * 5.5, y - 24); pen.line([t_, b_], (150, 108, 62, 255), 1.1)
+        pen.poly([(b_[0] - 1.6, b_[1] - 5), (b_[0] + 1.6, b_[1] - 5), (b_[0] + 6 + q_ * .3, b_[1] + 3.6), (b_[0] - 5 + q_ * .3, b_[1] + 3.6)], fill=(206, 168, 96, 255), outline=(120, 90, 40, 255), width=0.35)
+        for w_ in (-3, 0, 3): pen.line([(b_[0] + w_ * .3, b_[1] - 4), (b_[0] + w_ + q_ * .3, b_[1] + 3.2)], (150, 112, 54, 255), 0.35)
     elif name == "compass":
         pen.circle((x, y + 1.5), 2.8, fill=GOLD, outline=GOLD_L, width=0.3)
         pen.circle((x, y + 1.5), 2.0, fill=(240, 236, 220, 255))
@@ -1149,7 +1177,9 @@ PROPS = ["book", "notepad", "tablet", "laptop", "phone", "briefcase", "megaphone
          "keris", "katana", "axe", "crook", "hammer", "shovel", "fishing_rod", "protest_sign", "ballot_box", "balloon",
          "rice_bowl", "first_aid", "key", "envelope", "teacup", "smartphone_selfie",
          # v4: aktivitas sehari-hari
-         "box", "broom", "spoon"]
+         "box", "broom", "spoon",
+         # v5: gerak bertujuan
+         "photo", "flower", "bendera_puncak", "joran", "tongkat", "sapu_lantai"]
 
 
 HORSE_COAT = {"bay": (108, 66, 36), "black": (34, 30, 30), "grey": (150, 148, 144), "white": (214, 210, 200),

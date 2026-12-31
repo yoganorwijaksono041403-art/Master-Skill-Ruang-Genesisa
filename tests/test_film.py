@@ -9,6 +9,8 @@ from pathlib import Path
 import numpy as np
 import pytest
 
+FILM_ = Path(__file__).resolve().parents[1] / ".claude/skills/ruang-genesis/scripts/film"
+
 ROOT = Path(__file__).resolve().parents[1]
 SK = ROOT / ".claude/skills/ruang-genesis"
 for m in ("cv2", "scipy", "soundfile"):
@@ -374,3 +376,35 @@ def test_qc_menangkap_desis_di_jeda(film, tmp_path):
     r = np.random.default_rng(1); y = np.zeros(48000 * 3); S = [NS(id="tidak_ada", L=[dict(a=1.0, b=2.0)], END=3.0)]
     sf.write(tmp_path / "a.wav", y, 48000); assert Q.desis(tmp_path / "a.wav", S) == []
     sf.write(tmp_path / "b.wav", y + r.normal(size=len(y)) * .02, 48000); assert Q.desis(tmp_path / "b.wav", S)
+
+
+def test_pose_doa_wajar_dan_diam():
+    """dua telapak berdampingan di depan dada, siku lebih rendah dari tangan dan rapat ke badan, lalu tenang tanpa ayunan"""
+    sys.path[:0] = [str(FILM_), str(FILM_.parent)]
+    import animate as A, motion_library as M  # noqa: F401
+    for n in ("doa_berdiri", "doa_duduk", "berdoa_terbuka", "berdoa_duduk_terbuka", "kneel_pray"):
+        S = [A.skeleton(A.pose_at(n, t, 6, dict(direction=1, energy=0, seed=3, in_place=True))) for t in (2.0, 2.7, 3.4, 4.5)]
+        for k in S:
+            (sL, eL, hL), (sR, eR, hR) = k["armL"], k["armR"]
+            assert abs((hL[0] + hR[0]) / 2 - k["hip"][0]) < 1.5 and 4 < hR[0] - hL[0] < 14 and abs(hL[1] - hR[1]) < 1, n
+            assert k["neck"][1] < hL[1] < k["hip"][1] - 12 and eL[1] > hL[1] and eR[1] > hR[1], n
+            assert abs(eL[0] - sL[0]) < 7 and abs(eR[0] - sR[0]) < 7, n
+        assert max(abs(a["armL"][2][i] - b["armL"][2][i]) for a in S for b in S for i in (0, 1)) < 1.5, n
+
+
+def test_berlutut_dan_condong_ke_arah_hadap():
+    sys.path[:0] = [str(FILM_), str(FILM_.parent)]
+    import animate as A, motion_library as M  # noqa: F401
+    for f in (1, -1):
+        k = A.skeleton(A.pose_at("berlutut_bunga", 2.4, 6, dict(direction=f, energy=0, seed=3, in_place=True)))
+        assert (k["head"][0] - k["hip"][0]) * f > 5
+        belakang = min((k["legL"], k["legR"]), key=lambda g: g[2][0] * f)
+        assert belakang[1][1] > A.GROUND - 5 and (belakang[2][0] - belakang[1][0]) * f < -8          # lutut di tanah, tungkai ke belakang
+
+
+def test_lari_wajib_bertujuan():
+    sys.path[:0] = [str(FILM_), str(FILM_.parent)]
+    import adegan as AD
+    film = dict(tokoh=dict(G=dict(ch="fg_genesis")), plat=dict(a=dict(set="env:office_open")), adegan=[dict(id="x", tokoh=dict(G=dict(pos=[0, 0])), dialog=[], shot=[dict(mulai=0, plat="a", main=dict(G=dict(aksi="lari", di=[0, 0], ke=[2, 0])))])])
+    with pytest.raises(SystemExit, match="tanpa tujuan"): AD.periksa_nama(film, 0)
+    film["adegan"][0]["shot"][0]["main"]["G"]["tujuan"] = "kereta di peron"; AD.periksa_nama(film, 0)

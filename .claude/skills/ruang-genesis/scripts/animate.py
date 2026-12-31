@@ -128,6 +128,9 @@ def blend_pose(a: Pose, b: Pose, t: float, ease=ease_in_out) -> Pose:
         expression=b.expression,
         foot_L=tup(a.foot_L, b.foot_L) if a.foot_L and b.foot_L else None,
         foot_R=tup(a.foot_R, b.foot_R) if a.foot_R and b.foot_R else None,
+        arm3_L=tup(a.arm3_L, b.arm3_L) if a.arm3_L and b.arm3_L else (b if late else a).arm3_L,
+        arm3_R=tup(a.arm3_R, b.arm3_R) if a.arm3_R and b.arm3_R else (b if late else a).arm3_R,
+        pole_L=lerp(a.pole_L, b.pole_L, t), pole_R=lerp(a.pole_R, b.pole_R, t), head_pitch=lerp(a.head_pitch, b.head_pitch, t),
         **{k: getattr(b if late else a, k) for k in
            ("bend_L", "bend_R", "hands_local", "prop_R", "prop_L", "prop_both", "seat", "strings", "fx",
             "view", "facing")})
@@ -197,8 +200,8 @@ SIDE_POSES: dict[str, Pose] = {
                        leg_L=(86, -88), leg_R=(80, -84), seat="chair", expression="tenang"),
     "duduk_santai":  P(hands_local=True, view="three_quarter", hand_L=(-6, -3), hand_R=(-2, -27), bend_R=-1, root_dy=18,
                        leg_L=(86, -88), leg_R=(70, -20), seat="throne", expression="percaya_diri"),
-    "berlutut":      P(hands_local=True, view="side", hand_L=(8, -2), hand_R=(12, -6), root_dy=12,
-                       leg_L=(78, -78), leg_R=(-10, 95), expression="determinasi"),
+    "berlutut":      P(hands_local=True, view="side", hand_L=(8, -2), hand_R=(12, -6), root_dy=15,
+                       leg_L=(78, -78), leg_R=(2, -88), expression="determinasi"),
     "membidik":      P(hands_local=True, view="side", hand_L=(21, -25), hand_R=(9, -23), bend_L=1, bend_R=1,
                        expression="fokus", prop_both="rifle", leg_L=(14, 0), leg_R=(-12, 0)),
     "bertahan":      P(hands_local=True, view="three_quarter", hand_L=(12, -18), hand_R=(4, -6), bend_L=1, root_dy=4,
@@ -462,13 +465,13 @@ def act_walk(t, dur, prm, run=False):
     rx = 0.0 if in_place else f * speed * t
     if not run:
         rdy = 1.45 + 0.85 * math.cos(4 * math.pi * ph)            # turun saat kontak, naik saat tengah langkah
-        lean = f * (3.0 + 0.6 * math.sin(4 * math.pi * ph))
+        lean = -f * (2.6 + 0.6 * math.sin(4 * math.pi * ph))
         A, hy = 7.5, -3.0
     else:
         u = (ph % 0.5) / 0.5
         rdy = 3.4 + (1.8 * math.sin(math.pi * u / (stance * 2)) if u < stance * 2 else -2.2 * math.sin(
             math.pi * (u - stance * 2) / (1 - stance * 2)))
-        lean = f * 12.0
+        lean = -f * 11.0
         A, hy = 12.0, -13.0
     sw = math.cos(2 * math.pi * (ph - 0.05))                       # lengan berayun berlawanan kaki (sedikit telat)
     def hand(k):   # k = +1 ayun ke depan, -1 ke belakang

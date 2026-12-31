@@ -19,7 +19,7 @@ import math
 from dataclasses import replace
 
 from animate import (GROUND, POSES, Pose, SIDE_POSES, _life, _plant, _steps, act_idle, act_walk, blend_stagger,
-                     ease_back, ease_in_out, ease_out, mirror)
+                     ease_back, ease_in_out, ease_out, mirror, rot)
 from common import clamp, lerp
 
 FIELDS_2D = {"hand_L", "hand_R", "leg_L", "leg_R"}
@@ -584,9 +584,9 @@ L["spin"] = act_spin
 TQ = dict(view="three_quarter", hands_local=True)
 L["handshake"] = interaction(lambda m, prm: clip(
     [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="senang")),
-     (0.6, dict(TQ, hand_R=(m, -14), hand_L=(-2, 0.5), lean=3, bend_R=1)),
-     (2.6, dict(TQ, hand_R=(m, -14), hand_L=(-2, 0.5), lean=3, bend_R=1)),
-     (3.1, dict(TQ, hand_R=(2, 0.5), lean=0))], osc=[("hand_R.y", 1.6, 2.5, 0, 0.7)], directional=True, settle=2.5))
+     (0.6, dict(TQ, hand_R=(m, -7), hand_L=(-2, 0.5), lean=-2, bend_R=1)),
+     (2.6, dict(TQ, hand_R=(m, -7), hand_L=(-2, 0.5), lean=-2, bend_R=1)),
+     (3.1, dict(TQ, hand_R=(2, 0.5), lean=0))], osc=[("hand_R.y", 1.1, 2.2, 0, 0.7)], directional=True, settle=1.9))
 def _hug(m, prm):
     ap = max(0.0, m - 11.0)                 # melangkah mendekat sampai kepala hampir bersentuhan
     return clip(
@@ -618,11 +618,11 @@ L["receive_item"] = interaction(lambda m, prm: clip(
                 expression="senang"))], directional=True))
 L["pat_shoulder"] = interaction(lambda m, prm: clip(
     [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="tenang")),
-     (0.6, dict(TQ, hand_R=(min(2 * m - 8, 34), -27), lean=5, head_tilt=4))],
+     (0.6, dict(TQ, hand_R=(min(2 * m - 9.5, 34), -19), lean=-4, head_tilt=4))],
     osc=[("hand_R.y", 1.4, 2.2, 0, 0.8)], directional=True))
 L["comfort"] = interaction(lambda m, prm: clip(
     [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="sedih")),
-     (0.8, dict(TQ, hand_R=(min(2 * m - 8, 34), -26), lean=6, head_tilt=10, look_y=0.4))],
+     (0.8, dict(TQ, hand_R=(min(2 * m - 9.5, 34), -19), lean=-4, head_tilt=10, look_y=0.4))],
     osc=[("hand_R.x", 0.8, 0.6, 0, 1.0), ("head_tilt", 1.5, 0.5, 0, 1.0)], directional=True))
 L["whisper"] = interaction(lambda m, prm: clip(
     [(0, dict(TQ, pose="berdiri", hand_L=(-2, 0.5), hand_R=(2, 0.5), expression="curiga")),
@@ -673,6 +673,245 @@ L["listen_to"] = interaction(lambda m, prm: clip(      # diam mendengarkan; angg
     [(0, dict(TQ, pose="berdiri", hand_L=(-1, 1), hand_R=(1, 1), expression="netral", look=0.4))], directional=True))
 
 # ================================================================ alias Bahasa Indonesia
+# ---------------------------------------------------------------- 8. gerak bertujuan (lengan IK 3D, satu maksud satu gerak)
+_REHAT3 = (10.2, -0.6, 2.2)
+
+
+def _mj(u):
+    u = clamp(u)
+    return u * u * u * (u * (6 * u - 15) + 10)
+
+
+def _lintas(t, keys):
+    """keys: [(waktu, nilai|tuple), ...] -> nilai minimum-jerk di antara dua kunci."""
+    if t <= keys[0][0]:
+        return keys[0][1]
+    for (a, x), (b, y) in zip(keys, keys[1:]):
+        if t < b:
+            k = _mj((t - a) / max(1e-6, b - a))
+            return tuple(lerp(i, j, k) for i, j in zip(x, y)) if isinstance(x, tuple) else lerp(x, y, k)
+    return keys[-1][1]
+
+
+def _badan3(prm, view="three_quarter", **o):
+    f = prm.get("direction", 1)
+    d = dict(view=view, facing=f, hands_local=True, arm3_L=_REHAT3, arm3_R=_REHAT3, pole_L=6.0, pole_R=6.0,
+             foot_L=(-4.6, GROUND), foot_R=(4.6, GROUND), root_dy=.4)
+    d.update(o)
+    return replace(POSES["berdiri"], **d)
+
+
+def _doa(dasar=None):
+    """Berdoa (Islam): kedua telapak menengadah berdampingan di depan dada, siku dekat badan, kepala tertunduk,
+    lalu diam. Tidak ada ayunan, tidak dicampur gestur lain; hanya napas."""
+    def act(t, dur, prm):
+        k = _mj(t / 1.5)
+        a = _lintas(t, [(0, _REHAT3), (1.5, (5.0, -20.0, 14.0))])
+        nafas = .22 * math.sin(2 * math.pi * t / 4.6)
+        a = (a[0], a[1] - nafas * k, a[2])
+        o = dict(arm3_L=a, arm3_R=a, pole_L=4.0, pole_R=4.0, head_pitch=9.0 * k, look_y=.55 * k, eye_open=1 - .62 * k,
+                 expression="tenang")
+        if dasar:
+            b = POSES[dasar]
+            return _badan3(prm, "front", **o, leg_L=b.leg_L, leg_R=b.leg_R, foot_L=None, foot_R=None, root_dy=b.root_dy)
+        return _badan3(prm, prm.get("view", "front"), **o)
+    return act
+
+
+L["doa_berdiri"] = _doa()
+L["doa_duduk"] = _doa("bersila")
+# nama lama tetap dikenal, tetapi memakai pose yang benar
+for _n in ("berdoa", "berdoa_terbuka"):
+    L[_n] = L["doa_berdiri"]
+for _n in ("berdoa_duduk", "berdoa_duduk_terbuka", "kneel_pray"):
+    L[_n] = L["doa_duduk"]
+
+
+def _tangan_terbuka(t, dur, prm):
+    """Menyambut: dada terbuka, kedua lengan turun sedikit terbuka, telapak ke depan (bukan melintang seperti orang-orangan sawah)."""
+    k = _mj(t / 1.6)
+    a = _lintas(t, [(0, _REHAT3), (1.6, (19.5, -7.5, 9.0))])
+    return _badan3(prm, "front", arm3_L=a, arm3_R=a, pole_L=10.0, pole_R=10.0, head_pitch=-5 * k, dada=.5 * k, expression="penuh_harap")
+
+
+def _melihat_foto(duduk=False):
+    def act(t, dur, prm):
+        k = _mj(t / 1.1)
+        a = _lintas(t, [(0, (7, -6, 9)), (1.1, (5.2, -13.0, 14.0))])
+        o = dict(arm3_L=a, arm3_R=a, head_pitch=13 * k, look_y=.75 * k, prop_both=prm.get("item", "photo"), expression="rindu")
+        if duduk:
+            b = POSES["bersila"]
+            return _badan3(prm, "front", **o, leg_L=b.leg_L, leg_R=b.leg_R, foot_L=None, foot_R=None, root_dy=b.root_dy)
+        return _badan3(prm, "front", **o)
+    return act
+
+
+def _lutut(p, k, f, depan=11.0, belakang=-13.0):
+    """k = 0 berdiri .. 1 bertumpu satu lutut (tampak samping); telapak depan tetap, lutut belakang menyentuh tanah."""
+    return replace(p, root_dy=.4 + 15.2 * k, foot_L=(f * lerp(3.0, depan, k), GROUND), foot_R=(f * lerp(-3.0, belakang, k), GROUND - 1.2 * k))
+
+
+def _berlutut_bunga(t, dur, prm):
+    """Melayat: turun satu lutut perlahan, meletakkan bunga di tanah, lalu tangan kembali ke lutut dan kepala tertunduk."""
+    f = prm.get("direction", 1)
+    k = _mj(t / 1.4)
+    dekat = _lintas(t, [(0, (6, -9, 13)), (1.4, (5, -4, 17)), (2.3, (4, 13, 27)), (2.7, (4, 13, 27)), (3.6, (5, -3, 13))])
+    p = _badan3(prm, "side", arm3_L=(8, -1, 6), arm3_R=(8, -1, 6), head_pitch=14 * k, look_y=.7 * k,
+                lean=-f * _lintas(t, [(0, 0.0), (1.4, 5.0), (2.3, 34.0), (2.7, 34.0), (3.6, 9.0)]), expression="sedih")
+    p = _lutut(p, k, f)
+    s = "R" if f > 0 else "L"
+    return replace(p, **{f"arm3_{s}": dekat, f"prop_{s}": "flower" if t < 2.5 else None})
+
+
+def _bangkit(t, dur, prm):
+    """Bangkit setelah jatuh: berlutut dengan satu tangan di tanah, menarik napas, tangan pindah ke lutut depan, lalu berdiri tegak."""
+    f = prm.get("direction", 1)
+    k = _lintas(t, [(0, 1.0), (.9, 1.0), (2.1, 0.0)])
+    lean = -f * _lintas(t, [(0, 24.0), (.5, 23.0), (1.2, 13.0), (2.2, 0.0)])
+    dekat = _lintas(t, [(0, (3, 13, 19)), (.55, (3, 12, 18)), (1.15, (4, -4, 15)), (2.2, _REHAT3)])
+    jauh = _lintas(t, [(0, (7, 0, 9)), (1.15, (6, -3, 13)), (2.2, _REHAT3)])
+    p = _badan3(prm, "side", lean=lean, head_pitch=_lintas(t, [(0, 17.0), (.7, 12.0), (1.5, -3.0), (2.4, 0.0)]), expression="determinasi")
+    p = _lutut(p, k, f)
+    return replace(p, arm3_L=jauh if f > 0 else dekat, arm3_R=dekat if f > 0 else jauh)
+
+
+def _jatuh_berlutut(t, dur, prm):
+    """Terhantam: tersentak, lutut menyerah, satu tangan menahan tanah; tidak ambruk seperti papan."""
+    f = prm.get("direction", 1)
+    k = _lintas(t, [(0, 0.0), (.25, .08), (.95, 1.0)])
+    lean = -f * _lintas(t, [(0, 0.0), (.25, -7.0), (1.05, 23.0), (1.5, 20.0)])
+    dekat = _lintas(t, [(0, _REHAT3), (.25, (12, -14, 8)), (1.0, (3, 13, 19))])
+    p = _badan3(prm, "side", lean=lean, head_pitch=_lintas(t, [(0, 0.0), (.25, -7.0), (1.1, 15.0)]), expression="kaget_berat" if t < .9 else "lelah")
+    p = _lutut(p, k, f)
+    return replace(p, **{"arm3_R" if f > 0 else "arm3_L": dekat, "arm3_L" if f > 0 else "arm3_R": _lintas(t, [(0, _REHAT3), (1.0, (7, 0, 9))])})
+
+
+def _tahan_badai(t, dur, prm):
+    """Melawan angin: badan condong ke arah angin, satu lengan melindungi wajah, kaki terbuka menahan."""
+    f = prm.get("direction", 1)
+    k = _mj(t / .7)
+    g = math.sin(2.1 * t) * .6 + math.sin(3.7 * t + 1) * .4
+    p = _badan3(prm, "three_quarter", lean=-f * (10 + 1.8 * g) * k, foot_L=(-9.0, GROUND), foot_R=(9.0, GROUND), root_dy=2.2,
+                head_pitch=8 * k, coat_wind=-f * (5 + 2 * g), hair_sway=-f * .9, expression="determinasi")
+    a = _lintas(t, [(0, _REHAT3), (.7, (4.5, -24.5 + .5 * g, 15.0))])
+    return replace(p, **{"arm3_R" if f > 0 else "arm3_L": a, "pole_R" if f > 0 else "pole_L": 30.0})
+
+
+def _tancap_bendera(t, dur, prm):
+    """Tiba di puncak: bendera diangkat, ditancapkan sekali dengan mantap, lalu berdiri memegang tiangnya."""
+    f = prm.get("direction", 1)
+    y = _lintas(t, [(0, -20.0), (.5, -29.0), (.85, -14.0), (1.4, -14.0)])
+    tekuk = _lintas(t, [(0, .6), (.5, .4), (.9, 4.0), (1.7, .4)])
+    a = (9.0, y, 13.0)
+    i = int(t * 12) % 12
+    p = _badan3(prm, "three_quarter", lean=-f * _lintas(t, [(0, 0.0), (.5, -3.0), (.9, 6.0), (1.8, 0.0)]), root_dy=tekuk, foot_L=(-6.5, GROUND),
+                foot_R=(6.5, GROUND), head_pitch=_lintas(t, [(0, -4.0), (.9, 6.0), (1.9, -5.0)]), dada=_lintas(t, [(1.2, 0.0), (2.2, .8)]), expression="bangga")
+    s = "R" if f > 0 else "L"
+    return replace(p, **{f"arm3_{s}": a, f"prop_{s}": f"bendera_puncak:{i}", f"pole_{s}": 14.0})
+
+
+def _cek_kompas3(t, dur, prm):
+    """Mencari arah: kompas di telapak setinggi dada, mata turun ke jarum, lalu pandangan terangkat ke arah tujuan."""
+    f = prm.get("direction", 1)
+    a = _lintas(t, [(0, _REHAT3), (.8, (3.5, -13.0, 14.0))])
+    lihat = _lintas(t, [(.5, 0.0), (1.0, 1.0), (1.9, 1.0), (2.4, 0.0)])
+    s = "R" if f > 0 else "L"
+    return replace(_badan3(prm, "three_quarter", head_pitch=12 * lihat, look_y=.8 * lihat, look=f * .5 * (1 - lihat), expression="fokus"),
+                   **{f"arm3_{s}": a, f"prop_{s}": "compass"})
+
+
+def _lihat_jam3(t, dur, prm):
+    """Melihat jam: pergelangan diangkat melintang setinggi dada, mata turun ke jam, lalu pandangan kembali ke depan."""
+    f = prm.get("direction", 1)
+    a = _lintas(t, [(0, _REHAT3), (.6, (2.0, -14.5, 12.0)), (2.1, (2.0, -14.5, 12.0)), (2.9, _REHAT3)])
+    v = _lintas(t, [(.25, 0.0), (.65, 1.0), (2.0, 1.0), (2.5, 0.0)])
+    p = _badan3(prm, "three_quarter", head_pitch=13 * v, look_y=.85 * v, look=-f * .2 * v, expression="cemas")
+    return replace(p, **{"arm3_L" if f > 0 else "arm3_R": a})
+
+
+def _pancing3(t, dur, prm):
+    """Memancing dengan sabar: joran dipegang dua tangan condong ke air, sesekali diangkat sedikit, pandangan ke ujung senar."""
+    f = prm.get("direction", 1)
+    y = .5 * math.sin(1.3 * t) - 1.6 * max(0.0, math.sin(.9 * t - 1.0)) ** 8
+    p = _badan3(prm, "three_quarter", lean=f * 2, head_pitch=5, look_y=.4, look=f * .4, expression="tenang")
+    s, o = ("R", "L") if f > 0 else ("L", "R")
+    return replace(p, **{f"arm3_{s}": (6.0, -11.5 + y, 13.5), f"arm3_{o}": (3.0, -8.0 + .6 * y, 11.5), f"prop_{s}": "joran"})
+
+
+def _dagu3(t, dur, prm):
+    """Berpikir: satu tangan menopang siku, tangan lain di dagu, pandangan terangkat pelan lalu kembali."""
+    f = prm.get("direction", 1)
+    atas = _lintas(t, [(0, _REHAT3), (.9, (3.0, -23.5, 12.5))])
+    bawah = _lintas(t, [(0, _REHAT3), (.8, (1.5, -10.5, 10.5))])
+    v = _lintas(t, [(.8, 0.0), (1.8, 1.0), (3.4, 1.0), (4.4, .2)])
+    p = _badan3(prm, "three_quarter", head_pitch=5 - 9 * v, look_y=.35 - .9 * v, look=f * .35 * v, miring=3 * f * v, expression="berpikir")
+    return replace(p, arm3_L=bawah if f > 0 else atas, arm3_R=atas if f > 0 else bawah, pole_L=4, pole_R=4)
+
+
+def _tangan_belakang(t, dur, prm):
+    """Merenung sambil memandang: kedua tangan bertaut di belakang pinggang, badan tenang, kepala perlahan mengikuti pemandangan."""
+    a = (13.4, -2.5, -7.0)
+    return _badan3(prm, prm.get("view", "back"), arm3_L=a, arm3_R=a, pole_L=26.0, pole_R=26.0, head_tilt=1.6 * math.sin(.5 * t), expression="tenang")
+
+
+def _ulur(peran):
+    """Menolong: yang di atas berlutut mengulurkan tangan, yang di bawah meraihnya; genggaman bertemu di titik yang sama.
+    prm: partner_dx, partner_dz (beda tinggi pijakan, + = pasangan lebih tinggi), dalam satuan rig."""
+    def act(t, dur, prm):
+        dx, dz = prm.get("partner_dx", 34.0), prm.get("partner_dz", 0.0)
+        f = 1 if dx >= 0 else -1
+        k = _mj(t / 1.0)
+        s = "R" if f > 0 else "L"
+        naik = _mj(1 - abs(dz) / 31.0) if abs(dz) < 30.5 else 0.0          # 0 = masih di bawah, 1 = sudah sama tinggi
+        if peran == "atas":
+            p = _lutut(_badan3(dict(direction=f), "side", lean=-f * 16 * k, head_pitch=11 * k, look_y=.5, expression="yakin"), .92 * (1 - naik), f)
+        else:
+            p = _badan3(dict(direction=f), "side", lean=-f * 5 * k, head_pitch=-7 * k, look_y=-.5, expression="penuh_harap",
+                        foot_L=(-5.0, GROUND), foot_R=(6.0, GROUND))
+            if 0 < naik < 1:          # kaki depan naik ke undakan lebih dulu, badan menyusul, kaki belakang terakhir
+                q = _mj(naik / .25)
+                depan, belakang = (f * lerp(6.0, 15.0 - 9 * naik, q), GROUND - max(0.0, dz) * q), (-f * 5.0, GROUND - 7 * math.sin(math.pi * naik))
+                p = replace(p, foot_L=belakang if f > 0 else depan, foot_R=depan if f > 0 else belakang, lean=-f * (5 + 12 * math.sin(math.pi * naik)), root_dy=1 + 3 * math.sin(math.pi * naik))
+        # titik temu di antara dua bahu
+        jk = 14 * (1 - naik)
+        bahu_a, bahu_b = (-24 + (jk if peran == "atas" else 0)), (-24 + (0 if peran == "atas" else jk)) - dz
+        ty = (bahu_a + bahu_b) / 2 + 4 + 5 * naik
+        W = (dx * .5, ty - 4)
+        q = replace(p, arm3_L=None, arm3_R=None, bend_L=-f, bend_R=-f)
+        relatif = rot((W[0] - p.root_dx, W[1] - p.root_dy), p.lean)          # titik genggam tetap di ruang, tidak ikut miring bersama badan
+        cur = (lerp(f * 3, relatif[0], k), lerp(0.0, relatif[1], k))
+        o = "L" if s == "R" else "R"
+        return replace(q, **{f"hand_{s}": cur, f"hand_{o}": (-f * 4, 1.0)})
+    return act
+
+
+def _makan_duduk(t, dur, prm):
+    """Makan sendirian di kursi: menyendok, mengangkat pelan, mengunyah sambil diam."""
+    b = SIDE_POSES["duduk"]
+    u = (t % 3.6)
+    a = _lintas(u, [(0, (3.5, -9.0, 13.0)), (.8, (3.5, -9.0, 13.0)), (1.6, (2.0, -22.5, 12.0)), (2.0, (2.0, -22.5, 12.0)), (2.9, (3.5, -9.0, 13.0))])
+    kunyah = .22 * max(0.0, math.sin(2 * math.pi * 1.5 * u)) if 2.0 < u < 3.3 else 0.0
+    return replace(b, arm3_L=(4.0, -10.0, 11.0), arm3_R=a, pole_L=6, pole_R=10, prop_L="rice_bowl", prop_R="spoon", mouth_open=kunyah,
+                   head_pitch=_lintas(u, [(0, 9.0), (1.6, 3.0), (2.4, 6.0), (3.6, 9.0)]), expression="renung")
+
+
+def _menyapu3(t, dur, prm):
+    """Menyapu halaman: ijuk selalu menyentuh tanah, ayunan pendek berulang dari pinggul, kepala mengikuti ujung sapu."""
+    f = prm.get("direction", 1)
+    w = math.sin(2 * math.pi * .55 * t)
+    p = _badan3(prm, "three_quarter", lean=-f * (6 + 2 * w), foot_L=(-6, GROUND), foot_R=(6, GROUND), root_dy=1.2, head_pitch=10, look_y=.6, expression="tenang")
+    at, bw = (3.5, -17.0 + .5 * w, 11.5 + 1.5 * w), (2.0, -6.5, 15.0 + 3.0 * w)
+    s, o = ("R", "L") if f > 0 else ("L", "R")
+    return replace(p, **{f"arm3_{s}": bw, f"arm3_{o}": at, f"prop_{s}": f"sapu_lantai:{round(6 * w)}"})
+
+
+for _n, _f in (("tangan_terbuka", _tangan_terbuka), ("melihat_foto", _melihat_foto()), ("melihat_foto_duduk", _melihat_foto(True)),
+               ("berlutut_bunga", _berlutut_bunga), ("bangkit", _bangkit), ("jatuh_berlutut", _jatuh_berlutut), ("tahan_badai", _tahan_badai),
+               ("tancap_bendera", _tancap_bendera), ("cari_arah", _cek_kompas3), ("berpikir_dagu", _dagu3), ("lihat_jam_tangan", _lihat_jam3), ("memancing_sabar", _pancing3), ("memandang", _tangan_belakang),
+               ("ulur_tangan", _ulur("atas")), ("raih_tangan", _ulur("bawah")), ("makan_duduk", _makan_duduk), ("menyapu_lantai", _menyapu3)):
+    L[_n] = _f
+L["welcome_arms"], L["sweep"], L["check_compass"], L["get_up"], L["check_watch"], L["fish"] = L["tangan_terbuka"], L["menyapu_lantai"], L["cari_arah"], L["bangkit"], L["lihat_jam_tangan"], L["memancing_sabar"]
+
 ALIASES = {
     "jalan_santai": "stroll", "joging": "jog", "mengendap": "sneak", "jinjit": "tiptoe", "pincang": "limp",
     "berbaris": "march", "menghentak": "stomp", "jalan_lelah": "walk_tired", "jalan_ceria": "walk_happy",
@@ -706,7 +945,7 @@ ALIASES = {
 }
 INTERACTIONS = {"handshake", "hug", "high_five", "give_item", "receive_item", "pat_shoulder", "comfort", "whisper",
                 "listen_whisper", "argue", "push", "pushed", "punch_at", "bow_to", "point_at", "talk_to", "listen_to",
-                "duel"}
+                "duel", "ulur_tangan", "raih_tangan"}
 
 LIBRARY = dict(L)
 for _id, _en in ALIASES.items():
@@ -730,6 +969,8 @@ CATEGORIES = {
                   "carry_box", "first_aid", "wipe_sweat"],
     "kompleks": ["dance", "groove", "kick", "catch", "peek", "lift_heavy", "side_bend", "jumping_jacks", "spin",
                  "martial_stance", "strike_combo", "exhausted"],
+    "bertujuan": ["doa_berdiri", "doa_duduk", "tangan_terbuka", "melihat_foto", "melihat_foto_duduk", "berlutut_bunga", "bangkit",
+                  "jatuh_berlutut", "tahan_badai", "tancap_bendera", "cari_arah", "berpikir_dagu", "lihat_jam_tangan", "memancing_sabar", "memandang", "makan_duduk", "menyapu_lantai"],
     "interaksi": sorted(INTERACTIONS),
 }
 

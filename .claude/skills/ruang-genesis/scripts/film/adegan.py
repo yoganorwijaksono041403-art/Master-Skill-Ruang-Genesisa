@@ -14,7 +14,7 @@ from animate import Pose, rot
 from common import font, clamp
 from jalur import P
 from naskah import FPS, Adegan, ez, gantung, potongan
-from akting import REHAT, SAKU, Jalan, jalur, ke3d, lari, mj, tokoh as akting
+from akting import REHAT, SAKU, SIKLUS_DAKI, SIKLUS_LURUS, Jalan, jalur, ke3d, lari, lurus, mendaki, mj, tokoh as akting
 from hidup import Hidup
 import hidup as HD
 
@@ -50,7 +50,7 @@ def periksa_nama(film, n):
     if d.get("grafis_ruang"): import grafis_ruang; [q_("grafis_ruang", g.get("jenis"), grafis_ruang.JENIS) for g in d["grafis_ruang"]]
     from animate import ACTIONS as AK_
     for z in d.get("shot") or []:
-        for k_, m_ in (z.get("main") or {}).items(): q_("tokoh", k_, d.get("tokoh") or {}); q_("aksi", (m_ or {}).get("aksi"), {**AK_, "lari": 1}); [q_("ekspresi", e_, CH.EXPRESSIONS) for e_ in ([(m_ or {}).get("ekspresi")] if not isinstance((m_ or {}).get("ekspresi"), list) else (m_["ekspresi"][0], m_["ekspresi"][2]))]
+        for k_, m_ in (z.get("main") or {}).items(): q_("tokoh", k_, d.get("tokoh") or {}); q_("aksi", (m_ or {}).get("aksi"), {**AK_, "lari": 1, "mendaki": 1, "menjauh": 1, "mendekat": 1}); [q_("ekspresi", e_, CH.EXPRESSIONS) for e_ in ([(m_ or {}).get("ekspresi")] if not isinstance((m_ or {}).get("ekspresi"), list) else (m_["ekspresi"][0], m_["ekspresi"][2]))]
     for z in d.get("shot") or []: q_("plat", z.get("plat"), film.get("plat") or {})
     for k in (d.get("tokoh") or {}).values(): [q_("gestur", g.get("jenis"), GESTUR) for g in k.get("gestur") or []]
     for q in d.get("dialog") or []:
@@ -61,6 +61,9 @@ def periksa_nama(film, n):
         q = film["plat"][z]
         if "grafis" in q: q_("jenis grafis", q["grafis"].get("jenis"), GR().JENIS)
         if film.get("format", "tegak") != "tegak" and not {"grafis", "dunia"} & set(q) and not str(q.get("set", "")).startswith("narator:m_"): X.append(f"plat '{z}': format {film['format']} hanya untuk plat dunia, grafis, dan narator:m_*")
+    for z in d.get("shot") or []:          # setiap gerak punya tujuan: berlari tanpa arah ditolak sebelum dirender
+        for k_, m_ in (z.get("main") or {}).items():
+            if (m_ or {}).get("aksi") == "lari" and not ("ke" in m_ and m_.get("tujuan")): X.append(f"'{k_}' berlari tanpa tujuan di plat '{z.get('plat')}': isi `ke` dan `tujuan` (apa yang dikejar dan terlihat di layar), atau pilih aksi lain")
     if X: raise SystemExit(f"adegan {d.get('id', n + 1)}: " + "; ".join(dict.fromkeys(X)))
 
 
@@ -137,7 +140,7 @@ class Panggung:
         if q and "di" in q[0]:
             m, t0, t1 = q; d0 = np.array(m["di"], float)
             if "ke" in m:
-                a_ = s.a.t(m.get("mulai"), t0); D = math.dist(m["di"], m["ke"]); v = float(m.get("laju", 3.3 if m.get("aksi") == "lari" else .95)); w = max(0.0, T - a_) * v / max(D, .01); w = w if m.get("terus") else min(1.0, w); d0 = d0 + (np.array(m["ke"], float) - d0) * w
+                a_ = s.a.t(m.get("pindah", m.get("mulai")), t0); D = math.dist(m["di"], m["ke"]); v = float(m.get("laju", 3.3 if m.get("aksi") == "lari" else .95)); w = max(0.0, T - a_) * v / max(D, .01); w = w if m.get("terus") else min(1.0, w); d0 = d0 + (np.array(m["ke"], float) - d0) * w
             return tuple(float(v) for v in d0)
         p = np.array(s.d["tokoh"][k]["pos"], float)
         for i, g in enumerate(s.gerak(k)):
@@ -146,6 +149,8 @@ class Panggung:
             if g["J"]: x0 = g["J"].x(g["a"] - 1); p = q0 + (q1 - q0) * (1 - g["J"].x(T) / x0)
             else: p = q0 + (q1 - q0) * clamp((T - g["a"]) / max(g["b"] - g["a"], .01))
         return tuple(float(v) for v in p)
+
+    def _tinggi(s, k, T): p = s.pos(k, T); q = s._main(k, T); return p[2] if len(p) > 2 else float(q[0].get("z", 0)) if q else 0.0
 
     def hadir(s, k, T):
         q = s._main(k, T)
@@ -170,15 +175,26 @@ class Panggung:
         q = s._main(k, T); return s._beraksi(k, T, *q) if q and (q[0].get("aksi") or "di" in q[0]) else s._pemeran(k, T)
 
     def _beraksi(s, k, T, m, t0, t1):
-        """tokoh menjalankan satu aksi dari pustaka gerak (373 aksi) selama shot: sudah bergerak saat gambar dipotong, wajah dan bibir tetap mengikuti naskah"""
+        """tokoh menjalankan satu aksi dari pustaka gerak (392 aksi) selama shot: sudah bergerak saat gambar dipotong, wajah dan bibir tetap mengikuti naskah"""
         a, q = s.a, s.d["tokoh"][k]; ch = m.get("ch") or q.get("ch") or s.film["tokoh"][k]["ch"]; pos = s.pos(k, T); K = s.hidup.di(k, T); sd = s._rencana[k]["sd"]; h = int(m.get("hadap", s.hadap(k, T))); nama = m.get("aksi", "still"); v = float(m.get("cepat", 1)); hg = float(m.get("tinggi", q.get("tinggi", 1.0)))
         ex = m.get("ekspresi"); W = a.wajah(k, T) if not ex else [(-9, ex[0] if isinstance(ex, list) else ex)] + ([(a.t(ex[1]), ex[2])] if isinstance(ex, list) else []); bicara = a.mulut(k, T); eo = s.hidup.buka(k, T)
-        c = dict(ch=ch, pos=pos, z=float(m.get("z", 0)), seed=sd + 3, ex=W, hgt=hg, kunci_nama=k); bd = m.get("benda") or {}
+        c = dict(ch=ch, pos=pos[:2], z=pos[2] if len(pos) > 2 else float(m.get("z", 0)), seed=sd + 3, ex=W, hgt=hg, kunci_nama=k); bd = m.get("benda") or {}
         if nama == "lari":
             c0 = {**c, "act": "diam", "t0": -3, "prm": dict(energy=0, in_place=False)}; D = max(.1, math.dist(m["di"], m.get("ke", m["di"]))); laju = float(m.get("laju", 3.3)); f = 1 if m.get("ke", m["di"])[0] >= m["di"][0] else -1; p0 = akting(max(0.0, T), view="three_quarter", facing=f, napas=0, kiri=(REHAT,), kanan=(REHAT,), seed=sd); p0 = lari(p0, (T - t0) * laju * SATUAN / hg / SIKLUS_LARI, arah=f, lelah=float(m.get("lelah", 0)))
             c0["post"] = lambda p, t: replace(p0, expression=p.expression, expr_from=p.expr_from, expr_k=p.expr_k, eye_open=eo, mouth_shape=bicara, hair_sway=K["rambut"] - .5 * f, coat_wind=-K["kain"] - .6 * f, prop_R=bd.get("kanan"), prop_L=bd.get("kiri"), fx=()); return c0
+        if nama in ("mendaki", "menjauh", "mendekat"):          # berjalan ke tujuan yang terlihat: siklus kaki mengikuti jarak tempuh, berhenti wajar di ujung
+            A, B = np.array(m["di"], float), np.array(m.get("ke", m["di"]), float); D = max(.05, float(np.hypot(*(B - A)[:2]))); laju = float(m.get("laju", .95)) * D / max(.05, math.dist(m["di"], m.get("ke", m["di"]))); a_ = s.a.t(m.get("mulai"), t0); jauh = min(D, max(0.0, T - a_) * laju) if not m.get("terus") else max(0.0, T - a_) * laju; f = 1 if B[0] >= A[0] else -1
+            c0 = {**c, "act": "diam", "t0": -3, "prm": dict(energy=0, in_place=False)}; p0 = akting(max(0.0, T), view="three_quarter", facing=f, napas=0, kiri=(REHAT,), kanan=(REHAT,), seed=sd)
+            if nama == "mendaki": p0 = mendaki(p0, jauh * SATUAN / hg / SIKLUS_DAKI + float(m.get("fase", 0)), f, float(m.get("miring", (B[2] - A[2]) / D if len(A) > 2 else .3)), float(m.get("berat", .5)), m.get("tongkat", True))
+            else:
+                p0 = lurus(p0, jauh * SATUAN / hg / SIKLUS_LURUS, nama == "menjauh")
+                if not m.get("terus") and jauh >= D - 1e-6: q0 = akting(max(0.0, T), view="back" if nama == "menjauh" else "front", facing=1, napas=0, kiri=(REHAT,), kanan=(REHAT,), seed=sd); u = mj((T - a_ - D / laju) / .35); mx = lambda x, y: tuple(i + (j - i) * u for i, j in zip(x, y)) if isinstance(x, tuple) else x + (y - x) * u; p0 = replace(q0, **{k_: mx(getattr(p0, k_), getattr(q0, k_)) for k_ in ("root_dx", "root_dy", "lean", "foot_L", "foot_R", "arm3_L", "arm3_R", "shrug_L", "shrug_R", "head_tilt")})
+                if bd.get("dua"): p0 = replace(p0, arm3_L=(6.5, -9.0, 13.0), arm3_R=(6.5, -9.0, 13.0), prop_both=bd["dua"])
+                p0 = replace(p0, prop_R=bd.get("kanan"), prop_L=bd.get("kiri"))
+            tn_ = float(m.get("tunduk", 0)); c0["post"] = lambda p, t: replace(p0, expression=p.expression, expr_from=p.expr_from, expr_k=p.expr_k, eye_open=eo, mouth_shape=bicara, head_pitch=p0.head_pitch + tn_, dada=K["dada"], hair_sway=K["rambut"], coat_wind=p0.coat_wind - K["kain"], fx=()); return c0
         prm = dict(direction=h, energy=float(m.get("energi", .5)), in_place=True, seed=sd + 3)
-        if m.get("dengan"): x2 = s.pos(m["dengan"], T)[0]; prm["partner_dx"] = (x2 - pos[0]) * SATUAN / hg; prm["role"] = m.get("peran", "a")
+        if m.get("dengan"): x2 = s.pos(m["dengan"], T)[0]; prm["partner_dx"] = (x2 - pos[0]) * SATUAN / hg; prm["role"] = m.get("peran", "a"); prm["partner_dz"] = (s._tinggi(m["dengan"], T) - s._tinggi(k, T)) * SATUAN / hg
+        if m.get("barang"): prm["item"] = m["barang"]
         c.update(act=nama, t0=s.a.t(m.get("mulai"), t0) - float(m.get("sejak", .45)), lambat=v, prm=prm); jalan = "ke" in m and nama in ("walk", "walk_tired", "walk_happy", "stroll", "march", "sneak", "limp")
         if nama == "walk" and "ke" in m: D = math.dist(m["di"], m["ke"]); c["path"] = [(t0, *m["di"]), (t0 + D / float(m.get("laju", .95)), *m["ke"])]
         if jalan: prm["direction"] = 1 if m["ke"][0] >= m["di"][0] else -1
@@ -189,6 +205,7 @@ class Panggung:
             if bicara is not None or not m.get("mulut"): u["mouth_shape"] = bicara if bicara is not None else p.mouth_shape
             if bicara is None and p.mouth_open and nama not in ("yawn", "menguap", "eat", "makan", "laugh", "tertawa", "bersorak", "giggle"): u["mouth_open"] = 0
             if not kursi: u["seat"] = None
+            if nama == "walk" and bd.get("dua"): u.update(arm3_L=(6.5, -9.0, 13.0), arm3_R=(6.5, -9.0, 13.0), pole_L=6, pole_R=6)          # membawa barang sambil berjalan
             if not jalan: u["root_dx"] = max(-7.0, min(7.0, p.root_dx))          # aksi di tempat tidak hanyut keluar bingkai
             for sisi, kc in (("kiri", "prop_L"), ("kanan", "prop_R"), ("dua", "prop_both")):
                 if sisi in bd: u[kc] = bd[sisi]
@@ -196,7 +213,7 @@ class Panggung:
         c["post"] = post; return c
 
     def _pemeran(s, k, T):
-        a, q, r = s.a, s.d["tokoh"][k], s._rencana[k]; ch = q.get("ch") or s.film["tokoh"][k]["ch"]; x, y = s.pos(k, T); h = s.hadap(k, T); sd = r["sd"]; bd = q.get("benda") or {}
+        a, q, r = s.a, s.d["tokoh"][k], s._rencana[k]; ch = q.get("ch") or s.film["tokoh"][k]["ch"]; x, y = s.pos(k, T)[:2]; h = s.hadap(k, T); sd = r["sd"]; bd = q.get("benda") or {}
         c = dict(ch=ch, pos=(x, y), z=float(q.get("z", 0)), t0=-3, seed=sd + 3, ex=a.wajah(k, T), prm=dict(energy=0), hgt=float(q.get("tinggi", 1.0)), kunci_nama=k)
         ms = a.mulut(k, T); K = s.hidup.di(k, T); eo = s.hidup.buka(k, T) * (1 + K["mata"])
         toleh = [r["arah"][0][1] if r["arah"] and r["arah"][0][0] <= .4 else 16.0 * h] + [(t, .55, v) for t, v in r["arah"]]; yaw = jalur(toleh, T); dulu = jalur(toleh, T + .14); mata = max(-.6, min(.6, (dulu - yaw) * .09 + .10 * h))
@@ -258,7 +275,7 @@ class Panggung:
 
     def _cam(s, pl, k, u, T, zoom, sx, sy, g_):
         """kamera virtual pada waktu T: dolly/truck berparalaks, laju hampir tetap, berangkat dan berhenti lembut"""
-        K = s.kamera(k); lama = K["b"] - K["a"]; e = .7 * u + .3 * ez(u); q = min(1.0, .45 + lama / 7); tx, ty, tz = float(g_("geser", 0)) * (u - .5), 0.0, float(g_("maju", 0)) * ez(u); gaib = set(g_("sembunyi", []) or []); hanya = g_("hanya", None); tepi = pl[2].get("wref", pl[2]["w"]) / pl[2]["f"] * .55; Z = [v[2] for v in (F.world(pl, (*s.pos(n, T), 1.2)) for n in s.urut if s.hadir(n, T) and n not in gaib and (not hanya or n in hanya)) if v[2] > .8 and abs(v[0]) < v[2] * tepi]
+        K = s.kamera(k); lama = K["b"] - K["a"]; e = .7 * u + .3 * ez(u); q = min(1.0, .45 + lama / 7); tx, ty, tz = float(g_("geser", 0)) * (u - .5), 0.0, float(g_("maju", 0)) * ez(u); gaib = set(g_("sembunyi", []) or []); hanya = g_("hanya", None); tepi = pl[2].get("wref", pl[2]["w"]) / pl[2]["f"] * .55; Z = [v[2] for v in (F.world(pl, (*s.pos(n, T)[:2], 1.2 + s._tinggi(n, T))) for n in s.urut if s.hadir(n, T) and n not in gaib and (not hanya or n in hanya)) if v[2] > .8 and abs(v[0]) < v[2] * tepi]
         if not Z: h_, w_ = pl[5].shape[:2]; Z = [float(np.clip(np.percentile(pl[5][h_ // 3:2 * h_ // 3:8, w_ // 3:2 * w_ // 3:8], 25), .2, 8.0))]          # shot tanpa tokoh: jarak benda di tengah bingkai
         Z = min(Z)
         lebar = F.W / (pl[2]["f"] / Z * F.W / pl[2].get("wref", pl[2]["w"]) * 1.12 * zoom); m = K["m"]          # lebar bidang tokoh dalam meter: gerak kamera sebanding dengan ukuran shot
@@ -274,7 +291,7 @@ class Panggung:
         cam = F.Cam(pl[2], tx=tx, ty=ty, tz=tz, zoom=zoom, sx=sx, sy=sy); c0 = F.Cam(pl[2], zoom=zoom, sx=float(g_("sx", 0)), sy=float(g_("sy", 0))); lo, hi = 1e9, -1e9          # penjaga bingkai: kepala yang utuh di bingkai asli tetap utuh selama kamera bergerak
         for n in s.urut:
             if n in set(g_("sembunyi", []) or []) or not s.hadir(n, T): continue
-            q = F.world(pl, (*s.pos(n, T), (1.12 if s.duduk(n, T) else 1.5) * float(s.d["tokoh"][n].get("tinggi", 1)))); r = .27
+            q = F.world(pl, (*s.pos(n, T)[:2], s._tinggi(n, T) + (1.12 if s.duduk(n, T) else 1.5) * float(s.d["tokoh"][n].get("tinggi", 1)))); r = .27
             if q[2] < .8: continue
             a0, _y, m0 = c0.out(*q); a1, _y, m1 = cam.out(*q)
             if a0 - r * m0 > .015 * F.W and a0 + r * m0 < .985 * F.W: lo, hi = min(lo, a1 - r * m1), max(hi, a1 + r * m1)
@@ -331,7 +348,7 @@ class Panggung:
         """kamera bebas di pindaian 360 derajat (foto360.kamera/hidup); sasaran = tokoh yang hadir, diikuti dengan sedikit tertinggal"""
         import foto360 as Q; t0, t1 = z["t"], z["t"] + lama; N_ = [n for n in ([z["ikuti"]] if z.get("ikuti") else s.urut) if s.hadir(n, clamp(T, t0, t1 - 1e-3))]
         def ks(T_):
-            T_ = clamp(T_, t0, t1 - 1e-3); X = [np.mean([s.pos(n, clamp(T_ - j, t0, t1 - 1e-3)) for n in N_], 0) if N_ else np.zeros(2) for j in (0, .10, .20, .30)]; return Q.kamera(d, z, clamp((T_ - t0) / max(.1, lama)), T_, lama, tuple(np.mean(X, 0)))
+            T_ = clamp(T_, t0, t1 - 1e-3); X = [np.mean([s.pos(n, clamp(T_ - j, t0, t1 - 1e-3))[:2] for n in N_], 0) if N_ else np.zeros(2) for j in (0, .10, .20, .30)]; return Q.kamera(d, z, clamp((T_ - t0) / max(.1, lama)), T_, lama, tuple(np.mean(X, 0)))
         k = ks(T); im, inv, M, f = Q.hidup(d, k, F.W, F.H, ks(T - 1 / FPS) if T - 1 / FPS > t0 else ks(T + 1 / FPS) if z.get("sapu_masuk") else None); c = dict(f=f / 1.12, cx=F.W / 2, cy=F.H / 2, w=F.W, wref=F.W, h=F.H); return im, inv, (im, inv, c, M, np.linalg.inv(M), 1 / inv, inv), F.Cam(c), k["guling"], k
 
     def _papan(s, T):
