@@ -8,8 +8,6 @@ from PIL import Image, ImageDraw, ImageFont
 import sets_ll as S, envkit as K, envs4
 from jalur import P, RG
 R = math.radians; V = {}; fit = S.fit
-def _huruf(u, tebal=True):
-    f = sorted((RG / "assets/fonts").rglob("*.ttf")); q = [x for x in f if ("Cinzel" in x.name)] or f; return ImageFont.truetype(str(q[0]), u)
 def _gambar(nama, w, h, isi, dasar=(0, 0, 0)):
     d = P / "plates_prev/_tekstur"; d.mkdir(parents=True, exist_ok=True); im = Image.new("RGB", (w, h), dasar); isi(ImageDraw.Draw(im), w, h); p = d / f"{nama}.png"; im.save(p); return p
 def _relief(g, w, h):
@@ -34,10 +32,16 @@ def _grafik(k):
         g.line(T, fill=(240, 240, 245), width=4)
     return g_
 def _strategi(g, w, h):
-    f = _huruf(46); tinta = (28, 34, 44); mr = (176, 48, 40)
-    for t, x, y in (("NIAT", .2, .22), ("LANGKAH", .52, .22), ("HASIL", .82, .22), ("RISIKO", .36, .7), ("NILAI", .68, .7)):
-        b = g.textbbox((0, 0), t, font=f); q = (b[2] - b[0]) / 2 + 26; g.rounded_rectangle([w * x - q, h * y - 42, w * x + q, h * y + 42], 20, outline=tinta, width=5); g.text((w * x - (b[2] - b[0]) / 2, h * y - (b[3] - b[1]) / 2 - b[1]), t, font=f, fill=tinta)
-    for a, b in (((.285, .22), (.39, .22)), ((.65, .22), (.735, .22)), ((.24, .34), (.33, .58)), ((.47, .7), (.6, .7)), ((.72, .58), (.8, .34))): g.line([(w * a[0], h * a[1]), (w * b[0], h * b[1])], fill=mr, width=6); t = math.atan2(h * (b[1] - a[1]), w * (b[0] - a[0])); g.polygon([(w * b[0] + 20 * math.cos(t + d), h * b[1] + 20 * math.sin(t + d)) for d in (0, 2.4, -2.4)], fill=mr)
+    """papan strategi bergambar tanpa tulisan: ide, bidak, sasaran di atas; timbangan dan gunung berbendera di bawah, dihubungkan panah merah"""
+    tk = (28, 34, 44); mr = (176, 48, 40); P = lambda x, y: (w * x, h * y); u = h * .10
+    x, y = P(.17, .24); g.ellipse([x - u, y - u * 1.15, x + u, y + u * .85], outline=tk, width=6); [g.line([(x - u * .45, y + u * q), (x + u * .45, y + u * q)], fill=tk, width=6) for q in (1.0, 1.2, 1.4)]; g.line([(x - u * .4, y), (x - u * .15, y + u * .3), (x + u * .15, y - u * .1), (x + u * .4, y + u * .2)], fill=mr, width=5)
+    for q in range(7): a = math.pi * (1 + q / 6); g.line([(x + math.cos(a) * u * 1.35, y - u * .15 + math.sin(a) * u * 1.35), (x + math.cos(a) * u * 1.7, y - u * .15 + math.sin(a) * u * 1.7)], fill=mr, width=5)
+    x, y = P(.5, .24); g.ellipse([x - u * .42, y - u * 1.3, x + u * .42, y - u * .46], outline=tk, width=6); g.polygon([(x - u * .3, y - u * .4), (x + u * .3, y - u * .4), (x + u * .55, y + u * .9), (x - u * .55, y + u * .9)], outline=tk, width=6); g.rounded_rectangle([x - u * .85, y + u * .9, x + u * .85, y + u * 1.25], 8, outline=tk, width=6)
+    x, y = P(.83, .24); [g.ellipse([x - u * q, y - u * q, x + u * q, y + u * q], outline=c, width=7) for q, c in ((1.3, tk), (.85, mr), (.4, tk))]; g.line([(x + u * 1.6, y - u * 1.5), (x, y)], fill=mr, width=7)
+    x, y = P(.32, .72); g.line([(x, y - u * 1.2), (x, y + u * 1.2)], fill=tk, width=7); g.line([(x - u * .7, y + u * 1.2), (x + u * .7, y + u * 1.2)], fill=tk, width=7); g.line([(x - u * 1.4, y - u * .75), (x + u * 1.4, y - u * 1.15)], fill=tk, width=6)
+    for sx, yy in ((-1.4, -.75), (1.4, -1.15)): a, b = x + u * sx, y + u * yy; g.line([(a, b), (a - u * .5, b + u)], fill=tk, width=4); g.line([(a, b), (a + u * .5, b + u)], fill=tk, width=4); g.chord([a - u * .55, b + u * .6, a + u * .55, b + u * 1.4], 0, 180, outline=mr, width=6)
+    x, y = P(.70, .72); g.line([(x - u * 2.0, y + u * 1.2), (x - u * 1.1, y - u * .1), (x - u * .7, y + u * .35), (x + u * .1, y - u * 1.0), (x + u * .8, y + u * .3), (x + u * 1.1, y - u * .05), (x + u * 2.0, y + u * 1.2)], fill=tk, width=7, joint="curve"); g.line([(x + u * .1, y - u * 1.0), (x + u * .1, y - u * 1.75)], fill=tk, width=6); g.polygon([(x + u * .1, y - u * 1.75), (x + u * .75, y - u * 1.55), (x + u * .1, y - u * 1.3)], fill=mr)
+    for a, b in (((.26, .24), (.40, .24)), ((.59, .24), (.71, .24)), ((.20, .45), (.25, .58)), ((.43, .74), (.54, .74)), ((.78, .57), (.82, .42))): g.line([P(*a), P(*b)], fill=mr, width=6); t = math.atan2(h * (b[1] - a[1]), w * (b[0] - a[0])); g.polygon([(w * b[0] + 20 * math.cos(t + d), h * b[1] + 20 * math.sin(t + d)) for d in (0, 2.4, -2.4)], fill=mr)
 def _buku(x0, x1, y, z, r, dl=.16):
     x = x0; W = [(.12, .02, .02), (.02, .035, .07), (.11, .08, .04), (.03, .06, .035), (.20, .16, .11), (.03, .03, .035)]
     while x < x1:

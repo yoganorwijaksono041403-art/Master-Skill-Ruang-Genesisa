@@ -16,7 +16,7 @@ HERE = Path(__file__).resolve().parent
 
 
 # semua yang memengaruhi gambar: bila salah satunya berubah, frame lama tidak dipakai lagi
-SUMBER_GAMBAR = "dunia_film adegan mesin naskah layar akting hidup alam fisika_mobil layar_set gaya_sinema foto360 grafis_ruang".split()
+SUMBER_GAMBAR = "dunia_film adegan mesin naskah layar akting hidup alam fisika_mobil layar_set gaya_sinema foto360 grafis_ruang lambang".split()
 SUMBER_TOKOH = "character fonem animate perform shading rambut_lukis rambut_wanita gaya_pria motion_library".split()
 
 def ff(*a): subprocess.run(["ffmpeg", "-v", "error", "-y", *map(str, a)], check=True)

@@ -228,7 +228,10 @@ kantor, SPBU, pelabuhan), 72 lingkungan `env:`, dan set film. Layar di dalam set
 Tiap shot satu kegiatan yang berbeda dan sesuai kalimatnya; berjalan paling banyak satu dari sepuluh shot; tokoh lain bereaksi. Kamera bebas `kam` (orbit, crane, rendah, vertigo, whip pan) tidak diulang dua kali berturut-turut.
 
 **Ruangan RUANG GENESIS** (`rg:ruang rg:catur rg:kerja rg:papan`): ruang utama dengan karya relief emas, meja catur, area kerja kantor dengan tim, papan strategi. **Pilar merek (psikologi, strategi, ambisi, kekuasaan, pengaruh, finansial) adalah konsep: tampilkan lewat aksi, gaya, dan lambang, jangan ditulis di layar.** Lambang sebagai grafis di dalam lokasi:
-`raja` strategi dan kekuasaan · `benang` manipulasi · `topeng` sisi tersembunyi · `jaringan` pengaruh · `pasar` finansial · `timbangan` nilai · `kata` tipografi logam 3D. Gaya warna: `gaya: genesis`.
+`raja` strategi dan kekuasaan · `benang` manipulasi · `topeng` sisi tersembunyi · `jaringan` pengaruh · `pasar` finansial · `timbangan` nilai.
+**Motion graphics = gambar yang bergerak, bukan tulisan** (arahan pengguna 31 Des 2026). Terjemahkan kata kunci naskah menjadi lambang: `jampasir` waktu habis · `matahari` awal baru ·
+`kupu` perubahan · `burung` kebebasan · `sayap` kekuatan · `roda` kerja keras · `gunung` tantangan · `kompas` arah · `teratai` ketenangan · `jantung` kesehatan, kasih · `dna` tubuh · `api` emosi ·
+`otak` pikiran, pertanyaan · `pohon` makna. Kembang api: `bentuk: kupu | hati`. Jenis berhuruf (`kata`, `angka`, `tanya`) hanya bila pengguna meminta tulisan; subtitle tetap ada. Gaya warna: `gaya: genesis`.
 
 **Banyak lokasi dalam satu film.** Pindaian 360° tempat nyata (`foto360:`, lebih dari 1.000 lokasi CC0) siap dalam ±2 detik per sudut dan dipakai lebih dulu
 bila naskah berpindah-pindah tempat; set 3D penuh untuk lokasi yang butuh benda disentuh, orang duduk, atau kamera bebas. Tiap lokasi punya bunyinya sendiri.

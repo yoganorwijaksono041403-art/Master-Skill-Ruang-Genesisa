@@ -38,3 +38,11 @@ def test_plat_360(tmp_path, monkeypatch):
     g = np.zeros((256, 512, 3), np.uint8); g[:128] = (200, 160, 120); g[128:] = (60, 80, 100); monkeypatch.setattr(Q, "unduh_gambar", lambda n: g)
     Q.render(dict(set="foto360:uji", jauh=40, kabut=.4, basah=.5, malam=.3), tmp_path, True); z = np.load(tmp_path / "depth.npy"); c = json.loads((tmp_path / "cam.json").read_text())
     assert z.shape == (c["h"], c["w"]) and z[-1].mean() < 4 < z[c["h"] // 4].mean() and (tmp_path / "plate.png").exists()
+
+
+def test_kembang_api_bentuk_dan_kertas_tanpa_huruf():
+    """motion graphics bergambar: bentuk kembang api simetris, lembar kertas bawaan berupa gambar"""
+    import alam as AL
+    for n in ("kupu", "hati"):
+        P = AL._titik_bentuk(n); assert len(P) > 60 and abs(P[:, 0].mean()) < .05 and np.abs(P).max() < 1.2
+    assert all(G._halaman(i).std() > .05 for i in range(6)) and not np.array_equal(G._halaman(0), G._halaman(1))

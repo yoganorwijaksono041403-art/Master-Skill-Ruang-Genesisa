@@ -174,7 +174,8 @@ grafis_ruang:
 | `jalur` / `gelombang` | tujuan, perjalanan / ketenangan |
 | `nadi` (`henti: dtk`) / `orbit` (`nyala: [..]`) | hidup dan mati / hal yang mengelilingi seseorang |
 | `tanya` / `susun` / `naik` | pertanyaan / pikiran yang tersusun / doa, harapan |
-| `kata` (`warna: emas/perak/merah`, `lebar`) | tipografi logam 3D yang bangkit huruf demi huruf; samakan `mulai` dengan `kata:<dialog>:<kata>` |
+| `jampasir` `matahari` `kupu` `burung` `sayap` `roda` `gunung` `kompas` `teratai` `jantung` `dna` `api` `otak` `pohon` | lambang bergambar tanpa huruf, pilihan utama; `r`, `tumbuh` (laju terbentuk), `redup` 0–.85 (latar di sekitarnya digelapkan) |
+| `kata` (`warna: emas/perak/merah`, `lebar`) | hanya bila pengguna meminta tulisan: tipografi logam 3D yang bangkit huruf demi huruf; samakan `mulai` dengan `kata:<dialog>:<kata>` |
 | `raja` / `timbangan` (`berat: [.9, 0]`) | strategi, kekuasaan / nilai, keputusan |
 | `benang` (`titik`, `putus`) / `topeng` (`belah`) | manipulasi lalu lepas / sisi tersembunyi manusia |
 | `jaringan` (`simpul`) / `pasar` (`arah: -.06`) | pengaruh antarorang / finansial (lambang, bukan data) |

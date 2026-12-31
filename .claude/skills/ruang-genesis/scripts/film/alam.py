@@ -103,14 +103,26 @@ def _titik_teks(teks, n=520):
     P = np.array(pilih); h = m.shape[0] - 20; return np.stack([(P[:, 0] - m.shape[1] / 2) / h, (m.shape[0] / 2 - P[:, 1]) / h], 1)
 
 
+@lru_cache(maxsize=8)
+def _titik_bentuk(nama):
+    """titik pada garis bentuk (tanpa huruf): kupu | hati, satuan tinggi bentuk, pusat (0, 0)"""
+    import lambang as LB
+    if nama == "hati": a = np.linspace(0, 2 * math.pi, 240); U = [np.stack([np.sin(a) ** 3, (13 * np.cos(a) - 5 * np.cos(2 * a) - 2 * np.cos(3 * a) - np.cos(4 * a)) / 16], 1) * q for q in (.62, .40)]
+    else: U = [np.stack([sg * q[:, 0], q[:, 1]], 1) * f for q in (LB._ATAS, LB._BAWAH) for sg in (-1, 1) for f in (1, .62)] + [np.array([(0, -.25), (0, .20)]), np.array([(0, .2), (.07, .34), (.16, .42)]), np.array([(0, .2), (-.07, .34), (-.16, .42)])]
+    O = []
+    for P in U:
+        l = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]; x = np.arange(0, l[-1], .030); O.append(np.stack([np.interp(x, l, P[:, e]) for e in (0, 1)], 1))
+    return np.concatenate(O)
+
+
 def kembang_api(im, inv, pl, cam, daftar, T, F):
     """kembang api di langit jauh: [{t, pos: [x, y, z] meter, r: jari-jari meter, warna: [r, g, b], teks, tahan}]. Dihitung di titik dunia dan tertutup gedung/tokoh.
-    `teks`: percikan membentuk tulisan lalu luruh. Terang naik dan turun perlahan; tidak ada kilat layar penuh."""
+    `bentuk` (kupu | hati) atau `teks`: percikan membentuk gambar/tulisan lalu luruh. Terang naik dan turun perlahan; tidak ada kilat layar penuh."""
     W, H = F.W, F.H; q = 2 if W >= 1000 else 1; w, h = W // q, H // q; K = np.zeros((h, w, 3), np.float32); ada = False; pendar = np.zeros(3, np.float32); sub = 8
     def pr(X, Y, Z):
         a, b, c = F.world(pl, (X, Y, Z)); return cam.out(a, b, c)
     for i, k in enumerate(daftar):
-        t = T - k["t"]; x, y, z = k["pos"]; R_ = float(k.get("r", 9)); c = np.array(k.get("warna", (1, .72, .34)), np.float32); tk = k.get("teks"); tahan = float(k.get("tahan", 2.6)); habis = tahan + 2.2 if tk else 2.7
+        t = T - k["t"]; x, y, z = k["pos"]; R_ = float(k.get("r", 9)); c = np.array(k.get("warna", (1, .72, .34)), np.float32); tk = k.get("teks") or k.get("bentuk"); tahan = float(k.get("tahan", 2.6)); habis = tahan + 2.2 if tk else 2.7
         if not -1.1 < t < habis: continue
         ada = True; ux, uy, m = pr(x, y, z); L = np.zeros((h, w), np.uint8); r = np.random.default_rng(100 + i * 7)
         if t < 0:          # roket naik dengan ekor tipis
@@ -118,7 +130,7 @@ def kembang_api(im, inv, pl, cam, daftar, T, F):
                 s = 1 + (t - j * .022) / 1.1; e = 1 - (1 - max(0, s)) ** 2; px, py = ux + m * .5 * math.sin(s * 5 + i), uy + (1 - e) * m * R_ * 2.6; cv2.circle(L, (int(px / q * sub), int(py / q * sub)), int(max(1, m * .05 / q) * sub), int(180 * (1 - j / 9)), -1, cv2.LINE_AA, 3)
             K += L[..., None].astype(np.float32) / 200 * np.array((1, .82, .55), np.float32); continue
         if tk:
-            P = _titik_teks(tk); n = len(P); sudut = r.random(n) * 6.283; dorong = r.random(n)
+            P = _titik_teks(tk) if k.get("teks") else _titik_bentuk(tk); n = len(P); sudut = r.random(n) * 6.283; dorong = r.random(n)
             def letak(t_):
                 e = 1 - math.exp(-3.4 * max(0, t_)); e2 = 1 - (1 - min(1, t_ / 1.15)) ** 3; bl = np.stack([np.cos(sudut), np.sin(sudut)], 1) * (.5 + .9 * dorong)[:, None] * e * 1.1; lp = max(0, t_ - tahan); return bl * (1 - e2) + P * e2 + np.stack([.05 * np.sin(sudut * 3) * lp, -(.10 + .30 * dorong) * lp * lp], 1)
             A, B = letak(t), letak(t - .05); terang = np.clip(t / .18, 0, 1) * np.clip(1 - (t - tahan - dorong * .8) / 1.2, 0, 1) * (.86 + .14 * np.sin(t * 3.1 + sudut * 5)); tebal = max(1, m * R_ * .020 / q)

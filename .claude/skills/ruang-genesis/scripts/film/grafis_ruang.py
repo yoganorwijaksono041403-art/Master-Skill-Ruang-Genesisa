@@ -12,13 +12,14 @@ Lambang pilar RUANG GENESIS:
   benang    tali boneka dari palang kendali ke titik-titik tubuh, lalu putus (manipulasi): titik: [[x, z], ..], putus: waktu
   jaringan  simpul dan denyut pengaruh antartokoh: simpul: [[x, y, z], ..] · pasar lilin harga yang tumbuh dengan garis tren (finansial); lambang, bukan data
   topeng    wajah ganda yang terbelah (sisi tersembunyi manusia): belah: waktu
-Benda berfisika (hambatan udara, angin, putaran): daun, salju, kertas (halaman kalender, isi: [JAN, ..]), konfeti"""
+Lambang bergambar tanpa huruf (lambang.py): jampasir matahari kupu burung sayap roda gunung kompas teratai jantung dna api otak pohon
+Benda berfisika (hambatan udara, angin, putaran): daun, salju, kertas (foto kenangan bergambar; isi: [JAN, ..] = halaman kalender), konfeti"""
 import math
 from functools import lru_cache
 import cv2, numpy as np
-import alam as AL
+import alam as AL, lambang as LB
 EMAS = (1.0, .72, .32); BENDA = ("daun", "salju", "kertas", "konfeti")
-JENIS = ("angka", "jam", "nadi", "jalur", "orbit", "tanya", "naik", "gelombang", "susun", "tanjakan", "kata", "raja", "timbangan", "benang", "jaringan", "pasar", "topeng", *BENDA)
+JENIS = ("angka", "jam", "nadi", "jalur", "orbit", "tanya", "naik", "gelombang", "susun", "tanjakan", "kata", "raja", "timbangan", "benang", "jaringan", "pasar", "topeng", *LB.JENIS, *BENDA)
 _e = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1))
 
 
@@ -55,6 +56,10 @@ def _ruas(k, t, d, i):
                 m_ = _e((u - q[:, 0] * .55) / ms)[:, None]; s0 = np.stack([(q[:, 1] - .5) * 3.2, (q[:, 2] - .5) * 1.4, (q[:, 3] - .8) * 1.6], 1) * h; b = _tegak(P) * m_ + (s0 + _tegak(P) * .5) * (1 - m_); l = np.maximum(0, u + tn - mu - q[:, 0] * ur * .45)[:, None]; an = np.stack([.35 + .6 * np.sin(q[:, 1] * 9 + u * 1.7), .3 * np.sin(q[:, 2] * 8 + u), .55 + .8 * q[:, 3]], 1); return _putar(b, a) + an * l ** 1.6 * h * .75 + org
             v = np.clip((tt - q[:, 0] * .5) / .3, 0, 1) * np.clip(1 - (t - mu - q[:, 0] * ur * .45) / (ur * .55), 0, 1) * (.6 + .4 * np.sin(t * 3 + q[:, 1] * 20)); add(let(tt), let(tt - .045), v * .8, .016 * h)
         return O
+    if j in LB.JENIS:          # lambang bergambar: garis setebal dan sewarna digabung supaya cepat digambar
+        K_ = {}
+        def tb_(a, b, v, tb, c): K_.setdefault((round(float(tb), 4), tuple(np.round(c, 2))), []).append((np.asarray(a, float), np.asarray(b, float), np.broadcast_to(np.asarray(v, float), (len(a),))))
+        LB.ruas(j, k, t, d, r, w, rg, tb_); return [(*(np.concatenate([q[e] for q in Q]) for e in range(3)), tb, np.array(c, np.float32)) for (tb, c), Q in K_.items()]
     ms = _e(t / .8) * _e((d - t) / .7)
     if j == "jam":
         for q, v, tb in ((1, 1, .010), (.93, .3, .005), (.55, .35, .005)): a, b = _lingkar(r * q, 96); u = np.clip(ms * 1.6 - np.linspace(0, .6, 96), 0, 1); add(_tegak(a), _tegak(b), v * u, tb * r)
@@ -183,7 +188,7 @@ def _tampak(inv, x, y, z):
 
 def gambar(im, inv, pl, cam, daftar, T, F, batas=None, depan=False):
     """satu lapis: `batas` = jarak tokoh terdekat; depan=False menggambar yang di belakangnya, True yang di depannya"""
-    W, H = F.W, F.H; q = 2 if W >= 1000 else 1; w, h = W // q, H // q; K = np.zeros((h, w, 3), np.float32); ada = False; sub = 8; G0 = np.array((W / 2 + cam.sx, H / 2 + cam.sy)); batas = -1e9 if batas is None else batas          # tanpa tokoh: semuanya lapis belakang
+    W, H = F.W, F.H; q = 2 if W >= 1000 else 1; w, h = W // q, H // q; K = np.zeros((h, w, 3), np.float32); rd = np.zeros((h, w), np.float32); ada = False; sub = 8; G0 = np.array((W / 2 + cam.sx, H / 2 + cam.sy)); batas = -1e9 if batas is None else batas          # tanpa tokoh: semuanya lapis belakang
     for i, k in enumerate(daftar):
         t, d = T - k["t"], k["s"] - k["t"]
         if not 0 <= t <= d: continue
@@ -201,25 +206,36 @@ def gambar(im, inv, pl, cam, daftar, T, F, batas=None, depan=False):
                 L = np.zeros((h, w), np.uint8) if ok.any() else None          # 8 bit: penghalus tepi garis OpenCV hanya bekerja di sini
                 for (x0, y0), (x1, y1), u, mm in zip(pa[ok] / q * sub, pb[ok] / q * sub, vv[ok], m[ok]):
                     tl = tb * mm / q; cv2.line(L, (int(x0), int(y0)), (int(x1), int(y1)), min(255, int(200 * u * min(1, max(tl, .45)))), max(1, int(round(tl))), cv2.LINE_AA, 3)
-                if L is not None: ada = True; L = L.astype(np.float32) / 200; K += (cv2.GaussianBlur(L, (0, 0), w * .006) if cr else L)[..., None] * np.asarray(c, np.float32)
+                if L is not None: ada = True; L = L.astype(np.float32) / 200; rd = np.maximum(rd, L * (float(k.get("redup", 0)) + .001)) if k["jenis"] in LB.JENIS and not cr else rd; K += (cv2.GaussianBlur(L, (0, 0), w * .006) if cr else L)[..., None] * np.asarray(c, np.float32)
     if not ada: return im
+    if rd.any():          # lambang di latar terang: latar di sekitarnya diredupkan lembut supaya garis cahaya tetap terbaca
+        n = max(2, w // 90); kl = lambda x, a: cv2.GaussianBlur(cv2.resize(x, (w // n, h // n), interpolation=cv2.INTER_AREA), (0, 0), a); a = np.clip(kl((rd > 0).astype(np.float32), 9) * 6, 0, 1); lt = kl(cv2.resize(im.max(2).astype(np.float32), (w, h), interpolation=cv2.INTER_AREA), 4); pk = float(rd.max()); im = im * (1 - cv2.resize(cv2.GaussianBlur(a * np.maximum(np.clip((lt - .42) / .45, 0, 1) * .40 * min(1, pk * 1000), min(.85, pk)), (0, 0), 1.5), (W, H), interpolation=cv2.INTER_CUBIC).clip(0, 1)[..., None])
     s1 = max(1.0, w * .0045); kc = cv2.resize(K, (w // 4, h // 4), interpolation=cv2.INTER_AREA); K = K * 1.15 + np.minimum(K.max(2, keepdims=True), 1) * .30 + cv2.GaussianBlur(K, (0, 0), s1) * 1.0 + cv2.resize(cv2.GaussianBlur(kc, (0, 0), w * .022 / 4), (w, h)) * 1.25; K = cv2.resize(K, (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else K
     g = np.clip(K.max(2, keepdims=True), 0, 1); im = im * (1 - .55 * g) + K * (1 - .35 * im); return im          # sedikit meredupkan latar: tetap terbaca di siang hari
 
 
 @lru_cache(maxsize=32)
-def _halaman(teks):
+def _halaman(isi):
+    """lembar kertas: bernomor (0..5) = foto kenangan bergambar tanpa tulisan; huruf = halaman kalender"""
     from pathlib import Path
     from PIL import Image, ImageDraw, ImageFont
-    g = Image.new("RGB", (240, 280), (243, 238, 226)); d = ImageDraw.Draw(g); fd = str(Path(__file__).resolve().parents[5] / "assets/fonts/Poppins-SemiBold.ttf"); d.rectangle((0, 0, 240, 74), fill=(150, 34, 30)); d.text((120, 38), teks, font=ImageFont.truetype(fd, 46), fill=(255, 250, 240), anchor="mm")
-    f = ImageFont.truetype(fd, 17)
+    g = Image.new("RGB", (240, 280), (243, 238, 226)); d = ImageDraw.Draw(g)
+    if isinstance(isi, int):
+        a, b = (((250, 170, 90), (120, 60, 90)), ((130, 180, 215), (225, 215, 190)), ((38, 48, 90), (12, 16, 34)), ((240, 200, 130), (190, 110, 70)), ((160, 190, 170), (70, 100, 80)), ((200, 150, 150), (90, 60, 90)))[isi % 6]
+        for y in range(16, 214): u = (y - 16) / 198; d.line([(16, y), (223, y)], fill=tuple(int(p + (q - p) * u) for p, q in zip(a, b)))
+        gl = (24, 24, 30)
+        if isi % 3 == 0: d.ellipse((130, 60, 180, 110), fill=(255, 236, 190)); d.polygon([(16, 213), (16, 160), (80, 95), (130, 160), (170, 125), (223, 175), (223, 213)], fill=gl)
+        elif isi % 3 == 1: d.rectangle((16, 170, 223, 213), fill=gl); [(d.ellipse((x - 13, 104, x + 13, 130), fill=gl), d.rounded_rectangle((x - 11, 130, x + 11, 176), 8, fill=gl)) for x in (80, 118, 156)]
+        else: [d.rectangle((x, y, x + 26, 213), fill=gl) for x, y in ((22, 130), (54, 90), (88, 145), (122, 70), (156, 115), (190, 140))]; d.ellipse((40, 34, 66, 60), fill=(245, 240, 220))
+        return np.asarray(g).astype(np.float32) / 255
+    fd = str(Path(__file__).resolve().parents[5] / "assets/fonts/Poppins-SemiBold.ttf"); d.rectangle((0, 0, 240, 74), fill=(150, 34, 30)); d.text((120, 38), isi, font=ImageFont.truetype(fd, 46), fill=(255, 250, 240), anchor="mm"); f = ImageFont.truetype(fd, 17)
     for n in range(1, 31): d.text((27 + (n - 1) % 7 * 31, 102 + (n - 1) // 7 * 36), str(n), font=f, fill=(60, 54, 48), anchor="mm")
     return np.asarray(g).astype(np.float32) / 255
 
 
 def _benda(im, inv, pl, cam, k, t, d, i, F, batas, depan, G0):
     """benda ringan jatuh: laju akhir oleh hambatan udara, terayun, berputar, mendarat di lantai dan berhenti"""
-    j = k["jenis"]; isi = k.get("isi") or ["JAN", "FEB", "MAR", "APR", "MEI", "JUN", "JUL", "AGU", "SEP", "OKT", "NOV", "DES"]; n = int(k.get("n", dict(daun=26, salju=260, kertas=12, konfeti=150)[j])); r = np.random.default_rng(70 + i); q = r.random((n, 8)); lb, vj, ay = dict(daun=(.075, .75, .35), salju=(.020, .55, .12), kertas=(.26, .62, .34), konfeti=(.035, .85, .22))[j]; R_ = float(k.get("r", 2.2)); an = float(k.get("angin", .25)); x0, y0, zt = k.get("pos", (0, .6, 3.4)); H_, W_ = F.H, F.W
+    j = k["jenis"]; isi = k.get("isi") or list(range(6)); n = int(k.get("n", dict(daun=26, salju=260, kertas=12, konfeti=150)[j])); r = np.random.default_rng(70 + i); q = r.random((n, 8)); lb, vj, ay = dict(daun=(.075, .75, .35), salju=(.020, .55, .12), kertas=(.26, .62, .34), konfeti=(.035, .85, .22))[j]; R_ = float(k.get("r", 2.2)); an = float(k.get("angin", .25)); x0, y0, zt = k.get("pos", (0, .6, 3.4)); H_, W_ = F.H, F.W
     lama = zt / vj; ulang = j in ("salju", "daun"); u = (t + q[:, 0] * lama * (1 if ulang else .0)) - (0 if ulang else q[:, 0] * float(k.get("sebar", 1.4))); u = np.where(ulang, u % (lama * 1.25), u); f = 1.6 + q[:, 1] * 1.4; tj = np.minimum(u, (zt - q[:, 7] * .5) / (vj * (.8 + .4 * q[:, 2]))); z = np.maximum(.02, zt - q[:, 7] * .5 - vj * (.8 + .4 * q[:, 2]) * tj); amp = ay * np.clip(z / .5, 0, 1)
     P = np.stack([x0 + (q[:, 3] - .5) * 2 * R_ + amp * np.sin(f * tj + q[:, 4] * 6.3) + an * tj, y0 + (q[:, 5] - .4) * 2 * R_ + amp * .5 * np.cos(f * tj * .8 + q[:, 6] * 6), z], 1); rebah = np.clip(1 - z / .25, 0, 1); p, zc, m = _pr(pl, cam, P); p = p + G0; pu = np.clip(t / .5, 0, 1) * np.clip((d - t) / .5, 0, 1); vis = _tampak(inv, p[:, 0] / W_, p[:, 1] / H_, zc) * (u > 0) * (zc > .7) * (zc < batas if depan else zc >= batas) * np.where(ulang, np.clip((lama * 1.25 - u) / .5, 0, 1), 1) * pu
     urut = np.argsort(-zc); M = pl[4][:3, :3]; warna = dict(daun=((.66, .38, .10), (.74, .52, .14), (.50, .24, .08)), salju=((.95, .97, 1),), konfeti=((1, .76, .32), (.95, .92, .85), (.75, .16, .14), (.25, .42, .75)), kertas=((1, 1, 1),))[j]; T_ = float(k.get("cahaya", .9))
