@@ -36,7 +36,7 @@ CAHAYA = dict(
     dingin=dict(key=(.90, .98, 1.15), amb=(.34, .38, .48), rim=(1.0, 1.2, 1.6), dir=(.35, .72, .55), refl=.10))
 
 
-NARATOR = ("rg-main", "fg_genesis")
+NARATOR = ("rg-main",)          # Sang Don, dipilih pengguna 31 Des 2026
 def periksa_nama(film, n):
     """salah ketik nama harus ditolak: ekspresi tak dikenal dulu diam-diam menjadi wajah marah"""
     import difflib

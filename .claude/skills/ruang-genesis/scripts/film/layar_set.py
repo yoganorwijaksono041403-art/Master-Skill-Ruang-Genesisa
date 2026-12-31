@@ -63,8 +63,10 @@ def berita(t, q, W, H):
 
 def grafis(t, q, W, H):
     """motion graphics dari skill gerak-grafis di layar set: {jenis: grafis, isi: {jenis, tema, isi}, dari, lama}"""
-    import sys; p = str(jalur.RG / ".claude/skills/gerak-grafis/scripts"); p in sys.path or sys.path.append(p); import grafis as G
-    z = q["isi"]; return Image.fromarray(np.asarray(G.gambar(z["jenis"], W, H, max(0.0, t - q["dari"]), q["lama"], z.get("isi"), z.get("tema", "emas")))[..., :3])
+    import sys; p = str(jalur.RG / ".claude/skills/gerak-grafis/scripts"); p in sys.path or sys.path.append(p); import grafis as G, kanvas as KV
+    z = q["isi"]; lama = KV.SKALA; KV.SKALA = float(z.get("skala", 1.0 if z["jenis"] in ("kinetik", "ungkap", "judul", "ruang", "logo", "identitas", "pembuka", "penutup", "partikel") else 1.45))
+    try: return Image.fromarray(np.asarray(G.gambar(z["jenis"], W, H, max(0.0, t - q["dari"]), q["lama"], z.get("isi"), z.get("tema", "emas")))[..., :3])
+    finally: KV.SKALA = lama
 def gambar(t, q, W, H): return Image.open(jalur.gambar(q["berkas"])).convert("RGB").resize((W, H), Image.LANCZOS)
 JENIS = dict(grafik=grafik, kurs=kurs, tabel=tabel, peringatan=peringatan, berita=berita, gambar=gambar, grafis=grafis)
 

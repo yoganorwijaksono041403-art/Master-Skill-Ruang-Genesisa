@@ -43,9 +43,10 @@ def _muka(n): p = AKAR / "assets" / "fonts" / f"{HURUF.get(n, n)}.ttf"; return s
 def _font(n, u): f = skia.Font(_muka(n), u); f.setSubpixel(True); f.setEdging(skia.Font.Edging.kAntiAlias); return f
 
 
+SKALA = 1.0          # > 1 = huruf dan garis lebih besar (layar yang dilihat dari jauh)
 class Kanvas:
     def __init__(s, W, H, tema="emas"):
-        s.pw, s.ph = W, H; s.r = min(W, H) / 1080; s.W, s.H = W / s.r, H / s.r; s.tegak = H > W; s.pakai(tema)
+        s.pw, s.ph = W, H; s.r = min(W, H) / 1080 * SKALA; s.W, s.H = W / s.r, H / s.r; s.tegak = H > W; s.pakai(tema)
         s.px = np.zeros((H, W, 4), np.uint8); s.sf = skia.Surface.MakeRasterDirect(skia.ImageInfo.Make(W, H, skia.kRGBA_8888_ColorType, skia.kPremul_AlphaType), s.px, W * 4); s.c = s.sf.getCanvas(); s.c.scale(s.r, s.r)
     def pakai(s, tema): s.nama_tema = tema if isinstance(tema, str) else "khusus"; s.t = dict(TEMA[tema]) if isinstance(tema, str) else {**TEMA["emas"], **tema}
     def warna(s, w, a=1.0):
