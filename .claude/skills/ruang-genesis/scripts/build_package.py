@@ -3,9 +3,9 @@
 
   python3 .claude/skills/ruang-genesis/scripts/build_package.py [--out dist]
 
-Menghasilkan (isi identik, dua nama sesuai permintaan pemilik):
-  dist/RUANG-GENESIS-ULTIMATE-MASTER-FINAL.zip
-  dist/RUANG-GENESIS-AUTONOMOUS-2.5D-STUDIO-FINAL.zip
+Menghasilkan satu versi final (paket lama dengan nama lain di dist/ dihapus supaya tidak tertukar):
+  dist/RUANG-GENESIS-MASTER-SKILL.zip        (seluruh sistem)
+  dist/RUANG-GENESIS-MASTER-SKILL.pdf        (buku lengkap)
   dist/RUANG-GENESIS-MASTER-SKILL.md         (salinan terpisah file instruksi utama)
   dist/SHA256SUMS.txt
 Isi: seluruh repo kecuali yang dibuat ulang saat dipakai (venv, cache, plate, render, build, backup, dist, .git).
@@ -26,7 +26,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 from common import REPO_ROOT  # noqa: E402
 
 ROOT_NAME = "RUANG-GENESIS"
-NAMES = ["RUANG-GENESIS-ULTIMATE-MASTER-FINAL.zip", "RUANG-GENESIS-AUTONOMOUS-2.5D-STUDIO-FINAL.zip"]
+NAMA = "RUANG-GENESIS-MASTER-SKILL.zip"
+NAMA_LAMA = ("RUANG-GENESIS-ULTIMATE-MASTER-FINAL.zip", "RUANG-GENESIS-AUTONOMOUS-2.5D-STUDIO-FINAL.zip")
 EXCLUDE_DIRS = {".git", ".venv-blender", "__pycache__", ".pytest_cache", "assets/cache", "assets/environments",
                 "renders", "logs", "dist", "backup", "arsip", "episode-bertahun-tahun-bersamamu"}
 EXCLUDE_SUFFIX = {".pyc"}
@@ -56,18 +57,17 @@ def sha256(p: Path) -> str:
 def build(out: Path) -> list[Path]:
     out.mkdir(parents=True, exist_ok=True)
     files = collect()
-    first = out / NAMES[0]
+    first = out / NAMA
+    for n in NAMA_LAMA:
+        (out / n).unlink(missing_ok=True)
     with zipfile.ZipFile(first, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
         for p in files:
             rel = p.relative_to(REPO_ROOT).as_posix()
-            zi = zipfile.ZipInfo(f"{ROOT_NAME}/{rel}", date_time=(2026, 12, 17, 0, 0, 0))
+            zi = zipfile.ZipInfo(f"{ROOT_NAME}/{rel}", date_time=(2026, 12, 31, 0, 0, 0))
             zi.compress_type = zipfile.ZIP_DEFLATED
             zi.external_attr = ((0o755 if p.suffix in (".sh",) or rel.endswith("make_reference.py") else 0o644) << 16)
             z.writestr(zi, p.read_bytes())
     built = [first]
-    for n in NAMES[1:]:
-        shutil.copyfile(first, out / n)
-        built.append(out / n)
     shutil.copyfile(REPO_ROOT / "RUANG-GENESIS-MASTER-SKILL.md", out / "RUANG-GENESIS-MASTER-SKILL.md")
     built.append(out / "RUANG-GENESIS-MASTER-SKILL.md")
     r = subprocess.run([sys.executable, str(Path(__file__).with_name("build_pdf.py")), "--keluar", str(out / "RUANG-GENESIS-MASTER-SKILL.pdf")],
@@ -115,10 +115,10 @@ def main():
     a = ap.parse_args()
     built = build(Path(a.out))
     ok = verify(built[0])
-    same = sha256(built[0]) == sha256(built[1])
-    print("kedua ZIP identik:", same)
-    print("PAKET:", "LULUS" if ok and same else "GAGAL")
-    sys.exit(0 if ok and same else 1)
+    pdf = any(p.suffix == ".pdf" for p in built)
+    print("PDF:", "ada" if pdf else "TIDAK ADA")
+    print("PAKET:", "LULUS" if ok and pdf else "GAGAL")
+    sys.exit(0 if ok and pdf else 1)
 
 
 if __name__ == "__main__":

@@ -21,7 +21,7 @@ RUANG GENESIS berjalan di **Linux x86-64** (Claude Code Cloud, server, WSL2, ata
 ## Cara 2 — komputer Linux / WSL2
 
 ```bash
-git clone <url-repo-anda> RUANG-GENESIS && cd RUANG-GENESIS     # atau: unzip RUANG-GENESIS-ULTIMATE-MASTER-FINAL.zip
+git clone <url-repo-anda> RUANG-GENESIS && cd RUANG-GENESIS     # atau: unzip RUANG-GENESIS-MASTER-SKILL.zip
 bash setup.sh                                                   # akhir: "AUDIT: SIAP PRODUKSI"
 python3 -m pytest -q tests                                      # semua uji lulus
 ```

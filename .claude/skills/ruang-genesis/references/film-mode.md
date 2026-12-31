@@ -72,7 +72,7 @@ bawaan −19.5), `tangan_duduk: [[paha], [meja]]`, `saku: kiri/kanan/dua`, `bend
 `gestur: [{mulai, jenis}]` (di luar dialog), `ch` (kostum khusus adegan ini).
 
 ### Aksi per shot (`main`): cara utama supaya film tidak monoton
-Pustaka 373 aksi (`python3 …/scripts/motion_library.py`) dapat dipakai langsung di tiap shot. Hanya tokoh yang tertulis di `main` yang hadir di shot itu.
+Pustaka 373 aksi (daftar: `cd …/scripts && python3 -c "from animate import ACTIONS; print(*sorted(ACTIONS))"`) dapat dipakai langsung di tiap shot. Hanya tokoh yang tertulis di `main` yang hadir di shot itu.
 ```yaml
 shot:
   - mulai: "awal:0"
