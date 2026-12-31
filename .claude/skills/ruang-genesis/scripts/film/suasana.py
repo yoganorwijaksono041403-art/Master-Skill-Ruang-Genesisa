@@ -88,6 +88,11 @@ LOKASI = dict(bursa=(lambda n: _gumam(n, 200, 3000, .016) + st(_dengung(n, 60, .
     stasiun=(lambda n: _gumam(n, 180, 2600, .012) + st(_pita(n, 60, 350, .006)), -38), koridor=(lambda n: _gumam(n, 150, 1500, .006) + st(_pita(n, 80, 500, .004)), -44))
 SUASANA = dict(kafe=(_kafe, -30), jalan_malam=(_kota, -41), ruang=(lambda n: _ruang(n, .25), -52), kantor=(lambda n: _ruang(n, 1.0), -47), taman=(_dasar("kota"), -42), hujan=(_dasar("rain"), -36), malam=(_dasar("malam"), -44), ramai=(_dasar("ramai"), -36), angin=(_dasar("wind"), -40), hening=(lambda n: _ruang(n, 0), -62), **LOKASI)
 FOLEY = dict(cangkir=cangkir, pintu_kafe=pintu_kafe, tuang_kopi=tuang_kopi, kursi=geser, napas=lambda: napas(True), tarik_napas=lambda: napas(False), pintu_mobil_buka=lambda: pintu_mobil(False), pintu_mobil_tutup=lambda: pintu_mobil(True))
+def _luncur(): d = 1.0; q = T(d); return verb(norm(bp(nz(d), 700, 2600) * (q / d) ** 1.5 * np.exp(-((q - d) * 5).clip(0)), .10), .5, .2)
+def _ledak(r=9): d = 1.5; q = T(d); return verb(norm(lp(nz(d), 190) * np.exp(-q * 4.2) + .25 * bp(nz(d), 200, 900) * np.exp(-q * 9), .42 * (r / 10) ** .5), 1.3, .45)
+def _kretek(d=1.5): q = T(d); x = np.zeros(len(q)); r = np.random.default_rng(3); [x.__setitem__(slice(i, i + 90), x[i:i + 90] + r.normal(size=len(x[i:i + 90])) * np.exp(-np.arange(len(x[i:i + 90])) / 22) * r.uniform(.2, 1)) for i in (r.random(70) ** 1.4 * (len(q) - 100)).astype(int)]; return verb(norm(bp(x, 1200, 7000), .07), .9, .35)
+def _kilau(d=1.7): q = T(d); return verb(norm(bp(nz(d), 1800, 7500) * np.sin(np.pi * q / d) ** 2 * .35 + sum(np.sin(2 * np.pi * f * q) * np.exp(-((q - t0).clip(0)) * 3.2) * (q > t0) * .16 for f, t0 in ((1318, .15), (1760, .38), (2217, .62), (2637, .9))), .075), 1.4, .45)
+def _detik(): return verb(norm(modes((2100, 3400), (90, 130), (1, .5), .12), .10), .5, .2)
 def bunyi(n):
     if n in FOLEY: return FOLEY[n]()
     try: return mk(n)
@@ -110,7 +115,14 @@ def buat(pg):
         b = a.SH[i + 1]["t"] if i + 1 < len(a.SH) else a.END; t0 = max(0, z["t"] - .18)
         for nm, g in ([[q, None]] if isinstance(q, str) else q):
             if nm not in SUASANA: raise SystemExit(f"suasana '{nm}' tidak ada; pilihan: {', '.join(sorted(SUASANA))}")
-            f, bw = SUASANA[nm]; L_ = b + .18 - t0; y = _rms(f(L_), bw if g is None else g); m = min(len(y) // 2, int(.34 * SR)); e = np.ones(len(y)); e[:m] = np.sin(np.linspace(0, np.pi / 2, m)); e[-m:] = np.cos(np.linspace(0, np.pi / 2, m)); put(y * (e[:, None] if y.ndim == 2 else e), t0); CUE.append((t0, f"lokasi {z['plat']}", f"suasana {nm}", f"{bw if g is None else g} dB RMS"))
+            f, bw = SUASANA[nm]; L_ = b + .18 - t0; y = _rms(f(int(L_ * SR)), bw if g is None else g); m = min(len(y) // 2, int(.34 * SR)); e = np.ones(len(y)); e[:m] = np.sin(np.linspace(0, np.pi / 2, m)); e[-m:] = np.cos(np.linspace(0, np.pi / 2, m)); put(y * (e[:, None] if y.ndim == 2 else e), t0); CUE.append((t0, f"lokasi {z['plat']}", f"suasana {nm}", f"{bw if g is None else g} dB RMS"))
+    for q in d.get("kembang_api") or []:          # bunyi menyusul cahaya: ledakan jauh, tidak mengejutkan
+        t0 = a.t(q["pada"]); pn = float(np.clip(q["pos"][0] / 40, -.8, .8)); put(_luncur(), t0 - 1.0, .8, pn); put(_ledak(q.get("r", 9)), t0 + .32, 1.0, pn); put(_kretek(2.6 if q.get("teks") else 1.5), t0 + .55, 1.0, pn); CUE.append((t0, "kembang api", "luncur, ledakan jauh, gemeretak", "menyusul .32 dtk"))
+    for q in d.get("grafis_ruang") or []:
+        t0, t1 = a.t(q.get("mulai", 0)), a.t(q.get("sampai", "tamat")); j = q["jenis"]
+        if j in ("angka", "susun", "orbit", "jalur"): put(_kilau(), t0 + .1, 1.0); CUE.append((t0, f"grafis {j}", "kilau halus", ""))
+        if j == "jam": [put(_detik(), t, .8 if n % 2 else 1.0) for n, t in enumerate(np.arange(t0 + .3, t1 - .3, .5))]; CUE.append((t0, "grafis jam", "detik jam", ""))
+        if j == "kertas": [put(norm(bp(nz(.16), 900, 5200) * np.sin(np.pi * T(.16) / .16) ** 1.4, .05), t0 + .4 + n * .42, 1.0, (-1) ** n * .4) for n in range(int((t1 - t0 - .6) / .42))]; CUE.append((t0, "halaman kalender", "kertas tertiup", ""))
     lantai = d.get("lantai", "langkah")
     for k in d["tokoh"]:          # langkah kaki dibunyikan tepat saat telapak yang terlihat mendarat; posisi menentukan stereo
         for g in pg.gerak(k):

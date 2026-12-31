@@ -59,9 +59,9 @@ def _ruas(k, t, d, i):
         if datar >= 0: y = y * (1 - _e((t - datar) / .15) * _e((datar + 1.0 - t) / .15))
         p = np.stack([x, y * r], 1); kp = ((x / x.max() + 1) / 2 - t * .55) % 1; v = ms * (.25 + .9 * np.exp(-(1 - kp) * 3.2)) * np.clip((1 - abs(x) / x.max()) * 5, 0, 1); add(_tegak(p[:-1]), _tegak(p[1:]), v[1:], .016 * r + .004)
     elif j == "jalur":
-        n = 90; y = np.linspace(0, 1, n) ** 1.7 * float(k.get("jauh", 30)); x = np.sin(y * .16) * .9 * np.clip(y / 6, 0, 1); lb = .42 * r; tm = np.clip((t * 13 - y) / 3, 0, 1) * _e((d - t) / .7)
+        n = 90; y = np.linspace(0, 1, n) ** 1.7 * float(k.get("jauh", 30)); x = .22 * np.sin(y * .12) * y / 6; lb = .42 * r; tm = np.clip((t * 13 - y) / 3, 0, 1) * _e((d - t) / .7)
         for s in (-1, 1): p = _datar(np.stack([x + s * lb, y], 1), .015); add(p[:-1], p[1:], tm[1:] * .9, .022)
-        yy = (np.arange(14) * 1.15 + t * 1.5) % 16; xx = np.sin(yy * .16) * .9 * np.clip(yy / 6, 0, 1)
+        yy = (np.arange(14) * 1.15 + t * 1.5) % 16; xx = .22 * np.sin(yy * .12) * yy / 6
         for s in (-1, 1): add(_datar(np.stack([xx + s * lb * .55, yy], 1), .015), _datar(np.stack([xx, yy + .30], 1), .015), np.interp(yy, y, tm) * .7 * np.clip((16 - yy) / 5, 0, 1), .018)
     elif j == "orbit":
         W = k.get("warna3") or ((1, .70, .30), (1, .42, .40), (.42, .74, 1)); ny = k.get("nyala_") or (0, .4, .8)
@@ -74,7 +74,7 @@ def _ruas(k, t, d, i):
     elif j == "gelombang":
         for q in range(4):
             u = ((t * .24 + q / 4) % 1) if t > q / 4 / .24 * .25 else 0
-            if u > 0: a, b = _lingkar(r * (.25 + 2.2 * u), 84); add(_datar(a, .015), _datar(b, .015), ms * math.sin(math.pi * u) ** .7 * .85, .020)
+            if u > 0: a, b = _lingkar(r * (.25 + 2.2 * u), 84); add(_datar(a, .015), _datar(b, .015), ms * math.sin(math.pi * u) ** .7 * .7, .012)
     elif j == "susun":
         f = (1 + 5 ** .5) / 2; V = np.array([(a * 1, b * f, 0) for a in (-1, 1) for b in (-1, 1)] + [(0, a * 1, b * f) for a in (-1, 1) for b in (-1, 1)] + [(b * f, 0, a * 1) for a in (-1, 1) for b in (-1, 1)], float) / 1.902 * r
         E = [(a, b) for a in range(12) for b in range(a) if np.linalg.norm(V[a] - V[b]) < 1.06 * r]; A, B = (np.array([V[e[q]] for e in E]) for q in (0, 1)); n = len(E); q = rg.random((n, 4)); m_ = _e((t - q[:, 0] * 1.1) / 1.3)[:, None]; lp = (q[:, 1:4] - .5) * r * 5; g = t * .45
@@ -92,7 +92,7 @@ def _tampak(inv, x, y, z):
 
 def gambar(im, inv, pl, cam, daftar, T, F, batas=None, depan=False):
     """satu lapis: `batas` = jarak tokoh terdekat; depan=False menggambar yang di belakangnya, True yang di depannya"""
-    W, H = F.W, F.H; q = 2 if W >= 1000 else 1; w, h = W // q, H // q; K = np.zeros((h, w, 3), np.float32); ada = False; sub = 8; G0 = np.array((W / 2 + cam.sx, H / 2 + cam.sy)); batas = 1e9 if batas is None else batas
+    W, H = F.W, F.H; q = 2 if W >= 1000 else 1; w, h = W // q, H // q; K = np.zeros((h, w, 3), np.float32); ada = False; sub = 8; G0 = np.array((W / 2 + cam.sx, H / 2 + cam.sy)); batas = -1e9 if batas is None else batas          # tanpa tokoh: semuanya lapis belakang
     for i, k in enumerate(daftar):
         t, d = T - k["t"], k["s"] - k["t"]
         if not 0 <= t <= d: continue
@@ -104,12 +104,12 @@ def gambar(im, inv, pl, cam, daftar, T, F, batas=None, depan=False):
                 a_, b_ = A + pos, B + pos
                 if cr: a_, b_ = a_ * (1, 1, -1), b_ * (1, 1, -1)
                 pa, za, m = _pr(pl, cam, a_); pb, zb, _ = _pr(pl, cam, b_); pa, pb = pa + G0, pb + G0; sisi = za < batas if depan else za >= batas; vv = v * kt * float(k.get("terang", 1)) * (za > .4) * sisi
-                if not cr: vv = vv * _tampak(inv, pa[:, 0] / W, pa[:, 1] / H, za)
+                if not cr and k["jenis"] not in ("jalur", "gelombang"): vv = vv * _tampak(inv, pa[:, 0] / W, pa[:, 1] / H, za)
                 ok = (vv > .015) & (pa[:, 0] > -W) & (pa[:, 0] < 2 * W) & (pa[:, 1] > -H) & (pa[:, 1] < 2 * H) & (np.abs(pb - pa).max(1) < W * 2)
-                L = np.zeros((h, w), np.float32) if ok.any() else None
+                L = np.zeros((h, w), np.uint8) if ok.any() else None          # 8 bit: penghalus tepi garis OpenCV hanya bekerja di sini
                 for (x0, y0), (x1, y1), u, mm in zip(pa[ok] / q * sub, pb[ok] / q * sub, vv[ok], m[ok]):
-                    tl = tb * mm / q; cv2.line(L, (int(x0), int(y0)), (int(x1), int(y1)), float(u * min(1, max(tl, .45))), max(1, int(round(tl))), cv2.LINE_AA, 3)
-                if L is not None: ada = True; K += (cv2.GaussianBlur(L, (0, 0), w * .006) if cr else L)[..., None] * np.asarray(c, np.float32)
+                    tl = tb * mm / q; cv2.line(L, (int(x0), int(y0)), (int(x1), int(y1)), min(255, int(200 * u * min(1, max(tl, .45)))), max(1, int(round(tl))), cv2.LINE_AA, 3)
+                if L is not None: ada = True; L = L.astype(np.float32) / 200; K += (cv2.GaussianBlur(L, (0, 0), w * .006) if cr else L)[..., None] * np.asarray(c, np.float32)
     if not ada: return im
     s1 = max(1.0, w * .0045); kc = cv2.resize(K, (w // 4, h // 4), interpolation=cv2.INTER_AREA); K = K * 1.15 + np.minimum(K.max(2, keepdims=True), 1) * .30 + cv2.GaussianBlur(K, (0, 0), s1) * 1.0 + cv2.resize(cv2.GaussianBlur(kc, (0, 0), w * .022 / 4), (w, h)) * 1.25; K = cv2.resize(K, (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else K
     g = np.clip(K.max(2, keepdims=True), 0, 1); im = im * (1 - .55 * g) + K * (1 - .35 * im); return im          # sedikit meredupkan latar: tetap terbaca di siang hari
@@ -139,7 +139,7 @@ def _benda(im, inv, pl, cam, k, t, d, i, F, batas, depan, G0):
         g1, g2 = f[b] * tj[b] * 1.3 + q[b, 4] * 6, f[b] * tj[b] * .9 + q[b, 5] * 6; g2 = g2 * (1 - rebah[b]) + math.pi / 2 * round(g2 / math.pi * 2 - .5 if False else 1) * rebah[b]; ex = np.array((math.cos(g1), math.sin(g1), .35 * math.sin(g2) * (1 - rebah[b]))); ex /= np.linalg.norm(ex); up = np.array((-math.sin(g1) * math.sin(g2), math.cos(g1) * math.sin(g2), math.cos(g2))); ey = up - ex * (up @ ex); ey /= np.linalg.norm(ey); nm = np.cross(ex, ey); cah = T_ * (.50 + .50 * abs(nm @ np.array((-.35, -.6, .72)))); hh = 1.17 if j == "kertas" else .55 if j == "daun" else 1.0
         sd = [M @ (ex * a + ey * c * hh) for a, c in ((-1, 1), (1, 1), (1, -1), (-1, -1))]; Q = np.float32([(p[b, 0] + v[0] * s / 2, p[b, 1] - v[1] * s / 2) for v in sd]); x0_, y0_ = np.floor(Q.min(0) - 2).astype(int); x1_, y1_ = np.ceil(Q.max(0) + 2).astype(int); bw, bh = x1_ - x0_, y1_ - y0_
         if bw < 2 or bh < 2 or bw > W_: continue
-        Q0 = Q - (x0_, y0_); a = np.zeros((bh, bw), np.uint8)
+        Q0 = np.float32(Q - (x0_, y0_)); a = np.zeros((bh, bw), np.uint8)
         if j == "daun": v0, v1 = (Q0[1] + Q0[2] - Q0[0] - Q0[3]) / 2, (Q0[0] + Q0[1] - Q0[2] - Q0[3]) / 2; c0 = Q0.mean(0); th = np.linspace(-1, 1, 9); tp = np.concatenate([[c0 + v0 * .5 * e + v1 * .5 * (1 - e * e) for e in th], [c0 + v0 * .5 * e - v1 * .5 * (1 - e * e) for e in th[::-1]]]); cv2.fillPoly(a, [np.int32(tp * 16)], 255, cv2.LINE_AA, 4)
         else: cv2.fillConvexPoly(a, np.int32(Q0 * 16), 255, cv2.LINE_AA, 4)
         if j == "kertas": tk = _halaman(isi[b % len(isi)]); tk = tk if nm @ np.array((0, -1, .1)) > 0 else tk * 0 + np.float32((.88, .85, .78)); rgb = cv2.warpPerspective(tk, cv2.getPerspectiveTransform(np.float32([(0, 0), (240, 0), (240, 280), (0, 280)]), Q0), (int(bw), int(bh)), flags=cv2.INTER_AREA, borderMode=cv2.BORDER_REPLICATE) * cah

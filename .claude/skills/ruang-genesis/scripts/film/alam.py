@@ -112,11 +112,11 @@ def kembang_api(im, inv, pl, cam, daftar, T, F):
     for i, k in enumerate(daftar):
         t = T - k["t"]; x, y, z = k["pos"]; R_ = float(k.get("r", 9)); c = np.array(k.get("warna", (1, .72, .34)), np.float32); tk = k.get("teks"); tahan = float(k.get("tahan", 2.6)); habis = tahan + 2.2 if tk else 2.7
         if not -1.1 < t < habis: continue
-        ada = True; ux, uy, m = pr(x, y, z); L = np.zeros((h, w), np.float32); r = np.random.default_rng(100 + i * 7)
+        ada = True; ux, uy, m = pr(x, y, z); L = np.zeros((h, w), np.uint8); r = np.random.default_rng(100 + i * 7)
         if t < 0:          # roket naik dengan ekor tipis
             for j in range(9):
-                s = 1 + (t - j * .022) / 1.1; e = 1 - (1 - max(0, s)) ** 2; px, py = ux + m * .5 * math.sin(s * 5 + i), uy + (1 - e) * m * R_ * 2.6; cv2.circle(L, (int(px / q * sub), int(py / q * sub)), int(max(1, m * .05 / q) * sub), float(.9 * (1 - j / 9)), -1, cv2.LINE_AA, 3)
-            K += L[..., None] * np.array((1, .82, .55), np.float32); continue
+                s = 1 + (t - j * .022) / 1.1; e = 1 - (1 - max(0, s)) ** 2; px, py = ux + m * .5 * math.sin(s * 5 + i), uy + (1 - e) * m * R_ * 2.6; cv2.circle(L, (int(px / q * sub), int(py / q * sub)), int(max(1, m * .05 / q) * sub), int(180 * (1 - j / 9)), -1, cv2.LINE_AA, 3)
+            K += L[..., None].astype(np.float32) / 200 * np.array((1, .82, .55), np.float32); continue
         if tk:
             P = _titik_teks(tk); n = len(P); sudut = r.random(n) * 6.283; dorong = r.random(n)
             def letak(t_):
@@ -128,8 +128,8 @@ def kembang_api(im, inv, pl, cam, daftar, T, F):
             A, B = letak(t), letak(t - .11 - .05 * min(1, t)); terang = np.clip(t / .10, 0, 1) * np.clip(1 - (t - .5 - .7 * r.random(n)) / 1.4, 0, 1) ** 1.3 * (.8 + .2 * np.sin(t * 3.3 + g * 4)); tebal = max(1, m * R_ * .011 / q)
         pa, pb = (np.stack([(ux + v[:, 0] * m * R_) / q, (uy - v[:, 1] * m * R_) / q], 1) * sub for v in (A, B))
         for (a0, a1), (b0, b1), v in zip(pa, pb, terang):
-            if v > .02: cv2.line(L, (int(b0), int(b1)), (int(a0), int(a1)), float(v * .55), max(1, int(round(tebal))), cv2.LINE_AA, 3); cv2.circle(L, (int(a0), int(a1)), int(tebal * .62 * sub), float(v), -1, cv2.LINE_AA, 3)
-        K += L[..., None] * (c * 1.25 + .18); pendar += c * float(np.mean(terang)) * (R_ / 14)
+            if v > .02: cv2.line(L, (int(b0), int(b1)), (int(a0), int(a1)), int(110 * v), max(1, int(round(tebal))), cv2.LINE_AA, 3); cv2.circle(L, (int(a0), int(a1)), int(tebal * .62 * sub), min(255, int(200 * v)), -1, cv2.LINE_AA, 3)
+        K += L[..., None].astype(np.float32) / 200 * (c * 1.25 + .18); pendar += c * float(np.mean(terang)) * (R_ / 14)
     if not ada: return im
     s1, s2 = max(1.2, w * .006), w * .035; K = K * 1.05 + cv2.GaussianBlur(K, (0, 0), s1) * 1.1 + cv2.resize(cv2.GaussianBlur(cv2.resize(K, (w // 4, h // 4), interpolation=cv2.INTER_AREA), (0, 0), s2 / 4), (w, h)) * 1.5
     K = cv2.resize(K, (W, H), interpolation=cv2.INTER_LINEAR) if q > 1 else K; iv = inv if inv.shape[:2] == (H, W) else cv2.resize(inv, (W, H)); langit = cv2.GaussianBlur((iv < 1 / 150).astype(np.float32), (0, 0), 1.0)[..., None]
