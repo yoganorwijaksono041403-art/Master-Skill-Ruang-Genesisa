@@ -626,6 +626,70 @@ def sphere(name, loc, r, mat=None, coll=None, seg=64):
     return _to(o, coll)
 
 
+def _ubin_medan(o, m, size, ubin=2.4):
+    """Tekstur tanah berukuran nyata: dulu satu gambar direntangkan ke seluruh medan (200 m) sehingga buram dan bergaris.
+    Bila skala bahan membuat satu ubin > 12 m, UV diulang tiap 2,4 m; noda lebar mematahkan pengulangannya."""
+    if not m.use_nodes:
+        return
+    nt = m.node_tree
+    peta = [n for n in nt.nodes if n.type == "MAPPING" and any(k.to_node.type == "TEX_IMAGE" for k in n.outputs[0].links)]
+    if not peta or size / max(peta[0].inputs["Scale"].default_value[0], 1e-6) <= 12:
+        return
+    k = size / ubin / peta[0].inputs["Scale"].default_value[0]
+    for lp in o.data.uv_layers.active.data:
+        lp.uv = (lp.uv[0] * k, lp.uv[1] * k)
+    b = _bsdf(m)
+    if not b.inputs["Base Color"].links:
+        return
+    asal = b.inputs["Base Color"].links[0].from_socket
+    tc, mx = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeMixRGB")
+    mx.blend_type, mx.inputs[0].default_value = "MULTIPLY", 1
+    lalu = None
+    for skala in (.07, .55):
+        n, r = nt.nodes.new("ShaderNodeTexNoise"), nt.nodes.new("ShaderNodeMapRange")
+        n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = skala, 5
+        r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = .32, .68
+        r.inputs["To Min"].default_value, r.inputs["To Max"].default_value = .68, 1.16
+        nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+        nt.links.new(n.outputs[0], r.inputs["Value"])
+        if lalu is None:
+            lalu = r.outputs[0]
+        else:
+            q = nt.nodes.new("ShaderNodeMath")
+            q.operation = "MULTIPLY"
+            nt.links.new(lalu, q.inputs[0])
+            nt.links.new(r.outputs[0], q.inputs[1])
+            lalu = q.outputs[0]
+    nt.links.new(asal, mx.inputs[1])
+    nt.links.new(lalu, mx.inputs[2])
+    nt.links.new(mx.outputs[0], b.inputs["Base Color"])
+
+
+def tepi_samar(m, lebar=.16, skala=1.3):
+    """Tepi kiri-kanan bidang (UV x 0..1) melebur tak beraturan ke tanah: jalan setapak bukan karpet."""
+    nt, b = m.node_tree, _bsdf(m)
+    tc, sp, n = nt.nodes.new("ShaderNodeTexCoord"), nt.nodes.new("ShaderNodeSeparateXYZ"), nt.nodes.new("ShaderNodeTexNoise")
+    n.inputs["Scale"].default_value, n.inputs["Detail"].default_value = skala, 6
+    nt.links.new(tc.outputs["UV"], sp.inputs[0])
+    nt.links.new(tc.outputs["Object"], n.inputs["Vector"])
+
+    def mat(op, x, y):
+        q = nt.nodes.new("ShaderNodeMath")
+        q.operation = op
+        for i, v in enumerate((x, y)):
+            if isinstance(v, (int, float)):
+                q.inputs[i].default_value = v
+            else:
+                nt.links.new(v, q.inputs[i])
+        return q.outputs[0]
+    jarak = mat("SUBTRACT", .5, mat("ABSOLUTE", mat("SUBTRACT", sp.outputs[0], .5), 0))          # 0 di tepi, .5 di tengah
+    r = nt.nodes.new("ShaderNodeMapRange")
+    r.inputs["From Min"].default_value, r.inputs["From Max"].default_value = .02, .02 + lebar
+    nt.links.new(mat("ADD", jarak, mat("MULTIPLY", mat("SUBTRACT", n.outputs[0], .55), .55)), r.inputs["Value"])
+    nt.links.new(r.outputs[0], b.inputs["Alpha"])
+    return m
+
+
 def terrain(name, size=200, res=200, height=8.0, noise_scale=0.6, loc=(0, 0, 0), mat=None, coll=None, seed=1,
             flatten_center=0.0, flat_radius=6.0):
     """Medan bergelombang (displacement noise); pusat bisa diratakan untuk tempat berdiri karakter."""
@@ -645,6 +709,7 @@ def terrain(name, size=200, res=200, height=8.0, noise_scale=0.6, loc=(0, 0, 0),
         v.co.z = h * height * k
     bpy.ops.object.shade_smooth()
     if mat:
+        _ubin_medan(o, mat, size)
         o.data.materials.append(mat)
     return _to(o, coll)
 

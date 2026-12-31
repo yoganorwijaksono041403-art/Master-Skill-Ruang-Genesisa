@@ -274,6 +274,8 @@ Setelah mengubah skrip, config, atau aturan:
 ```bash
 python3 .claude/skills/ruang-genesis/scripts/validate_package.py --sync   # menyalin master ke SKILL.md lalu memeriksa
 python3 -m pytest -q tests
+python3 .claude/skills/ruang-genesis/scripts/build_pdf.py                 # buku PDF seluruh skill, dirakit dari berkas ini
+python3 .claude/skills/ruang-genesis/scripts/build_package.py             # ZIP lengkap di dist/
 ```
 
 Status di `config/kemampuan.yaml` hanya dinaikkan bila `bukti` diisi hasil yang benar-benar dirender dan dilihat.

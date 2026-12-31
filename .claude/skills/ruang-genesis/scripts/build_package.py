@@ -70,6 +70,12 @@ def build(out: Path) -> list[Path]:
         built.append(out / n)
     shutil.copyfile(REPO_ROOT / "RUANG-GENESIS-MASTER-SKILL.md", out / "RUANG-GENESIS-MASTER-SKILL.md")
     built.append(out / "RUANG-GENESIS-MASTER-SKILL.md")
+    r = subprocess.run([sys.executable, str(Path(__file__).with_name("build_pdf.py")), "--keluar", str(out / "RUANG-GENESIS-MASTER-SKILL.pdf")],
+                       capture_output=True, text=True)
+    if r.returncode == 0:
+        built.append(out / "RUANG-GENESIS-MASTER-SKILL.pdf")
+    else:
+        print("PDF dilewati:", (r.stderr.strip().splitlines() or ["?"])[-1])
     (out / "SHA256SUMS.txt").write_text("".join(f"{sha256(p)}  {p.name}\n" for p in built))
     print(f"paket: {len(files)} berkas, {first.stat().st_size / 1e6:.1f} MB")
     return built

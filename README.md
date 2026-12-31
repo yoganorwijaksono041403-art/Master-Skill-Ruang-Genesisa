@@ -64,5 +64,6 @@ tests/  documentation/  assets/fonts/
 ```bash
 python3 .claude/skills/ruang-genesis/scripts/validate_package.py
 python3 -m pytest -q tests
-python3 .claude/skills/ruang-genesis/scripts/build_package.py      # ZIP di dist/
+python3 .claude/skills/ruang-genesis/scripts/build_package.py      # ZIP dan PDF di dist/
+python3 .claude/skills/ruang-genesis/scripts/build_pdf.py          # hanya buku PDF
 ```

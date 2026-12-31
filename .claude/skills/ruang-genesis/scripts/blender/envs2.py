@@ -890,8 +890,8 @@ def misty_forest(fmt):
     floor = K.mat_pbr("ffloor", "forest_floor", scale=1.0, tint=(0.55, 0.5, 0.42))
     K.terrain("ground", size=200, res=160, height=1.5, noise_scale=1.5, mat=floor, coll=land, seed=17, flatten_center=1.0,
               flat_radius=4)
-    K.plane("trail", (0, 20, 0.03), (2.4, 60), K.mat_pbr("trail", "stony_dirt_path", scale=1.0, tint=(0.6, 0.52, 0.42)),
-            coll=land, uv_scale=(1, 25))
+    K.plane("trail", (0, 20, 0.012), (3.2, 60), K.tepi_samar(K.mat_pbr("trail", "stony_dirt_path", scale=1.0, tint=(0.6, 0.52, 0.42))),
+            coll=land, uv_scale=(1, 19))
     # pohon detail (varian ringan ~0,5 juta poligon, di-instance) dekat; konifer sederhana jauh di dalam kabut
     fir = _safe(K.import_fit, "fir_tree_01", (-4.5, 7, 0), height=16, collection=land, keep="_b_")
     rnd = random.Random(4)
@@ -906,6 +906,9 @@ def misty_forest(fmt):
     for i in range(6):
         _safe(K.import_fit, "rock_moss_set_02", (rnd.choice([-1, 1]) * rnd.uniform(2.8, 8), rnd.uniform(-2, 22), 0), size=1.8,
               collection=land)
+    pakis = _safe(K.import_fit, "fern_02", (-3.4, 3.2, 0), height=0.55, collection=land)          # semak rendah di kiri-kanan jalan
+    if pakis:
+        _scatter(pakis, 46, (-9, 9, -5, 18), 23, land, scale=(0.5, 1.25), avoid=lambda x, y: abs(x) < 1.9 or (y < -2.5 and abs(x) < 3.2))
     _safe(K.import_fit, "fern_02", (-2.4, -4.5, 0), height=0.9, collection=fg)
     _safe(K.import_fit, "fern_02", (2.9, -3.6, 0), height=0.8, collection=fg)
     K.light_sun((50, 0, 155), energy=5.0, color=(1.0, 0.88, 0.7), angle=0.8)

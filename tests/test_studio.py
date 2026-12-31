@@ -88,3 +88,21 @@ def test_label_garis_tidak_bertumpuk():
 def test_kurva_data_tidak_melewati_nilai():
     pytest.importorskip("skia"); sys.path.insert(0, str(RG / "scripts/studio")); from kanvas import Kanvas
     b = Kanvas(100, 100).jalur([(0, 0), (10, 0), (20, 0), (30, 90), (40, 90)], lembut="data").computeTightBounds(); assert b.top() > -.01 and b.bottom() < 90.01
+
+
+def test_buku_pdf_memuat_seluruh_skill():
+    """Buku PDF dirakit dari berkas asli: semua bab ada, semua genre, modul, dan kemampuan ikut tercetak."""
+    pytest.importorskip("markdown")
+    sys.path.insert(0, str(RG / "scripts"))
+    import build_pdf as B
+    for _, L in B.BAB:
+        for _, p in L:
+            assert p in B.KHUSUS if isinstance(p, str) else p.exists(), p
+    h = B.dokumen("hari ini", "uji")
+    for n in ("bahasa_genre", "modul"):
+        for k in B._y(n):
+            assert B.nm(k).capitalize() in h, k
+    for K in B._y("kemampuan").values():
+        for k in K:
+            assert B.nm(k) in h, k
+    assert "](references/" not in h and "\n---\nname:" not in h

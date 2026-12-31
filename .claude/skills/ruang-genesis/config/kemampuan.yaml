@@ -14,9 +14,9 @@ teknik:
   produk:              {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set produk", kata: [iklan produk, animasi produk, kemasan]}
   arsitektur:          {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set arsitektur", kata: [arsitektur, desain rumah, animasi bangunan, properti dijual]}
   industri:            {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set pabrik", kata: [industri, animasi pabrik, simulasi pabrik, lini produksi, robot industri]}
-  ilmiah:              {mode: B, mesin: dunia-3d, status: EKSPERIMENTAL, bukti: "set sains belum dilihat dengan bahan baru", kata: [visualisasi sains, atom, dna, sel darah, tata surya]}
+  ilmiah:              {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "set sains (DNA) dilihat 31 Des 2026", kata: [visualisasi sains, atom, dna, sel darah, tata surya]}
   abstrak:             {mode: B, mesin: gerak-grafis, status: GAMBAR, bukti: "jenis abstrak, partikel, geometri", kata: [abstrak, eksperimental]}
-  prosedural:          {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "laut, kota neon, partikel cuaca", kata: [prosedural, simulasi laut, simulasi]}
+  prosedural:          {mode: B, mesin: dunia-3d, status: GAMBAR, bukti: "laut, badai, banjir, kota neon hujan, bawah laut dilihat 31 Des 2026", kata: [prosedural, simulasi laut, simulasi]}
   kartun_2d:           {mode: B, mesin: animasi-2d, status: EKSPERIMENTAL, bukti: "dinilai jelek oleh pemilik 31 Des 2026", hanya_diminta: true, kata: [kartun, cartoon, 2d datar]}
   cut_out:             {mode: B, mesin: animasi-2d, status: EKSPERIMENTAL, bukti: "gambar diam", hanya_diminta: true, kata: [cut-out, kertas potong]}
   wayang:              {mode: B, mesin: animasi-2d, status: EKSPERIMENTAL, bukti: "gambar diam", hanya_diminta: true, kata: [wayang, puppet, boneka]}
@@ -34,19 +34,19 @@ gerak_objek:
   mengetik_menyetir_benda_lain: {status: EKSPERIMENTAL, bukti: "aksi ada di mode narasi", pakai: "motion_library"}
   mobil:               {status: TERUJI, bukti: "projects/uji-mobil (draf), Bertahun-Tahun Bersamamu", pakai: "plat: {mobil: m3, jalan, sopir}"}
   kapal_laut:          {status: GAMBAR, bukti: "set laut", pakai: "dunia: {set: laut}"}
-  pesawat:             {status: EKSPERIMENTAL, bukti: "set udara belum dilihat", pakai: "dunia: {set: udara}"}
+  pesawat:             {status: GAMBAR, bukti: "set udara dibuat ulang dan dilihat 31 Des 2026: badan tabung, jendela, kokpit, mesin berkipas", pakai: "dunia: {set: udara}"}
   pintu_dan_tuang:     {status: TERUJI, bukti: "projects/uji-akting (draf)", pakai: "urutan: pintu | tuang"}
   mesin_dan_robot:     {status: GAMBAR, bukti: "set pabrik", pakai: "dunia: {set: pabrik}"}
-  benda_runtuh:        {status: EKSPERIMENTAL, bukti: "simulasi berjalan, hasil belum dilihat dengan bahan baru", pakai: "dunia: {set: hancur}"}
-  kain:                {status: EKSPERIMENTAL, bukti: "simulasi berjalan, hasil belum dilihat dengan bahan baru", pakai: "dunia: {set: kain}"}
+  benda_runtuh:        {status: GAMBAR, bukti: "set hancur dilihat 31 Des 2026: bata terlempar, debu", pakai: "dunia: {set: hancur}"}
+  kain:                {status: GAMBAR, bukti: "set kain dilihat 31 Des 2026: lipatan menutupi bola", pakai: "dunia: {set: kain}"}
   rambut_susulan:      {status: TERUJI, bukti: "projects/uji-akting", pakai: "otomatis"}
   hewan:               {status: TIDAK, bukti: "bentuk metaball tampak mainan", ganti: "aset bertulang berlisensi, atau siluet jauh"}
   cairan_simulasi:     {status: TIDAK, bukti: "Mantaflow di bpy 4.5.4 gagal (LevelsetGrid.setConst)", ganti: "laut (Ocean modifier) dan urutan tuang yang digerakkan prosedural"}
 efek:
   cahaya_global_bayangan_pantulan: {status: TERUJI, bukti: "semua plat Cycles", pakai: "bawaan"}
   kabut_volumetrik:    {status: GAMBAR, bukti: "harbour_old, misty_forest", pakai: "bawaan lingkungan"}
-  hujan_salju:         {status: GAMBAR, bukti: "hujan di badai; salju belum dilihat", pakai: "cuaca: hujan | salju"}
-  api_asap_ledakan:    {status: EKSPERIMENTAL, bukti: "volume prosedural; api malam perlu dilihat ulang", pakai: "dunia: {set: api}"}
+  hujan_salju:         {status: GAMBAR, bukti: "hujan di badai dan neon, salju di set alam, dilihat 31 Des 2026", pakai: "cuaca: hujan | salju"}
+  api_asap_ledakan:    {status: GAMBAR, bukti: "set api malam dan ledakan dilihat 31 Des 2026; volume prosedural", pakai: "dunia: {set: api}"}
   motion_blur_dof:     {status: TERUJI, bukti: "plat dan dunia-3d", pakai: "bukaan, rana"}
   gradasi_warna:       {status: TERUJI, bukti: "mode film", pakai: "grade: {ev, warm, sat, con}"}
 suara:
