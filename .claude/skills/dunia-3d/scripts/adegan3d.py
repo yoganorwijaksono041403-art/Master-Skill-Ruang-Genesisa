@@ -1,7 +1,7 @@
 """ADEGAN 3D — tiap set: fungsi(isi, d) membangun dunia + gerak, mengembalikan setelan kamera bawaan. Daftar di SET."""
 import math, random
 import bpy, numpy as np
-from mathutils import Vector
+from mathutils import Vector, noise
 import alat3d as A
 from alat3d import K, Makhluk, bahan, bola, campur, catat, cuaca, goyang, halus, jaring, jepit, kerucut, kotak, laut, lintasan, lutut, pijar, rentang, silinder, simpul, tapak, tempel, tulisan, volume, warna
 SET = {}
@@ -65,12 +65,20 @@ def burung(mulai, akhir, d, s=1., fase=0., w="#2b3440"):
         for sx, p, q in S: p.rotation_euler.y = -sx * campur(.75 * y + .12, .16, luncur); q.rotation_euler.y = -sx * campur(.65 * math.sin(g - .9) - .10, -.05, luncur)
     A.GERAK.append(f); return a
 def ikan(mulai, arah, laju, s=1., w="#e8892b", fase=0.):
-    a = simpul("ikan", None, mulai); a.rotation_euler.z = math.radians(arah); m = bahan("ikan" + w, w, .35, lapis=.4); ruas = []; p = a
-    for i, (r, L) in enumerate(((.13, .16), (.15, .17), (.11, .16), (.055, .14))): j = simpul("r", p, (0, 0 if i == 0 else .15 * s, 0)); bola(0, .04 * s, 0, r * s, m, j, (.5, 1.25, 1.0)); ruas.append(j); p = j
-    e = jaring("ekor", [(0, 0, .02 * s), (0, 0, -.02 * s), (0, .20 * s, -.17 * s), (0, .13 * s, 0), (0, .20 * s, .17 * s)], [(0, 1, 2, 3, 4)], m); e.location.y = .10 * s; tempel(e, p); z = jaring("sirip", [(0, -.08 * s, .1 * s), (0, .16 * s, .1 * s), (0, .12 * s, .24 * s), (0, .02 * s, .22 * s)], [(0, 1, 2, 3)], m); tempel(z, ruas[1]); [bola(sx * .055 * s, -.08 * s, .03 * s, .022 * s, bahan("mata", "#0c0c10", .1), ruas[0]) for sx in (-1, 1)]; h = math.radians(arah)
+    """ikan: satu badan mulus yang meliuk dari kepala ke ekor, punggung gelap perut terang, sirip dan ekor ikut lentur"""
+    a = simpul("ikan", None, mulai); a.rotation_euler.z = math.radians(arah); m = bahan("ikan" + w, w, .32, lapis=.5); m.use_backface_culling = False; nt = m.node_tree
+    if not nt.nodes.get("perut"):
+        N, L = nt.nodes, nt.links; b = next(n for n in N if n.type == "BSDF_PRINCIPLED"); g = N.new("ShaderNodeNewGeometry"); g.name = "perut"; sp, rp, tc, vo, mx = N.new("ShaderNodeSeparateXYZ"), N.new("ShaderNodeValToRGB"), N.new("ShaderNodeTexCoord"), N.new("ShaderNodeTexVoronoi"), N.new("ShaderNodeBump"); c = warna(w); rp.color_ramp.elements[0].position, rp.color_ramp.elements[1].position = .22, .80; rp.color_ramp.elements[0].color = (.72, .74, .70, 1); rp.color_ramp.elements[1].color = (*[q * .22 for q in c], 1); e = rp.color_ramp.elements.new(.50); e.color = (*c, 1)
+        mr = N.new("ShaderNodeMapRange"); mr.inputs["From Min"].default_value = -1; L.new(g.outputs["Normal"], sp.inputs[0]); L.new(sp.outputs[2], mr.inputs["Value"]); L.new(mr.outputs[0], rp.inputs[0]); L.new(rp.outputs[0], b.inputs["Base Color"]); vo.inputs["Scale"].default_value = 60; mx.inputs["Strength"].default_value = .25; L.new(tc.outputs["Object"], vo.inputs["Vector"]); L.new(vo.outputs[0], mx.inputs["Height"]); L.new(mx.outputs[0], b.inputs["Normal"])
+    n = 14; prof = ((-.24, .004, 0), (-.225, .03, 0), (-.18, .068, 0), (-.10, .112, 0), (0, .135, .004), (.10, .125, .006), (.20, .092, .004), (.30, .055, 0), (.37, .034, 0), (.41, .030, 0)); V = [(r * .46 * s * math.cos(2 * math.pi * k / n), y * s, (r * math.sin(2 * math.pi * k / n) + z) * s) for y, r, z in prof for k in range(n)]; F = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(len(prof) - 1) for k in range(n)]; F.append(tuple(range(n)))
+    def bidang(T): i = len(V); V.extend((x * s, y * s, z * s) for x, y, z in T); F.append(tuple(range(i, i + len(T))))
+    bidang(((0, .40, .028), (0, .47, .10), (0, .62, .19), (0, .55, .07), (0, .52, 0), (0, .55, -.07), (0, .62, -.19), (0, .47, -.10), (0, .40, -.028))); bidang(((0, -.09, .11), (0, -.02, .215), (0, .05, .20), (0, .13, .165), (0, .23, .08), (0, .05, .12))); bidang(((0, .10, -.11), (0, .15, -.19), (0, .22, -.16), (0, .25, -.07)))
+    for sx in (-1, 1): bidang(((sx * .058, -.07, -.02), (sx * .10, -.01, -.075), (sx * .105, .06, -.07), (sx * .058, -.01, -.045)))
+    o = jaring("ikan", V, F, m); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); tempel(o, a); [bola(sx * .036 * s, -.165 * s, .022 * s, .015 * s, bahan("mata", "#0c0c10", .08), a) for sx in (-1, 1)]; h = math.radians(arah); me = o.data; asal = [tuple(v.co) for v in me.vertices]
     def f(t):
-        s_ = laju * t; b = .35 * goyang(t * .5, fase); a.location = (mulai[0] + math.sin(h) * s_ + b * .3, mulai[1] - math.cos(h) * s_, mulai[2] + .12 * goyang(t * .7, fase + 2)); g = 2 * math.pi * (1.1 + laju * .8) * t + fase
-        for i, r in enumerate(ruas): r.rotation_euler.z = (.06 + .10 * i) * math.sin(g - i * .8)
+        s_ = laju * t; b = .35 * goyang(t * .5, fase); a.location = (mulai[0] + math.sin(h) * s_ + b * .3, mulai[1] - math.cos(h) * s_, mulai[2] + .12 * goyang(t * .7, fase + 2)); g = 2 * math.pi * (1.1 + laju * .8) * t + fase; W = []
+        for x, y, z in asal: q = (y / s + .24) / .86; W += [x + s * (.010 + .085 * q * q) * math.sin(g - q * 3.6), y, z]
+        me.vertices.foreach_set("co", W); me.update()
     A.GERAK.append(f); return a
 
 
@@ -91,10 +99,30 @@ def kapal(loc=(0, 0, 0), nama="kapal"):
             for k in range(1 + (i * 5 + j * 3) % 3): kotak(-1.55 + 1.55 * j, -9 + i * 2.75, 2.35 + 1.32 * k, 1.42, 2.6, 1.26, _kont("kont" + WK[(i * 7 + j * 3 + k) % 6], WK[(i * 7 + j * 3 + k) % 6], .55), .02, a)
     P = bahan("putih", "#e9ebe8", .45); kotak(0, 10.2, 3.4, 4.6, 3.0, 3.4, P, .05, a); kotak(0, 9.9, 5.7, 5.4, 2.4, 1.3, P, .05, a); kotak(0, 8.68, 5.8, 5.0, .06, .55, bahan("kaca", "#101a22", .08), .0, a); silinder(0, 11.4, 6.6, .55, 2.2, bahan("cerobong", "#2f6d8f", .5), a); silinder(0, 9.6, 7.6, .06, 2.6, P, a)
     [bola(x, 8.6, 5.0, .10, pijar("#ffd89a", 25), a) for x in (-1.6, 0, 1.6)]; return a
+def putar_y(nm, prof, m, n=36, z0=lambda y: 0.):
+    """benda putar di sumbu y dari profil [(y, jari-jari)], tengahnya boleh naik turun (z0)"""
+    V = [(r * math.cos(2 * math.pi * k / n), y, r * math.sin(2 * math.pi * k / n) + z0(y)) for y, r in prof for k in range(n)]; F = [(i * n + k, i * n + (k + 1) % n, (i + 1) * n + (k + 1) % n, (i + 1) * n + k) for i in range(len(prof) - 1) for k in range(n)]
+    o = jaring(nm, V, F, m); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); return o
 def pesawat(a, w="#e9edf0", s=1.):
-    m, b = bahan("badan", w, .3, lapis=.5), bahan("garis", "#1f5f99", .35); bola(0, 0, 0, .55 * s, m, a, (1, 5.6, 1)); bola(0, -2.55 * s, .16 * s, .28 * s, bahan("kaca", "#0d151c", .06), a, (1, 1.2, .7))
-    for sx in (-1, 1): [tempel(jaring("sayap", [(sx * .3 * s, y0 * s, z * s), (sx * .3 * s, (y0 + c0) * s, z * s), (sx * L * s, (y0 + sw + c1) * s, (z + .22) * s), (sx * L * s, (y0 + sw) * s, (z + .22) * s), (sx * .3 * s, (y0 + c0 * .4) * s, (z + .10) * s)], [(0, 1, 2, 3), (0, 3, 4), (4, 3, 2), (4, 2, 1)], q), a) for y0, c0, L, sw, c1, z, q in ((-.7, 1.5, 3.6, 1.6, .5, -.1, m), (2.35, .7, 1.25, .5, .3, .12, m))]; silinder(sx * 1.25 * s, -.15 * s, -.32 * s, .19 * s, .9 * s, b, a, (math.pi / 2, 0, 0))
-    tempel(jaring("ekor", [(-.04 * s, 2.1 * s, .3 * s), (-.04 * s, 3.0 * s, .3 * s), (-.02 * s, 3.3 * s, 1.5 * s), (-.02 * s, 2.9 * s, 1.5 * s), (.04 * s, 2.1 * s, .3 * s), (.04 * s, 3.0 * s, .3 * s), (.02 * s, 3.3 * s, 1.5 * s), (.02 * s, 2.9 * s, 1.5 * s)], [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (1, 5, 6, 2), (2, 6, 7, 3)], b), a); return a
+    """pesawat penumpang: badan tabung, jendela berderet, kaca kokpit, sayap menyapu, mesin berongga dengan kipas berputar"""
+    m, b, g, l = bahan("badan", w, .28, lapis=.6), bahan("garis", "#1f5f99", .35), bahan("kaca", "#0d151c", .06), bahan("logam", "#a9afb6", .25, .9); R = .40 * s; naik = lambda y: max(0, y / s - 1.6) ** 2 * .10 * s
+    P = [(-3.3 + 1.2 * q, .40 * math.sqrt(max(0, 1 - (1 - q) ** 2)) ** 1.25) for q in (0, .01, .04, .09, .16, .26, .4, .56, .75, 1)] + [(y, .40) for y in (-1, 0, 1, 1.6)] + [(1.6 + 2.2 * q, .40 * (1 - q) ** .75 + .035) for q in (.12, .25, .4, .55, .7, .85, 1)]
+    P = P[:3] + [(-3.3 + 1.2 * q, .40 * math.sqrt(1 - (1 - q) ** 2) ** 1.25) for q in np.arange(.06, 1, .025)] + P[10:]; o = putar_y("badan", [(y * s, r * s) for y, r in P], m, 96, naik); o.data.materials.append(g); tempel(o, a)
+    for f in o.data.polygons:
+        c = f.center / s; t_ = math.degrees(math.atan2(abs(c.x), c.z))
+        if c.z > 0 and -3.08 < c.y < -2.70 and .150 + .10 * (c.y + 3.08) < c.z < .262 + .10 * (c.y + 3.08) and t_ > 3 and not 42 < t_ < 45: f.material_index = 1
+    for sx in (-1, 1):
+        for i in range(24): kotak(sx * (R - .012 * s), (-1.85 + i * .16) * s, .09 * s, .022 * s, .062 * s, .092 * s, g, .008 * s, a)
+        kotak(sx * (R - .013 * s), -.02 * s, -.06 * s, .024 * s, 4.0 * s, .035 * s, b, .004 * s, a)
+        for y0, c0, L, sw, c1, z, q, tb in ((-.75, 1.35, 3.7, 1.75, .40, -.20, m, .11), (2.75, .75, 1.35, .60, .32, .20, m, .05)):
+            N = 12; prof = [(c, t_ * 5 * (.2969 * math.sqrt(c) - .126 * c - .3516 * c * c + .2843 * c ** 3 - .1015 * c ** 4)) for t_, C in ((1, [k / N for k in range(N + 1)]), (-1, [k / N for k in range(N - 1, 0, -1)])) for c in C]; V = []
+            for u in (0, .33, .66, 1): c = campur(c0, c1, u); V += [(sx * (.25 + (L - .25) * u) * s, (y0 + sw * u + c * cx) * s, (z + (.42 if L > 2 else .1) * u + cz * tb * c / c0 * 1.4) * s) for cx, cz in prof]
+            k = len(prof); o = jaring("sayap", V, [(e * k + i, e * k + (i + 1) % k, (e + 1) * k + (i + 1) % k, (e + 1) * k + i) for e in range(3) for i in range(k)] + [tuple(range(3 * k, 4 * k))], q); o.data.polygons.foreach_set("use_smooth", [True] * len(o.data.polygons)); tempel(o, a)
+        e = simpul("mesin", a, (sx * 1.25 * s, -.35 * s, -.46 * s)); tempel(putar_y("mesin", [(y * s, r * s) for y, r in ((-.10, .17), (-.48, .185), (-.52, .20), (-.50, .222), (-.40, .24), (0, .235), (.35, .18), (.52, .13), (.50, .11), (.2, .10))], m, 32), e); tempel(putar_y("bibir", [(y * s, r * s) for y, r in ((-.47, .183), (-.525, .20), (-.50, .224), (-.45, .235))], l, 32), e); f = simpul("kipas", e, (0, -.30 * s, 0)); silinder(0, 0, 0, .17 * s, .02 * s, g, f, (math.pi / 2, 0, 0)); kerucut(0, -.07 * s, 0, .05 * s, .005 * s, .12 * s, l, f, (math.pi / 2, 0, 0))
+        for q in range(16): o = kotak(0, 0, .10 * s, .012 * s, .03 * s, .13 * s, l, .002, simpul("bilah", f, (0, -.015 * s, 0))); o.parent.rotation_euler.y = q * math.pi / 8
+        A.GERAK.append(lambda t, f=f: f.rotation_euler.__setitem__(1, t * 9)); kotak(sx * 1.25 * s, -.1 * s, -.24 * s, .05 * s, .55 * s, .22 * s, m, .02, a)
+    V = [(x * s, y * s, z * s) for x, y, z in ((-.035, 2.55, .36), (-.035, 3.55, .42), (-.012, 3.95, 1.65), (-.012, 3.5, 1.65), (.035, 2.55, .36), (.035, 3.55, .42), (.012, 3.95, 1.65), (.012, 3.5, 1.65))]; tempel(jaring("ekor", V, [(0, 1, 2, 3), (7, 6, 5, 4), (0, 3, 7, 4), (1, 5, 6, 2), (2, 6, 7, 3)], b), a)
+    return a
 def drone(a, s=1.):
     m = bahan("drone", "#20242b", .35, .4); kotak(0, 0, 0, .34 * s, .42 * s, .11 * s, m, .04, a); bola(0, -.2 * s, -.07 * s, .06 * s, bahan("lensa", "#05070a", .05), a); P = []
     for sx in (-1, 1):
@@ -144,15 +172,39 @@ def set_laut(isi, d):
     return dict(sasaran=(0, -2, 3), jarak=36, tinggi=5 if b else 9, sudut=38, lensa=38, jenis="genggam" if b else "drone", ikut="kapal", geser=(0, 0, 2.2), goyang=.006, sapu=26)
 
 
+def karang(x, y, s, w, i, r):
+    """karang nyata: bongkah batu laut pindaian, karang otak berlekuk, dan karang bercabang"""
+    if i % 4 == 0:
+        try: K.import_fit(("namaqualand_boulder_02", "namaqualand_boulder_04", "boulder_01")[i // 4 % 3], (x, y, -.18), size=1.5 * s, rot=(0, 0, r.random() * 6)); return
+        except Exception as e: print("batu laut:", e)
+    k = f"karang{w}"; m = bpy.data.materials.get(k)
+    if not m:
+        c = [.6 * q + .10 for q in warna(w)]; m = K.mat_basic(k, c, rough=.85); N, L = m.node_tree.nodes, m.node_tree.links; b = next(n for n in N if n.type == "BSDF_PRINCIPLED"); tc, v, rp, bp = (N.new(q) for q in ("ShaderNodeTexCoord", "ShaderNodeTexVoronoi", "ShaderNodeValToRGB", "ShaderNodeBump")); v.inputs["Scale"].default_value = 22; rp.color_ramp.elements[0].color = (*[min(1, q * 1.35 + .05) for q in c], 1); rp.color_ramp.elements[1].color = (*[q * .30 for q in c], 1); rp.color_ramp.elements[1].position = .65; bp.inputs["Strength"].default_value = .8; bp.invert = True; L.new(tc.outputs["Object"], v.inputs["Vector"]); L.new(v.outputs[0], rp.inputs[0]); L.new(rp.outputs[0], b.inputs["Base Color"]); L.new(v.outputs[0], bp.inputs["Height"]); L.new(bp.outputs[0], b.inputs["Normal"])
+    if i % 3 == 0:
+        bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=6, radius=.42 * s, location=(x, y, .10 * s)); o = bpy.context.object; o.scale = (1.15, 1, .78)
+        for v in o.data.vertices: p = v.co * (1 + .16 * noise.noise(v.co * 2.2 / s + Vector((i, 0, 0)))); q = abs(noise.noise(v.co * 9 / s + Vector((0, i, 0)))); v.co = p * (1 - .10 * max(0, .22 - q) / .22)
+        o.data.shade_smooth(); o.data.materials.append(m); return
+    cu = bpy.data.curves.new("cabang", "CURVE"); cu.dimensions = "3D"; cu.bevel_depth = 1; cu.bevel_resolution = 3
+    def tumbuh(p, h, L_, rr, n):
+        sp = cu.splines.new("POLY"); T = [p]; q = h.copy()
+        for _ in range(4): q = (q + Vector((r.uniform(-.28, .28), r.uniform(-.28, .28), .10))).normalized(); T.append(T[-1] + q * L_ / 4)
+        sp.points.add(4)
+        for j, z in enumerate(T): sp.points[j].co = (*z, 1); sp.points[j].radius = rr * (1 - .11 * j)
+        if n: [tumbuh(T[-1 - (e % 2)], (q + Vector((r.uniform(-.9, .9), r.uniform(-.9, .9), .2))).normalized(), L_ * .72, rr * .66, n - 1) for e in range(3)]
+    for _ in range(3): tumbuh(Vector((x, y, -.12)), Vector((r.uniform(-.5, .5), r.uniform(-.5, .5), 1)).normalized(), .40 * s, .045 * s, 3)
+    o = bpy.data.objects.new("cabang", cu); bpy.context.scene.collection.objects.link(o); cu.materials.append(m)
+
+
 @adegan("bawah_laut")
 def bawah_laut(isi, d):
     """bawah laut: kabut biru, berkas cahaya permukaan, kawanan ikan, terumbu dan rumput laut bergoyang"""
-    K.world_color((.004, .05, .10), 1); K.fog(.055, (.10, .45, .62), .55, (60, 60, 14), (0, 8, 6)); K.terrain("dasar", 50, 120, 1.3, 1.2, (0, 0, -.3), bahan("pasir", "#b9a47c", .95)); g = K.light_spot("surya", (-3, 6, 16), (0, 3, 0), 26000, (.70, .93, 1), 55, .6, .3); nt = g.data; nt.use_nodes = True; N, L = nt.node_tree.nodes, nt.node_tree.links; tc = N.new("ShaderNodeTexCoord"); v = N.new("ShaderNodeTexVoronoi"); v.voronoi_dimensions = "4D"; v.feature = "SMOOTH_F1"; v.inputs["Scale"].default_value = 9; mp = N.new("ShaderNodeVectorMath"); mp.operation = "DIVIDE"; sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Normal"], sp.inputs[0]); L.new(tc.outputs["Normal"], mp.inputs[0]); [L.new(sp.outputs[2], mp.inputs[1]) for _ in (0,)]; pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 3.2; ml = N.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = 5.5; L.new(mp.outputs[0], v.inputs["Vector"]); L.new(v.outputs["Distance"], pw.inputs[0]); L.new(pw.outputs[0], ml.inputs[0]); em = next(n for n in N if n.type == "EMISSION"); L.new(ml.outputs[0], em.inputs["Strength"]); A.PEMICU.append(lambda t: v.inputs["W"].__setattr__("default_value", t * .5))
+    K.world_color((.004, .05, .10), 1); K.fog(.055, (.10, .45, .62), .55, (60, 60, 14), (0, 8, 6)); K.terrain("dasar", 50, 120, 1.3, 1.2, (0, 0, -.3), K.mat_pbr("pasir", "coast_sand_01", scale=20, tint=(.95, .92, .82), bump=1.4) if A.GAYA == "realistis" else bahan("pasir", "#b9a47c", .95)); g = K.light_spot("surya", (-3, 6, 16), (0, 3, 0), 26000, (.70, .93, 1), 55, .6, .3); nt = g.data; nt.use_nodes = True; N, L = nt.node_tree.nodes, nt.node_tree.links; tc = N.new("ShaderNodeTexCoord"); v = N.new("ShaderNodeTexVoronoi"); v.voronoi_dimensions = "4D"; v.feature = "SMOOTH_F1"; v.inputs["Scale"].default_value = 9; mp = N.new("ShaderNodeVectorMath"); mp.operation = "DIVIDE"; sp = N.new("ShaderNodeSeparateXYZ"); L.new(tc.outputs["Normal"], sp.inputs[0]); L.new(tc.outputs["Normal"], mp.inputs[0]); [L.new(sp.outputs[2], mp.inputs[1]) for _ in (0,)]; pw = N.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 3.2; ml = N.new("ShaderNodeMath"); ml.operation = "MULTIPLY"; ml.inputs[1].default_value = 5.5; L.new(mp.outputs[0], v.inputs["Vector"]); L.new(v.outputs["Distance"], pw.inputs[0]); L.new(pw.outputs[0], ml.inputs[0]); em = next(n for n in N if n.type == "EMISSION"); L.new(ml.outputs[0], em.inputs["Strength"]); A.PEMICU.append(lambda t: v.inputs["W"].__setattr__("default_value", t * .5))
     r = random.Random(3)
     for i in range(26):
         x, y = r.uniform(-5, 5), r.uniform(-1, 9); 
         if abs(x) < 1.2 and y < 3: continue
         w = r.choice(("#c8506a", "#d98a3a", "#7c4fa3", "#3f9c8c")); s = r.uniform(.5, 1.3)
+        if A.GAYA == "realistis" and i % 3 != 1: karang(x, y, s, w, i, r); continue
         if i % 3 == 0: [bola(x + r.uniform(-.4, .4) * s, y + r.uniform(-.4, .4) * s, .1 + r.uniform(0, .3) * s, r.uniform(.15, .38) * s, bahan("karang" + w, w, .8)) for _ in range(6)]
         elif i % 3 == 1:
             for j in range(5): p = simpul("rl", None, (x + r.uniform(-.3, .3), y + r.uniform(-.3, .3), 0)); q = p; T = []
@@ -270,6 +322,23 @@ def arsitektur(isi, d):
     return dict(sasaran=(0, 0, 2.6), jarak=19, tinggi=3.4, sudut=26, lensa=28, jenis="drone", sapu=34)
 
 
+def selimut_salju(batas=.35):
+    """salju menempel pada bagian benda yang menghadap ke atas"""
+    for m in {q.material for o in bpy.context.scene.objects if o.type == "MESH" for q in o.material_slots if q.material and q.material.use_nodes}:
+        N, L = m.node_tree.nodes, m.node_tree.links; o = next((n for n in N if n.type == "OUTPUT_MATERIAL" and n.inputs[0].links), None)
+        if not o or m.name.startswith("salju"): continue
+        asal = o.inputs[0].links[0].from_socket; g, sp, no, tb, mr, b, mx = (N.new(q) for q in ("ShaderNodeNewGeometry", "ShaderNodeSeparateXYZ", "ShaderNodeTexNoise", "ShaderNodeMath", "ShaderNodeMapRange", "ShaderNodeBsdfDiffuse", "ShaderNodeMixShader")); no.inputs["Scale"].default_value = 3; no.inputs["Detail"].default_value = 6; b.inputs[0].default_value = (.86, .90, .95, 1); tb.operation = "ADD"; mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value = batas + .42, batas + .62
+        L.new(g.outputs["Normal"], sp.inputs[0]); L.new(g.outputs["Position"], no.inputs["Vector"]); L.new(sp.outputs[2], tb.inputs[0]); L.new(no.outputs[0], tb.inputs[1]); L.new(tb.outputs[0], mr.inputs["Value"]); L.new(mr.outputs[0], mx.inputs[0]); L.new(asal, mx.inputs[1]); L.new(b.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], o.inputs[0])
+def _alam_salju(isi, d):
+    """musim salju: hutan cemara dan batu berselimut salju, langit mendung, salju turun"""
+    langit({**isi, "cuaca": "mendung"}); K.light_sun((55, 0, -40), 1.1, (1, .95, .88), .25); K.world_hdri("kloofendal_overcast_puresky", .85); r = random.Random(4); m = K.mat_pbr("salju_tanah", "snow_02", scale=40, bump=.9); g = K.terrain("bukit", 160, 200, 5, .5, (0, 0, 0), m, None, 3, 1, 9)
+    def z(x, y): h, p, n, _ = g.ray_cast((x, y, 60), (0, 0, -1)); return p.z if h else 0
+    bpy.context.view_layer.update(); T = lambda n, x0, x1, y0, y1: [(x, y, z(x, y) - .05) for x, y in ((r.uniform(x0, x1), r.uniform(y0, y1)) for _ in range(n)) if abs(x) > 2.2 or y > 20]
+    akar = K.import_fit("fir_tree_01", (-5, 9, z(-5, 9) - .1), height=9, keep="_b_")
+    for x, y, q in T(34, -20, 20, 8, 46): K.duplicate_linked(akar, (x, y, q), rot=(0, 0, r.random() * 6), scale=akar[0].scale[0] * r.uniform(.6, 1.35))
+    A.sebar("namaqualand_boulder_02", T(7, -6, 6, 3, 12), .8); A.sebar("shrub_02", T(9, -7, 7, 4, 14), .7); selimut_salju(); K.fog(.008, (.86, .90, .95), .3, (160, 160, 16), (0, 40, 6))
+    if isi.get("hewan"): j = isi["hewan"]; v = HEWAN[j]["t"] + .3; hewan(j, (-v * d / 2, 0), 90)
+    cuaca("salju", 16, 9, None, (0, 2)); return dict(sasaran=(0, 6, 1.9), jarak=11, tinggi=1.5, lensa=28, jenis="dolly_masuk")
 def _alam_nyata(isi, d):
     langit(isi, (18, 205, .2)); r = random.Random(4); g = K.terrain("bukit", 160, 200, 5, .5, (0, 0, 0), K.mat_pbr("rumput", "aerial_grass_rock", scale=30), None, 3, 1, 9); from mathutils import noise
     def z(x, y): h, p, n, _ = g.ray_cast((x, y, 60), (0, 0, -1)); return p.z if h else 0
@@ -282,7 +351,7 @@ def _alam_nyata(isi, d):
 @adegan("alam")
 def alam(isi, d):
     """padang & bukit berpohon dengan hewan berjalan dan burung. hewan: kuda | anjing | kucing | gajah; musim: salju"""
-    if A.GAYA == "realistis" and isi.get("musim") != "salju": return _alam_nyata(isi, d)
+    if A.GAYA == "realistis": return _alam_salju(isi, d) if "salju" in (isi.get("musim"), isi.get("cuaca")) else _alam_nyata(isi, d)
     langit(isi, (18, 205, .20)); sj = isi.get("musim") == "salju" or isi.get("cuaca") == "salju"; K.terrain("bukit", 160, 180, 9, .55, (0, 0, 0), bahan("tanah", "#e8eef4" if sj else "#6f9443", .95), None, 3, 1, 12); r = random.Random(4)
     for i in range(46):
         x, y = r.uniform(-26, 26), r.uniform(5, 44); 
@@ -307,14 +376,22 @@ def kampung(isi, d):
     return dict(sasaran=(0, 0, 1.2), jarak=6.2, tinggi=1.7, lensa=36, jenis="dolly_masuk")
 
 
+def bumi(nyata):
+    """bentang alam dilihat dari pesawat: foto udara Poly Haven, bukit landai, memudar ke langit menurut jarak"""
+    if not nyata: K.terrain("bumi", 900, 140, 40, .12, (0, 300, -120), bahan("bumi", "#6d8264", .95)); return
+    m = K.mat_pbr("bumi", "aerial_grass_rock", scale=70, tint=(.80, .92, .78)); K.terrain("bumi", 9000, 260, 260, .011, (0, 2600, -620), m, None, 5); N, L = m.node_tree.nodes, m.node_tree.links; o = next(n for n in N if n.type == "OUTPUT_MATERIAL"); b = next(n for n in N if n.type == "BSDF_PRINCIPLED"); asal = b.inputs["Base Color"].links[0].from_socket
+    tc, no, rp, mx = (N.new(q) for q in ("ShaderNodeTexCoord", "ShaderNodeTexNoise", "ShaderNodeValToRGB", "ShaderNodeMixRGB")); no.inputs["Scale"].default_value, no.inputs["Detail"].default_value = .0035, 8; e = rp.color_ramp.elements; e[0].position, e[0].color, e[1].position, e[1].color = .40, (.42, .62, .34, 1), .62, (1.25, 1.12, .78, 1); mx.blend_type = "MULTIPLY"; mx.inputs[0].default_value = 1; L.new(tc.outputs["Object"], no.inputs["Vector"]); L.new(no.outputs[0], rp.inputs[0]); L.new(asal, mx.inputs[1]); L.new(rp.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], b.inputs["Base Color"])
+    cd, mr, em, ms = (N.new(q) for q in ("ShaderNodeCameraData", "ShaderNodeMapRange", "ShaderNodeEmission", "ShaderNodeMixShader")); mr.inputs["From Min"].default_value, mr.inputs["From Max"].default_value, mr.inputs["To Min"].default_value, mr.inputs["To Max"].default_value = 700, 7500, .06, 1; mr.interpolation_type = "SMOOTHSTEP"; em.inputs[0].default_value, em.inputs[1].default_value = (.62, .60, .62, 1), .75; L.new(cd.outputs["View Distance"], mr.inputs["Value"]); L.new(mr.outputs[0], ms.inputs[0]); L.new(b.outputs[0], ms.inputs[1]); L.new(em.outputs[0], ms.inputs[2]); L.new(ms.outputs[0], o.inputs["Surface"])
+
+
 @adegan("udara")
 def udara(isi, d):
     """penerbangan di antara awan. pesawat: jet | drone"""
-    langit({"waktu": "sore", **isi}, (16, 160, .22)); K.terrain("bumi", 900, 140, 40, .12, (0, 300, -120), bahan("bumi", "#6d8264", .95)); a = simpul("pesawat", None, (0, 0, 0)); dr = isi.get("pesawat") == "drone"; (drone(a, 2.4) if dr else pesawat(a)); r = random.Random(8); W = []
+    langit({"waktu": "sore", **isi}, (16, 160, .22)); bumi(A.GAYA == "realistis"); a = simpul("pesawat", None, (0, 0, 0)); dr = isi.get("pesawat") == "drone"; (drone(a, 2.4) if dr else pesawat(a)); r = random.Random(8); W = []
     if A.GAYA in ("kartun", "liat", "rendah"): W = [[bola(x + q * 1.6, y, z + abs(q) * -.5, 1.8 - .4 * abs(q), bahan("awan", "#ffffff", .9)) for q in (-1, 0, 1)] for x, y, z in ((-7, 14, -3), (8, 22, 1), (-10, 34, 3), (3, 44, -5))]; W = [catat(o) for q in W for o in q]
     else: W = [catat(volume(f"awan{i}", (x, y, z), (15, 11, 6), "awan", 2.2, seed=i * 3.)) for i, (x, y, z) in enumerate(((-12, 20, -4), (13, 30, 1), (-15, 48, 4), (2, 62, -7)))]
     Y = [o.location.y for o in W]; A.GERAK.append(lambda t: ([o.location.__setitem__(1, y + 5 * t) for o, y in zip(W, Y)], a.location.__setitem__(slice(0, 3), (.5 * goyang(t * .5), 0, .25 * goyang(t * .7, 2))), setattr(a, "rotation_euler", (.03 * goyang(t * .8, 1), .16 * goyang(t * .5, 1.2), .05 * goyang(t * .5)))))
-    return dict(sasaran=(0, 0, 0), jarak=9 if not dr else 3.4, tinggi=1.6 if not dr else .7, sudut=-38, lensa=34, jenis="orbit", sapu=36)
+    return dict(sasaran=(0, 0, 0), jarak=11.5 if not dr else 3.4, tinggi=1.6 if not dr else .7, sudut=-38, lensa=34, jenis="orbit", sapu=36)
 
 
 @adegan("kain")
