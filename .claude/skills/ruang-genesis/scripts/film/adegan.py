@@ -288,14 +288,17 @@ class Panggung:
             g = K["jalan"][0]; n = g["s"]; X = lambda t: s.pos(n, t)[0]; xs = np.mean([X(T - .30 + .1 * j) for j in range(-3, 4)]); x1 = X(min(K["b"], g["b"])); tx += float(np.clip((xs - x1) * .22, -.050 * lebar, .050 * lebar)); tz += .02 * Z * e
         if "urutan" in s.film.get("plat", {}).get(s.a.SH[k]["plat"], {}):          # benda 3D yang bergerak punya tepi tajam dekat kamera: paralaks dibatasi 1,4% lebar supaya tidak melengkung; sisa geraknya dari zoom
             i_ = F.plate(s.a.SH[k]["plat"])[1][::24, ::24]; di = float(np.percentile(i_, 97) - np.percentile(i_, 3)) + 1e-3; w_ = pl[2].get("wref", pl[2]["w"]); lx = .014 * w_ / pl[2]["f"] / di; lz = .028 / di; z0 = tz; tx, ty, tz = lx * math.tanh(tx / lx), lx * math.tanh(ty / lx), lz * math.tanh(tz / lz); zoom *= 1 + .7 * max(0.0, z0 - tz) / Z
-        cam = F.Cam(pl[2], tx=tx, ty=ty, tz=tz, zoom=zoom, sx=sx, sy=sy); c0 = F.Cam(pl[2], zoom=zoom, sx=float(g_("sx", 0)), sy=float(g_("sy", 0))); lo, hi = 1e9, -1e9          # penjaga bingkai: kepala yang utuh di bingkai asli tetap utuh selama kamera bergerak
+        cam = F.Cam(pl[2], tx=tx, ty=ty, tz=tz, zoom=zoom, sx=sx, sy=sy); c0 = F.Cam(pl[2], zoom=zoom, sx=float(g_("sx", 0)), sy=float(g_("sy", 0))); kr, kn = 0.0, 0.0          # penjaga bingkai: kepala yang utuh di bingkai asli tetap utuh selama kamera bergerak
         for n in s.urut:
             if n in set(g_("sembunyi", []) or []) or not s.hadir(n, T): continue
             q = F.world(pl, (*s.pos(n, T)[:2], s._tinggi(n, T) + (1.12 if s.duduk(n, T) else 1.5) * float(s.d["tokoh"][n].get("tinggi", 1)))); r = .27
             if q[2] < .8: continue
             a0, _y, m0 = c0.out(*q); a1, _y, m1 = cam.out(*q)
-            if a0 - r * m0 > .015 * F.W and a0 + r * m0 < .985 * F.W: lo, hi = min(lo, a1 - r * m1), max(hi, a1 + r * m1)
-        if hi > 0: sx += (max(0.0, .02 * F.W - lo) - max(0.0, hi - .98 * F.W)) / F.W
+            dalam = (min(a0 - r * m0, F.W - a0 - r * m0) / F.W - .015) / .10
+            if dalam > 0:
+                gerak = abs(s.pos(n, K["b"] - .04)[0] - s.pos(n, K["a"] + .01)[0]) > .02; w = ez(min(1.0, dalam)) if gerak else 1.0          # tokoh yang sedang masuk/keluar bingkai: penjaga menguat perlahan, latar tidak meloncat
+                kr, kn = max(kr, w * (.02 * F.W - a1 + r * m1)), max(kn, w * (a1 + r * m1 - .98 * F.W))
+        sx += (kr - kn) / F.W
         if K["pegang"]: P = lambda f, n: math.sin(2 * math.pi * f * T + n) * .6 + math.sin(2 * math.pi * f * 1.83 * T + n * 2.3) * .4; sx += .0030 * K["pegang"] * P(.31, 1 + k); sy += .0024 * K["pegang"] * P(.43, 2.7 + k)
         return F.Cam(pl[2], tx=tx, ty=ty, tz=tz, zoom=zoom, sx=sx, sy=sy)
 

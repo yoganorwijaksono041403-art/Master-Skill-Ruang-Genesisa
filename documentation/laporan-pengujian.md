@@ -1,16 +1,16 @@
 # Laporan Pengujian — RUANG GENESIS
 
-## KONDISI TERKINI, versi 3.0.0 (31-12-2026)
+## KONDISI TERKINI, versi 3.1.0 (31-12-2026)
 
 Bagian ini yang berlaku. Bagian sesudahnya adalah riwayat putaran sebelumnya.
 
 | Area | Status | Bukti |
 |---|---|---|
-| Seluruh uji otomatis | PASS | **1.104 lulus** (putaran gerakan bertujuan): 392 gerak, 426 karakter, 286 lainnya. Lima uji berat Blender/HDRI dilewati di putaran ini; terakhir lulus sebelum revisi gerak |
+| Seluruh uji otomatis | PASS | **1.106 lulus** (putaran gerakan bertujuan): 392 gerak, 426 karakter, 288 lainnya. Empat uji berat Blender/HDRI dilewati di putaran ini; terakhir lulus sebelum revisi gerak |
 | Validasi paket dan audit lingkungan | PASS | `VALIDASI PAKET: LULUS`, `AUDIT: SIAP PRODUKSI` |
-| Film utuh `projects/selamat-tinggal-2026` | PASS dengan 2 catatan | 2:45, 1080×1920, 4.961 frame, 20 adegan, 66 shot; −14,1 LUFS, −2,0 dBTP; QC 15/17 |
-| Catatan QC 1: lonjakan gambar di 14,80 dtk | dilihat | transisi sapuan kamera yang disengaja, bukan cacat |
-| Catatan QC 2: shot 8,7 dtk | disengaja | puncak kembang api lebih panjang dari batas 7 dtk |
+| Film utuh `projects/selamat-tinggal-2026` | PASS dengan 1 catatan | 2:45, 1080×1920, 4.961 frame, 20 adegan, 66 shot; −14,1 LUFS, −2,0 dBTP; QC 16/17 |
+| Lonjakan kamera 2–3 frame di tiga adegan | diperbaiki | latar meloncat saat tokoh berjalan masuk bingkai; penjaga bingkai kini menguat perlahan, ada tes penjaganya |
+| Catatan QC: shot 8,7 dtk | disengaja | puncak kembang api lebih panjang dari batas 7 dtk |
 | Suara | diukur, tidak didengar | kekerasan, puncak, jeda, dan keselarasan kata diperiksa dengan alat |
 | Layanan berbayar | dengan izin | narasi direkam dengan suara ElevenLabs pilihan pemilik |
 | Set dunia 3D (laut, udara, pabrik, arsitektur, produk, sains, api, kain, runtuh) | GAMBAR | dilihat sebagai frame; belum menjadi video final |

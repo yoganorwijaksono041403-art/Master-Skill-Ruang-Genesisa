@@ -423,3 +423,21 @@ def test_gerak_harian_tangan_di_depan_dan_siku_turun():
         bahu, siku, tangan = k["armR"][:3]
         lurus = bahu[1] + (tangan[1] - bahu[1]) * (siku[0] - bahu[0]) / ((tangan[0] - bahu[0]) or 1e-6)
         assert siku[1] > lurus, aksi          # siku di bawah garis bahu-tangan
+
+
+def test_kamera_tidak_meloncat_saat_tokoh_masuk_bingkai():
+    """penjaga bingkai menguat perlahan: latar tidak bergeser mendadak ketika tokoh berjalan masuk dari tepi (cacat 31-12-2026)"""
+    proyek = ROOT / "projects/selamat-tinggal-2026"
+    if not (proyek / "plates/galangan/depth.npy").exists():
+        pytest.skip("plat belum dibuat")
+    kode = """
+import naskah as N, mesin as ME, adegan as A
+f = N.muat(); ME.setup(True, 'tegak'); s = A.Panggung(f, [d['id'] for d in f['adegan']].index('kantor'))
+z, b = s.a.SH[0], s.a.SH[1]['t']; g = lambda n, v: z.get(n, f['plat'].get(z['plat'], {}).get(n, v)); pl = ME.plate(z['plat'])
+x = [s._cam(pl, 0, t / 30 / b, t / 30, 1.0, 0.0, 0.0, g).out(0, 0, 3)[0] for t in range(1, int(b * 30))]
+print(max(abs(q - p) for p, q in zip(x, x[1:])))
+"""
+    env = dict(os.environ, RG_FILM=str(proyek), PYTHONPATH=f"{FILM_}{os.pathsep}{FILM_.parent}")
+    r = subprocess.run([sys.executable, "-c", kode], capture_output=True, text=True, env=env)
+    assert r.returncode == 0, r.stderr[-400:]
+    assert float(r.stdout.split()[-1]) < 3.0
