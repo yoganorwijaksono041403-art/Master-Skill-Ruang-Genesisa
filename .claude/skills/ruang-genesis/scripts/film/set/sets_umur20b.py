@@ -74,7 +74,7 @@ def s_keluarga():
     S.s_ruang(malam=True); S.spot((-.2, .2, 2.85), (0, 2.1, .5), 330, (1, .74, .46), 95, .35, .9); S.area((-2.4, -2.6, 2.5), (.3, 1.6, .8), 1.8, 75, (1, .80, .60)); S.lampshade(1.55, 2.62, 1.52, 38)
     K.cylinder("tgl", (1.55, 2.62, .72), .014, 1.44, K.mat_gold("br2", .35)); K.cylinder("tgb", (1.55, 2.62, .012), .15, .024, K.mat_gold("br2", .35), 48)
 def tulis(s, p, sz, m, rz=0):
-    c = bpy.data.curves.new("t", "FONT"); c.body = s; c.font = bpy.data.fonts.load(str(P.parents[1] / "assets/fonts/Cinzel-Bold-Bersih.ttf")); c.size = sz; c.extrude = sz * .10; c.bevel_depth = sz * .012; c.align_x = "CENTER"; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); o.location = p; o.rotation_euler = (R(90), 0, rz); c.materials.append(m); return o
+    c = bpy.data.curves.new("t", "FONT"); c.body = s; c.font = bpy.data.fonts.load(str(Path(__file__).resolve().parents[6] / "assets/fonts/Cinzel-Bold-Bersih.ttf")); c.size = sz; c.extrude = sz * .10; c.bevel_depth = sz * .012; c.align_x = "CENTER"; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); o.location = p; o.rotation_euler = (R(90), 0, rz); c.materials.append(m); return o
 # ------------------------------------------------------------------ animasi
 V["ladang"] = (s_ladang, dict(loc=(-.10, -3.9, 1.22), tgt=(.10, 2.2, 1.02), lens=33, dof=4.2, f=3.2, m=1.9), dict(exp=.45, bloom=.35))
 V["janji"] = (s_janji, dict(loc=(.15, -3.1, 1.35), tgt=(0, 3.4, 1.55), lens=34, dof=None, m=1.8), dict(exp=1.0, bloom=.4))

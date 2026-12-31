@@ -38,7 +38,7 @@ def lathe(prof, mat, n=96, name="l"):
         for k in range(n): bm.faces.new((a[k], a[(k + 1) % n], b[(k + 1) % n], b[k]))
     me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free(); [setattr(f, "use_smooth", True) for f in me.polygons]; me.materials.append(mat); o = bpy.data.objects.new(name, me); bpy.context.scene.collection.objects.link(o); return o
 def rings():
-    start(900, 640, cam=(0, -6, .9), lens=60, s=24); m = K.mat_gold("g", .12); o = []
+    start(1180, 640, cam=(0, -6, .9), lens=40, s=24); m = K.mat_gold("g", .12); o = []
     for sx, r, y in ((-.62, 1.0, 0), (.62, .82, .0)):
         bpy.ops.mesh.primitive_torus_add(major_radius=r, minor_radius=.11, major_segments=160, minor_segments=32); t = bpy.context.object; bpy.ops.object.shade_smooth(); t.scale = (1, 1, 1.7); t.location = (sx, y, 0); t.data.materials.append(m); o.append(t)
     K.sphere("d", (0, 0, 0), .16, K.mat_glass("dg", (1, 1, 1), 0)).parent = o[1]; bpy.data.objects["d"].location = (0, 0, 0); bpy.data.objects["d"].hide_render = True
@@ -170,7 +170,7 @@ def cctv():
 UTAMA = {}
 def shoot(name, n=1, upd=None, i0=0):
     """gambar pertama tersimpan sebagai <nama>; varian lain dari properti yang sama sebagai <nama>_<varian>"""
-    d = P / "props" / (NAMA if UTAMA.setdefault(NAMA, name) == name else f"{NAMA}_{name}"); d.mkdir(parents=True, exist_ok=True)
+    d = P / "props" / (NAMA if UTAMA.setdefault(NAMA, name) == name else name if name.startswith(NAMA) else f"{NAMA}_{name}"); d.mkdir(parents=True, exist_ok=True)
     for i in range(n):
         if upd: upd(i, i / max(1, n - 1))
         bpy.context.scene.render.filepath = str(d / f"{i0 + i:03d}.png"); bpy.ops.render.render(write_still=True)

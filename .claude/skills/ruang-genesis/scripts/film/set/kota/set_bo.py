@@ -74,7 +74,7 @@ def atm():
         kotak('sl',(x+.08,.05,.981),(x+.22,.08,.986),mat('hj','#28c66a',emit=1.5),0);kotak('a5',(x-.27,.22,1.70),(x+.27,.245,1.90),mat('emasn','#ffd98a',emit=2.2) if 0 else mat('biruab2','#17509a',.3,emit=.4),.004)
     tl((0,-1.0,2.8),(0,.3,1.2),50,1.5)
 def ponsel():
-    from arsip_rig3d import props as PR
+    import benda as PR
     r=PR.ponsel('ponsel');r.location=(0,0,1.51);r.rotation_euler=(math.radians(70),0,0);bpy.context.view_layer.update();LY['ponsel']=[list(map(float,p)) for p in PR.sudut_layar(r.matrix_world)]
 def logistik():
     t=pbr('mjl','wood_table_001',.9,darken=.8);meja(-1.05,.35,.20,.85,.74,t);monitor((-.62,.62,1.08),.56,-8);monitor((-.02,.62,1.08),.56,10,gmb('lg1','x1.png',1.4));LY.clear();bidang((-.62,.612,1.08),.56,.56*.585,-8,nama='logistik');kursi(-.50,-.20,180)
@@ -341,7 +341,7 @@ def kamarg(padam=0,hp=None):
     if not padam:lampu((.36,1.45,1.12),(-.6,.3,.8),62,.14,(1,.66,.36));lampu((.36,1.45,1.12),(.6,2.2,1.9),26,.12,(1,.66,.36));lampu((1.32,-1.7,1.0),(-.5,.5,1.0),46,.7,(.55,.72,1));lampu((0,-3.4,2.3),(-.3,.3,1),52,1.2,(1,.80,.62))
     else:lampu((-.2,1.7,2.0),(-.4,-.6,.6),60,1.4,(.42,.56,1));lampu((.4,-2.8,2.2),(-.3,.4,1),26,1.2,(.45,.58,.95))
     if hp:
-        from arsip_rig3d import props as PR
+        import benda as PR
         r=PR.ponsel('ponsel');r.location=hp;r.rotation_euler=(math.radians(72),0,0);bpy.context.view_layer.update();LY['ponsel']=[list(map(float,p)) for p in PR.sudut_layar(r.matrix_world)]
 def kafe(tv=1):
     K.buat();kotak('tvb',(3.19,.62,1.62),(3.25,1.78,2.30),mat('plastikh','#0d0e11',.45),.01);bidang((3.186,1.2,1.96),1.12,.63,-90,0,nama='tvkafe');lampu((3.0,1.2,1.9),(1,.6,1.1),7,.6,(.6,.75,1))

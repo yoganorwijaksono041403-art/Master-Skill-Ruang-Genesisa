@@ -97,12 +97,26 @@ Penyatuan pertama melewatkan beberapa kemampuan karena dianggap terikat satu epi
 | Rhubarb Lip Sync | digantikan fonem MBROLA dan CTC yang lebih tepat untuk bahasa Indonesia; bisa dipasang lagi bila perlu |
 | Skrip per episode (`film.py`, `episode.py`, …) | digantikan `film.yaml` + mesin umum |
 
-## 5. Riwayat yang tidak bisa diakses
+## 5. Cakupan pemeriksaan (17–31 Des 2026)
 
-- Isi percakapan claude.ai biasa: tidak tersedia; yang terbaca hanya catatan memori.
-- Transkrip sesi lain hanya terbaca sebagian. Penyatuan ini bersandar pada berkas di semua branch repo dan catatan memori proyek.
-- Video "Ucapan Natal", "5 Beban", dan "Semua Hanyalah Sementara" tidak tersimpan di repo; hanya kode dan naskahnya yang diperiksa.
-- Audio diperiksa dengan pengukuran, tidak didengar.
+| Sumber | Ditemukan | Diperiksa |
+|---|---|---|
+| Sesi Claude Code | 6 | 6: tiga lewat laporan lengkapnya; dua dibaca mundur sebagian (sampai 30 Des pagi); satu sesi penyatuan ini |
+| Branch GitHub | 9 | 9; 1.953 entri berkas didaftar |
+| Kode Python | 199 berkas berbeda di 7 branch lain | dibandingkan menurut nama dan isi; yang terkait mutu dibaca |
+| Video | 31 versi | 30 diukur, 25 karya dilihat lewat 32 cuplikan per video |
+| Skill | 3: ZIP 17 Des, `SKILL.md` 45 KB dari ZIP itu (3 salinan), skill ini | 3; plugin di akun claude.ai masih versi 17 Des |
+| Memori proyek | 17 | 17 |
+
+**Berkas asli tidak diubah.** Semua branch lama tetap utuh di GitHub, ZIP skill pertama tersimpan di `arsip/`, dan mesin lama ada di `arsip/mesin-bersama/`.
+Untuk melihat karya lama: `git ls-tree -r --name-only origin/<branch>` lalu `git show origin/<branch>:<berkas>`.
+
+**Yang tidak bisa diakses**
+- Isi percakapan claude.ai biasa: hanya catatan memorinya.
+- Seluruh transkrip sesi kata demi kata: hanya sebagian yang dibaca.
+- Kode The Fake Rich v2 dan "Enam Tahun": hanya ada di kontainer sesinya.
+- Video "Ucapan Natal", "5 Beban", dan "Semua Hanyalah Sementara": tidak tersimpan; hanya kode dan naskahnya.
+- Audio: diukur, tidak didengar.
 
 ## 6. Perubahan berikutnya
 

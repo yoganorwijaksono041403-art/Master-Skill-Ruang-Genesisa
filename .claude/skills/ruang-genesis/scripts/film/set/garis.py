@@ -27,7 +27,7 @@ def rumah(x, y, tahap):
 def build():
     random.seed(3); K.world_color((.006, .007, .01), 1)
     K.plane("fl", (0, 14, 0), (40, 60), K.mat_pbr("mb", "marble_01", scale=.4, tint=(.07, .07, .075), rough_mult=.35), uv_scale=(12, 18)); g = K.mat_gold("g", .22); K.box("ln", (-.95, 12, .006), (.05, 44, .012), g)
-    ft = bpy.data.fonts.load(str(P.parents[1] / "assets/fonts/Cinzel-Bold.ttf"))
+    ft = bpy.data.fonts.load(str(Path(__file__).resolve().parents[6] / "assets/fonts/Cinzel-Bold.ttf"))
     for k, a in enumerate((20, 25, 30, 35, 40)):
         y = 1.0 + k * 4.2; c = bpy.data.curves.new("t", "FONT"); c.body = str(a); c.font = ft; c.size = .92; c.extrude = .09; c.bevel_depth = .014; c.align_x = "CENTER"; o = bpy.data.objects.new("t", c); bpy.context.scene.collection.objects.link(o); o.location = (-1.0, y, .02); o.rotation_euler = (R(90), 0, R(14)); c.materials.append(g)
         K.box("tk", (-.95, y - .35, .008), (.9, .05, .014), g); spot((-1.6, y - 2.2, 4.2), (-.9, y, .4), 900, (1, .8, .52), 40, .1); rumah(2.25, y + 1.4, k); spot((-.6, y - 2.6, 4.2), (2.25, y + 1.0, .7), 1300, (.95, .86, .78), 52, .2)

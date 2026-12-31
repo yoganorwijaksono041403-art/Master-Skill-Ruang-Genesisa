@@ -62,7 +62,7 @@ def kertas(loc,rz,judul,isi,merah=None,w=.105,h=.148):
     for i,q in enumerate(((0,0),(1,0),(1,1),(0,1))):u.data[i].uv=q
     o.location=loc;o.rotation_euler=(0,0,math.radians(rz));return o
 def ponsel(loc,rx=0,rz=0,dudukan=None,nama='ponsel'):
-    from arsip_rig3d import props as PR
+    import benda as PR
     r=PR.ponsel(nama);r.location=loc;r.rotation_euler=(math.radians(rx),0,math.radians(rz));bpy.context.view_layer.update();return [list(map(float,p)) for p in PR.sudut_layar(r.matrix_world)]
 def kamar(malam=False):
     dunia_hdr('wide_street_01' if not malam else 'hansaplatz',1.0 if not malam else .5);X,Y,Z=2.2,2.1,2.75;din=pbr('dk','painted_plaster_wall',.6,tint='#e6cfc6',darken=1.25)
@@ -115,7 +115,7 @@ def resto():
             for sg in(-1,1):
                 loft('prg',[[V((x+sg*.30+q*math.cos(t),y-.02+q*math.sin(t),.757+h)) for t in[2*math.pi*j/40 for j in range(40)]] for q,h in((.07,0),(.10,.004),(.13,.016),(.128,.019),(.09,.008),(.004,.007))],pt)
                 for dx,w in((-.16,.008),(.16,.010)):kotak('alat',(x+sg*.30+dx-w,y-.11,.757),(x+sg*.30+dx+w,y+.08,.760),mat('perak','#aeb4bd',.22,1),.002)
-                from arsip_rig3d import props as PR
+                import benda as PR
                 g=PR.gelas('gls',isi='#f0b03a' if sg>0 else '#e9f3f6');g.location=(x+sg*.17,y+.22,.757)
             aset('strawberry_chocolate_cake',(x-.30,y-.02,.772),20,.72);aset('croissant',(x+.30,y-.02,.775),40,.9)
         aset('brass_candleholders',(x,y+.10,.757),0,.55);fl=mat('api','#ffb95a',emit=30);fl.cycles.emission_sampling='NONE';lampu((x,y+.1,1.15),(x,y,.7),7,.06,(1,.66,.32),'POINT')
