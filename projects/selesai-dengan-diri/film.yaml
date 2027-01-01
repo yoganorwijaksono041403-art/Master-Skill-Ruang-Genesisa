@@ -516,7 +516,7 @@ adegan:
       G:
         aksi: tangan_terbuka
         di: [0, 0]
-        ekspresi: [penuh_harap, 'kata:0:berhenti', dingin]
+        ekspresi: [rindu, 'kata:0:berhenti', dingin]
         sejak: 0.8
         lalu:
         - ['kata:0:berhenti', adjust_tie]
@@ -670,9 +670,9 @@ adegan:
         aksi: look_up
         di: [-0.55, 0]
         hadap: 1
-        ekspresi: [tersenyum, 'kata:1:pergi', kaget_berat]
+        ekspresi: [tersenyum, 'kata:1:ketika+.25', kaget_berat]
         lalu:
-        - ['kata:1:pergi', cover_mouth]
+        - ['kata:1:ketika+.3', cover_mouth]
     gerak_kamera: pembuka
   - mulai: kata:1:seluruh-.12
     plat: runtuh
@@ -700,7 +700,7 @@ adegan:
     sampai: kata:1:seluruh
     pos: [0.1, 1.5, 2.55]
     r: 1.0
-    putus: kata:1:pergi
+    putus: kata:1:ketika+.1
     pantul: 0.12
     plat: [orbit]
   - jenis: dunia
@@ -742,10 +742,9 @@ adegan:
     main:
       G:
         aksi: mendekat
-        di: [0.04, 2.6]
-        ke: [0, -0.75]
-        laju: 1.05
-        pindah: kata:0:dia-.3
+        di: [0.1, 3.9]
+        ke: [0, -0.3]
+        laju: 0.92
         ekspresi: [tenang, 'kata:0:tetap', yakin]
     gerak_kamera: mundur
   - mulai: awal:1-.25
