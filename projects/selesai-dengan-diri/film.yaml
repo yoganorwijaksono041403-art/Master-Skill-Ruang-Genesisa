@@ -743,7 +743,7 @@ adegan:
       G:
         aksi: mendekat
         di: [0.1, 3.9]
-        ke: [0, -0.3]
+        ke: [-0.01, -0.75]
         laju: 0.92
         ekspresi: [tenang, 'kata:0:tetap', yakin]
     gerak_kamera: mundur
