@@ -241,6 +241,8 @@ Tiap shot satu kegiatan yang berbeda dan sesuai kalimatnya; berjalan paling bany
 **Motion graphics = gambar yang bergerak, bukan tulisan** (arahan pengguna 31 Des 2026). Terjemahkan kata kunci naskah menjadi lambang: `jampasir` waktu habis · `matahari` awal baru ·
 `kupu` perubahan · `burung` kebebasan · `sayap` kekuatan · `roda` kerja keras · `gunung` tantangan · `kompas` arah · `teratai` ketenangan · `jantung` kesehatan, kasih · `dna` tubuh · `api` emosi ·
 `otak` pikiran, pertanyaan · `pohon` makna. Kembang api: `bentuk: kupu | hati`. Jenis berhuruf (`kata`, `angka`, `tanya`) hanya bila pengguna meminta tulisan; subtitle tetap ada. Gaya warna: `gaya: genesis`.
+Keutuhan diri dan hubungan: `sosok` orang yang pergi · `tatasurya` hidup yang berpusat pada satu orang · `dunia` runtuh · `serbu` serangan yang terpental · `pulih` hati yang disatukan emas · `lingkar` utuh · `gema` penjelasan yang tak didengar.
+**Motion graphics bertokoh tanpa lokasi nyata:** set `panggung:<sudut>` (17 panggung metafora; contoh `projects/selesai-dengan-diri/film.yaml`): tiap kalimat satu panggung, satu aksi tokoh, satu lambang yang bereaksi tepat pada kata kuncinya.
 
 **Banyak lokasi dalam satu film.** Pindaian 360° tempat nyata (`foto360:`, lebih dari 1.000 lokasi CC0) siap dalam ±2 detik per sudut dan dipakai lebih dulu
 bila naskah berpindah-pindah tempat; set 3D penuh untuk lokasi yang butuh benda disentuh, orang duduk, atau kamera bebas. Tiap lokasi punya bunyinya sendiri.

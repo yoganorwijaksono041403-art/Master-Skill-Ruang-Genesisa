@@ -149,6 +149,7 @@ Otomatis untuk semua tokoh; tidak perlu ditulis. Yang menentukan hasilnya adalah
    `[∓.70, -.08]` dengan `aksi: duduk, kursi: false`), `kerja kerja_samping` (pekerja di balik meja: `[-.85, 1.0]`, `[1.0, 1.2]`, `[-1.75, 3.2]` dengan `aksi: laptop, z: -.17, benda: {dua: null}`),
    `papan` (papan strategi; penjelas `[-.74, .95]`). Tanpa logo.
 7. **`gunung:<sudut>`** satu gunung dari bawah sampai puncak: `lereng lereng_jauh lereng_dekat` (jalur menanjak ke kanan, tinggi pijakan `z = 0,55 x`, puncak berbendera di latar), `tebing` (undakan 0,62 m di x = 0,25: penolong di `z = .62`, pendaki di `z = 0`), `puncak puncak_dekat` (dataran di atas awan saat fajar).
+8. **`panggung:<sudut>`** panggung motion graphics bertokoh: satu ruang batu gelap yang berubah menjadi metafora: `cermin` (bertemu diri sendiri), `arena` (diserang), `runtuh` (kehancuran), `kosong kosong_dekat` (kursi kosong; duduk di (0, .02)), `sumur` (titik terendah), `tempa` (retakan berisi emas), `meja` (makan sendirian; duduk di (-.60, 0)), `pintu` (ditolak), `simpang` (arah), `jembatan` (perpisahan), `sorot` (perhatian), `topeng` (salah paham), `gantung` (kendali), `orbit` (pusat hidup), `batu` (melangkah), `bangku` (berdua; duduk di (-.36, 0) dan (.38, 0)), `utuh` (penutup). Pakai untuk narasi pengembangan diri tanpa lokasi nyata; contoh lengkap: `projects/selesai-dengan-diri/film.yaml`.
 
 8. **`dunia3d:<set>`** satu gambar diam dari modul `dunia-3d` tanpa tokoh: `{set: "dunia3d:laut", isi: {badai: true}, detik: 1.5, sembunyi: [G]}`.
 
@@ -188,6 +189,7 @@ grafis_ruang:
 | `nadi` (`henti: dtk`) / `orbit` (`nyala: [..]`) | hidup dan mati / hal yang mengelilingi seseorang |
 | `tanya` / `susun` / `naik` | pertanyaan / pikiran yang tersusun / doa, harapan |
 | `jampasir` `matahari` `kupu` `burung` `sayap` `roda` `gunung` `kompas` `teratai` `jantung` `dna` `api` `otak` `pohon` | lambang bergambar tanpa huruf, pilihan utama; `r`, `tumbuh` (laju terbentuk), `redup` 0–.85 (latar di sekitarnya digelapkan) |
+| `sosok` (`titik`, `laju`, `putus`, `sela`) `tatasurya` (`putus`) `dunia` (`putus`, `tinggi`) `serbu` `pulih` (`putus`) `lingkar` `gema` (`arah`, `capai`) | keutuhan diri dan hubungan: orang yang luruh, hidup yang mengorbit satu orang lalu buyar, dunia yang pecah, serangan yang terpental, hati retak yang disatukan emas, lingkar yang merakit diri, suara yang menjauh lalu pecah. `putus` = waktu peristiwa, mis. `kata:1:pergi` |
 | `kata` (`warna: emas/perak/merah`, `lebar`) | hanya bila pengguna meminta tulisan: tipografi logam 3D yang bangkit huruf demi huruf; samakan `mulai` dengan `kata:<dialog>:<kata>` |
 | `raja` / `timbangan` (`berat: [.9, 0]`) | strategi, kekuasaan / nilai, keputusan |
 | `benang` (`titik`, `putus`) / `topeng` (`belah`) | manipulasi lalu lepas / sisi tersembunyi manusia |

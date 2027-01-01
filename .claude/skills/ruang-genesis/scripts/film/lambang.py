@@ -3,7 +3,8 @@
   kompas  arah, kepercayaan · teratai  ketenangan · jantung  kesehatan, kasih · dna  tubuh · api  emosi · otak  pikiran · pohon  makna yang bertumbuh"""
 import math
 import numpy as np
-JENIS = ("jampasir", "matahari", "kupu", "burung", "sayap", "roda", "gunung", "kompas", "teratai", "jantung", "dna", "api", "otak", "pohon")
+import lambang_diri as LD
+JENIS = ("jampasir", "matahari", "kupu", "burung", "sayap", "roda", "gunung", "kompas", "teratai", "jantung", "dna", "api", "otak", "pohon", *LD.JENIS)
 PI2 = 2 * math.pi
 _e = lambda x: (lambda u: u * u * (3 - 2 * u))(np.clip(x, 0, 1))
 def _rz(P, a): c, s = math.cos(a), math.sin(a); P = np.asarray(P, float); return np.stack([P[:, 0] * c - P[:, 1] * s, P[:, 0] * s + P[:, 1] * c, P[:, 2]], 1)
@@ -24,6 +25,7 @@ _LIPAT = [_mulus(q, 6, False) for q in ([(-.60, .10), (-.44, .20), (-.46, .34), 
 
 def ruas(j, k, t, d, r, w, rg, add):
     """menambah garis cahaya untuk jenis j lewat add(A, B, terang, tebal, warna)"""
+    if j in LD.JENIS: return LD.ruas(j, k, t, d, r, w, rg, add)
     ms = float(_e(t / .5) * _e((d - t) / .5)); lj = float(k.get("tumbuh", 1.0)); G = lambda a, b=1.0: float(_e((t * lj - a) / b))
     def L(P, v=1.0, tb=.010, c=w, u=None, tutup=False):          # untai garis; u = seberapa jauh sudah tergambar (0..1)
         P = np.asarray(P, float); P = np.concatenate([P, P[:1]]) if tutup else P; n = len(P) - 1; q = np.ones(n) if u is None else np.clip(u * 1.15 - np.linspace(0, 1, n), 0, .15) / .15; add(P[:-1] * r, P[1:] * r, ms * q * np.broadcast_to(v if np.ndim(v) == 0 or len(v) == n else np.append(v, v[:1])[:n], (n,)), tb * max(.35, r), c)

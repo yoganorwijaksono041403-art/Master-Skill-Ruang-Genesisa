@@ -284,7 +284,7 @@ class Panggung:
         elif m == "pembuka": tz += .075 * Z * e * q; ty += .030 * lebar * (1 - e); tx += .02 * lebar * K["sg"] * (e - .5)
         elif m == "geser": tx += .055 * lebar * K["sg"] * (e - .5) * q; tz += .012 * Z * e
         elif m == "ayun": tx += .032 * lebar * K["sg"] * (e - .5) * q; sx -= .020 * K["sg"] * (e - .5) * q; tz += .022 * Z * e          # memutari tokoh: menggeser sambil membingkai ulang
-        elif m == "ikut":          # mengikuti pejalan, terlambat sedikit seperti operator sungguhan
+        elif m == "ikut" and K["jalan"]:          # mengikuti pejalan, terlambat sedikit seperti operator sungguhan
             g = K["jalan"][0]; n = g["s"]; X = lambda t: s.pos(n, t)[0]; xs = np.mean([X(T - .30 + .1 * j) for j in range(-3, 4)]); x1 = X(min(K["b"], g["b"])); tx += float(np.clip((xs - x1) * .22, -.050 * lebar, .050 * lebar)); tz += .02 * Z * e
         if "urutan" in s.film.get("plat", {}).get(s.a.SH[k]["plat"], {}):          # benda 3D yang bergerak punya tepi tajam dekat kamera: paralaks dibatasi 1,4% lebar supaya tidak melengkung; sisa geraknya dari zoom
             i_ = F.plate(s.a.SH[k]["plat"])[1][::24, ::24]; di = float(np.percentile(i_, 97) - np.percentile(i_, 3)) + 1e-3; w_ = pl[2].get("wref", pl[2]["w"]); lx = .014 * w_ / pl[2]["f"] / di; lz = .028 / di; z0 = tz; tx, ty, tz = lx * math.tanh(tx / lx), lx * math.tanh(ty / lx), lz * math.tanh(tz / lz); zoom *= 1 + .7 * max(0.0, z0 - tz) / Z

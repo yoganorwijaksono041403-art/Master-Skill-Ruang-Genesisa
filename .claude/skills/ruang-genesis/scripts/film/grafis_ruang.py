@@ -13,6 +13,7 @@ Lambang pilar RUANG GENESIS:
   jaringan  simpul dan denyut pengaruh antartokoh: simpul: [[x, y, z], ..] · pasar lilin harga yang tumbuh dengan garis tren (finansial); lambang, bukan data
   topeng    wajah ganda yang terbelah (sisi tersembunyi manusia): belah: waktu
 Lambang bergambar tanpa huruf (lambang.py): jampasir matahari kupu burung sayap roda gunung kompas teratai jantung dna api otak pohon
+Lambang keutuhan diri (lambang_diri.py; `putus` = waktu peristiwanya): sosok tatasurya dunia serbu pulih lingkar gema
 Benda berfisika (hambatan udara, angin, putaran): daun, salju, kertas (foto kenangan bergambar; isi: [JAN, ..] = halaman kalender), konfeti"""
 import math
 from functools import lru_cache
@@ -205,7 +206,8 @@ def gambar(im, inv, pl, cam, daftar, T, F, batas=None, depan=False):
                 ok = (vv > .015) & (pa[:, 0] > -W) & (pa[:, 0] < 2 * W) & (pa[:, 1] > -H) & (pa[:, 1] < 2 * H) & (np.abs(pb - pa).max(1) < W * 2)
                 L = np.zeros((h, w), np.uint8) if ok.any() else None          # 8 bit: penghalus tepi garis OpenCV hanya bekerja di sini
                 for (x0, y0), (x1, y1), u, mm in zip(pa[ok] / q * sub, pb[ok] / q * sub, vv[ok], m[ok]):
-                    tl = tb * mm / q; cv2.line(L, (int(x0), int(y0)), (int(x1), int(y1)), min(255, int(200 * u * min(1, max(tl, .45)))), max(1, int(round(tl))), cv2.LINE_AA, 3)
+                    tl = tb * mm / q; ttk = tl < 1.5 and abs(x1 - x0) + abs(y1 - y0) < 8          # butir jauh: OpenCV tidak menggambar garis tipis tanpa panjang
+                    cv2.line(L, (int(x0), int(y0)), (int(x1), int(y1)), min(255, int(200 * u * min(1, max(tl, .45)) * (.75 if ttk else 1))), 2 if ttk else max(1, int(round(tl))), cv2.LINE_AA, 3)
                 if L is not None: ada = True; L = L.astype(np.float32) / 200; rd = np.maximum(rd, L * (float(k.get("redup", 0)) + .001)) if k["jenis"] in LB.JENIS and not cr else rd; K += (cv2.GaussianBlur(L, (0, 0), w * .006) if cr else L)[..., None] * np.asarray(c, np.float32)
     if not ada: return im
     if rd.any():          # lambang di latar terang: latar di sekitarnya diredupkan lembut supaya garis cahaya tetap terbaca

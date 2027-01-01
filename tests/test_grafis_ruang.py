@@ -46,3 +46,28 @@ def test_kembang_api_bentuk_dan_kertas_tanpa_huruf():
     for n in ("kupu", "hati"):
         P = AL._titik_bentuk(n); assert len(P) > 60 and abs(P[:, 0].mean()) < .05 and np.abs(P).max() < 1.2
     assert all(G._halaman(i).std() > .05 for i in range(6)) and not np.array_equal(G._halaman(0), G._halaman(1))
+
+
+def test_lambang_keutuhan_diri_terdaftar_dan_terbatas():
+    import lambang_diri as LD
+    for j in LD.JENIS:
+        assert j in G.JENIS
+        for t in (.0, .3, 1.4, 2.6, 3.9):
+            for A, B, v, tb, c in G._ruas({"jenis": j, "putus_": 1.2, "belah_": 1.2, "titik": [[0, 0], [1, 1]]}, t, 4.0, 0):
+                assert A.shape == B.shape and len(v) == len(A) and np.isfinite(A).all() and np.isfinite(B).all() and np.isfinite(v).all()
+                assert v.min() >= -1e-6 and v.max() <= 2.5, (j, t)
+
+
+def test_peristiwa_putus_mengubah_keadaan():
+    """sosok luruh, hidup yang mengorbit buyar, dan dunia jatuh setelah `putus`"""
+    kuat = lambda j, t: sum(float(v.sum()) for _, _, v, _, _ in G._ruas({"jenis": j, "putus_": 1.5}, t, 9.0, 0))
+    for j in ("sosok", "tatasurya"): assert kuat(j, 5.0) < .15 * kuat(j, 1.45), j
+    tinggi = lambda t: np.mean([A[:, 2].mean() for A, *_ in G._ruas({"jenis": "dunia", "putus_": 1.5}, t, 9.0, 0) if len(A) > 50])
+    assert tinggi(2.9) < tinggi(1.4) - .8
+
+
+def test_butir_jauh_tetap_tergambar():
+    """butir tipis di kejauhan dulu hilang mendadak; sekarang sosok tetap terlihat saat menjauh"""
+    F_, pl, cam = _panggung(); inv = np.full((F_.H, F_.W), 1 / 60, np.float32); k = {"jenis": "sosok", "t": 0.0, "s": 9.0}
+    for y in (2.0, 6.0, 12.0):
+        im = np.full((F_.H, F_.W, 3), .05, np.float32); o = G.gambar(im.copy(), inv, pl, cam, [{**k, "pos": [0, y, 0]}], 3.0, F_); assert (o - im).max() > .15, y
