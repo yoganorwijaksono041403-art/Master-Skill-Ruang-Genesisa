@@ -1,0 +1,50 @@
+# Uji AKTING HIDUP: tiap kalimat memakai emosi lain; pintu dan kopi bergerak 3D. Jalankan:
+#   python3 .claude/skills/ruang-genesis/scripts/film/buat_film.py projects/uji-akting --draf
+# Sengaja tanpa `gestur` dan tanpa `gerak_kamera`: semua gerak di sini berasal dari sistem otomatis (hidup.py, alam.py, kamera).
+judul: Bukan Akhir
+nama: uji-akting
+tokoh:
+  G: {ch: fg_genesis, bukaan: .70, suara: {mesin: mbrola, laju: 140, nada: .84}}
+  R: {ch: sb_raka, suara: {mesin: mbrola, laju: 158, nada: 1.10}}
+  D: {ch: sb_dimas, suara: {mesin: mbrola, laju: 150, nada: .97}}
+plat:
+  kopi: {urutan: tuang}
+  pintu: {urutan: pintu}
+  lebar: {set: "kota:k_wide", zoom: .84, grade: {ev: 1.15}}
+  dimas: {set: "kota:k_dim", grade: {ev: 1.15}}
+  genesis: {set: "kota:k_gen", sembunyi: [R], grade: {ev: 1.15}}
+  raka: {set: "kota:k_raka", grade: {ev: 1.15}}
+adegan:
+  - id: 1
+    cahaya: interior
+    suasana: kafe
+    lantai: langkah
+    tokoh:
+      G: {pos: [-.93, -.05], hadap: 1, duduk: true, tangan_duduk: [[5.5, -4.6], [17.5, -19]]}
+      D: {pos: [.93, -.05], hadap: -1, duduk: true, tangan_duduk: [[5.5, -4.6], [17.5, -19]]}
+      R: {pos: [1.75, -.85], hadap: -1, masuk: "akhir:1+0.5", gestur: [{mulai: "akhir:1+0.2", jenis: dorong, tangan: kiri, naik: .74, tahan: .5, turun: .6}]}
+    gerak: [{s: R, mulai: "akhir:1+0.75", dari: [4.35, -1.05], ke: [1.75, -.85], laju: 1.15}]
+    dialog:
+      - {s: D, t: "Raka belum datang juga. Jangan-jangan kabarnya jelek.", jeda: 4.6, plat: dimas, ekspresi: cemas}
+      - {s: G, t: "Sebentar lagi. Kita tunggu dulu.", jeda: .7, plat: genesis, ekspresi: tenang}
+    shot:
+      - {mulai: 0, plat: kopi}
+      - {mulai: 2.9, plat: lebar, transisi: larut, sembunyi: [R]}
+      - {mulai: "akhir:1+0.5", plat: pintu, tunda: .1, sembunyi: [G, D]}
+    akhir: 4.4
+  - id: 2
+    cahaya: interior
+    suasana: kafe
+    tokoh:
+      G: {pos: [-.93, -.05], hadap: 1, duduk: true, tangan_duduk: [[5.5, -4.6], [17.5, -19]]}
+      D: {pos: [.93, -.05], hadap: -1, duduk: true, tangan_duduk: [[5.5, -4.6], [17.5, -19]]}
+      R: {pos: [-.40, .90], hadap: 1, duduk: true, ekspresi: sedih}
+    dialog:
+      - {s: R, t: "Gua tidak lolos lagi. Ini sudah yang ketiga kali.", jeda: 1.6, plat: raka, ekspresi: sedih, reaksi: {D: terkejut, G: sendu}}
+      - {s: D, t: "Kok bisa? Padahal lu yang paling siap!", jeda: .6, plat: dimas, ekspresi: marah}
+      - {s: R, t: "Entahlah. Mungkin memang belum rezeki gua.", jeda: .9, plat: raka, ekspresi: kecewa}
+      - {s: G, t: "Tidak lolos itu bukan akhir. Besok kita latihan lagi, bertiga.", jeda: 1.1, plat: genesis, ekspresi: tenang, reaksi: {R: berpikir}}
+      - {s: R, t: "Serius? Lu mau bantu?", jeda: .5, plat: raka, ekspresi: terkejut_s}
+      - {s: G, t: "Iya. Kopi lu juga sudah gua pesan.", jeda: .7, plat: lebar, ekspresi: tersenyum, reaksi: {R: senang, D: tersenyum}}
+    wajah: [{s: R, mulai: "akhir:5", sampai: tamat, ekspresi: senang}, {s: D, mulai: "akhir:5", sampai: tamat, ekspresi: tersenyum}]
+    akhir: 2.6

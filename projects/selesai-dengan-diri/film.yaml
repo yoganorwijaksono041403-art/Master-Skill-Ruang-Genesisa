@@ -1,0 +1,871 @@
+# Motion graphics 3D dengan Genesis: satu ruang gelap yang berubah menjadi metafora tiap kalimat, tanpa teks grafis. Narasi Bambang.
+judul: Orang yang Sudah Selesai dengan Dirinya Sendiri
+nama: selesai-dengan-diri
+gaya: genesis
+bunyi_latar: bersih
+subtitle_y: 0.665
+subtitle_ukuran: 0.68
+tokoh:
+  G:
+    ch: fg_genesis
+    suara: {mesin: mbrola, laju: 140, nada: 0.9}
+  B:
+    ch: fg_genesis
+    suara: {mesin: mbrola, laju: 140, nada: 0.9}
+  R:
+    ch: sb_raka
+    suara: {mesin: mbrola, laju: 140, nada: 0.9}
+plat:
+  arena: {set: 'panggung:arena'}
+  bangku: {set: 'panggung:bangku', subtitle_y: 0.76}
+  bangku_sepi:
+    set: panggung:bangku
+    kamera:
+      loc: [-0.75, -2.9, 1.2]
+      tgt: [0.1, 1, 1.25]
+      lens: 25
+      dof: 3.0
+      f: 2.8
+      m: 2.0
+    subtitle_y: 0.845
+  batu: {set: 'panggung:batu', subtitle_y: 0.8}
+  cermin: {set: 'panggung:cermin'}
+  cermin_diri:
+    set: panggung:cermin
+    kamera:
+      loc: [0.25, -3.9, 1.05]
+      tgt: [0, 1, 1.72]
+      lens: 23
+      dof: 3.5
+      f: 4.0
+      m: 2.0
+  gantung: {set: 'panggung:gantung'}
+  jembatan: {set: 'panggung:jembatan'}
+  jembatan_dekat:
+    set: panggung:jembatan
+    kamera:
+      loc: [0.25, -2.5, 1.4]
+      tgt: [0, 1, 1.5]
+      lens: 26
+      dof: 2.6
+      f: 2.2
+      m: 2.0
+    subtitle_y: 0.775
+  kosong: {set: 'panggung:kosong'}
+  kosong_dekat: {set: 'panggung:kosong_dekat', subtitle_y: 0.8}
+  meja: {set: 'panggung:meja', subtitle_y: 0.8}
+  orbit:
+    set: panggung:orbit
+    grade: {ev: 1.2}
+  pintu:
+    set: panggung:pintu
+    grade: {ev: 1.08}
+  runtuh: {set: 'panggung:runtuh'}
+  simpang: {set: 'panggung:simpang'}
+  sorot: {set: 'panggung:sorot'}
+  sumur: {set: 'panggung:sumur', subtitle_y: 0.7}
+  tempa: {set: 'panggung:tempa', subtitle_y: 0.715}
+  topeng: {set: 'panggung:topeng', subtitle_y: 0.725}
+  utuh: {set: 'panggung:utuh', subtitle_y: 0.745}
+  utuh_lebar:
+    set: panggung:utuh
+    kamera:
+      loc: [0, -5.9, 0.85]
+      tgt: [0, 1, 1.85]
+      lens: 23
+      dof: 6.0
+      f: 5.6
+      m: 2.0
+    subtitle_y: 0.73
+adegan:
+- id: tameng
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Lu nggak akan mudah mengalahkan orang yang sudah selesai dengan dirinya sendiri., jeda: 0.55, plat: arena, ekspresi: tenang, batin: true}
+  shot:
+  - mulai: 0
+    plat: arena
+    main:
+      G:
+        aksi: menyilang
+        di: [0, 0]
+        ekspresi: tenang
+        sejak: 1.2
+    gerak_kamera: dorong
+  - mulai: kata:0:orang-.1
+    plat: cermin
+    main:
+      G:
+        aksi: handshake
+        di: [-0.4, -0.35]
+        hadap: 1
+        ekspresi: tenang
+        dengan: B
+      B:
+        aksi: handshake
+        di: [0.4, -0.35]
+        hadap: -1
+        ekspresi: tenang
+        dengan: G
+        peran: b
+    gerak_kamera: geser
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: serbu
+    mulai: 0
+    sampai: kata:0:orang-.05
+    pos: [0, 0, 0]
+    plat: [arena]
+    pantul: 0.25
+  - jenis: naik
+    mulai: kata:0:orang
+    sampai: tamat
+    pos: [0, 0.1, 0]
+    r: 1.3
+    n: 70
+    plat: [cermin]
+  akhir: 0.25
+- id: tarung
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Karena dia sudah melewati pertarungan yang nggak pernah lu lihat., jeda: 0.25, plat: runtuh, ekspresi: determinasi, batin: true}
+  shot:
+  - mulai: 0
+    plat: runtuh
+    main:
+      G:
+        aksi: strike_combo
+        di: [-0.42, 0]
+        hadap: 1
+        ekspresi: determinasi
+    gerak_kamera: ayun
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: sosok
+    mulai: 0
+    sampai: tamat
+    pos: [0.34, 0.05, 0]
+    titik:
+    - [0, 0]
+    putus: kata:0:pernah
+    warna: [1, 0.3, 0.18]
+    angin: 0.9
+    plat: [runtuh]
+  akhir: 0.35
+- id: sunyi
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Dia pernah ada di titik ketika nggak ada siapa-siapa., jeda: 0.75, plat: kosong, ekspresi: sedih, batin: true}
+  - {s: G, t: Nggak ada yang bertanya kabar., jeda: 0.45, plat: kosong_dekat, ekspresi: sedih, batin: true}
+  - {s: G, t: Nggak ada yang mengulurkan tangan., jeda: 0.45, plat: sumur, ekspresi: rindu, batin: true}
+  shot:
+  - mulai: 0
+    plat: kosong
+    main:
+      G:
+        aksi: duduk
+        di: [0, 0.02]
+        kursi: false
+        ekspresi: sedih
+        tunduk: 10
+    gerak_kamera: pembuka
+  - mulai: awal:1-.25
+    plat: kosong_dekat
+    main:
+      G:
+        aksi: duduk
+        di: [0, 0.02]
+        kursi: false
+        ekspresi: [rindu, 'kata:1:kabar', sedih]
+        tunduk: 4
+    gerak_kamera: dorong
+  - mulai: awal:2-.25
+    plat: sumur
+    main:
+      G:
+        aksi: raih_tangan
+        di: [0, 0]
+        hadap: 1
+        ekspresi: rindu
+        sejak: 0
+        lalu:
+        - ['kata:2:tangan+.15', jatuh_berlutut]
+    gerak_kamera: ayun
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: sosok
+    mulai: awal:1-.25
+    sampai: awal:2-.2
+    pos: [0, 0, 0]
+    titik:
+    - [-1.02, 0.25]
+    - [1.02, 0.25]
+    putus: kata:1:bertanya
+    sela: 0.35
+    warna: [0.5, 0.72, 1.0]
+    plat: [kosong_dekat]
+  - jenis: sosok
+    mulai: 0
+    sampai: awal:1-.2
+    pos: [0, 0, 0]
+    titik:
+    - [-1.5, 1.4]
+    - [1.55, 1.4]
+    - [-2.6, 2.6]
+    - [2.6, 2.6]
+    putus: kata:0:nggak-.3
+    sela: 0.22
+    warna: [0.5, 0.72, 1.0]
+    plat: [kosong]
+  - jenis: salju
+    mulai: awal:2-.25
+    sampai: tamat
+    pos: [0, 0.3, 4.2]
+    r: 1.5
+    n: 120
+    plat: [sumur]
+  akhir: 0.35
+- id: tempa
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: 'Tapi justru dari kesunyian itulah, mentalnya terbentuk.', jeda: 0.7, plat: tempa, ekspresi: determinasi, batin: true}
+  shot:
+  - mulai: 0
+    plat: tempa
+    main:
+      G:
+        aksi: bangkit
+        di: [0, 0]
+        ekspresi: determinasi
+        sejak: 0.3
+        cepat: 0.8
+    gerak_kamera: dorong
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: naik
+    mulai: 0
+    sampai: tamat
+    pos: [0, 0.2, 0]
+    r: 1.5
+    n: 150
+    plat: [tempa]
+  - jenis: otak
+    mulai: kata:0:kesunyian
+    sampai: tamat
+    pos: [0, 0.9, 2.62]
+    r: 0.78
+    plat: [tempa]
+  akhir: 0.5
+- id: mandiri
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: 'Sekarang, dia bisa makan sendirian tanpa merasa kesepian.', jeda: 0.55, plat: meja, ekspresi: tenang, batin: true}
+  - {s: G, t: Ditolak tanpa kehilangan harga diri., jeda: 0.4, plat: pintu, ekspresi: tenang, batin: true}
+  - {s: G, t: 'Kehilangan seseorang, tanpa kehilangan arah.', jeda: 0.4, plat: simpang, ekspresi: renung, batin: true}
+  shot:
+  - mulai: 0
+    plat: meja
+    main:
+      G:
+        aksi: makan_duduk
+        di: [-0.6, 0.0]
+        hadap: 1
+        kursi: false
+        ekspresi: tenang
+    gerak_kamera: ayun
+  - mulai: awal:1-.25
+    plat: pintu
+    main:
+      G:
+        aksi: rapikan_dasi
+        di: [0, 0.1]
+        ekspresi: [dingin, 'kata:1:harga', percaya_diri]
+        sejak: 0.0
+        mulai: kata:1:tanpa-.1
+    gerak_kamera: mundur
+  - mulai: awal:2-.25
+    plat: simpang
+    main:
+      G:
+        aksi: memandang
+        di: [-0.35, 0]
+        hadap: 1
+        ekspresi: [rindu, 'kata:2:tanpa', yakin]
+        lalu:
+        - ['kata:2:tanpa-.1', cek_kompas]
+    gerak_kamera: geser
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: teratai
+    mulai: 0.1
+    sampai: awal:1-.3
+    pos: [0.14, 0.05, 1.22]
+    r: 0.34
+    plat: [meja]
+    pantul: 0
+  - jenis: gelombang
+    mulai: kata:1:Ditolak
+    sampai: awal:2-.25
+    pos: [0, 2.2, 0]
+    r: 1.2
+    warna: [1, 0.3, 0.18]
+    plat: [pintu]
+    pantul: 0
+  - jenis: kertas
+    mulai: kata:1:Ditolak
+    sampai: awal:2-.2
+    pos: [0, 1.3, 3.0]
+    r: 1.2
+    n: 12
+    sebar: 0.6
+    plat: [pintu]
+  - jenis: sosok
+    mulai: awal:2-.25
+    sampai: tamat
+    pos: [0.5, 0.1, 0]
+    titik:
+    - [0, 0]
+    putus: kata:2:seseorang-.1
+    warna: [0.5, 0.72, 1.0]
+    plat: [simpang]
+  - jenis: kompas
+    mulai: kata:2:tanpa-.2
+    sampai: tamat
+    pos: [0, 1.5, 2.75]
+    r: 0.85
+    tumbuh: 1.6
+    plat: [simpang]
+  akhir: 0.45
+- id: rasa
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Bukan karena dia nggak punya perasaan., jeda: 0.6, plat: jembatan_dekat, ekspresi: sendu, batin: true}
+  - {s: G, t: 'Dia hanya paham, nggak semua orang ditakdirkan untuk tinggal.', jeda: 0.4, plat: jembatan, ekspresi: senyum_tipis, batin: true}
+  shot:
+  - mulai: 0
+    plat: jembatan_dekat
+    main:
+      G:
+        aksi: hand_on_heart
+        di: [0, 0]
+        ekspresi: sendu
+    gerak_kamera: dorong
+  - mulai: awal:1-.25
+    plat: jembatan
+    main:
+      G:
+        aksi: memandang
+        di: [-0.42, 0]
+        hadap: 1
+        ekspresi: [tenang, 'kata:1:ditakdirkan', senyum_tipis]
+        lalu:
+        - ['kata:1:semua', wave]
+    gerak_kamera: naskah
+    maju: 0.1
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: jantung
+    mulai: 0.1
+    sampai: awal:1-.25
+    pos: [0.02, -0.3, 1.07]
+    r: 0.17
+    plat: [jembatan_dekat]
+    pantul: 0
+  - jenis: sosok
+    mulai: awal:1-.25
+    sampai: tamat
+    pos: [0, 0, 0]
+    titik:
+    - [0.55, 0.9]
+    - [0.05, 1.7]
+    - [0.75, 2.5]
+    laju: [0, 0.62]
+    putus: kata:1:untuk
+    sela: 0.25
+    warna: [1, 0.8, 0.52]
+    plat: [jembatan]
+  akhir: 0.6
+- id: berhenti
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Dia berhenti memohon perhatian., jeda: 0.55, plat: sorot, ekspresi: dingin, batin: true}
+  - {s: G, t: Berhenti menjelaskan diri kepada orang yang memang berniat salah paham., jeda: 0.4, plat: topeng, ekspresi: dingin, batin: true}
+  shot:
+  - mulai: 0
+    plat: sorot
+    main:
+      G:
+        aksi: tangan_terbuka
+        di: [0, 0]
+        ekspresi: [rindu, 'kata:0:berhenti', dingin]
+        sejak: 0.8
+        lalu:
+        - ['kata:0:berhenti', adjust_tie]
+    gerak_kamera: dorong
+  - mulai: awal:1-.25
+    plat: topeng
+    main:
+      G:
+        aksi: explain
+        di: [-0.38, 0]
+        hadap: 1
+        ekspresi: [serius, 'kata:1:memang', dingin]
+        lalu:
+        - ['kata:1:orang', menyilang]
+    gerak_kamera: geser
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: naik
+    mulai: 0
+    sampai: awal:1-.25
+    pos: [0, 0.1, 0]
+    r: 1.2
+    n: 60
+    warna: [0.8, 0.88, 1]
+    plat: [sorot]
+  - jenis: gema
+    mulai: awal:1-.1
+    sampai: kata:1:berniat+.4
+    pos: [-0.2, 0.1, 1.55]
+    arah: [0.42, 1, 0.14]
+    capai: 2.3
+    plat: [topeng]
+    pantul: 0
+  - jenis: topeng
+    mulai: kata:1:berniat-.3
+    sampai: tamat
+    pos: [0.62, 1.3, 2.35]
+    r: 0.46
+    belah: kata:1:salah
+    pantul: 0
+    plat: [topeng]
+  akhir: 0.45
+- id: bebas
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Dia tetap bisa tertawa., jeda: 0.55, plat: bangku, ekspresi: tertawa, batin: true}
+  - {s: G, t: Tapi bahagianya nggak lagi bergantung pada siapa pun., jeda: 0.4, plat: gantung, ekspresi: senyum_tipis, batin: true}
+  shot:
+  - mulai: 0
+    plat: bangku
+    main:
+      G:
+        aksi: duduk
+        di: [-0.52, 0]
+        hadap: 1
+        kursi: false
+        ekspresi: [tersenyum, 'kata:0:tetap', tertawa]
+      R:
+        aksi: duduk
+        di: [0.54, 0]
+        hadap: -1
+        kursi: false
+        ekspresi: tertawa
+    gerak_kamera: geser
+  - mulai: awal:1-.25
+    plat: gantung
+    main:
+      G:
+        aksi: tangan_terbuka
+        di: [0, 0]
+        ekspresi: [sendu, 'kata:1:lagi', bahagia]
+        sejak: 0.5
+        lalu:
+        - ['kata:1:bergantung+.2', meregang]
+    gerak_kamera: mundur
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: benang
+    mulai: awal:1-.25
+    sampai: kata:1:bergantung+.9
+    pos: [0, 0.02, 0]
+    titik:
+    - [-0.42, 1.2]
+    - [0.42, 1.2]
+    - [0, 1.84]
+    - [-0.2, 1.5]
+    - [0.2, 1.5]
+    putus: kata:1:lagi
+    warna: [1, 0.62, 0.34]
+    pantul: 0
+    plat: [gantung]
+  - jenis: kupu
+    mulai: kata:1:bergantung-.2
+    sampai: tamat
+    pos: [0, 0.9, 2.75]
+    r: 0.62
+    plat: [gantung]
+  akhir: 0.5
+- id: pusat
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: 'Sebab ada satu hal yang dia pelajari dengan sangat mahal:', jeda: 0.6, plat: sumur, ekspresi: renung, batin: true}
+  - {s: G, t: 'Jangan pernah menjadikan seseorang pusat hidup lu, sampai ketika dia pergi, seluruh dunia lu ikut runtuh.', jeda: 0.5, plat: orbit, ekspresi: serius, batin: true}
+  shot:
+  - mulai: 0
+    plat: sumur
+    main:
+      G:
+        aksi: melihat_foto
+        di: [0, 0]
+        ekspresi: rindu
+    gerak_kamera: dorong
+  - mulai: awal:1-.3
+    plat: orbit
+    main:
+      G:
+        aksi: look_up
+        di: [-0.55, 0]
+        hadap: 1
+        ekspresi: [tersenyum, 'kata:1:ketika+.25', kaget_berat]
+        lalu:
+        - ['kata:1:ketika+.3', cover_mouth]
+    gerak_kamera: pembuka
+  - mulai: kata:1:seluruh-.12
+    plat: runtuh
+    main:
+      G:
+        aksi: tahan_badai
+        di: [0, 0]
+        ekspresi: sedih
+        lalu:
+        - ['kata:1:runtuh-.1', jatuh_berlutut]
+    gerak_kamera: mundur
+    pegang: 0.5
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: timbangan
+    mulai: kata:0:pelajari-.3
+    sampai: awal:1-.3
+    pos: [0, 1.0, 2.15]
+    r: 0.95
+    berat: [-0.9, -0.9]
+    terang: 0.8
+    plat: [sumur]
+  - jenis: tatasurya
+    mulai: awal:1-.3
+    sampai: kata:1:seluruh
+    pos: [0.1, 1.5, 2.55]
+    r: 1.0
+    putus: kata:1:ketika+.1
+    pantul: 0.12
+    plat: [orbit]
+  - jenis: dunia
+    mulai: kata:1:seluruh-.12
+    sampai: tamat
+    pos: [0, 1.5, 2.55]
+    r: 0.95
+    tinggi: 2.5
+    putus: kata:1:runtuh-.05
+    warna: [0.62, 0.8, 1]
+    plat: [runtuh]
+  akhir: 1.3
+- id: langkah
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: 'Kalau suatu hari semua orang pergi, dia tetap tahu ke mana harus melangkah.', jeda: 0.45, plat: batu, ekspresi: yakin, batin: true}
+  - {s: G, t: Dia bukan nggak bisa kehilangan., jeda: 0.5, plat: bangku_sepi, ekspresi: sedih, batin: true}
+  - {s: G, t: 'Dia hanya nggak lagi kehilangan dirinya sendiri, setiap kali kehilangan seseorang.', jeda: 0.4, plat: cermin_diri, ekspresi: tenang, batin: true}
+  shot:
+  - mulai: 0
+    plat: batu
+    main:
+      G:
+        aksi: mendekat
+        di: [0.1, 3.9]
+        ke: [-0.01, -0.75]
+        laju: 0.92
+        ekspresi: [tenang, 'kata:0:tetap', yakin]
+    gerak_kamera: mundur
+  - mulai: awal:1-.25
+    plat: bangku_sepi
+    main:
+      G:
+        aksi: melihat_foto_duduk
+        di: [-0.36, 0]
+        hadap: 1
+        kursi: false
+        ekspresi: rindu
+        sejak: 0.8
+    gerak_kamera: geser
+  - mulai: awal:2-.25
+    plat: cermin_diri
+    main:
+      G:
+        aksi: hand_on_heart
+        di: [0, -0.5]
+        ekspresi: [sendu, 'kata:2:setiap', tenang]
+    gerak_kamera: dorong
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: sosok
+    mulai: 0
+    sampai: awal:1-.25
+    pos: [0, 0, 0]
+    titik:
+    - [-1.0, 1.5]
+    - [1.05, 1.8]
+    - [-1.25, 3.2]
+    - [1.35, 3.5]
+    putus: kata:0:pergi-.5
+    sela: 0.22
+    warna: [1, 0.82, 0.56]
+    plat: [batu]
+  - jenis: daun
+    mulai: awal:1-.25
+    sampai: awal:2-.2
+    pos: [0.2, 0.8, 3.2]
+    r: 2.0
+    n: 22
+    plat: [bangku_sepi]
+  - jenis: pulih
+    mulai: awal:2-.25
+    sampai: tamat
+    pos: [0, 0.15, 2.62]
+    r: 0.86
+    putus: kata:2:kehilangan-.2
+    plat: [cermin_diri]
+    pantul: 0.2
+  akhir: 0.7
+- id: utuh
+  suasana: hening
+  cahaya: malam
+  buka: 0
+  tutup: 0.9
+  debu: 0.25
+  tokoh:
+    G:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    B:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+    R:
+      pos: [0, 0]
+      hadap: 1
+      ekspresi: tenang
+  dialog:
+  - {s: G, t: Kekuatan terbesar bukan ketika semua orang ada di sisi lu., jeda: 0.6, plat: utuh, ekspresi: tenang, batin: true}
+  - {s: G, t: 'Melainkan ketika lu tetap utuh, meskipun nggak ada siapa pun di sana.', jeda: 0.55, plat: utuh, ekspresi: tenang, batin: true}
+  shot:
+  - mulai: 0
+    plat: utuh
+    main:
+      G:
+        aksi: tangan_saku
+        di: [0, 0]
+        ekspresi: tenang
+    gerak_kamera: dorong
+  - mulai: awal:1-.1
+    plat: utuh_lebar
+    main:
+      G:
+        aksi: tangan_saku
+        di: [0, 0]
+        ekspresi: [tenang, 'akhir:1+.3', senyum_tipis]
+    gerak_kamera: mundur
+  shot_maks: 99
+  grafis_ruang:
+  - jenis: sosok
+    mulai: 0
+    sampai: kata:1:tetap
+    pos: [0, 0, 0]
+    titik:
+    - [-0.72, 0.12]
+    - [0.72, 0.12]
+    - [-1.25, 0.6]
+    - [1.25, 0.6]
+    - [-0.45, 0.95]
+    - [0.45, 0.95]
+    putus: awal:1-.2
+    sela: 0.07
+    terang: 0.55
+    warna: [1, 0.8, 0.52]
+    plat: [utuh, utuh_lebar]
+  - jenis: lingkar
+    mulai: kata:1:lu-.2
+    sampai: tamat
+    pos: [0, 0.95, 1.62]
+    r: 1.32
+    plat: [utuh_lebar]
+    pantul: 0.3
+  - jenis: naik
+    mulai: kata:1:utuh
+    sampai: tamat
+    pos: [0, 0.5, 0]
+    r: 2.2
+    n: 150
+    plat: [utuh_lebar]
+  akhir: 3.0

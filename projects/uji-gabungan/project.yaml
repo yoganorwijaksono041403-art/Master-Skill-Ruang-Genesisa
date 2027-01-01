@@ -1,0 +1,120 @@
+# RUANG GENESIS — dibuat otomatis oleh auto_project.py. Sunting bebas, lalu:
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-gabungan/project.yaml --draft
+#   python3 .claude/skills/ruang-genesis/scripts/render.py projects/uji-gabungan/project.yaml
+project:
+  id: uji-gabungan
+  title: Berani Berkata Tidak
+  format: vertical
+  genre: storytelling
+  audience: Penonton umum 18–35, Indonesia
+  voice:
+    provider: mbrola
+    prosody_drive: true
+  music:
+    enabled: false
+  sfx:
+    auto: true
+    volume: 1.0
+research:
+  verified: false
+  claims: []
+  notes: 'Genre non-faktual: tanpa klaim data.'
+segments:
+- id: s1
+  beat: hook
+  text: Pernah merasa bersalah hanya karena berkata tidak?
+  meaning: 'hook: Pernah merasa bersalah hanya karena berkata tidak?'
+  shot:
+    env: ruang_keluarga
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: misterius
+    camera:
+      move: push_in
+      amount: 0.08
+    transition: cut
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25
+    sfx: whoosh
+- id: s2
+  beat: eskalasi
+  text: Rasa bersalah itu sering dipakai orang untuk mengendalikan kita.
+  meaning: 'eskalasi: [campuran: orang] Rasa bersalah itu sering dipakai orang untuk mengendalikan kita.'
+  shot:
+    env: kafe_kencan
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: serius
+      dx: -0.35
+    - char: pria_modern
+      stage: center
+      action: idle
+      speaking: false
+      expression: serius
+      dx: 0.35
+    camera:
+      move: orbit_right
+      amount: 0.06
+    transition: whip
+    overlay:
+    - {type: swap, left: MEMBANTU, right: DIKENDALIKAN, at_word: mengendalikan, swap_word: kita}
+- id: s3
+  beat: pembalikan
+  text: 'Kalimatnya terdengar halus: padahal aku selalu ada untukmu.'
+  meaning: 'pembalikan: Kalimatnya terdengar halus: padahal aku selalu ada untukmu.'
+  shot:
+    env: kafe_kencan
+    shot: medium
+    cast:
+    - char: rg-main
+      stage: center
+      action: menunjuk
+      speaking: true
+      expression: tajam
+    camera:
+      move: push_in
+      amount: 0.09
+    transition: cut
+    overlay:
+    - type: kinetic
+      text: Aku Selalu Ada Untukmu
+      position: top
+      at_word: aku
+      emphasis:
+      - untukmu
+    sfx: impact
+- id: s4
+  beat: penutup
+  text: Batas yang sehat bukan berarti kamu jahat.
+  meaning: 'penutup: Batas yang sehat bukan berarti kamu jahat.'
+  shot:
+    env: ruang_keluarga
+    shot: wide
+    cast:
+    - char: rg-main
+      stage: center
+      action: talk
+      speaking: true
+      expression: tenang
+    camera:
+      move: pull_out
+      amount: 0.06
+    transition: fade
+    particles:
+      type: dust
+      density: 0.8
+    light:
+      type: pulse
+      strength: 0.25

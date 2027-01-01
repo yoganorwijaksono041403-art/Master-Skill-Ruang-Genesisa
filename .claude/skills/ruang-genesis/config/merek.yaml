@@ -1,0 +1,15 @@
+# IDENTITAS MEREK RUANG GENESIS — tetap sama di Mode A dan Mode B. Gaya boleh berubah; watak dan mutu tidak.
+rilis: {versi: "3.0.0", tanggal: "31 Desember 2026"}
+dna: [intelektual, strategis, kritis, berkedalaman psikologis, bercerita kuat, profesional, berani memakai sudut pandang lain]
+suara_merek: tenang, dewasa, tidak menggurui, tidak pamer
+kanal: {youtube: "@RUANGGENESIS", instagram: "@ruang.genesis", facebook: "RUANGGENESISS"}   # ejaan sesuai pemilik; dipakai hanya pada materi promosi
+narator: {tokoh: rg-main, nama: Sang Don, wajib: "semua motion graphics (arahan pemilik 31 Des 2026)", cara: "studio narator 3D, grafis di layar besar"}
+unsur:
+  pembuka: {pakai: "episode seri atau bila diminta", paling_lama_dtk: 3, cara: "plat grafis jenis pembuka, atau teks3d"}
+  penutup: {pakai: "seri atau promosi", paling_lama_dtk: 4, cara: "plat grafis jenis penutup, sisakan ruang kosong untuk logo"}
+  judul: {pakai: "satu kali", cara: "Cinzel untuk karya sinematik; Poppins untuk data dan produk"}
+  logo: {pakai: "tidak dirender", cara: "pemilik memasangnya sendiri saat menyunting"}
+  tanda_air: {pakai: "tidak dirender"}
+  transisi: {pakai: "pindah waktu atau tempat", cara: "larut; selebihnya potong langsung"}
+  bunyi_khas: {pakai: "belum ada", cara: "EKSPERIMENTAL: belum dibuat; perlu dipilih pemilik"}
+warna: {sinematik: emas, data: korporat, catatan: "hitam-emas tidak wajib; tema dipilih dari genre di bahasa_genre.yaml"}

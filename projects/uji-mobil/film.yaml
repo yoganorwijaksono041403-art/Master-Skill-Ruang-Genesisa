@@ -1,0 +1,41 @@
+# Uji nyata kemampuan yang dipulihkan 31 Des 2026: mobil bergerak + suara mesin, lokasi `kota:`, layar hidup, suasana lokasi.
+#   python3 .claude/skills/ruang-genesis/scripts/film/buat_film.py projects/uji-mobil
+judul: Malam di Jalan
+nama: uji-mobil
+tokoh:
+  G: {ch: fg_genesis, bukaan: .70, suara: {mesin: mbrola, laju: 140, nada: .84}}
+  R: {ch: sb_raka, suara: {mesin: mbrola, laju: 160, nada: 1.10}}
+plat:
+  ngebut: {mobil: m3, jalan: A, sopir: G}
+  melintas: {mobil: m3, jalan: C, sopir: G}
+  rem: {mobil: m3, jalan: D, sopir: G}
+  atm: {set: "kota:atm", kamera: {loc: [.70, -3.0, 1.45], tgt: [.22, .2, 1.12], lens: 31, f: 3, fokus: [.2, 0, 1.2]}, isi_layar: {jenis: peringatan, judul: ATM BANK ARUNIKA, besar: "TIDAK DAPAT|MELAYANI PENARIKAN", kecil: Mohon maaf atas ketidaknyamanan ini}}
+  bandara: {set: "kota:bandara", isi_layar: {jenis: tabel, judul: KEBERANGKATAN, mulai: "awal:0", baris: [["14.05", SINGAPURA, TEPAT WAKTU, DIBATALKAN], ["14.20", DENPASAR, TEPAT WAKTU, DIBATALKAN], ["14.45", TOKYO, TEPAT WAKTU, DIBATALKAN], ["15.10", SURABAYA, TEPAT WAKTU, DIBATALKAN], ["15.25", MEDAN, TEPAT WAKTU, DIBATALKAN]]}}
+  bandara_g: {set: "kota:bandara", kamera: {loc: [.35, -2.3, 1.42], tgt: [-.30, .1, 1.22], lens: 34, f: 2.4, fokus: [-.42, -.2, 1.3]}, isi_layar: {jenis: tabel, judul: KEBERANGKATAN, mulai: "awal:0-9", baris: [["14.05", SINGAPURA, TEPAT WAKTU, DIBATALKAN], ["14.20", DENPASAR, TEPAT WAKTU, DIBATALKAN], ["14.45", TOKYO, TEPAT WAKTU, DIBATALKAN], ["15.10", SURABAYA, TEPAT WAKTU, DIBATALKAN], ["15.25", MEDAN, TEPAT WAKTU, DIBATALKAN]]}}
+adegan:
+  - id: 1
+    suasana: jalan_malam
+    debu: 0
+    tokoh: {}
+    shot: [{mulai: 0, plat: ngebut}, {mulai: 2.5, plat: melintas}, {mulai: 4.8, plat: rem}]
+    akhir: 6.9
+  - id: 2
+    cahaya: siang
+    suasana: bank
+    debu: 0
+    tokoh:
+      R: {pos: [.60, -.30], hadap: -1}
+    dialog:
+      - {s: R, t: "Mesinnya mati. Uangku masih di dalam.", jeda: 1.0, plat: atm, ekspresi: bingung_s}
+    akhir: 1.0
+  - id: 3
+    cahaya: siang
+    suasana: bandara
+    debu: 0
+    tokoh:
+      G: {pos: [-.42, -.2], hadap: 1}
+      R: {pos: [.46, -.2], hadap: -1}
+    dialog:
+      - {s: R, t: "Penerbangannya dibatalkan semua.", jeda: 1.4, plat: bandara, ekspresi: sedih}
+      - {s: G, t: "Kalau begitu, kita pulang lewat darat.", jeda: .9, plat: bandara_g, ekspresi: tenang}
+    akhir: 1.4

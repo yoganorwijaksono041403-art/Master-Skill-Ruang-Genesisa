@@ -1,0 +1,20 @@
+# Motion graphics dengan NARATOR UTAMA (Sang Don) di studio 3D: grafis tampil di layar besar di belakangnya. Angka = ilustrasi hitungan, bukan data pasar.
+judul: Harga Sebuah Penundaan
+nama: uji-grafis
+tokoh: {S: {ch: rg-main, bukaan: .75, suara: {mesin: mbrola, laju: 140, nada: .80}}}
+plat:
+  lebar: {set: "narator:lebar"}
+  medium: {set: "narator:medium"}
+  samping: {set: "narator:samping"}
+  dekat: {set: "narator:dekat", samar_layar: 9}
+adegan:
+  - id: 1
+    suasana: ruang
+    cahaya: interior
+    tokoh: {S: {pos: [0, 0], hadap: 1, ekspresi: tenang}}
+    dialog:
+      - {s: S, t: "Menunda sepuluh tahun. Berapa harganya?", jeda: 1.0, plat: lebar, grafis: {jenis: kinetik, tema: korporat, isi: {teks: "Menunda *sepuluh tahun*. Berapa harganya?"}}, subtitle: false}
+      - {s: S, t: "Dua orang menabung jumlah yang sama setiap bulan. Bedanya hanya kapan mereka mulai.", jeda: .9, plat: medium, plat2: dekat, grafis: {jenis: garis, tema: korporat, isi: {judul: "Rp500 ribu per bulan, hasil 6% setahun", satuan: " jt", label: ["25", "30", "35", "40", "45", "50", "55"], seri: [["Mulai 25", [0, 35, 82, 145, 231, 347, 502]], ["Mulai 35", [0, 0, 0, 35, 82, 145, 231]]], sumber: "hitungan bunga majemuk, ilustrasi"}}}
+      - {s: S, t: "Yang mulai lebih awal, mendapat lebih dari dua kali lipat.", jeda: .8, plat: samping, grafis: {jenis: batang, tema: korporat, isi: {judul: "Nilai di umur 55 (juta rupiah)", data: [["Mulai 25", 502], ["Mulai 35", 231]], satuan: "", sorot: 0, sumber: "hitungan bunga majemuk, ilustrasi"}}}
+      - {s: S, t: "Waktu adalah modal yang tidak bisa dipinjam.", jeda: .8, plat: lebar, grafis: {jenis: ungkap, tema: korporat, isi: {teks: "Waktu adalah modal yang tidak bisa dipinjam", gaya: topeng}}, subtitle: false}
+    akhir: 1.6

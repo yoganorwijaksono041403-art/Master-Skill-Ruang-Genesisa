@@ -1,0 +1,476 @@
+# Sahabat GENESIS. Identitas (rambut, busana, warna) mengikuti desain v4 yang disetujui pengguna 29-12-2026. GENESIS tidak ada di sini: desainnya tetap fg_genesis.
+characters:
+  sb_raka:
+    name: Raka
+    category: keluarga
+    role: Paling semangat, usaha makanan
+    motion_energy: 0.65
+    outfit:
+      body: casual
+      color: '#c4591a'
+      sleeve: '#c4591a'
+      material: knit
+      pants: '#232327'
+      shoes: '#e9e6de'
+      rim:
+      - 120
+      - 84
+      - 44
+      gaya:
+        atasan: hoodie
+        dalaman: '#efece4'
+        aksen: '#f1e6d4'
+        rambut: messy
+        mata:
+          w: 1.06
+          h: 1.14
+          slant: -0.35
+        sepatu: sneaker
+      build:
+        SHOULDER_W: 0.93
+        ARM_W: 0.94
+    signature_props:
+    - phone
+  sb_risky:
+    name: Risky
+    category: keluarga
+    role: Jual beli mobil, tukang celetuk
+    motion_energy: 0.6
+    outfit:
+      body: casual
+      color: '#1c1a19'
+      sleeve: '#1c1a19'
+      material: satin
+      pants: '#2f3036'
+      pants_material: wool
+      shoes: '#16130f'
+      rim:
+      - 120
+      - 92
+      - 48
+      build:
+        SHOULDER_W: 1.04
+        ARM_W: 1.04
+      gaya:
+        atasan: kemeja
+        rambut: slick_back
+        mata:
+          w: 1.1
+          h: 0.84
+          slant: 0.55
+        jam: '#dcb45a'
+        sepatu: boots
+        sol: '#2a221a'
+    signature_props:
+    - car_key
+  sb_dimas:
+    name: Dimas
+    category: keluarga
+    role: Kalem, kerja di sistem komputer
+    motion_energy: 0.4
+    outfit:
+      body: casual
+      color: '#1f8a80'
+      sleeve: '#1f8a80'
+      material: cotton
+      pants: '#26282e'
+      pants_material: twill
+      shoes: '#e9e6de'
+      rim:
+      - 104
+      - 92
+      - 60
+      gaya:
+        atasan: kaos
+        rambut: comma
+        kacamata:
+          model: kotak
+          warna: '#c8ccd4'
+        mata:
+          w: 0.94
+          h: 1.02
+          slant: -0.7
+        sepatu: sneaker
+    signature_props:
+    - coffee
+  sb_riki:
+    name: Riki
+    category: keluarga
+    role: Sahabat ekspresif (film sebelumnya)
+    motion_energy: 0.65
+    outfit:
+      body: casual
+      color: '#ece9e1'
+      sleeve: '#ece9e1'
+      material: cotton
+      pants: '#2c333f'
+      shoes: '#f0eee8'
+      rim:
+      - 112
+      - 88
+      - 50
+      gaya:
+        atasan: kaos
+        rambut: quiff
+        mata:
+          w: 1.0
+          h: 1.2
+          slant: -0.1
+        jam: '#c9ccd4'
+        sepatu: sneaker
+    signature_props:
+    - phone
+  sb_andre:
+    name: Andre
+    category: keluarga
+    role: Gemar pamer (film sebelumnya)
+    motion_energy: 0.8
+    outfit:
+      body: casual
+      color: '#2b2c31'
+      sleeve: '#2b2c31'
+      material: denim
+      pants: '#1c1d20'
+      pants_material: twill
+      shoes: '#e9e6de'
+      rim:
+      - 124
+      - 92
+      - 46
+      build:
+        SHOULDER_W: 1.1
+        ARM_W: 1.14
+      gaya:
+        atasan: denim
+        dalaman: '#efece4'
+        jahitan: '#7d7a78'
+        rambut: undercut
+        rambut_warna: '#4b4e58'
+        mata:
+          w: 1.04
+          h: 0.95
+          slant: 0.4
+        kalung: '#c9ced8'
+        sepatu: sneaker
+    signature_props:
+    - phone
+  sb_barista:
+    name: Barista
+    category: profesi
+    role: Barista kafe, ramah dan cekatan
+    motion_energy: 0.4
+    outfit:
+      body: casual
+      color: '#1e1c1b'
+      sleeve: '#1e1c1b'
+      material: cotton
+      pants: '#1b1a19'
+      shoes: '#1a1714'
+      accessories:
+      - apron
+      apron_color: '#7a5432'
+      rim:
+      - 120
+      - 88
+      - 46
+      gaya:
+        atasan: kemeja
+        rambut: comma
+        mata:
+          w: 0.98
+          h: 1.08
+          slant: 0.1
+        sepatu: boots
+        sol: '#2a221a'
+        rambut_warna: '#54453b'
+    signature_props:
+    - coffee
+  sb_mentor:
+    name: Mentor
+    category: kantor
+    role: Senior yang membimbing Riki
+    motion_energy: 0.3
+    outfit:
+      body: casual
+      color: '#343a43'
+      sleeve: '#343a43'
+      material: wool
+      pants: '#1f2126'
+      pants_material: wool
+      shoes: '#17120e'
+      rim:
+      - 120
+      - 104
+      - 74
+      build:
+        SHOULDER_W: 1.04
+        ARM_W: 1.02
+      gaya:
+        atasan: kemeja
+        dalaman: '#e6e1d6'
+        rambut: slick_back
+        rambut_warna: '#a9a8a6'
+        kacamata:
+          model: bulat
+          warna: '#d0a850'
+        mata:
+          w: 0.96
+          h: 0.96
+          slant: -0.2
+        jam: '#dcb45a'
+        sepatu: boots
+        sol: '#241a13'
+    signature_props:
+    - tablet
+  sb_relasi:
+    name: Relasi
+    category: kantor
+    role: Kenalan baru Riki, pebisnis muda
+    motion_energy: 0.3
+    outfit:
+      body: casual
+      color: '#22304a'
+      sleeve: '#22304a'
+      material: satin
+      pants: '#c4b79c'
+      pants_material: twill
+      shoes: '#3b2416'
+      rim:
+      - 124
+      - 96
+      - 52
+      gaya:
+        atasan: kemeja
+        rambut: undercut
+        rambut_warna: '#6e4a30'
+        mata:
+          w: 1.02
+          h: 1.06
+          slant: 0.05
+        jam: '#c9ccd4'
+        sepatu: boots
+        sol: '#1c120b'
+    signature_props:
+    - phone
+  sb_temana:
+    name: Teman A
+    category: keluarga
+    role: Teman tongkrongan
+    motion_energy: 0.3
+    outfit:
+      body: casual
+      color: '#232428'
+      sleeve: '#232428'
+      material: knit
+      pants: '#2a303c'
+      shoes: '#e9e6de'
+      rim:
+      - 124
+      - 84
+      - 52
+      gaya:
+        atasan: hoodie
+        dalaman: '#1b1a1a'
+        aksen: '#b9bcc4'
+        rambut: two_block
+        kupluk: true
+        mata:
+          w: 1.0
+          h: 1.1
+          slant: -0.3
+        sepatu: sneaker
+    signature_props:
+    - laptop
+  sb_temanb:
+    name: Teman B
+    category: keluarga
+    role: Teman tongkrongan
+    motion_energy: 0.3
+    outfit:
+      body: casual
+      color: '#1d1d20'
+      sleeve: '#1d1d20'
+      material: cotton
+      pants: '#59636f'
+      shoes: '#d9d4c8'
+      rim:
+      - 104
+      - 100
+      - 84
+      build:
+        SHOULDER_W: 0.96
+        ARM_W: 0.96
+      gaya:
+        atasan: kaos
+        rambut: two_block
+        kacamata:
+          model: bulat
+          warna: '#c8ccd4'
+        mata:
+          w: 0.98
+          h: 1.05
+          slant: -0.4
+        sepatu: sneaker
+      pants_material: denim
+    signature_props:
+    - book
+  sb_mentor_muda:
+    name: Mentor muda
+    category: kantor
+    role: Mentor saat baru mulai bekerja
+    motion_energy: 0.3
+    outfit:
+      body: casual
+      color: '#8a8f98'
+      sleeve: '#8a8f98'
+      material: cotton
+      pants: '#2a2d33'
+      pants_material: wool
+      shoes: '#4a4038'
+      rim:
+      - 120
+      - 104
+      - 74
+      build:
+        SHOULDER_W: 1.04
+        ARM_W: 1.02
+      gaya:
+        atasan: kaos
+        rambut: slick_back
+        rambut_warna: '#2c2622'
+        kacamata:
+          model: bulat
+          warna: '#d0a850'
+        mata:
+          w: 0.96
+          h: 0.96
+          slant: -0.2
+        sepatu: sneaker
+        sol: '#241a13'
+      accessories:
+      - apron
+      apron_color: '#3d4a3a'
+    signature_props:
+    - tablet
+  # ---- kostum episode "Bertahun-Tahun Bersamamu" (rambut & mata tetap identitas masing-masing)
+  bt_raka:
+    name: Raka
+    category: keluarga
+    role: Paling semangat, usaha makanan (kostum film Bertahun-Tahun Bersamamu, disetujui)
+    motion_energy: 0.65
+    outfit:
+      body: casual
+      color: '#2f2e30'
+      sleeve: '#2f2e30'
+      material: denim
+      pants: '#201f20'
+      shoes: '#e9e6de'
+      rim:
+      - 120
+      - 84
+      - 44
+      gaya:
+        atasan: denim
+        dalaman: '#efece4'
+        jahitan: '#b98a52'
+        rambut: messy
+        mata:
+          w: 1.06
+          h: 1.14
+          slant: -0.35
+        sepatu: sneaker
+        gelang: '#e8782a'
+    signature_props:
+    - phone
+  bt_risky:
+    name: Risky
+    category: keluarga
+    role: Jual beli mobil, tukang celetuk (kostum film Bertahun-Tahun Bersamamu, disetujui)
+    motion_energy: 0.6
+    outfit:
+      body: casual
+      color: '#1c1a19'
+      sleeve: '#1c1a19'
+      material: satin
+      pants: '#4a4a50'
+      pants_material: wool
+      shoes: '#16130f'
+      rim:
+      - 120
+      - 92
+      - 48
+      build:
+        SHOULDER_W: 1.06
+        ARM_W: 1.06
+      gaya:
+        atasan: kemeja
+        rambut: slick_back
+        mata:
+          w: 1.1
+          h: 0.84
+          slant: 0.55
+        kalung: '#d4b266'
+        jam: '#c9ccd4'
+        sepatu: boots
+        sol: '#2a221a'
+    signature_props:
+    - car_key
+  bt_dimas:
+    name: Dimas
+    category: keluarga
+    role: Kalem, kerja di sistem komputer (kostum film Bertahun-Tahun Bersamamu, disetujui)
+    motion_energy: 0.4
+    outfit:
+      body: casual
+      color: '#2a2928'
+      sleeve: '#2a2928'
+      material: knit
+      pants: '#8d7f68'
+      pants_material: twill
+      shoes: '#262524'
+      rim:
+      - 104
+      - 92
+      - 60
+      build:
+        SHOULDER_W: 0.94
+        ARM_W: 0.94
+        THIGH: 1.03
+        SHIN: 1.03
+      gaya:
+        atasan: hoodie
+        dalaman: '#efece4'
+        aksen: '#2fb3a6'
+        rambut: comma
+        kacamata:
+          model: kotak
+          warna: '#c8ccd4'
+        mata:
+          w: 0.94
+          h: 1.02
+          slant: -0.7
+        jam: '#2c2c32'
+        sepatu: sneaker
+    signature_props:
+    - coffee
+  pengantin:
+    name: Sosok dalam angan-angan (Scene 3)
+    category: utama_variasi
+    extends: rg-partner-formal
+    outfit:
+      color: '#f1ece4'
+      trim: '#e8dcc8'
+      shoes: '#e8e0d6'
+      accessories: []
+      rim:
+      - 150
+      - 130
+      - 110
+
+  # Tokoh perempuan (film The Fake Rich): cantik, modis, siluet dan rambut berbeda satu sama lain
+  pw_clara: {name: CLARA, category: utama, role: "glamor di story", motion_energy: 0.5, outfit: {build: wanita, body: casual, figure: feminine, busana: blazer_w, inner: "#1d1a20", color: "#e6d6c2", sleeve: "#e6d6c2", pants: "#e0cfba", shoes: "#c9a27c", kalung: "#e7c46a", face: {lashes: true, lip: "#d8455a", pipi: "#c24a5a", mata_ciri: {h: 1.22, w: 1.04, slant: 0.1, lentik: 1.55}}, headwear: {type: rambut_wanita, style: gelombang, color: "#5c3a2a", anting: "#f0cd74"}, rim: [214, 170, 120]}}
+  pw_clara_gaun: {name: "CLARA (GAUN)", category: utama, role: "tampilan story", motion_energy: 0.5, outfit: {build: wanita, body: casual, figure: feminine, busana: satin, color: "#8e1f38", sleeve: "#8e1f38", lower: {type: satin, color: "#8e1f38"}, pants: "#141014", shoes: "#d9ab45", kalung: "#f0cd74", face: {lashes: true, lip: "#e0384e", pipi: "#c24a5a", mata_ciri: {h: 1.22, w: 1.04, slant: 0.1, lentik: 1.55}}, headwear: {type: rambut_wanita, style: gelombang, color: "#5c3a2a", anting: "#f0cd74", jepit: "#f6e6c0"}, rim: [226, 120, 120]}}
+  pw_nadya: {name: NADYA, category: utama, role: "teman Clara", motion_energy: 0.45, outfit: {build: wanita, body: casual, figure: feminine, busana: denim, inner: "#f2ede4", color: "#5f7ea6", sleeve: "#5f7ea6", lower: {type: plisket, color: "#e3a9b2"}, pants: "#17131a", shoes: "#f0ebe2", face: {lashes: true, lip: "#d66a78", pipi: "#b84e60", mata_ciri: {h: 1.35, w: 0.98, slant: -0.6, lentik: 1.9}}, headwear: {type: rambut_wanita, style: lurus, color: "#33272a", anting: "#e8e4dc"}, rim: [140, 170, 214]}}
+  pw_viola: {name: VIOLA, category: utama, role: "teman Clara", motion_energy: 0.5, outfit: {build: wanita, body: casual, figure: feminine, busana: rajut, color: "#b9a3d6", sleeve: "#b9a3d6", lower: {type: plisket, color: "#f0e8dc"}, pants: "#1c1a22", shoes: "#8a6fb0", face: {lashes: true, lip: "#c8567a", pipi: "#aa4a66", mata_ciri: {h: 1.30, w: 1.0, slant: 0.0, lentik: 1.7}}, headwear: {type: rambut_wanita, style: kuncir, color: "#46302a", anting: "#f0cd74"}, rim: [180, 156, 220]}}
+  pw_keisha: {name: KEISHA, category: utama, role: "tajam, berani", motion_energy: 0.5, outfit: {build: wanita, body: casual, figure: feminine, busana: kulit, inner: "#ece8e0", color: "#1c1c21", sleeve: "#1c1c21", lower: {type: satin, color: "#2b2b33"}, pants: "#121216", shoes: "#17171b", kalung: "#d4d8de", face: {lashes: true, lip: "#c41e36", pipi: "#8e3444", mata_ciri: {h: 1.08, w: 1.12, slant: 1.0, lentik: 1.15}}, headwear: {type: rambut_wanita, style: bob, color: "#2c2a34", anting: "#dfe3e8"}, rim: [170, 176, 196]}}
+  pw_salma: {name: SALMA, category: utama, role: "hangat, bijak", motion_energy: 0.4, outfit: {build: wanita, body: casual, figure: feminine, busana: outer, inner: "#f4efe6", color: "#c6a98a", sleeve: "#c6a98a", lower: {type: satin, color: "#efe6d8"}, pants: "#d8cbb8", shoes: "#b08a66", face: {lashes: true, lip: "#cf7472", pipi: "#b4545a", mata_ciri: {h: 1.30, w: 1.0, slant: -0.4, lentik: 1.65}}, headwear: {type: rambut_wanita, style: hijab, color: "#8fa58c"}, rim: [190, 196, 160]}}

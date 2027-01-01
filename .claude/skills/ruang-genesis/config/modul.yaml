@@ -1,0 +1,178 @@
+# PETA MODUL — skill utama hanya memanggil modul yang diperlukan brief. Dibaca scripts/studio.py (`studio.py modul <nama>`).
+# Tiap modul: tujuan, lingkup, masuk, keluar, perlu (dependensi), langkah, mutu, uji, baca (dokumentasi), kapan.
+karakter:
+  tujuan: Tokoh yang konsisten, hidup, dan terbaca emosinya
+  lingkup: [desain tokoh tetap, gerak mikro, jalan, duduk, gestur, reaksi, rambut dan kain susulan]
+  masuk: [tokoh dan posisi di film.yaml, ekspresi per kalimat]
+  keluar: [gambar tokoh RGBA per frame]
+  perlu: [suara]
+  langkah: [pilih tokoh tetap atau minta persetujuan tokoh baru, tulis ekspresi dan gerak, cek lembar draf, lihat 10 frame berurutan untuk kontak]
+  mutu: "tidak membeku, tidak serempak, telapak terkunci, tangan bulat, desain terkunci"
+  uji: [tests/test_design_lock.py, tests/test_characters.py, tests/test_motion.py]
+  baca: [references/character-bible.md, references/film-mode.md]
+  kapan: ada tokoh
+lingkungan:
+  tujuan: Dunia 3D realistis yang berkedalaman dan beraktivitas
+  lingkup: [72 lingkungan env, 110+ sudut kota, set film, 19 set dunia-3d, waktu dan cuaca]
+  masuk: [tempat, waktu, cuaca]
+  keluar: [plat dengan kedalaman, atau ruang 3D penuh]
+  perlu: [render]
+  langkah: [cari yang sudah ada, pilih plat untuk dialog atau dunia untuk kamera bergerak, pratinjau kecil, cek skala dengan tokoh 1.78 m]
+  mutu: "material PBR, tanda kehidupan, tidak kosong, tidak kartun"
+  uji: [tests/test_environments.py]
+  baca: [references/environments.md, ../dunia-3d/SKILL.md]
+  kapan: ada tempat
+sinematik:
+  tujuan: Adegan yang berjalan sebagai film, bukan kumpulan gambar
+  lingkup: [pemecahan shot, kesinambungan, transisi, tempo]
+  masuk: [naskah]
+  keluar: [daftar shot]
+  perlu: [cerita, kamera]
+  langkah: [niat dan reaksi per kalimat, daftar shot, cetak rencana, lembar draf]
+  mutu: "tidak ada shot lebih dari 5 dtk tanpa perubahan; sudut sama paling banyak dua kali berturut"
+  uji: [tests/test_film.py]
+  baca: [references/film-mode.md]
+  kapan: film atau adegan
+gerak_grafis:
+  tujuan: Data, gagasan, dan teks yang bergerak dengan tujuan jelas
+  lingkup: [21 jenis grafis, 7 tema, tegak/mendatar/persegi]
+  masuk: [isi dan sumber angka]
+  keluar: [frame RGB, atau plat grafis di film.yaml]
+  perlu: [tipografi]
+  langkah: [satu pesan per layar, pilih jenis, isi dari sumber, cek keterbacaan di ukuran HP]
+  mutu: "hierarki jelas, tidak bertabrakan dengan subtitle, angka bersumber atau bertanda ilustrasi"
+  uji: [tests/test_studio.py]
+  baca: [../gerak-grafis/SKILL.md]
+  kapan: brief berupa grafis atau data
+tipografi:
+  tujuan: Teks yang terbaca dan sesuai watak karya
+  lingkup: [judul, subtitle, teks di layar]
+  masuk: [teks naskah]
+  keluar: [subtitle, kartu judul]
+  perlu: []
+  langkah: [pilih font terdaftar, maks 5-6 kata per baris, jangan mengulang kata yang sudah tampil]
+  mutu: "terbaca di HP, tidak menutup wajah atau tangan"
+  uji: [tests/test_film.py]
+  baca: [references/visual-identity.md]
+  kapan: ada teks
+render:
+  tujuan: Cahaya, material, dan mesin render yang cocok dengan waktu dan perangkat
+  lingkup: [Cycles CPU, sampel, pencahayaan, gradasi]
+  masuk: [set, suasana cahaya]
+  keluar: [plat, urutan 3D, MP4]
+  perlu: []
+  langkah: [ukur satu frame, hitung total waktu, draf dulu, final di latar dan bisa dilanjutkan]
+  mutu: "satu sumber cahaya utama yang masuk akal; wajah tidak tenggelam"
+  uji: [tests/test_environments.py]
+  baca: [references/kualitas.md]
+  kapan: selalu
+kamera:
+  tujuan: Gerak dan bingkai yang punya alasan cerita
+  lingkup: [plat berparalaks, kamera 3D penuh 14 jenis, fokus]
+  masuk: [tujuan shot]
+  keluar: [gerak_kamera atau dunia.kamera]
+  perlu: [lingkungan]
+  langkah: [tentukan apa yang harus dilihat penonton, pilih ukuran shot, baru gerak, jaga garis 180 derajat]
+  mutu: "tidak bolak-balik, kepala utuh, tidak bergerak demi ramai"
+  uji: [tests/test_film.py]
+  baca: [references/film-mode.md, ../dunia-3d/SKILL.md]
+  kapan: ada tempat
+efek:
+  tujuan: Cuaca, api, asap, partikel, dan penyatuan gambar
+  lingkup: [cuaca, api prosedural, debu, kabut, layar hidup]
+  masuk: [kejadian di naskah]
+  keluar: [unsur di dalam set]
+  perlu: [render]
+  langkah: [pastikan ada sebab di cerita, pilih yang TERUJI, lihat pada frame puncak]
+  mutu: "tidak menutupi tokoh, tanpa kedip cepat"
+  uji: [tests/test_film.py]
+  baca: [../dunia-3d/references/status.md]
+  kapan: brief menyebut cuaca, api, asap, ledakan, partikel
+cerita:
+  tujuan: Cerita yang mengubah sesuatu dan cocok dengan genrenya
+  lingkup: [27 genre, struktur, dialog, ending]
+  masuk: [ide atau naskah final]
+  keluar: [naskah per adegan]
+  perlu: []
+  langkah: [baca bahasa genre, tentukan keinginan dan halangan, tulis, uji dengan dibaca keras; naskah final tidak diubah]
+  mutu: "tiap adegan mengubah pengetahuan, hubungan, atau keputusan"
+  uji: [tests/test_studio.py]
+  baca: [config/bahasa_genre.yaml, references/mode-narasi.md]
+  kapan: ada cerita
+audio:
+  tujuan: Bunyi yang lahir dari kejadian di layar
+  lingkup: [suasana, foley, kendaraan, campur, master]
+  masuk: [garis waktu]
+  keluar: [master.wav, lembar isyarat]
+  perlu: []
+  langkah: [suasana per tempat, foley per kontak, redam saat bicara, ukur]
+  mutu: "-14 LUFS, puncak paling tinggi -1 dBTP, tanpa musik kecuali diminta"
+  uji: [tests/test_film.py]
+  baca: [references/film-mode.md]
+  kapan: selalu
+suara:
+  tujuan: Suara tokoh dan bibir yang tepat
+  lingkup: [rekaman, ElevenLabs berizin, MBROLA, fonem, penyelarasan]
+  masuk: [dialog]
+  keluar: [wav dan waktu kata/bunyi]
+  perlu: []
+  langkah: [suara gratis dulu, animasi disetujui, baru suara final]
+  mutu: "hanya pembicara yang bergerak, m/b/p menutup"
+  uji: [tests/test_film.py]
+  baca: [config/suara-tokoh.yaml]
+  kapan: ada dialog atau narasi
+prosedural:
+  tujuan: Dunia dan gerak yang dihitung, bukan digambar satu per satu
+  lingkup: [laut, kota, partikel, grafik 3D, abstrak]
+  masuk: [parameter shot]
+  keluar: [urutan 3D]
+  perlu: [render]
+  langkah: [gerak sebagai fungsi waktu, kunci benih acak, cek frame awal tengah akhir]
+  mutu: "frame yang sama selalu menghasilkan gambar yang sama"
+  uji: [tests/test_studio.py]
+  baca: [../dunia-3d/SKILL.md]
+  kapan: brief menyebut simulasi, laut, kota futuristik, antariksa, sains
+fisika:
+  tujuan: Bobot, momentum, tumbukan, dan kontak yang masuk akal
+  lingkup: [mobil, benda tegar, kain, pegas susulan]
+  masuk: [massa, laju, titik kontak]
+  keluar: [lintasan yang dipakai gambar dan suara]
+  perlu: [render]
+  langkah: [ancang-ancang, percepatan, kontak, sisa gerak; suara memakai lintasan yang sama]
+  mutu: "tidak menembus, tidak meluncur, jarak roda sama dengan putaran"
+  uji: [tests/test_film.py]
+  baca: [references/film-mode.md]
+  kapan: ada kendaraan atau benda bergerak
+merek_dan_mutu:
+  tujuan: Semua karya terasa RUANG GENESIS dan lolos pemeriksaan
+  lingkup: [DNA merek, judul, bunyi khas, ruang logo, QC]
+  masuk: [MP4 dan laporan]
+  keluar: [nilai per kategori, daftar kekurangan]
+  perlu: []
+  langkah: [QC otomatis, lihat lembar, nilai 7 kategori, perbaiki penyebab, laporkan apa adanya]
+  mutu: "minimal 8 dari 10 per kategori; logo tidak dirender karena dipasang pemilik"
+  uji: [tests/test_pipeline.py, tests/test_film.py]
+  baca: [references/visual-identity.md, references/kualitas.md, config/merek.yaml]
+  kapan: selalu
+pipeline:
+  tujuan: Satu perintah dari berkas proyek ke MP4 yang bisa dilanjutkan bila terputus
+  lingkup: [buat_film.py, render.py, studio.py, tembolok]
+  masuk: [film.yaml atau project.yaml]
+  keluar: [MP4, srt, laporan QC]
+  perlu: []
+  langkah: [studio.py rencana, draf, perbaiki, final]
+  mutu: "tidak meninggalkan berkas setengah jadi"
+  uji: [tests/test_pipeline.py, tests/test_studio.py]
+  baca: [references/film-mode.md, references/mode-narasi.md]
+  kapan: selalu
+sejarah:
+  tujuan: Pelajaran lama dipakai, tidak diulang salahnya
+  lingkup: [riwayat versi, konflik aturan, teknik gagal dan berhasil, sumber yang tidak tersedia]
+  masuk: [masalah atau pilihan teknik]
+  keluar: [keputusan beserta bukti]
+  perlu: []
+  langkah: [cari di evolusi dan pemecahan masalah sebelum membuat baru, catat hasil baru]
+  mutu: "tiap keputusan punya tanggal, alasan, bukti"
+  uji: [tests/test_studio.py]
+  baca: [references/evolusi.md, references/pemecahan-masalah.md, references/kualitas.md]
+  kapan: revisi, teknik baru, atau pengembangan skill

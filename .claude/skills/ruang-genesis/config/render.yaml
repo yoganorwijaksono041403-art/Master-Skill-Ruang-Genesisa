@@ -1,0 +1,28 @@
+# Spesifikasi video default (PART 11)
+formats:
+  vertical: {width: 1080, height: 1920}   # 9:16 default
+  horizontal: {width: 1920, height: 1080} # 16:9
+  square: {width: 1080, height: 1080}     # 1:1
+default_format: vertical
+fps: 30
+video_codec: libx264
+pixel_format: yuv420p
+crf: 20
+preset: medium
+audio_codec: aac
+audio_bitrate: 192k
+audio_sample_rate: 48000
+supersample_character: 2      # anti-aliasing karakter
+workers: auto                 # jumlah proses render paralel
+timing:
+  lead_in: 0.5                # detik sebelum narasi pertama
+  gap_between_segments: 0.35  # jeda antar segmen suara
+  hold_end: 0.9               # tahan adegan terakhir setelah kata terakhir (voice-over file)
+  tail: 2.2                   # durasi end card
+  transition: 0.4             # durasi transisi default
+subtitle:
+  enabled: true
+  language: id
+  max_words_per_line: 5
+  size: 0.046                 # tinggi huruf / lebar layar (kecil & elegan)
+  safe_bottom_ratio: 0.22     # hindari area UI TikTok/Reels/Shorts
